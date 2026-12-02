@@ -595,8 +595,8 @@
             <!-- DAILY 11:11 AM & PM BACKWARD TIMER -->
             <div id="daily-1111-bar" class="daily-1111-bar">
                 <span id="daily-1111-label" style="font-size:0.74rem; text-transform:uppercase; letter-spacing:1.4px; color:var(--text-muted);">Next 11:11 Surprise In</span>
-                <div id="daily-1111-clock">00:00:00</div>
-                <span id="daily-1111-sub" style="font-size:0.75rem; color:var(--gold);">Syncs every day at 11:11 AM &amp; 11:11 PM</span>
+                <div id="daily-1111-clock">00 : 00 : 00</div>
+                <span id="daily-1111-sub" style="font-size:0.75rem; color:var(--gold);">Unlocks at 11:11 AM &amp; 11:11 PM IST (open for 5 mins)</span>
             </div>
         </section>
 
@@ -766,12 +766,19 @@
         const UNLOCK_MS = new Date("2026-12-01T12:22:00+05:30").getTime();
         const IST_OFFSET_MS = 5.5 * 60 * 60 * 1000;
 
+        // Wait-until-11:11 mode: opens right at 11:11:00 and stays open until 11:15:59 (AM & PM IST)
+        const EARLY_GRACE_MIN = 0;
+        const LATE_GRACE_MIN = 5;
+
         let ghBase = "";
-        let ntfyTopic = "yj-tanvi-hb-270511";
+        let ntfyTopic = "node-sync-7x94m2p8q";
         let previewBypass = false;
         let sanctuaryEntered = false;
         let nextDateData = null;
         let surpriseConfig = { image: "1111 message.png", message: "", audio: "" };
+
+        // Hidden simulator state for testing the full 11:11 experience anytime
+        let test1111TargetMs = 0;
 
         // ───────── 4 ORCHESTRAL BG TRACKS (NO-REPEAT SHUFFLE) ─────────
         const BG_TRACKS = [
@@ -952,6 +959,9 @@
         function cleanPath(p) {
             return String(p || '').trim().replace(/\\/g, '/').replace(/^\/+/, '');
         }
+        function encodePath(pathStr) {
+            return String(pathStr || '').split('/').map(seg => encodeURIComponent(seg)).join('/');
+        }
         function buildAssetCandidates(rawPath, preferSubfolder = "") {
             const clean = cleanPath(rawPath);
             if (!clean) return [];
@@ -959,21 +969,21 @@
             const base = clean.split('/').pop();
             const list = [];
             if (ghBase) {
-                if (clean.includes('/')) list.push(ghBase + encodeURI(clean));
-                if (preferSubfolder) list.push(ghBase + encodeURI(`${preferSubfolder}/${base}`));
-                list.push(ghBase + encodeURI(`Special/Assets/${base}`));
-                list.push(ghBase + encodeURI(`Special/Gifts/${base}`));
-                list.push(ghBase + encodeURI(`Special/${base}`));
-                list.push(ghBase + encodeURI(`Audios/${base}`));
-                list.push(ghBase + encodeURI(base));
+                if (clean.includes('/')) list.push(ghBase + encodePath(clean));
+                if (preferSubfolder) list.push(ghBase + encodePath(`${preferSubfolder}/${base}`));
+                list.push(ghBase + encodePath(`Special/Assets/${base}`));
+                list.push(ghBase + encodePath(`Special/Gifts/${base}`));
+                list.push(ghBase + encodePath(`Special/${base}`));
+                list.push(ghBase + encodePath(`Audios/${base}`));
+                list.push(ghBase + encodePath(base));
             }
-            if (preferSubfolder === 'Special/Assets') list.push(encodeURI(`Assets/${base}`));
-            if (preferSubfolder === 'Special/Gifts') list.push(encodeURI(`Gifts/${base}`));
-            list.push(encodeURI(`Assets/${base}`));
-            list.push(encodeURI(`Gifts/${base}`));
-            list.push(encodeURI(base));
-            list.push(encodeURI(`../${clean}`));
-            list.push(encodeURI(`../Audios/${base}`));
+            if (preferSubfolder === 'Special/Assets') list.push(encodePath(`Assets/${base}`));
+            if (preferSubfolder === 'Special/Gifts') list.push(encodePath(`Gifts/${base}`));
+            list.push(encodePath(`Assets/${base}`));
+            list.push(encodePath(`Gifts/${base}`));
+            list.push(encodePath(base));
+            list.push(`../${encodePath(clean)}`);
+            list.push(`../Audios/${encodePath(base)}`);
             return [...new Set(list)];
         }
 
@@ -993,7 +1003,6 @@
                 const j = Math.floor(Math.random() * (i + 1));
                 [arr[i], arr[j]] = [arr[j], arr[i]];
             }
-            // Prevent back-to-back repeat across cycle boundary
             if (avoidLastFile && arr.length > 1 && arr[0].file === avoidLastFile) {
                 [arr[0], arr[1]] = [arr[1], arr[0]];
             }
@@ -1113,7 +1122,7 @@
             }
         };
 
-        // ───────── EXACT IST DUAL CLOCKS & SOFT-LOCK ─────────
+        // ───────── EXACT IST DUAL CLOCKS, WAIT-UNTIL-11:11 & SIMULATOR ─────────
         let last1111TriggerKey = "";
 
         function computeCalendarElapsedIST(nowMs) {
@@ -1137,21 +1146,39 @@
         }
 
         function computeNext1111IST(nowMs) {
+            const earlyMs = EARLY_GRACE_MIN * 60 * 1000;
+            const lateMs = LATE_GRACE_MIN * 60 * 1000;
+
+            // Hidden 3-second live 11:11 preview simulation
+            if (test1111TargetMs > 0) {
+                if (nowMs < test1111TargetMs) {
+                    return { isNow: false, remMs: test1111TargetMs - nowMs, slotKey: "", isTest: true };
+                }
+                if (nowMs < test1111TargetMs + lateMs) {
+                    return { isNow: true, remMs: (test1111TargetMs + lateMs) - nowMs, slotKey: `TEST-${test1111TargetMs}`, isTest: true };
+                }
+                test1111TargetMs = 0;
+            }
+
             const n = new Date(nowMs + IST_OFFSET_MS);
-            const h = n.getUTCHours(), m = n.getUTCMinutes(), s = n.getUTCSeconds();
-            const is1111Now = (h === 11 || h === 23) && m === 11;
-            const slotKey = `${n.getUTCFullYear()}-${n.getUTCMonth()}-${n.getUTCDate()}-${h}`;
-            if (is1111Now) return { isNow: true, remMs: (60 - s) * 1000, slotKey };
-
             const y = n.getUTCFullYear(), mo = n.getUTCMonth(), d = n.getUTCDate();
-            const amTarget = Date.UTC(y, mo, d, 11, 11, 0) - IST_OFFSET_MS;
-            const pmTarget = Date.UTC(y, mo, d, 23, 11, 0) - IST_OFFSET_MS;
-            const nextAmTarget = Date.UTC(y, mo, d + 1, 11, 11, 0) - IST_OFFSET_MS;
 
-            let target = nextAmTarget;
-            if (nowMs < amTarget) target = amTarget;
-            else if (nowMs < pmTarget) target = pmTarget;
-            return { isNow: false, remMs: Math.max(0, target - nowMs), slotKey };
+            const amExact = Date.UTC(y, mo, d, 11, 11, 0) - IST_OFFSET_MS;
+            const pmExact = Date.UTC(y, mo, d, 23, 11, 0) - IST_OFFSET_MS;
+            const nextAmExact = Date.UTC(y, mo, d + 1, 11, 11, 0) - IST_OFFSET_MS;
+
+            if (nowMs >= (amExact - earlyMs) && nowMs < (amExact + lateMs)) {
+                return { isNow: true, remMs: (amExact + lateMs) - nowMs, slotKey: `${y}-${mo}-${d}-AM`, isTest: false };
+            }
+            if (nowMs >= (pmExact - earlyMs) && nowMs < (pmExact + lateMs)) {
+                return { isNow: true, remMs: (pmExact + lateMs) - nowMs, slotKey: `${y}-${mo}-${d}-PM`, isTest: false };
+            }
+
+            let target = nextAmExact;
+            if (nowMs < (amExact - earlyMs)) target = amExact;
+            else if (nowMs < (pmExact - earlyMs)) target = pmExact;
+
+            return { isNow: false, remMs: Math.max(0, target - nowMs), slotKey: "", isTest: false };
         }
 
         function tickAllClocks() {
@@ -1181,7 +1208,7 @@
             document.getElementById('up-m').textContent = String(up.mins).padStart(2, '0');
             document.getElementById('up-s').textContent = String(up.secs).padStart(2, '0');
 
-            // 3. Daily 11:11 AM & PM Backward Countdown
+            // 3. Daily 11:11 AM & PM Backward Countdown (Wait-until-11:11, open for 5 mins)
             const st = computeNext1111IST(now);
             const bar = document.getElementById('daily-1111-bar');
             const lbl = document.getElementById('daily-1111-label');
@@ -1190,9 +1217,13 @@
 
             if (st.isNow) {
                 bar.classList.add('active-minute');
-                lbl.textContent = "✨ IT'S 11:11 — TAP TO OPEN OUR SURPRISE ✨";
+                lbl.textContent = st.isTest
+                    ? "✨ 11:11 PREVIEW — TAP TO OPEN OUR SURPRISE ✨"
+                    : "✨ IT'S 11:11 — TAP TO OPEN OUR SURPRISE ✨";
                 clk.textContent = "11 : 11";
-                sub.textContent = `Surprise window open (${Math.ceil(st.remMs / 1000)}s left)`;
+                const remMin = Math.floor(st.remMs / 60000);
+                const remSec = Math.floor((st.remMs % 60000) / 1000);
+                sub.textContent = `Surprise window open (${remMin}m ${String(remSec).padStart(2, '0')}s left)`;
                 if (sanctuaryEntered && last1111TriggerKey !== st.slotKey) {
                     last1111TriggerKey = st.slotKey;
                     window.trigger1111Surprise();
@@ -1202,16 +1233,18 @@
                 const hh = Math.floor(st.remMs / 3600000);
                 const mm = Math.floor((st.remMs % 3600000) / 60000);
                 const ss = Math.floor((st.remMs % 60000) / 1000);
-                lbl.textContent = "Next 11:11 Surprise In";
+                lbl.textContent = st.isTest ? "Simulating 11:11 In..." : "Next 11:11 Surprise In";
                 clk.textContent = `${String(hh).padStart(2, '0')} : ${String(mm).padStart(2, '0')} : ${String(ss).padStart(2, '0')}`;
-                sub.textContent = "Unlocks automatically at 11:11 AM & 11:11 PM IST";
+                sub.textContent = st.isTest
+                    ? "Watch the live transition..."
+                    : "Unlocks at 11:11 AM & 11:11 PM IST (open for 5 mins)";
             }
 
             // 4. Our Next Date Countdown
             renderNextDateCountdown(now);
         }
 
-        // ───────── HIDDEN PREVIEW BYPASS (5 TAPS ON SOFTLOCK TITLE OR ALT+Y) ─────────
+        // ───────── HIDDEN PREVIEW MECHANICS ─────────
         let lockTapCount = 0, lockTapTimer = null;
         function activatePreviewBypass() {
             if (previewBypass) return;
@@ -1227,9 +1260,24 @@
             lockTapTimer = setTimeout(() => { lockTapCount = 0; }, 1600);
             if (lockTapCount >= 5) activatePreviewBypass();
         });
+
+        function start1111LivePreview() {
+            if (!sanctuaryEntered) return;
+            test1111TargetMs = Date.now() + 3400; // 3-second live countdown before firing 11:11
+            last1111TriggerKey = "";
+            showToast("Simulating 11:11 in 3 seconds... ✨");
+            tickAllClocks();
+            setTimeout(tickAllClocks, 3450);
+        }
+
         document.addEventListener('keydown', (e) => {
             if (e.altKey && (e.key === 'y' || e.key === 'Y') && document.getElementById('softlock-screen').style.display === 'flex') {
                 activatePreviewBypass();
+            }
+            // Secret PC shortcut: Alt + 1 starts the 3-second 11:11 live preview
+            if (e.altKey && e.key === '1' && sanctuaryEntered) {
+                e.preventDefault();
+                start1111LivePreview();
             }
             if (e.key === 'Escape') {
                 window.closeCapsuleModal();
@@ -1239,7 +1287,7 @@
             }
         });
 
-        // 5 taps on Daily 11:11 Box to preview/test 11:11 Surprise anytime (or 1 click during 11:11 minute)
+        // Secret Mobile & PC trigger: 5 quick taps on the Daily 11:11 box runs the 3-second live preview
         let dailyTapCount = 0, dailyTapTimer = null;
         document.getElementById('daily-1111-bar').addEventListener('click', () => {
             if (document.getElementById('daily-1111-bar').classList.contains('active-minute')) {
@@ -1251,7 +1299,7 @@
             dailyTapTimer = setTimeout(() => { dailyTapCount = 0; }, 1600);
             if (dailyTapCount >= 5) {
                 dailyTapCount = 0;
-                window.trigger1111Surprise();
+                start1111LivePreview();
             }
         });
 
@@ -1291,7 +1339,7 @@
 
         // ───────── NTFY.SH NOTIFICATION ENGINE ─────────
         async function fireNtfyPush(asciiTitle, bodyText, tagList = "heart,sparkles") {
-            const topic = (ntfyTopic || "yj-tanvi-hb-270511").trim();
+            const topic = (ntfyTopic || "node-sync-7x94m2p8q").trim();
             try {
                 await fetch(`https://ntfy.sh/${encodeURIComponent(topic)}`, {
                     method: "POST",
