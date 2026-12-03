@@ -3,20 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Music & Audio Studio | Yash Jangid</title>
+    <title>Music &amp; Audio Studio | Yash Jangid</title>
     <link rel="icon" type="image/jpeg" href="yash.jpg">
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#d4af37">
-    <link rel="stylesheet" href="style.css?v=4.3">
+    <link rel="stylesheet" href="style.css?v=5.0">
     <style>
         .studio-deck {
             max-width: 860px;
-            margin: 0 auto 35px auto;
+            margin: 0 auto 32px auto;
             background: linear-gradient(145deg, rgba(10, 20, 28, 0.92), rgba(16, 32, 44, 0.92));
             border: 1px solid rgba(212, 175, 55, 0.45);
             border-top: 4px solid var(--accent-gold);
             border-radius: 16px;
-            padding: 28px;
+            padding: 26px;
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), 0 0 25px rgba(212, 175, 55, 0.12);
         }
         .deck-status-pill {
@@ -34,83 +34,56 @@
         }
         .visualizer-box {
             width: 100%;
-            height: 95px;
+            height: 92px;
             background: rgba(5, 11, 16, 0.75);
             border: 1px solid rgba(212, 175, 55, 0.22);
             border-radius: 10px;
-            margin: 18px 0;
+            margin: 16px 0;
             overflow: hidden;
         }
-        #waveform-canvas {
-            width: 100%;
-            height: 100%;
-            display: block;
-        }
+        #waveform-canvas { width: 100%; height: 100%; display: block; }
         .player-controls {
             display: flex;
             align-items: center;
+            justify-content: space-between;
             gap: 12px;
             flex-wrap: wrap;
             margin-bottom: 14px;
         }
-        .seek-row {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            width: 100%;
-        }
-        .seek-slider {
-            flex: 1;
-            accent-color: var(--accent-gold);
-            cursor: pointer;
-            height: 6px;
-        }
-        .time-label {
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            font-variant-numeric: tabular-nums;
-            min-width: 40px;
-        }
-        .track-filters {
-            display: flex;
-            justify-content: center;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin-bottom: 25px;
-        }
+        .transport-btns { display: flex; align-items: center; gap: 10px; }
+        .mixer-controls { display: flex; align-items: center; gap: 10px; }
+        .seek-row { display: flex; align-items: center; gap: 10px; width: 100%; }
+        .seek-slider { flex: 1; accent-color: var(--accent-gold); cursor: pointer; height: 6px; }
+        .time-label { font-size: 0.8rem; color: var(--text-muted); font-variant-numeric: tabular-nums; min-width: 38px; }
+        .track-filters { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
         .filter-btn {
-            background: rgba(255, 255, 255, 0.05);
-            color: var(--text-muted);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            padding: 8px 18px;
-            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.05) !important;
+            color: var(--text-muted) !important;
+            border: 1px solid rgba(255, 255, 255, 0.12) !important;
+            padding: 8px 18px !important;
+            border-radius: 20px !important;
             cursor: pointer;
-            font-size: 0.88rem;
+            font-size: 0.85rem !important;
+            text-transform: none !important;
             transition: 0.25s;
         }
         .filter-btn:hover, .filter-btn.active {
-            background: var(--accent-gold);
-            color: #000;
-            font-weight: 700;
-            border-color: var(--accent-gold);
+            background: var(--accent-gold) !important;
+            color: #000 !important;
+            font-weight: 700 !important;
+            border-color: var(--accent-gold) !important;
         }
-        .tracks-grid {
-            max-width: 860px;
-            margin: 0 auto;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
+        .tracks-grid { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
         .track-card {
             background: rgba(10, 20, 28, 0.78);
             border: 1px solid rgba(255, 255, 255, 0.08);
             border-left: 4px solid rgba(212, 175, 55, 0.45);
             border-radius: 12px;
-            padding: 16px 20px;
+            padding: 15px 18px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 15px;
+            gap: 14px;
             cursor: pointer;
             transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
         }
@@ -120,17 +93,20 @@
             border-color: var(--accent-gold);
             border-left: 4px solid var(--accent-gold);
         }
-        .track-title {
-            font-size: 1.08rem;
-            font-weight: 600;
-            color: var(--text-main);
-            margin-bottom: 4px;
-        }
-        .track-meta {
-            font-size: 0.8rem;
-            color: var(--accent-gold);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
+        .track-title { font-size: 1.04rem; font-weight: 600; color: var(--text-main); margin-bottom: 3px; word-break: break-word; }
+        .track-meta { font-size: 0.78rem; color: var(--accent-gold); text-transform: uppercase; letter-spacing: 0.5px; }
+        .track-action-label { font-size: 0.82rem; color: var(--accent-gold); font-weight: 600; white-space: nowrap; }
+
+        @media (max-width: 768px) {
+            .studio-deck { padding: 18px 15px; border-radius: 14px; }
+            .visualizer-box { height: 70px; margin: 12px 0; }
+            .player-controls { flex-direction: column; align-items: stretch; gap: 12px; }
+            .transport-btns { justify-content: center; }
+            .mixer-controls { justify-content: space-between; background: rgba(0,0,0,0.28); padding: 8px 12px; border-radius: 10px; }
+            #vol-slider { flex: 1; width: auto !important; }
+            .track-card { padding: 12px 14px; }
+            .track-card:hover { transform: none; }
+            .track-action-label { display: none; }
         }
     </style>
 </head>
@@ -147,8 +123,9 @@
         <div class="nav-links">
             <a href="index.html">Home</a>
             <a href="cv.html">MUN CV</a>
-            <a href="lors.html">LORs</a>
             <a href="achievements.html">Achievements</a>
+            <a href="certifications.html">Certifications</a>
+            <a href="lors.html">LORs</a>
             <a href="muns.html">MUNs</a>
             <a href="projects.html">Projects</a>
             <a href="graphics.html">Graphics</a>
@@ -160,31 +137,32 @@
     </nav>
 
     <section class="content-section">
-        <div style="text-align: center; margin-bottom: 35px;">
-            <h1 style="font-size: 3rem; margin-bottom: 10px;">Music & Audio Studio</h1>
-            <p style="color: var(--text-muted); font-size: 1.05rem;">
-                Trinity College London Grade 4 Electric Keyboard Performances, Vocal Covers & Event Mixes
+        <div style="text-align: center; margin-bottom: 30px;">
+            <h1 style="font-size: 3rem; margin-bottom: 10px;">Music &amp; Audio Studio</h1>
+            <p style="color: var(--text-muted); font-size: 1.02rem;">
+                Trinity College London Grade 4 Electric Keyboard Performances, Vocal Covers &amp; Event Mixes
             </p>
         </div>
 
-        <!-- MASTER AUDIO DECK -->
         <div class="studio-deck">
             <span id="deck-status" class="deck-status-pill">STANDBY • GOLD ACOUSTIC ENGINE</span>
-            <h2 id="now-playing-title" style="margin: 0 0 5px 0; font-size: 1.65rem;">Select a track below to begin playback</h2>
-            <p id="now-playing-cat" style="margin: 0; color: var(--text-muted); font-size: 0.9rem;">Trinity Grade 4 Electric Keyboard & Production Archive</p>
+            <h2 id="now-playing-title" style="margin: 0 0 5px 0; font-size: 1.55rem;">Select a track below to begin playback</h2>
+            <p id="now-playing-cat" style="margin: 0; color: var(--text-muted); font-size: 0.88rem;">Trinity Grade 4 Electric Keyboard &amp; Production Archive</p>
 
             <div class="visualizer-box">
                 <canvas id="waveform-canvas"></canvas>
             </div>
 
             <div class="player-controls">
-                <button class="secondary-btn" onclick="window.prevTrack()" style="padding: 8px 14px !important;">⏮</button>
-                <button id="play-pause-btn" onclick="window.togglePlay()" style="min-width: 110px;">▶ PLAY</button>
-                <button class="secondary-btn" onclick="window.nextTrack()" style="padding: 8px 14px !important;">⏭</button>
+                <div class="transport-btns">
+                    <button class="secondary-btn" onclick="window.prevTrack()" style="padding: 8px 14px !important;">⏮</button>
+                    <button id="play-pause-btn" onclick="window.togglePlay()" style="min-width: 112px;">▶ PLAY</button>
+                    <button class="secondary-btn" onclick="window.nextTrack()" style="padding: 8px 14px !important;">⏭</button>
+                </div>
 
-                <div style="margin-left: auto; display: flex; align-items: center; gap: 10px;">
+                <div class="mixer-controls">
                     <span style="font-size: 0.85rem; color: var(--text-muted);">🔊</span>
-                    <input type="range" id="vol-slider" min="0" max="1" step="0.02" value="1" style="width: 90px; accent-color: var(--accent-gold); cursor: pointer;">
+                    <input type="range" id="vol-slider" min="0" max="1" step="0.02" value="1" style="width: 95px; accent-color: var(--accent-gold); cursor: pointer;">
                     <select id="speed-select" style="padding: 5px 10px !important; font-size: 0.8rem; width: auto;">
                         <option value="0.75">0.75x</option>
                         <option value="1" selected>1.0x</option>
@@ -201,15 +179,13 @@
             </div>
         </div>
 
-        <!-- CATEGORY FILTERS -->
         <div class="track-filters">
             <button class="filter-btn active" onclick="window.filterTracks('ALL', this)">All Tracks</button>
-            <button class="filter-btn" onclick="window.filterTracks('Keyboard & Trinity', this)">Keyboard & Trinity</button>
+            <button class="filter-btn" onclick="window.filterTracks('Keyboard & Trinity', this)">Keyboard &amp; Trinity</button>
             <button class="filter-btn" onclick="window.filterTracks('Event Mixes', this)">Event Mixes</button>
             <button class="filter-btn" onclick="window.filterTracks('Video Performance', this)">Video Performances</button>
         </div>
 
-        <!-- TRACKLIST -->
         <div id="tracks-container" class="tracks-grid">
             <p style="text-align: center; color: var(--text-muted);">Synchronizing studio archive...</p>
         </div>
@@ -229,7 +205,6 @@
         let currentIdx = -1;
         let activeCategory = "ALL";
 
-        // Audio & Web Audio API Visualizer
         const audio = new Audio();
         audio.crossOrigin = "anonymous";
         let audioCtx = null;
@@ -251,6 +226,10 @@
             return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m]);
         }
 
+        function encodePath(pathStr) {
+            return String(pathStr || '').split('/').map(seg => encodeURIComponent(seg)).join('/');
+        }
+
         function normalizeFilename(rawUrl) {
             let s = String(rawUrl || '').trim().replace(/\\/g, '/');
             if (/^https?:\/\//i.test(s)) return s;
@@ -261,7 +240,6 @@
             return s.replace(/^\/+/, '');
         }
 
-        // Builds an ordered list of URLs to try (checks both Audios/ subfolder and root folder on GitHub + Local)
         function buildCandidateURLs(rawUrl) {
             const clean = normalizeFilename(rawUrl);
             if (/^https?:\/\//i.test(clean)) return [clean];
@@ -272,15 +250,14 @@
 
             const list = [];
             if (ghBase) {
-                list.push(ghBase + encodeURI(withAudios));
-                list.push(ghBase + encodeURI(baseFile));
+                list.push(ghBase + encodePath(withAudios));
+                list.push(ghBase + encodePath(baseFile));
             }
-            list.push(encodeURI(withAudios));
-            list.push(encodeURI(baseFile));
+            list.push(encodePath(withAudios));
+            list.push(encodePath(baseFile));
             return [...new Set(list)];
         }
 
-        // Automatic fallback: if URL #1 404s (e.g., not in Audios/ or vice-versa), immediately try the next candidate!
         audio.addEventListener('error', () => {
             if (candidateIndex + 1 < candidateQueue.length) {
                 candidateIndex++;
@@ -306,7 +283,6 @@
             } catch (e) {}
         }
 
-        // Visualizer Canvas Loop
         const waveCanvas = document.getElementById('waveform-canvas');
         const wCtx = waveCanvas.getContext('2d');
         function drawVisualizer() {
@@ -317,7 +293,7 @@
             const W = waveCanvas.width, H = waveCanvas.height;
             wCtx.clearRect(0, 0, W, H);
 
-            const bars = 48;
+            const bars = window.innerWidth < 520 ? 32 : 48;
             const barW = (W / bars) - 3;
             if (analyser && !audio.paused && dataArray) {
                 analyser.getByteFrequencyData(dataArray);
@@ -361,7 +337,7 @@
                 const container = document.getElementById('lightbox-content-container');
                 const c0 = escapeHTML(candidates[0] || '');
                 const c1 = escapeHTML(candidates[1] || c0);
-                container.innerHTML = `<video src="${c0}" onerror="if(this.src!=='${c1}')this.src='${c1}';" controls autoplay style="max-width:90vw; max-height:85vh; border-radius:10px; border:2px solid var(--accent-gold);"></video>`;
+                container.innerHTML = `<video src="${c0}" onerror="if(this.src!=='${c1}')this.src='${c1}';" controls autoplay style="max-width:92vw; max-height:84vh; border-radius:10px; border:2px solid var(--accent-gold);"></video>`;
                 document.getElementById('lightbox').style.display = 'flex';
                 return;
             }
@@ -405,45 +381,31 @@
 
         window.prevTrack = function() {
             if (filteredTracks.length === 0) return;
-            const nextIdx = currentIdx > 0 ? currentIdx - 1 : filteredTracks.length - 1;
-            window.playTrackByIndex(nextIdx);
+            window.playTrackByIndex(currentIdx > 0 ? currentIdx - 1 : filteredTracks.length - 1);
         };
 
         window.nextTrack = function() {
             if (filteredTracks.length === 0) return;
-            const nextIdx = (currentIdx + 1) % filteredTracks.length;
-            window.playTrackByIndex(nextIdx);
+            window.playTrackByIndex((currentIdx + 1) % filteredTracks.length);
         };
 
         audio.addEventListener('timeupdate', () => {
             document.getElementById('curr-time').innerText = formatTime(audio.currentTime);
             document.getElementById('dur-time').innerText = formatTime(audio.duration);
-            if (audio.duration) {
-                document.getElementById('seek-slider').value = (audio.currentTime / audio.duration) * 100;
-            }
+            if (audio.duration) document.getElementById('seek-slider').value = (audio.currentTime / audio.duration) * 100;
         });
 
         audio.addEventListener('ended', () => window.nextTrack());
-
-        document.getElementById('seek-slider').addEventListener('input', (e) => {
-            if (audio.duration) {
-                audio.currentTime = (e.target.value / 100) * audio.duration;
-            }
-        });
-
-        document.getElementById('vol-slider').addEventListener('input', (e) => {
-            audio.volume = parseFloat(e.target.value);
-        });
-
-        document.getElementById('speed-select').addEventListener('change', (e) => {
-            audio.playbackRate = parseFloat(e.target.value);
-        });
+        document.getElementById('seek-slider').addEventListener('input', (e) => { if (audio.duration) audio.currentTime = (e.target.value / 100) * audio.duration; });
+        document.getElementById('vol-slider').addEventListener('input', (e) => { audio.volume = parseFloat(e.target.value); });
+        document.getElementById('speed-select').addEventListener('change', (e) => { audio.playbackRate = parseFloat(e.target.value); });
 
         window.closeLightbox = function(e) {
             if (e && e.target && e.target.tagName === 'VIDEO') return;
             document.getElementById('lightbox-content-container').innerHTML = '';
             document.getElementById('lightbox').style.display = 'none';
         };
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') window.closeLightbox(); });
 
         window.filterTracks = function(cat, btnEl) {
             activeCategory = cat;
@@ -472,16 +434,16 @@
 
                 return `
                     <div class="track-card ${idx === currentIdx ? 'playing' : ''}" data-idx="${idx}">
-                        <div style="display:flex; align-items:center; gap:15px;">
+                        <div style="display:flex; align-items:center; gap:14px; min-width:0;">
                             <div style="width:42px; height:42px; border-radius:50%; background:rgba(212,175,55,0.16); border:1px solid var(--accent-gold); display:flex; align-items:center; justify-content:center; color:var(--accent-gold); font-weight:bold; flex-shrink:0;">
                                 ${isVid ? '🎬' : (isPlaying ? '⏸' : '▶')}
                             </div>
-                            <div>
+                            <div style="min-width:0;">
                                 <div class="track-title">${title}</div>
                                 <div class="track-meta">${cat}</div>
                             </div>
                         </div>
-                        <span style="font-size:0.82rem; color:var(--accent-gold); font-weight:600;">
+                        <span class="track-action-label">
                             ${isVid ? 'Watch Video ↗' : (idx === currentIdx ? 'Active Track' : 'Play Track')}
                         </span>
                     </div>
@@ -513,7 +475,8 @@
             window.addEventListener('resize', resize); resize();
             window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
             window.addEventListener('mouseout', () => { mouse.x = null; mouse.y = null; });
-            for (let i = 0; i < 70; i++) {
+            const count = window.innerWidth < 768 ? 24 : 70;
+            for (let i = 0; i < count; i++) {
                 particles.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, vx: (Math.random() - 0.5) * 0.55, vy: (Math.random() - 0.5) * 0.55, r: Math.random() * 1.9 + 0.9 });
             }
             function animate() {

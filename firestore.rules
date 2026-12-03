@@ -11,13 +11,14 @@ service cloud.firestore {
       );
     }
 
-    // Lock EmailJS credentials to Admin ONLY
+    // Lock EmailJS credentials to Admin ONLY (must stay above site_config/{doc})
     match /site_config/emailjs { allow read, write: if isAdmin(); }
 
     // Public portfolio configuration & pages
     match /site_config/{doc} { allow read: if true; allow write: if isAdmin(); }
     match /site_content/{doc} { allow read: if true; allow write: if isAdmin(); }
     match /graphics/{doc} { allow read: if true; allow write: if isAdmin(); }
+    match /certifications/{doc} { allow read: if true; allow write: if isAdmin(); }
     match /lors/{doc} { allow read: if true; allow write: if isAdmin(); }
     match /mun_events/{doc} { allow read: if true; allow write: if isAdmin(); }
     match /music/{doc} { allow read: if true; allow write: if isAdmin(); }
