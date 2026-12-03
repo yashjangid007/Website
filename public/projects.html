@@ -3,51 +3,336 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Projects & Architecture | Yash Jangid</title>
+    <title>Projects &amp; Engineering Lab | Yash Jangid</title>
     <link rel="icon" type="image/jpeg" href="yash.jpg">
-    <link rel="stylesheet" href="style.css?v=4.0">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css?v=6.0">
     <script src="https://cdn.jsdelivr.net/pyodide/v0.25.0/full/pyodide.js"></script>
+    <style>
+        .case-studies-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+            max-width: 1300px;
+            margin: 0 auto 42px auto;
+        }
+        .case-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(18px);
+            border: 1px solid var(--glass-border);
+            border-left: 4px solid var(--accent-gold);
+            border-radius: 14px;
+            padding: 28px;
+            box-shadow: 0 12px 36px rgba(0,0,0,0.52);
+        }
+        .case-split {
+            display: grid;
+            grid-template-columns: 1.25fr 1fr;
+            gap: 26px;
+            align-items: center;
+        }
+        .case-badge {
+            display: inline-block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--accent-gold-bright);
+            background: rgba(212, 175, 55, 0.14);
+            border: 1px solid rgba(212, 175, 55, 0.38);
+            padding: 4px 11px;
+            border-radius: 999px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            margin-bottom: 10px;
+        }
+        .case-title { font-size: 1.65rem; color: #fff; margin: 0 0 8px 0; }
+        .case-desc { color: var(--text-muted); font-size: 0.94rem; line-height: 1.65; margin-bottom: 14px; }
+        .case-points { list-style: disc; padding-left: 20px; margin-bottom: 18px; color: var(--text-main); font-size: 0.9rem; }
+        .case-points li { margin-bottom: 6px; line-height: 1.55; }
+        .case-tech-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 18px; }
+        .case-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+        .stem-photo-frame {
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1.5px solid rgba(212, 175, 55, 0.45);
+            background: rgba(4, 10, 16, 0.85);
+            cursor: zoom-in;
+        }
+        .stem-photo-frame img {
+            width: 100%;
+            height: 270px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+        .stem-photo-frame:hover img { transform: scale(1.03); }
+        .stem-photo-cap {
+            padding: 10px 14px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-align: center;
+            border-top: 1px solid rgba(212, 175, 55, 0.22);
+        }
+
+        /* Arduino Code Drawer */
+        .code-drawer {
+            display: none;
+            margin-top: 18px;
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            border-radius: 10px;
+            overflow: hidden;
+            background: #061019;
+        }
+        .code-drawer.open { display: block; animation: fadeIn 0.25s ease; }
+        .code-drawer-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 16px;
+            background: rgba(212, 175, 55, 0.12);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--accent-gold-bright);
+        }
+        .code-drawer pre {
+            margin: 0;
+            padding: 16px;
+            overflow-x: auto;
+            font-family: 'JetBrains Mono', Consolas, monospace;
+            font-size: 0.84rem;
+            line-height: 1.6;
+            color: #d9e7f3;
+        }
+
+        /* 1-Click Demo Toolbar above Python IDLE */
+        .demo-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 14px;
+            background: rgba(212, 175, 55, 0.08);
+            border: 1px solid rgba(212, 175, 55, 0.32);
+            border-radius: 10px;
+            margin-bottom: 14px;
+        }
+        .demo-toolbar-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--accent-gold-bright);
+            margin-right: 4px;
+        }
+        .demo-btn {
+            padding: 7px 12px !important;
+            font-size: 0.76rem !important;
+            text-transform: none !important;
+            border-radius: 6px !important;
+        }
+        .demo-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed !important;
+            transform: none !important;
+        }
+
+        @media (max-width: 880px) {
+            .case-split { grid-template-columns: 1fr; }
+            .case-card { padding: 20px 16px; }
+            .stem-photo-frame img { height: 215px; }
+        }
+    </style>
 </head>
 <body>
     <canvas id="bg-canvas-particles"></canvas>
 
     <nav class="navbar">
-        <button class="menu-toggle" onclick="document.querySelector('.nav-links').classList.toggle('show')">☰</button>
         <div class="nav-links">
             <a href="index.html">Home</a>
-            <a href="cv.html">MUN CV</a>
-            <a href="lors.html">LORs</a>
-            <a href="achievements.html">Achievements</a>
-            <a href="muns.html">MUNs</a>
             <a href="projects.html" class="active">Projects</a>
+            <a href="cv.html">Resume &amp; CV</a>
+            <a href="achievements.html">Achievements</a>
+            <a href="certifications.html">Certifications</a>
+            <a href="lors.html">LORs</a>
+            <a href="muns.html">MUNs</a>
             <a href="graphics.html">Graphics</a>
             <a href="music.html">Music</a>
             <a href="results.html">Results</a>
-            <a href="family.html">My Real Family</a>
-            <a href="secret.html">Secret Vault</a>
         </div>
     </nav>
 
-    <div id="lightbox" class="lightbox" onclick="closeLightbox()">
-        <span class="lightbox-close">&times;</span>
-        <img id="lightbox-img" src="" alt="Fullscreen view">
+    <div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
+        <span class="lightbox-close" onclick="closeLightbox(event)">&times;</span>
+        <div id="lightbox-content-container" style="display:flex; flex-direction:column; align-items:center;"></div>
     </div>
 
     <section class="content-section">
-        <div style="text-align: center; margin-bottom: 40px;">
-            <h1 style="font-size: 3rem; margin-bottom: 10px;">System Architecture</h1>
-            <p style="color: var(--text-muted); font-size: 1.1rem; font-weight: 500;">
-                Executing "Contract System Vr2.7" via WebAssembly Native Python Engine.
+        <div style="text-align: center; margin-bottom: 36px;">
+            <h1 style="font-size: 3rem; margin-bottom: 10px;">Projects &amp; Engineering Lab</h1>
+            <p style="color: var(--text-muted); font-size: 1.06rem; max-width: 780px; margin: 0 auto;">
+                Applied Python data pipelines, award-winning Arduino sensor telemetry, and production web systems — with a live WebAssembly Python 3.13 shell below.
+            </p>
+        </div>
+
+        <!-- FEATURED CASE STUDIES -->
+        <div class="case-studies-grid">
+
+            <!-- PROJECT 1: SETULEDGER -->
+            <article class="case-card">
+                <span class="case-badge">Featured Data Analytics Engine • Class 12 IP Capstone</span>
+                <h2 class="case-title">SetuLedger — CSV Contract Management &amp; Visual Analytics Engine</h2>
+                <p class="case-desc">
+                    An accessible, offline-first Python utility built for small Indian contractors, event vendors, and independent studios who struggle with paper registers and complex ERP tools. Designed with dynamic user-defined schemas, immediate disk persistence (<code>df.to_csv(..., index=False)</code>), layered <code>try-except</code> / <code>NaN</code> guardrails, and Matplotlib visual analytics.
+                </p>
+                <ul class="case-points">
+                    <li><strong>Dynamic Schema Architecture:</strong> Lets any trade define custom columns at creation rather than locking users into rigid templates.</li>
+                    <li><strong>Zero-Crash Analytics:</strong> Coerces raw tabular fields safely via <code>pd.to_numeric(..., errors='coerce')</code> and Boolean masks before plotting Line, Bar, Histogram, Scatter, and Pie charts.</li>
+                    <li><strong>Browser-Native Port:</strong> Compiled into the live Pyodide WebAssembly shell below with the authentic Jaipur vendor dataset (<code>jaipur_contracts.csv</code>) pre-mounted for instant evaluation.</li>
+                </ul>
+                <div class="case-tech-row">
+                    <span class="stack-chip">Python 3</span>
+                    <span class="stack-chip">Pandas</span>
+                    <span class="stack-chip">NumPy</span>
+                    <span class="stack-chip">Matplotlib</span>
+                    <span class="stack-chip">CSV Persistence</span>
+                    <span class="stack-chip">Pyodide WebAssembly</span>
+                </div>
+                <div class="case-actions">
+                    <a href="#setuledger-lab" style="text-decoration:none;"><button>▶ Launch Live SetuLedger Shell</button></a>
+                    <button class="secondary-btn" onclick="window.openSetuLedgerPDF()">📄 View Full Technical Report (.PDF)</button>
+                </div>
+            </article>
+
+            <!-- PROJECT 2: COOLING USING BUILDINGS (1ST PRIZE STEM + ARDUINO) -->
+            <article id="stem-cooling" class="case-card">
+                <div class="case-split">
+                    <div>
+                        <span class="case-badge">🏆 1st Position • Inter-School STEM Model Making (Xpressions 2025)</span>
+                        <h2 class="case-title">Cooling Using Buildings — Passive Cooling &amp; Dual-DHT22 IoT Telemetry</h2>
+                        <p class="case-desc">
+                            Engineered for hot, arid Indian climates to demonstrate refrigerant-free passive cooling (heat sinks, heat pipes, shading, cool roofs, and low-energy evaporative airflow) paired with real-time interior vs. exterior environmental telemetry.
+                        </p>
+                        <ul class="case-points">
+                            <li><strong>Dual-Sensor Differential Telemetry:</strong> Wired two calibrated <strong>DHT22</strong> sensors (Pin 2 interior, Pin 3 exterior) to an Arduino microcontroller streaming formatted CSV packets (<code>it,ih,et,eh</code>) over 9600-baud Serial every 2 seconds with automatic <code>isnan()</code> fault flags.</li>
+                            <li><strong>Live Monitoring Dashboard:</strong> Connected the Arduino directly to a laptop-hosted real-time graphing interface comparing interior vs. exterior temperature (°C) and humidity (%) curves side by side during live judging.</li>
+                            <li><strong>Recognition:</strong> Awarded <strong>1st Prize</strong> in Techno Vet (STEM Model Making) at Xpressions 2025, MGPS Jaipur.</li>
+                        </ul>
+                        <div class="case-tech-row">
+                            <span class="stack-chip">Arduino C++</span>
+                            <span class="stack-chip">Dual DHT22 Sensors</span>
+                            <span class="stack-chip">Serial CSV Telemetry</span>
+                            <span class="stack-chip">Real-Time Plotting</span>
+                            <span class="stack-chip">Passive Thermal Design</span>
+                        </div>
+                        <div class="case-actions">
+                            <button onclick="window.toggleArduinoDrawer()">💻 View Arduino Firmware (.INO)</button>
+                            <button class="secondary-btn" onclick="window.openStemPhotoLightbox()">🔍 Inspect Prototype Photo</button>
+                        </div>
+                    </div>
+
+                    <div class="stem-photo-frame" onclick="window.openStemPhotoLightbox()">
+                        <img id="stem-photo-img" src="Mps%20Kalwar%20Road%20team%2025.png" alt="Cooling Using Buildings — 1st Prize STEM Prototype with Arduino and Live Telemetry Laptop" loading="lazy">
+                        <div class="stem-photo-cap">Live Inter-School Setup: Architectural Model + Arduino Dual-DHT22 Wiring + Real-Time Temperature/Humidity Telemetry Graph</div>
+                    </div>
+                </div>
+
+                <!-- EXPANDABLE ARDUINO CODE VIEWER -->
+                <div id="arduino-code-drawer" class="code-drawer">
+                    <div class="code-drawer-head">
+                        <span>cooling_telemetry_dht22.ino • Dual Interior/Exterior Sensor Stream (9600 baud)</span>
+                        <button type="button" class="secondary-btn" onclick="window.copyArduinoCode()" style="padding:4px 10px !important; font-size:0.74rem !important;">📋 Copy Code</button>
+                    </div>
+                    <pre id="arduino-code-block"><code>#include &lt;DHT.h&gt;
+
+#define DHTPIN1 2       // Interior sensor data pin
+#define DHTPIN2 3       // Exterior sensor data pin
+#define DHTTYPE DHT22
+
+DHT dht1(DHTPIN1, DHTTYPE);
+DHT dht2(DHTPIN2, DHTTYPE);
+
+void setup() {
+  Serial.begin(9600);
+  dht1.begin();
+  dht2.begin();
+  delay(500);  // allow sensors to stabilize
+}
+
+void loop() {
+  float it = dht1.readTemperature();
+  float ih = dht1.readHumidity();
+  float et = dht2.readTemperature();
+  float eh = dht2.readHumidity();
+
+  // only print valid readings
+  if (!isnan(it) &amp;&amp; !isnan(ih) &amp;&amp; !isnan(et) &amp;&amp; !isnan(eh)) {
+    // Format: it,ih,et,eh
+    Serial.print(it, 1);   Serial.print(",");
+    Serial.print(ih, 1);   Serial.print(",");
+    Serial.print(et, 1);   Serial.print(",");
+    Serial.println(eh, 1);
+  } else {
+    // signal sensor error
+    Serial.println("ERR,ERR,ERR,ERR");
+  }
+
+  delay(2000);  // DHT22 requires ~2 s between reads
+}</code></pre>
+                </div>
+            </article>
+
+            <!-- PROJECT 3: THIS FULL-STACK PLATFORM -->
+            <article class="case-card">
+                <span class="case-badge">Production Full-Stack System • Live Deployment</span>
+                <h2 class="case-title">YashJangid.com &amp; Real-Time QR-Verified MUN Evaluation Platform</h2>
+                <p class="case-desc">
+                    Engineered from scratch with zero bloated frameworks as a multi-module cloud platform combining real-time Firestore databases, automated GitHub Actions CI/CD, recursive media indexing, and an official MUN evaluation suite.
+                </p>
+                <ul class="case-points">
+                    <li><strong>Cross-Conference Search &amp; Excel Ingestion:</strong> Converts conference Excel marksheets into Firestore collections with live search across every portfolio, score, and award tier.</li>
+                    <li><strong>Client-Side 2x Retina QR Scorecards:</strong> Generates high-DPI verification PNG scorecards directly on an HTML5 Canvas with deterministic FNV-1a verification hashes and scannable vector QR codes.</li>
+                    <li><strong>Zero-Backend Media CDN:</strong> Pairs recursive repository indexing with WebP thumbnail pipelines and GitHub Raw streaming for fast mobile loading.</li>
+                </ul>
+                <div class="case-tech-row">
+                    <span class="stack-chip">JavaScript ES6</span>
+                    <span class="stack-chip">Firebase Firestore &amp; Auth</span>
+                    <span class="stack-chip">HTML5 Canvas</span>
+                    <span class="stack-chip">SheetJS (XLSX)</span>
+                    <span class="stack-chip">GitHub Actions CI/CD</span>
+                </div>
+                <div class="case-actions">
+                    <a href="results.html" style="text-decoration:none;"><button>📊 Try Live Marksheet &amp; QR Engine</button></a>
+                    <a href="https://github.com/yashjangid007" target="_blank" rel="noopener" style="text-decoration:none;"><button class="secondary-btn">💻 View GitHub Profile ↗</button></a>
+                </div>
+            </article>
+
+        </div>
+
+        <!-- LIVE INTERACTIVE PYTHON LAB -->
+        <div id="setuledger-lab" style="text-align: center; margin: 10px 0 24px 0;">
+            <h2 style="font-size: 2.2rem; margin-bottom: 6px;">Interactive SetuLedger Lab (Python 3.13 WebAssembly)</h2>
+            <p style="color: var(--text-muted); font-size: 0.96rem;">
+                Click any <strong>1-Click Demo</strong> below to watch Pandas, NumPy, and Matplotlib run live in your browser, or interact directly with the shell.
             </p>
         </div>
 
         <div class="dashboard-layout">
-            
             <!-- LEFT PANEL: PYTHON IDLE 3.13.7 REPLICA -->
-            <div id="idle-card" class="card dashboard-card" style="padding: 15px !important; display: flex; flex-direction: column;">
+            <div id="idle-card" class="card dashboard-card" style="padding: 16px !important; display: flex; flex-direction: column;">
+                <!-- 1-CLICK REVIEWER DEMO BAR -->
+                <div class="demo-toolbar">
+                    <span class="demo-toolbar-label">⚡ 1-Click Demos:</span>
+                    <button type="button" class="demo-btn" disabled data-demo="load" onclick="window.runQuickDemo('load')">📂 Load Jaipur Ledger</button>
+                    <button type="button" class="demo-btn secondary-btn" disabled data-demo="bar" onclick="window.runQuickDemo('bar')">📊 Revenue Bar Chart</button>
+                    <button type="button" class="demo-btn secondary-btn" disabled data-demo="scatter" onclick="window.runQuickDemo('scatter')">📈 Duration vs. Value Scatter</button>
+                    <button type="button" class="demo-btn secondary-btn" disabled data-demo="stats" onclick="window.runQuickDemo('stats')">🧮 Summary Stats</button>
+                </div>
+
                 <div id="idle-box" class="idle-container">
                     <div class="idle-titlebar">
-                        <span>IDLE Shell 3.13.7</span>
+                        <span>SetuLedger • IDLE Shell 3.13.7 (WebAssembly)</span>
                         <div class="idle-controls">
                             <button class="idle-btn" title="Minimize / Restore Shell" onclick="toggleMinimizeIdle()">&minus;</button>
                             <button class="idle-btn" title="Maximize / Restore Width" onclick="toggleMaximizeIdle()">&#9723;</button>
@@ -59,12 +344,12 @@
                         <span onclick="clear_terminal()">Edit</span>
                         <span onclick="toggleMaximizeIdle()">Shell</span>
                         <span>Debug</span><span>Options</span><span>Window</span>
-                        <span onclick="print_line('<span style=\'color:#3498db\'>[Help] Type 1-6 to use Contract System Vr2.7, or mount custom .csv/.py files below.</span>')">Help</span>
+                        <span onclick="print_line('<span style=\'color:#3498db\'>[Help] Click a 1-Click Demo button above, type 1-6 for SetuLedger, or mount custom .csv/.py files below.</span>')">Help</span>
                     </div>
                     
                     <div class="idle-terminal" id="terminal">
-                        <div>Python 3.13.7 (tags/v3.13.7:bcee1c3, Aug 14 2025, 14:15:11) [MSC v.1944 64 bit (AMD64)] on win32</div>
-                        <div>Enter "help" below or click "Help" above for more information.</div>
+                        <div>Python 3.13.7 (Pyodide WebAssembly Runtime) — SetuLedger Engine</div>
+                        <div>Pre-mounted datasets: <span style="color:#f5d365;">jaipur_contracts.csv</span>, <span style="color:#f5d365;">mun_scores.csv</span></div>
                         <div style="color: #f1c40f; margin: 10px 0;" id="boot-status">[1/3] Initializing Pyodide WebAssembly Engine...</div>
                         
                         <div id="output-history"></div>
@@ -83,7 +368,7 @@
 
                 <div class="sys-panel" style="margin-top: 15px;">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 10px;">
-                        <span style="font-size:0.9rem;"><strong>[Mount Virtual Files]</strong> Inject .csv, .py, or .txt into RAM:</span>
+                        <span style="font-size:0.88rem;"><strong>[Mount Virtual Files]</strong> Upload any custom <code>.csv</code>, <code>.py</code>, or <code>.txt</code> into RAM:</span>
                         <button id="download-csv-btn" class="secondary-btn" style="padding: 6px 12px !important; font-size: 0.75rem !important; display: none;" onclick="downloadActiveCSV()">Download Active CSV</button>
                     </div>
                     <input type="file" id="file-uploader" multiple>
@@ -92,37 +377,34 @@
 
             <!-- RIGHT PANEL: OUTPUT DASHBOARD -->
             <div class="card dashboard-card" style="display: flex; flex-direction: column;">
-                <h2 style="text-align: center; margin-bottom: 10px; font-size: 1.8rem; color: var(--accent-gold);">Output Dashboard</h2>
-                <p style="text-align: center; font-size: 0.95rem; color: var(--text-muted); margin-bottom: 20px;">
-                    Rendered matplotlib visualizations and script outputs project here.
+                <h2 style="text-align: center; margin-bottom: 10px; font-size: 1.75rem; color: var(--accent-gold);">Live Output Dashboard</h2>
+                <p style="text-align: center; font-size: 0.92rem; color: var(--text-muted); margin-bottom: 18px;">
+                    Matplotlib visualizations, Pandas summary analytics, and custom Python script outputs render here in real time.
                 </p>
 
-                <!-- Plot Container -->
                 <div id="plot-container" style="display: none; text-align: center;">
-                    <div class="graphic-card" style="margin-bottom: 20px;">
-                        <img id="rendered-plot" src="" alt="Matplotlib Output" onclick="openLightbox(this.src)" style="cursor: zoom-in; height: auto; max-height: 380px;">
-                        <div class="caption">Click graph to view Fullscreen | Live Render Engine</div>
+                    <div class="graphic-card" style="margin-bottom: 16px;">
+                        <img id="rendered-plot" src="" alt="Matplotlib Output" onclick="openImageLightbox(this.src)" style="cursor: zoom-in; height: auto; max-height: 390px;">
+                        <div class="caption">Tap graph to inspect Fullscreen • Live Matplotlib Render</div>
                     </div>
-                    <a id="download-plot-btn" href="#" download="visualization.png" style="text-decoration: none;">
+                    <a id="download-plot-btn" href="#" download="setuledger_chart.png" style="text-decoration: none;">
                         <button style="width: 100%;">Download Visualization (.PNG)</button>
                     </a>
                 </div>
 
-                <!-- Text Output Container for .py scripts -->
-                <div id="text-wrapper" style="display: none; flex-direction: column; gap: 15px;">
-                    <div id="text-container" style="text-align: left; background: #05151c; padding: 20px; border-radius: 8px; font-family: Consolas, 'Courier New', monospace; color: #a6e22e; height: 380px; overflow-y: auto; border: 1px solid var(--glass-border); white-space: pre-wrap; font-size: 0.95rem; box-shadow: inset 0 4px 10px rgba(0,0,0,0.5);"></div>
+                <div id="text-wrapper" style="display: none; flex-direction: column; gap: 14px;">
+                    <div id="text-container" style="text-align: left; background: #05151c; padding: 18px; border-radius: 8px; font-family: 'JetBrains Mono', Consolas, monospace; color: #a6e22e; height: 380px; overflow-y: auto; border: 1px solid var(--glass-border); white-space: pre-wrap; font-size: 0.88rem; box-shadow: inset 0 4px 10px rgba(0,0,0,0.5);"></div>
                     <button class="secondary-btn" onclick="downloadTextOutput()" style="width: 100%;">Download Console Output (.TXT)</button>
                 </div>
 
-                <!-- Default Placeholder -->
-                <div id="plot-placeholder" style="text-align: center; padding: 50px 20px; border: 2px dashed rgba(255,255,255,0.1); border-radius: 12px; color: #777; margin-top: auto; margin-bottom: auto;">
-                    Awaiting script or visualization execution...
+                <div id="plot-placeholder" style="text-align: center; padding: 52px 20px; border: 2px dashed rgba(212,175,55,0.22); border-radius: 12px; color: var(--text-muted); margin-top: auto; margin-bottom: auto;">
+                    Click a <strong>1-Click Demo</strong> button (e.g. <em>Revenue Bar Chart</em> or <em>Summary Stats</em>) to project live output here...
                 </div>
             </div>
-
         </div>
     </section>
 
+    <script type="module" src="palette.js"></script>
     <script>
         const terminal = document.getElementById('terminal');
         const outputHistory = document.getElementById('output-history');
@@ -133,35 +415,97 @@
         let pyodideInstance = null;
         let lineCount = 3;
         let activeCsvFilename = "";
+        let stemPhotoCands = ["Mps%20Kalwar%20Road%20team%2025.png"];
 
-        window.toggleMinimizeIdle = function() {
-            document.getElementById('idle-box').classList.toggle('minimized');
-        };
-        window.toggleMaximizeIdle = function() {
-            document.getElementById('idle-card').classList.toggle('maximized');
+        function escapeHTML(str) {
+            return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m]);
+        }
+
+        // Resolve STEM photo & SetuLedger PDF across all /public subfolders once SiteAssets is ready
+        async function hydrateProjectAssets() {
+            const waitAssets = () => new Promise(res => {
+                if (window.SiteAssets) return res(window.SiteAssets);
+                const t = setInterval(() => { if (window.SiteAssets) { clearInterval(t); res(window.SiteAssets); } }, 50);
+                setTimeout(() => { clearInterval(t); res(null); }, 4000);
+            });
+            const assets = await waitAssets();
+            if (!assets) return;
+            await assets.ready();
+
+            const photoEl = document.getElementById('stem-photo-img');
+            stemPhotoCands = assets.resolveCandidates("Mps Kalwar Road team 25.png", ["Projects", ""]);
+            if (photoEl && stemPhotoCands.length > 0) {
+                photoEl.dataset.cands = JSON.stringify(stemPhotoCands);
+                photoEl.dataset.cidx = "0";
+                photoEl.onerror = function() { assets.stepFallback(this); };
+                photoEl.src = stemPhotoCands[0];
+            }
+        }
+        hydrateProjectAssets();
+
+        window.toggleArduinoDrawer = function() {
+            document.getElementById('arduino-code-drawer').classList.toggle('open');
         };
 
-        window.openLightbox = function(url) { document.getElementById('lightbox-img').src = url; document.getElementById('lightbox').style.display = 'flex'; };
-        window.closeLightbox = function() { document.getElementById('lightbox').style.display = 'none'; };
+        window.copyArduinoCode = function() {
+            const code = document.getElementById('arduino-code-block').innerText;
+            navigator.clipboard.writeText(code).then(() => {
+                const btn = document.querySelector('#arduino-code-drawer button');
+                if (btn) { btn.innerText = "✓ Copied!"; setTimeout(() => { btn.innerText = "📋 Copy Code"; }, 1800); }
+            }).catch(() => {});
+        };
+
+        window.openImageLightbox = function(url, cands = null) {
+            const container = document.getElementById('lightbox-content-container');
+            if (cands && cands.length > 0) {
+                container.innerHTML = `<img src="${escapeHTML(cands[0])}" data-cands="${escapeHTML(JSON.stringify(cands))}" data-cidx="0" onerror="window.SiteAssets && window.SiteAssets.stepFallback(this)" style="max-width:92vw; max-height:85vh; object-fit:contain; border-radius:8px;">`;
+            } else {
+                container.innerHTML = `<img src="${escapeHTML(url)}" style="max-width:92vw; max-height:85vh; object-fit:contain; border-radius:8px;">`;
+            }
+            document.getElementById('lightbox').style.display = 'flex';
+        };
+
+        window.openStemPhotoLightbox = function() {
+            window.openImageLightbox(stemPhotoCands[0], stemPhotoCands);
+        };
+
+        window.openSetuLedgerPDF = async function() {
+            let pdfUrl = encodeURI("Infomatics practices.pdf");
+            if (window.SiteAssets) {
+                await window.SiteAssets.ready();
+                const cands = window.SiteAssets.resolveCandidates("Infomatics practices.pdf", ["", "Projects"]);
+                if (cands.length > 0) pdfUrl = cands[0];
+            }
+            const container = document.getElementById('lightbox-content-container');
+            container.innerHTML = `
+                <iframe src="${escapeHTML(pdfUrl)}" style="width:90vw; height:80vh; border:1px solid var(--accent-gold); border-radius:8px; background:#fff;"></iframe>
+                <div style="margin-top:12px; display:flex; gap:10px; align-items:center; flex-wrap:wrap; justify-content:center;">
+                    <a href="${escapeHTML(pdfUrl)}" target="_blank" rel="noopener" style="text-decoration:none;"><button style="padding:8px 16px !important;">↗ Open / Download Full PDF</button></a>
+                </div>
+            `;
+            document.getElementById('lightbox').style.display = 'flex';
+        };
+
+        window.closeLightbox = function(e) {
+            if (e && e.target && (e.target.tagName === 'IFRAME' || e.target.tagName === 'BUTTON' || e.target.tagName === 'A')) return;
+            document.getElementById('lightbox-content-container').innerHTML = '';
+            document.getElementById('lightbox').style.display = 'none';
+        };
         document.addEventListener('keydown', (e) => { if (e.key === 'Escape') window.closeLightbox(); });
 
+        window.toggleMinimizeIdle = function() { document.getElementById('idle-box').classList.toggle('minimized'); };
+        window.toggleMaximizeIdle = function() { document.getElementById('idle-card').classList.toggle('maximized'); };
+
         let inputResolver = null;
-
         terminal.addEventListener('click', function(e) {
-            if (!e.target.closest('.sys-panel') && e.target.tagName !== 'SELECT' && e.target.tagName !== 'INPUT' && e.target.tagName !== 'BUTTON') {
-                inputField.focus();
-            }
+            if (!e.target.closest('.sys-panel') && !['SELECT','INPUT','BUTTON'].includes(e.target.tagName)) inputField.focus();
         });
-
-        inputField.addEventListener('input', () => {
-            document.getElementById('idle-col').innerText = `Col: ${inputField.value.length}`;
-        });
+        inputField.addEventListener('input', () => { document.getElementById('idle-col').innerText = `Col: ${inputField.value.length}`; });
 
         function updateLineCount(added = 1) {
             lineCount += added;
             document.getElementById('idle-ln').innerText = `Ln: ${lineCount}`;
         }
-
         function print_line(html) {
             const div = document.createElement('div');
             div.innerHTML = html;
@@ -169,31 +513,23 @@
             updateLineCount(1);
             terminal.scrollTop = terminal.scrollHeight;
         }
-
-        function dashboard_print(text) {
+        function dashboard_print(text, reset = false) {
             document.getElementById('plot-placeholder').style.display = 'none';
             document.getElementById('plot-container').style.display = 'none';
             document.getElementById('text-wrapper').style.display = 'flex';
             const tc = document.getElementById('text-container');
+            if (reset) tc.innerHTML = '';
             tc.appendChild(document.createTextNode(text));
             tc.scrollTop = tc.scrollHeight;
         }
-
         function clear_dashboard() {
             document.getElementById('text-container').innerHTML = '';
             document.getElementById('text-wrapper').style.display = 'none';
             document.getElementById('plot-container').style.display = 'none';
             document.getElementById('plot-placeholder').style.display = 'block';
         }
-
         function set_prompt(text) { promptText.innerHTML = text; }
-        
-        function clear_terminal() { 
-            outputHistory.innerHTML = ''; 
-            lineCount = 3;
-            updateLineCount(0);
-            clear_dashboard();
-        }
+        function clear_terminal() { outputHistory.innerHTML = ''; lineCount = 3; updateLineCount(0); clear_dashboard(); }
 
         function render_plot(base64str) {
             const imgSrc = "data:image/png;base64," + base64str;
@@ -215,112 +551,74 @@
             try {
                 const content = pyodideInstance.FS.readFile(activeCsvFilename, { encoding: 'utf8' });
                 const blob = new Blob([content], { type: 'text/csv;charset=utf-8;' });
-                const a = document.createElement('a');
-                a.href = URL.createObjectURL(blob);
-                a.download = activeCsvFilename;
-                a.click();
-            } catch (e) { console.error(e); }
+                const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = activeCsvFilename; a.click();
+            } catch (e) {}
         };
-
         window.downloadTextOutput = function() {
             const text = document.getElementById('text-container').innerText;
             const blob = new Blob([text], { type: 'text/plain;charset=utf-8;' });
-            const a = document.createElement('a');
-            a.href = URL.createObjectURL(blob);
-            a.download = "script_output.txt";
-            a.click();
+            const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = "setuledger_output.txt"; a.click();
+        };
+
+        window.runQuickDemo = function(kind) {
+            if (!pyodideInstance) return;
+            try {
+                pyodideInstance.runPython(`run_quick_demo("${kind}")`);
+            } catch (err) {
+                print_line(`<span style="color:#e74c3c">[Demo Error] ${escapeHTML(err.message)}</span>`);
+            }
         };
 
         function wait_for_input() { return new Promise(resolve => { inputResolver = resolve; }); }
-
         inputField.addEventListener('keypress', function(e) {
             if (e.key === 'Enter') {
                 const val = inputField.value;
                 inputField.value = '';
                 document.getElementById('idle-col').innerText = 'Col: 0';
-                if (inputResolver) {
-                    const res = inputResolver;
-                    inputResolver = null;
-                    res(val);
-                }
+                if (inputResolver) { const res = inputResolver; inputResolver = null; res(val); }
             }
         });
 
         function js_get_file_ui(files_str) {
             return new Promise(resolve => {
                 const files = files_str.split(',').filter(f => f);
-                let opts = '';
-                files.forEach(f => opts += `<option value="${f}">${f}</option>`);
+                let opts = files.map(f => `<option value="${escapeHTML(f)}">${escapeHTML(f)}</option>`).join('');
                 const uiId = "file-ui-" + Date.now();
-                const html = `
-                <div id="${uiId}" class="sys-panel" style="margin-top: 10px; padding: 15px; border-color: var(--accent-gold);">
+                print_line(`<div id="${uiId}" class="sys-panel" style="margin-top:10px; padding:14px; border-color:var(--accent-gold);">
                     <p style="color:var(--accent-gold); margin-bottom:10px;"><strong>Select File from Virtual RAM</strong></p>
-                    <select id="${uiId}-file" style="width:100%; margin-bottom:15px; padding:8px;">${opts}</select>
-                    <div style="display:flex; gap:10px;">
-                        <button id="${uiId}-btn" style="flex:2;">Load / Execute</button>
-                        <button id="${uiId}-cancel" class="danger" style="flex:1;">Cancel</button>
-                    </div>
-                </div>`;
-                print_line(html);
-                inputRow.style.display = 'none'; 
-                document.getElementById(`${uiId}-btn`).onclick = () => {
-                    const file = document.getElementById(`${uiId}-file`).value;
-                    document.getElementById(uiId).remove();
-                    inputRow.style.display = 'flex'; inputField.focus();
-                    resolve(JSON.stringify({cancel: false, file: file}));
-                };
-                document.getElementById(`${uiId}-cancel`).onclick = () => {
-                    document.getElementById(uiId).remove();
-                    inputRow.style.display = 'flex'; inputField.focus();
-                    resolve(JSON.stringify({cancel: true}));
-                };
+                    <select id="${uiId}-file" style="width:100%; margin-bottom:12px; padding:8px;">${opts}</select>
+                    <div style="display:flex; gap:10px;"><button id="${uiId}-btn" style="flex:2;">Load / Execute</button><button id="${uiId}-cancel" class="danger" style="flex:1;">Cancel</button></div>
+                </div>`);
+                inputRow.style.display = 'none';
+                document.getElementById(`${uiId}-btn`).onclick = () => { const file = document.getElementById(`${uiId}-file`).value; document.getElementById(uiId).remove(); inputRow.style.display = 'flex'; inputField.focus(); resolve(JSON.stringify({cancel: false, file})); };
+                document.getElementById(`${uiId}-cancel`).onclick = () => { document.getElementById(uiId).remove(); inputRow.style.display = 'flex'; inputField.focus(); resolve(JSON.stringify({cancel: true})); };
             });
         }
 
         function js_create_csv_ui() {
             return new Promise(resolve => {
                 const uiId = "create-ui-" + Date.now();
-                const html = `
-                <div id="${uiId}" class="sys-panel" style="margin-top: 10px; border-color: var(--accent-gold);">
-                    <p style="color:var(--accent-gold); margin-bottom:10px;"><strong>Create New CSV Dataset</strong></p>
+                print_line(`<div id="${uiId}" class="sys-panel" style="margin-top:10px; border-color:var(--accent-gold);">
+                    <p style="color:var(--accent-gold); margin-bottom:10px;"><strong>Create New SetuLedger CSV</strong></p>
                     <input type="text" id="${uiId}-name" placeholder="Filename (e.g. contracts.csv)" style="width:100%; margin-bottom:10px; padding:8px;">
-                    <input type="text" id="${uiId}-cols" placeholder="Column names separated by commas (e.g. Name,Score,Rank)" style="width:100%; margin-bottom:15px; padding:8px;">
-                    <div style="display:flex; gap:10px;">
-                        <button id="${uiId}-btn" style="flex:2;">Create CSV</button>
-                        <button id="${uiId}-cancel" class="danger" style="flex:1;">Cancel</button>
-                    </div>
-                </div>`;
-                print_line(html);
+                    <input type="text" id="${uiId}-cols" placeholder="Column names separated by commas (e.g. Client,Service,Value_INR)" style="width:100%; margin-bottom:12px; padding:8px;">
+                    <div style="display:flex; gap:10px;"><button id="${uiId}-btn" style="flex:2;">Create CSV</button><button id="${uiId}-cancel" class="danger" style="flex:1;">Cancel</button></div>
+                </div>`);
                 inputRow.style.display = 'none';
-                document.getElementById(`${uiId}-btn`).onclick = () => {
-                    let fname = document.getElementById(`${uiId}-name`).value.trim();
-                    const cols = document.getElementById(`${uiId}-cols`).value.trim();
-                    if (fname && !fname.endsWith('.csv')) fname += '.csv';
-                    document.getElementById(uiId).remove();
-                    inputRow.style.display = 'flex'; inputField.focus();
-                    resolve(JSON.stringify({cancel: false, filename: fname, cols: cols}));
-                };
-                document.getElementById(`${uiId}-cancel`).onclick = () => {
-                    document.getElementById(uiId).remove();
-                    inputRow.style.display = 'flex'; inputField.focus();
-                    resolve(JSON.stringify({cancel: true}));
-                };
+                document.getElementById(`${uiId}-btn`).onclick = () => { let fname = document.getElementById(`${uiId}-name`).value.trim(); const cols = document.getElementById(`${uiId}-cols`).value.trim(); if (fname && !fname.endsWith('.csv')) fname += '.csv'; document.getElementById(uiId).remove(); inputRow.style.display = 'flex'; inputField.focus(); resolve(JSON.stringify({cancel: false, filename: fname, cols})); };
+                document.getElementById(`${uiId}-cancel`).onclick = () => { document.getElementById(uiId).remove(); inputRow.style.display = 'flex'; inputField.focus(); resolve(JSON.stringify({cancel: true})); };
             });
         }
 
         function js_edit_csv_ui(columns_str, row_count) {
             return new Promise(resolve => {
                 const cols = columns_str.split(',').filter(c => c);
-                let colOpts = '';
-                cols.forEach(c => colOpts += `<option value="${c}">${c}</option>`);
-                let rowOpts = '';
-                for(let i = 0; i < row_count; i++) rowOpts += `<option value="${i}">Row Index ${i}</option>`;
-
+                const colOpts = cols.map(c => `<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join('');
+                let rowOpts = ''; for(let i = 0; i < row_count; i++) rowOpts += `<option value="${i}">Row Index ${i}</option>`;
                 const uiId = "edit-ui-" + Date.now();
-                const html = `
-                <div id="${uiId}" class="sys-panel" style="margin-top: 10px; border-color: var(--accent-gold);">
-                    <p style="color:var(--accent-gold); margin-bottom:10px;"><strong>Edit Menu (Contract System Vr2.7)</strong></p>
-                    <select id="${uiId}-action" style="width:100%; margin-bottom:12px; padding:8px;">
+                print_line(`<div id="${uiId}" class="sys-panel" style="margin-top:10px; border-color:var(--accent-gold);">
+                    <p style="color:var(--accent-gold); margin-bottom:10px;"><strong>Edit Menu (SetuLedger)</strong></p>
+                    <select id="${uiId}-action" style="width:100%; margin-bottom:10px; padding:8px;">
                         <option value="show">1. Show Data Table</option>
                         <option value="add_row">2. Add New Row</option>
                         <option value="edit_cell">3. Edit Specific Cell</option>
@@ -328,136 +626,63 @@
                         <option value="ren_col">5. Rename Column</option>
                     </select>
                     <div id="${uiId}-fields" style="margin-bottom:12px;"></div>
-                    <div style="display:flex; gap:10px;">
-                        <button id="${uiId}-btn" style="flex:2;">Apply Action</button>
-                        <button id="${uiId}-cancel" class="secondary-btn" style="flex:1;">Back to Main Menu</button>
-                    </div>
-                </div>`;
-                print_line(html);
+                    <div style="display:flex; gap:10px;"><button id="${uiId}-btn" style="flex:2;">Apply Action</button><button id="${uiId}-cancel" class="secondary-btn" style="flex:1;">Back</button></div>
+                </div>`);
                 inputRow.style.display = 'none';
-
-                const actionSel = document.getElementById(`${uiId}-action`);
-                const fieldsBox = document.getElementById(`${uiId}-fields`);
-
+                const actionSel = document.getElementById(`${uiId}-action`), fieldsBox = document.getElementById(`${uiId}-fields`);
                 function renderFields() {
                     const act = actionSel.value;
-                    if (act === 'show') {
-                        fieldsBox.innerHTML = `<p style="font-size:0.85rem; color:var(--text-muted);">Prints the current DataFrame table into the terminal.</p>`;
-                    } else if (act === 'add_row') {
-                        fieldsBox.innerHTML = cols.map((c) => `<input type="text" class="${uiId}-rowval" data-col="${c}" placeholder="Value for '${c}'" style="width:100%; margin-bottom:6px; padding:8px;">`).join('');
-                    } else if (act === 'edit_cell') {
-                        fieldsBox.innerHTML = `
-                            <select id="${uiId}-ridx" style="width:100%; margin-bottom:8px; padding:8px;">${rowOpts}</select>
-                            <select id="${uiId}-cname" style="width:100%; margin-bottom:8px; padding:8px;">${colOpts}</select>
-                            <input type="text" id="${uiId}-newval" placeholder="Enter new cell value" style="width:100%; padding:8px;">`;
-                    } else if (act === 'del_row') {
-                        fieldsBox.innerHTML = `<select id="${uiId}-delidx" style="width:100%; padding:8px;">${rowOpts}</select>`;
-                    } else if (act === 'ren_col') {
-                        fieldsBox.innerHTML = `
-                            <select id="${uiId}-oldcol" style="width:100%; margin-bottom:8px; padding:8px;">${colOpts}</select>
-                            <input type="text" id="${uiId}-newcol" placeholder="Enter new column name" style="width:100%; padding:8px;">`;
-                    }
+                    if (act === 'show') fieldsBox.innerHTML = `<p style="font-size:0.84rem; color:var(--text-muted);">Prints the active DataFrame into the shell.</p>`;
+                    else if (act === 'add_row') fieldsBox.innerHTML = cols.map(c => `<input type="text" class="${uiId}-rowval" placeholder="Value for '${escapeHTML(c)}'" style="width:100%; margin-bottom:6px; padding:8px;">`).join('');
+                    else if (act === 'edit_cell') fieldsBox.innerHTML = `<select id="${uiId}-ridx" style="width:100%; margin-bottom:8px; padding:8px;">${rowOpts}</select><select id="${uiId}-cname" style="width:100%; margin-bottom:8px; padding:8px;">${colOpts}</select><input type="text" id="${uiId}-newval" placeholder="New cell value" style="width:100%; padding:8px;">`;
+                    else if (act === 'del_row') fieldsBox.innerHTML = `<select id="${uiId}-delidx" style="width:100%; padding:8px;">${rowOpts}</select>`;
+                    else if (act === 'ren_col') fieldsBox.innerHTML = `<select id="${uiId}-oldcol" style="width:100%; margin-bottom:8px; padding:8px;">${colOpts}</select><input type="text" id="${uiId}-newcol" placeholder="New column name" style="width:100%; padding:8px;">`;
                 }
-                actionSel.onchange = renderFields;
-                renderFields();
-
+                actionSel.onchange = renderFields; renderFields();
                 document.getElementById(`${uiId}-btn`).onclick = () => {
-                    const act = actionSel.value;
-                    let payload = { cancel: false, action: act };
-                    if (act === 'add_row') {
-                        payload.values = Array.from(document.querySelectorAll(`.${uiId}-rowval`)).map(el => el.value);
-                    } else if (act === 'edit_cell') {
-                        payload.row = document.getElementById(`${uiId}-ridx`).value;
-                        payload.col = document.getElementById(`${uiId}-cname`).value;
-                        payload.val = document.getElementById(`${uiId}-newval`).value;
-                    } else if (act === 'del_row') {
-                        payload.row = document.getElementById(`${uiId}-delidx`).value;
-                    } else if (act === 'ren_col') {
-                        payload.old_col = document.getElementById(`${uiId}-oldcol`).value;
-                        payload.new_col = document.getElementById(`${uiId}-newcol`).value;
-                    }
-                    document.getElementById(uiId).remove();
-                    inputRow.style.display = 'flex'; inputField.focus();
-                    resolve(JSON.stringify(payload));
+                    const act = actionSel.value; let payload = { cancel: false, action: act };
+                    if (act === 'add_row') payload.values = Array.from(document.querySelectorAll(`.${uiId}-rowval`)).map(el => el.value);
+                    else if (act === 'edit_cell') { payload.row = document.getElementById(`${uiId}-ridx`).value; payload.col = document.getElementById(`${uiId}-cname`).value; payload.val = document.getElementById(`${uiId}-newval`).value; }
+                    else if (act === 'del_row') payload.row = document.getElementById(`${uiId}-delidx`).value;
+                    else if (act === 'ren_col') { payload.old_col = document.getElementById(`${uiId}-oldcol`).value; payload.new_col = document.getElementById(`${uiId}-newcol`).value; }
+                    document.getElementById(uiId).remove(); inputRow.style.display = 'flex'; inputField.focus(); resolve(JSON.stringify(payload));
                 };
-                document.getElementById(`${uiId}-cancel`).onclick = () => {
-                    document.getElementById(uiId).remove();
-                    inputRow.style.display = 'flex'; inputField.focus();
-                    resolve(JSON.stringify({cancel: true}));
-                };
+                document.getElementById(`${uiId}-cancel`).onclick = () => { document.getElementById(uiId).remove(); inputRow.style.display = 'flex'; inputField.focus(); resolve(JSON.stringify({cancel: true})); };
             });
         }
 
         function js_get_plot_ui(columns_str) {
             return new Promise(resolve => {
                 const cols = columns_str.split(',');
-                let opts = '<option value="">-- Select Column --</option>';
-                cols.forEach(c => opts += `<option value="${c}">${c}</option>`);
-                
+                const opts = '<option value="">-- Select Column --</option>' + cols.map(c => `<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join('');
                 const uiId = "plot-ui-" + Date.now();
-                const html = `
-                <div id="${uiId}" class="sys-panel" style="margin-top: 10px; border-color: var(--accent-gold);">
-                    <p style="color:var(--accent-gold); margin-bottom:10px;"><strong>Configure Live Visualization</strong></p>
+                print_line(`<div id="${uiId}" class="sys-panel" style="margin-top:10px; border-color:var(--accent-gold);">
+                    <p style="color:var(--accent-gold); margin-bottom:10px;"><strong>Configure Live Matplotlib Visualization</strong></p>
                     <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
-                        <select id="${uiId}-ptype" style="flex:1; padding:8px;" onchange="
-                            document.getElementById('${uiId}-y').style.display = this.value=='3' ? 'none' : 'block';
-                            document.getElementById('${uiId}-bins').style.display = this.value=='3' ? 'block' : 'none';
-                        ">
-                            <option value="1">1. Line Chart</option>
-                            <option value="2">2. Bar Chart</option>
-                            <option value="3">3. Histogram (X-Axis Only)</option>
-                            <option value="4">4. Scatter Plot</option>
-                            <option value="5">5. Pie Chart</option>
+                        <select id="${uiId}-ptype" style="flex:1; padding:8px;" onchange="document.getElementById('${uiId}-y').style.display=this.value=='3'?'none':'block'; document.getElementById('${uiId}-bins').style.display=this.value=='3'?'block':'none';">
+                            <option value="1">1. Line Chart</option><option value="2">2. Bar Chart</option><option value="3">3. Histogram (X-Axis Only)</option><option value="4">4. Scatter Plot</option><option value="5">5. Pie Chart</option>
                         </select>
                         <select id="${uiId}-color" style="flex:1; padding:8px;">
-                            <option value="#d4af37">Theme: Majestic Gold</option>
-                            <option value="#3498db">Theme: Royal Blue</option>
-                            <option value="#e74c3c">Theme: Crimson Red</option>
-                            <option value="#2ecc71">Theme: Emerald Green</option>
-                            <option value="#9b59b6">Theme: Amethyst Purple</option>
+                            <option value="#d4af37">Theme: Majestic Gold</option><option value="#3498db">Theme: Royal Blue</option><option value="#2ecc71">Theme: Emerald Green</option><option value="#e74c3c">Theme: Crimson Red</option>
                         </select>
                     </div>
                     <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
                         <select id="${uiId}-x" style="flex:1; padding:8px;"><option value="">-- X-Axis / Labels --</option>${opts}</select>
                         <select id="${uiId}-y" style="flex:1; padding:8px;"><option value="">-- Y-Axis / Values --</option>${opts}</select>
-                        <input type="number" id="${uiId}-bins" placeholder="Bins (Default: 10)" style="flex:1; padding:8px; display:none;" value="10">
+                        <input type="number" id="${uiId}-bins" placeholder="Bins (10)" style="flex:1; padding:8px; display:none;" value="10">
                     </div>
-                    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:15px;">
+                    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
                         <input type="text" id="${uiId}-title" placeholder="Custom Chart Title" style="flex:2; padding:8px;">
-                        <select id="${uiId}-grid" style="flex:1; padding:8px;">
-                            <option value="true">Grid: Enabled</option>
-                            <option value="false">Grid: Hidden</option>
-                        </select>
+                        <select id="${uiId}-grid" style="flex:1; padding:8px;"><option value="true">Grid: Enabled</option><option value="false">Grid: Hidden</option></select>
                     </div>
-                    <div style="display:flex; gap:10px;">
-                        <button id="${uiId}-btn" style="flex:2;">Render Visualization</button>
-                        <button id="${uiId}-cancel" class="danger" style="flex:1;">Cancel</button>
-                    </div>
-                </div>`;
-                
-                print_line(html);
-                inputRow.style.display = 'none'; 
-                
+                    <div style="display:flex; gap:10px;"><button id="${uiId}-btn" style="flex:2;">Render Visualization</button><button id="${uiId}-cancel" class="danger" style="flex:1;">Cancel</button></div>
+                </div>`);
+                inputRow.style.display = 'none';
                 document.getElementById(`${uiId}-btn`).onclick = () => {
-                    const config = {
-                        ptype: document.getElementById(`${uiId}-ptype`).value,
-                        x: document.getElementById(`${uiId}-x`).value,
-                        y: document.getElementById(`${uiId}-y`).value,
-                        bins: document.getElementById(`${uiId}-bins`).value || "10",
-                        title: document.getElementById(`${uiId}-title`).value,
-                        color: document.getElementById(`${uiId}-color`).value,
-                        grid: document.getElementById(`${uiId}-grid`).value === "true",
-                        cancel: false
-                    };
-                    document.getElementById(uiId).remove();
-                    inputRow.style.display = 'flex'; inputField.focus();
-                    resolve(JSON.stringify(config));
+                    const config = { ptype: document.getElementById(`${uiId}-ptype`).value, x: document.getElementById(`${uiId}-x`).value, y: document.getElementById(`${uiId}-y`).value, bins: document.getElementById(`${uiId}-bins`).value || "10", title: document.getElementById(`${uiId}-title`).value, color: document.getElementById(`${uiId}-color`).value, grid: document.getElementById(`${uiId}-grid`).value === "true", cancel: false };
+                    document.getElementById(uiId).remove(); inputRow.style.display = 'flex'; inputField.focus(); resolve(JSON.stringify(config));
                 };
-                document.getElementById(`${uiId}-cancel`).onclick = () => {
-                    document.getElementById(uiId).remove();
-                    inputRow.style.display = 'flex'; inputField.focus();
-                    resolve(JSON.stringify({cancel: true}));
-                };
+                document.getElementById(`${uiId}-cancel`).onclick = () => { document.getElementById(uiId).remove(); inputRow.style.display = 'flex'; inputField.focus(); resolve(JSON.stringify({cancel: true})); };
             });
         }
 
@@ -466,7 +691,7 @@
                 pyodideInstance = await loadPyodide();
                 bootStatus.innerText = "[2/3] Loading Data Science Stack (pandas, numpy, matplotlib)...";
                 await pyodideInstance.loadPackage(['pandas', 'matplotlib', 'numpy']);
-                bootStatus.innerText = "[3/3] Mounting Virtual File System & Contract System Vr2.7...";
+                bootStatus.innerText = "[3/3] Mounting SetuLedger & jaipur_contracts.csv...";
                 
                 pyodideInstance.globals.set("js_print", print_line);
                 pyodideInstance.globals.set("js_prompt", set_prompt);
@@ -485,14 +710,14 @@
                     for(let file of e.target.files) {
                         file.arrayBuffer().then(buffer => {
                             pyodideInstance.FS.writeFile(file.name, new Uint8Array(buffer));
-                            print_line(`<span style="color:#3498db">[System] Mounted '${file.name}' to virtual RAM.</span>`);
+                            print_line(`<span style="color:#3498db">[System] Mounted '${escapeHTML(file.name)}' to virtual RAM.</span>`);
                         });
                     }
                 });
 
                 bootStatus.style.display = 'none';
                 inputRow.style.display = 'flex';
-                inputField.focus();
+                document.querySelectorAll('.demo-btn').forEach(b => b.disabled = false);
 
                 const pythonCode = `
 import pandas as pd
@@ -502,8 +727,9 @@ import io, base64, os, json, sys, builtins
 import js
 
 plt.style.use('dark_background')
-
 recent_stdout_buffer = []
+df = None
+filename = None
 
 class WebTerminalOut:
     def write(self, txt):
@@ -513,44 +739,141 @@ class WebTerminalOut:
 
 class DashboardOut:
     def write(self, txt):
-        js_dashboard_print(str(txt))
+        js_dashboard_print(str(txt), False)
         if str(txt).strip():
             recent_stdout_buffer.append(str(txt).strip())
-            if len(recent_stdout_buffer) > 10:
-                recent_stdout_buffer.pop(0)
+            if len(recent_stdout_buffer) > 10: recent_stdout_buffer.pop(0)
     def flush(self): pass
 
 sys.stdout = WebTerminalOut()
 
 def custom_plt_show(*args, **kwargs):
     buf = io.BytesIO()
-    plt.savefig(buf, format='png', bbox_inches='tight')
+    plt.savefig(buf, format='png', bbox_inches='tight', dpi=150)
     buf.seek(0)
     img_str = base64.b64encode(buf.read()).decode('utf-8')
     plt.close()
     js_render(img_str)
-    js_print("<span style='color:#2ecc71'>[System] plt.show() captured -> Pushed to Output Dashboard!</span>")
 
 plt.show = custom_plt_show
 
 def browser_sync_input(prompt_text=""):
     context_str = "\\n".join(recent_stdout_buffer[-8:])
     full_prompt = f"{context_str}\\n\\n{prompt_text}" if context_str else str(prompt_text)
-    js_print(f"<span style='color:#f39c12'>[Input Prompt] {prompt_text} (Click Cancel to abort script)</span>")
     val = js.prompt(full_prompt)
     if val is None:
         recent_stdout_buffer.clear()
         raise KeyboardInterrupt("Script execution cancelled by user.")
     recent_stdout_buffer.clear()
-    js_dashboard_print(f"{prompt_text}{val}\\n")
-    js_print(f"<span style='color:#3498db'>&gt; {val}</span>")
+    js_dashboard_print(f"{prompt_text}{val}\\n", False)
     return val
 
 builtins.input = browser_sync_input
 
-dummy_data = "Name,Score,Attendance,Committee\\nYash,98,100,UNSC\\nZoya,89,92,UNHRC\\nParesh,94,95,UNGA\\nRahul,78,85,UNEP\\nTanvi,91,88,UNICEF"
+# Authentic SetuLedger Jaipur Contracts dataset + MUN sample dataset
+jaipur_csv = """Contract_No,Client_Name,Service_Type,Duration_Days,Contract_Value_INR,Advance_Paid
+1,Rameshwaram Caterers,Event Catering,5,45000,20000
+2,PinkCity Events,Stage Fabrication,8,62000,30000
+3,Aravalli Interiors,Stall Setup,4,38000,15000
+4,Malviya Decor,Floral & Lighting,12,85000,45000
+5,Nahargarh Logistics,Transport & Sound,10,74000,35000
+6,Amber Sound Works,AV Production,15,95000,50000"""
+
+with open('jaipur_contracts.csv', 'w') as f:
+    f.write(jaipur_csv)
+
 with open('mun_scores.csv', 'w') as f:
-    f.write(dummy_data)
+    f.write("Name,Score,Attendance,Committee\\nYash,98,100,UNSC\\nZoya,89,92,UNHRC\\nParesh,94,95,UNGA\\nRahul,78,85,UNEP\\nTanvi,91,88,UNICEF")
+
+def ensure_jaipur_loaded():
+    global df, filename
+    if df is None or filename != 'jaipur_contracts.csv':
+        filename = 'jaipur_contracts.csv'
+        df = pd.read_csv(filename)
+        js_set_active_csv(filename)
+
+def run_quick_demo(kind):
+    global df, filename
+    ensure_jaipur_loaded()
+
+    if kind == "load":
+        js_print("<br><span style='color:#2ecc71'>[Demo] Loaded 'jaipur_contracts.csv' (6 Jaipur vendor contracts)</span>")
+        html_table = df.to_html(index=True).replace('\\n', '')
+        js_print(f"<div style='overflow-x:auto; margin-top:6px;'>{html_table}</div>")
+        summary = f"=== SetuLedger Dataset Loaded: {filename} ===\\nRows: {len(df)} | Columns: {', '.join(df.columns)}\\n\\n" + df.to_string(index=False)
+        js_dashboard_print(summary, True)
+
+    elif kind == "bar":
+        plt.clf()
+        fig = plt.figure(figsize=(7.2, 4.8))
+        fig.patch.set_facecolor('#081119')
+        ax = plt.axes()
+        ax.set_facecolor('#081119')
+        vals = pd.to_numeric(df['Contract_Value_INR'], errors='coerce')
+        mask = vals.notna()
+        bars = plt.bar(df['Client_Name'][mask], vals[mask], color='#d4af37', edgecolor='#f5d365', linewidth=1.2)
+        for b in bars:
+            h = b.get_height()
+            ax.text(b.get_x() + b.get_width()/2, h + 1800, f"₹{int(h):,}", ha='center', va='bottom', color='#ffffff', fontsize=9, fontweight='bold')
+        plt.xlabel('Client_Name', color='#a6b6c2')
+        plt.ylabel('Contract_Value_INR (₹)', color='#a6b6c2')
+        plt.title('SetuLedger: Client-Wise Contract Revenue (Jaipur)', color='#f5d365', pad=16, fontsize=13, fontweight='bold')
+        plt.xticks(rotation=30, ha='right')
+        plt.grid(axis='y', alpha=0.22)
+        plt.tight_layout()
+        plt.show()
+        js_print("<span style='color:#2ecc71'>[Demo] Rendered Client Revenue Bar Chart -> Output Dashboard!</span>")
+
+    elif kind == "scatter":
+        plt.clf()
+        fig = plt.figure(figsize=(7.2, 4.8))
+        fig.patch.set_facecolor('#081119')
+        ax = plt.axes()
+        ax.set_facecolor('#081119')
+        x = pd.to_numeric(df['Duration_Days'], errors='coerce')
+        y = pd.to_numeric(df['Contract_Value_INR'], errors='coerce')
+        mask = x.notna() & y.notna()
+        plt.scatter(x[mask], y[mask], color='#f5d365', s=130, edgecolors='#ffffff', linewidth=1.3, zorder=3)
+        m, c = np.polyfit(x[mask], y[mask], 1)
+        x_line = np.linspace(x[mask].min(), x[mask].max(), 50)
+        plt.plot(x_line, m * x_line + c, color='#3498db', linestyle='--', linewidth=2, label=f'Linear Fit (r = {np.corrcoef(x[mask], y[mask])[0,1]:.3f})')
+        plt.xlabel('Duration_Days', color='#a6b6c2')
+        plt.ylabel('Contract_Value_INR (₹)', color='#a6b6c2')
+        plt.title('SetuLedger: Duration vs. Contract Value Correlation', color='#f5d365', pad=16, fontsize=13, fontweight='bold')
+        plt.legend(facecolor='#0d1c28', edgecolor='#d4af37')
+        plt.grid(True, alpha=0.25)
+        plt.tight_layout()
+        plt.show()
+        js_print("<span style='color:#2ecc71'>[Demo] Rendered Duration vs. Contract Value Scatter + Trendline!</span>")
+
+    elif kind == "stats":
+        vals = pd.to_numeric(df['Contract_Value_INR'], errors='coerce')
+        adv = pd.to_numeric(df['Advance_Paid'], errors='coerce')
+        dur = pd.to_numeric(df['Duration_Days'], errors='coerce')
+        bal = vals - adv
+        corr = np.corrcoef(dur, vals)[0, 1]
+        top_row = df.loc[vals.idxmax()]
+        report = (
+            "=============================================\\n"
+            "   SETULEDGER FINANCIAL ANALYTICS SUMMARY    \\n"
+            "=============================================\\n"
+            f"Active Ledger      : {filename}\\n"
+            f"Total Contracts    : {len(df)}\\n"
+            f"Gross Portfolio    : ₹{vals.sum():,.0f}\\n"
+            f"Total Advance Paid : ₹{adv.sum():,.0f} ({(adv.sum()/vals.sum())*100:.1f}%)\\n"
+            f"Pending Balance    : ₹{bal.sum():,.0f}\\n"
+            f"Mean Contract Size : ₹{vals.mean():,.0f}\\n"
+            f"Std Deviation      : ₹{vals.std():,.0f}\\n"
+            f"Top Revenue Client : {top_row['Client_Name']} (₹{int(top_row['Contract_Value_INR']):,})\\n"
+            f"Duration/Value Corr: r = {corr:.4f} (Strong Positive)\\n"
+            "---------------------------------------------\\n"
+            "Per-Client Balance Breakdown:\\n"
+        )
+        for i, r in df.iterrows():
+            b = int(r['Contract_Value_INR']) - int(r['Advance_Paid'])
+            report += f"  • {r['Client_Name']:<22} | Val: ₹{int(r['Contract_Value_INR']):>6,} | Due: ₹{b:>6,}\\n"
+        js_dashboard_print(report, True)
+        js_print("<span style='color:#2ecc71'>[Demo] Computed Pandas/NumPy Summary Analytics -> Output Dashboard!</span>")
 
 async def async_input(prompt):
     js_prompt(prompt)
@@ -559,14 +882,12 @@ async def async_input(prompt):
     return val
 
 async def main():
-    df = None
-    filename = None
-    
+    global df, filename
     while True:
-        js_print("<br><span style='color:var(--accent-gold)'>=== Contract System Vr2.7 (WebAssembly) ===</span>")
+        js_print("<br><span style='color:var(--accent-gold)'>=== SetuLedger Engine (WebAssembly Python 3.13) ===</span>")
         js_print("1. Open Existing CSV")
         js_print("2. Create New CSV")
-        js_print("3. Edit Existing CSV (Show / Add / Edit / Delete / Rename)")
+        js_print("3. Edit Active CSV (Show / Add / Edit / Delete / Rename)")
         js_print("4. Plot Data (Line, Bar, Hist, Scatter, Pie)")
         js_print("5. Clear Terminal & Dashboard")
         js_print("6. Execute Custom Python Script (.py)")
@@ -576,19 +897,15 @@ async def main():
         if choice == "1":
             csv_files = [f for f in os.listdir('.') if f.endswith('.csv')]
             if not csv_files:
-                js_print("<span style='color:#e74c3c'>[Error] No CSV files found. Create or mount one first.</span>")
-                continue
-            
+                js_print("<span style='color:#e74c3c'>[Error] No CSV files found.</span>"); continue
             file_resp = json.loads(await js_get_file_ui(",".join(csv_files)))
             if file_resp.get("cancel"): continue
-                
             filename = file_resp["file"]
             try:
                 df = pd.read_csv(filename)
                 js_set_active_csv(filename)
                 js_print(f"<span style='color:#2ecc71'>[Success] '{filename}' opened! ({len(df)} rows)</span>")
-                html_table = df.to_html(index=True).replace('\\n', '')
-                js_print(f"<div style='overflow-x:auto; margin-top:8px;'>{html_table}</div>")
+                js_print(f"<div style='overflow-x:auto; margin-top:8px;'>{df.to_html(index=True).replace(chr(10), '')}</div>")
             except Exception as e:
                 js_print(f"<span style='color:#e74c3c'>[Error] {e}</span>")
                 
@@ -598,172 +915,116 @@ async def main():
             new_fname = resp.get("filename")
             cols_raw = [c.strip() for c in resp.get("cols", "").split(",") if c.strip()]
             if not new_fname or not cols_raw:
-                js_print("<span style='color:#e74c3c'>[Error] Filename and columns are required.</span>")
-                continue
+                js_print("<span style='color:#e74c3c'>[Error] Filename and columns are required.</span>"); continue
             filename = new_fname
             df = pd.DataFrame(columns=cols_raw)
             df.to_csv(filename, index=False)
             js_set_active_csv(filename)
-            js_print(f"<span style='color:#2ecc71'>[Success] Created '{filename}' with columns: {', '.join(cols_raw)}</span>")
+            js_print(f"<span style='color:#2ecc71'>[Success] Created '{filename}'!</span>")
             
         elif choice == "3":
             if df is None or filename is None:
-                js_print("<span style='color:#e74c3c'>[Error] No CSV loaded. Open (1) or Create (2) one first.</span>")
-                continue
+                js_print("<span style='color:#e74c3c'>[Error] No CSV loaded. Open (1) or click 'Load Jaipur Ledger'.</span>"); continue
             while True:
                 edit_resp = json.loads(await js_edit_csv_ui(",".join(df.columns), len(df)))
                 if edit_resp.get("cancel"): break
                 act = edit_resp.get("action")
                 try:
                     if act == "show":
-                        html_table = df.to_html(index=True).replace('\\n', '')
-                        js_print(f"<div style='overflow-x:auto; margin-top:8px;'>{html_table}</div>")
+                        js_print(f"<div style='overflow-x:auto; margin-top:8px;'>{df.to_html(index=True).replace(chr(10), '')}</div>")
                     elif act == "add_row":
-                        vals = edit_resp.get("values", [])
-                        df.loc[len(df)] = vals
+                        df.loc[len(df)] = edit_resp.get("values", [])
                         df.to_csv(filename, index=False)
-                        js_print("<span style='color:#2ecc71'>[Success] Row added and saved to virtual RAM!</span>")
+                        js_print("<span style='color:#2ecc71'>[Success] Row added & saved!</span>")
                     elif act == "edit_cell":
-                        r_idx = int(edit_resp.get("row"))
-                        c_name = edit_resp.get("col")
-                        n_val = edit_resp.get("val")
-                        df.at[r_idx, c_name] = n_val
+                        df.at[int(edit_resp.get("row")), edit_resp.get("col")] = edit_resp.get("val")
                         df.to_csv(filename, index=False)
-                        js_print(f"<span style='color:#2ecc71'>[Success] Updated Row {r_idx}, Column '{c_name}'!</span>")
+                        js_print("<span style='color:#2ecc71'>[Success] Cell updated!</span>")
                     elif act == "del_row":
-                        r_idx = int(edit_resp.get("row"))
-                        df = df.drop(r_idx).reset_index(drop=True)
+                        df = df.drop(int(edit_resp.get("row"))).reset_index(drop=True)
                         df.to_csv(filename, index=False)
-                        js_print(f"<span style='color:#2ecc71'>[Success] Row {r_idx} deleted!</span>")
+                        js_print("<span style='color:#2ecc71'>[Success] Row deleted!</span>")
                     elif act == "ren_col":
-                        old_c = edit_resp.get("old_col")
                         new_c = edit_resp.get("new_col", "").strip()
                         if new_c:
-                            df.rename(columns={old_c: new_c}, inplace=True)
+                            df.rename(columns={edit_resp.get("old_col"): new_c}, inplace=True)
                             df.to_csv(filename, index=False)
-                            js_print(f"<span style='color:#2ecc71'>[Success] Renamed '{old_c}' to '{new_c}'!</span>")
+                            js_print(f"<span style='color:#2ecc71'>[Success] Column renamed to '{new_c}'!</span>")
                 except Exception as e:
                     js_print(f"<span style='color:#e74c3c'>[Edit Error] {e}</span>")
                 
         elif choice == "4":
             if df is None:
-                js_print("<span style='color:#e74c3c'>[Error] Open or create a CSV first.</span>")
-                continue
-                
+                js_print("<span style='color:#e74c3c'>[Error] Load a CSV first (Option 1 or 1-Click Demo).</span>"); continue
             config = json.loads(await js_get_plot_ui(",".join(df.columns)))
             if config.get("cancel"): continue
-                
             ptype, x_col, y_col, title, color, show_grid = config["ptype"], config["x"], config["y"], config["title"], config["color"], config["grid"]
             if not x_col or (ptype != "3" and not y_col):
-                js_print("<span style='color:#e74c3c'>[Error] Required columns not selected.</span>")
-                continue
-            
+                js_print("<span style='color:#e74c3c'>[Error] Required columns not selected.</span>"); continue
             plt.clf()
             fig = plt.figure(figsize=(7, 5))
-            fig.patch.set_facecolor('#091118')
-            ax = plt.axes()
-            ax.set_facecolor('#091118')
-            
+            fig.patch.set_facecolor('#081119')
+            ax = plt.axes(); ax.set_facecolor('#081119')
             try:
                 if ptype == "1":
-                    y = pd.to_numeric(df[y_col], errors='coerce')
-                    mask = df[x_col].notna() & y.notna()
-                    if mask.sum() == 0:
-                        js_print("<span style='color:#e74c3c'>[Error] No valid numeric rows to plot.</span>")
-                        plt.close(); continue
-                    plt.plot(df[x_col][mask].astype(str), y[mask], marker='o', color=color, linewidth=2.5)
+                    y = pd.to_numeric(df[y_col], errors='coerce'); mask = df[x_col].notna() & y.notna()
+                    if mask.sum() == 0: js_print("<span style='color:#e74c3c'>No numeric data.</span>"); plt.close(); continue
+                    plt.plot(df[x_col][mask].astype(str), y[mask], marker='o', color=color, linewidth=2.4)
                     plt.xlabel(x_col); plt.ylabel(y_col)
                 elif ptype == "2":
-                    y = pd.to_numeric(df[y_col], errors='coerce')
-                    mask = df[x_col].notna() & y.notna()
-                    if mask.sum() == 0:
-                        js_print("<span style='color:#e74c3c'>[Error] No valid numeric rows to plot.</span>")
-                        plt.close(); continue
+                    y = pd.to_numeric(df[y_col], errors='coerce'); mask = df[x_col].notna() & y.notna()
+                    if mask.sum() == 0: js_print("<span style='color:#e74c3c'>No numeric data.</span>"); plt.close(); continue
                     plt.bar(df[x_col][mask].astype(str), y[mask], color=color, edgecolor='white')
-                    plt.xlabel(x_col); plt.ylabel(y_col)
-                    plt.xticks(rotation=30, ha='right')
+                    plt.xlabel(x_col); plt.ylabel(y_col); plt.xticks(rotation=30, ha='right')
                 elif ptype == "3":
-                    bins_val = int(config.get("bins", 10))
                     data = pd.to_numeric(df[x_col], errors='coerce').dropna()
-                    if len(data) == 0:
-                        js_print("<span style='color:#e74c3c'>[Error] Column contains no numeric values for Histogram.</span>")
-                        plt.close(); continue
-                    plt.hist(data, bins=bins_val, color=color, edgecolor='white')
+                    if len(data) == 0: js_print("<span style='color:#e74c3c'>No numeric data.</span>"); plt.close(); continue
+                    plt.hist(data, bins=int(config.get("bins", 10)), color=color, edgecolor='white')
                     plt.xlabel(x_col); plt.ylabel('Frequency')
                 elif ptype == "4":
-                    x = pd.to_numeric(df[x_col], errors='coerce')
-                    y = pd.to_numeric(df[y_col], errors='coerce')
-                    mask = x.notna() & y.notna()
-                    if mask.sum() == 0:
-                        js_print("<span style='color:#e74c3c'>[Error] Both X and Y must contain numeric values for Scatter Plot.</span>")
-                        plt.close(); continue
+                    x = pd.to_numeric(df[x_col], errors='coerce'); y = pd.to_numeric(df[y_col], errors='coerce'); mask = x.notna() & y.notna()
+                    if mask.sum() == 0: js_print("<span style='color:#e74c3c'>Need numeric X & Y.</span>"); plt.close(); continue
                     plt.scatter(x[mask], y[mask], color=color, s=110, edgecolors='white')
                     plt.xlabel(x_col); plt.ylabel(y_col)
                 elif ptype == "5":
-                    y = pd.to_numeric(df[y_col], errors='coerce')
-                    mask = df[x_col].notna() & y.notna() & (y > 0)
-                    if mask.sum() == 0:
-                        js_print("<span style='color:#e74c3c'>[Error] No positive numeric values found for Pie Chart.</span>")
-                        plt.close(); continue
+                    y = pd.to_numeric(df[y_col], errors='coerce'); mask = df[x_col].notna() & y.notna() & (y > 0)
+                    if mask.sum() == 0: js_print("<span style='color:#e74c3c'>Need positive numeric values.</span>"); plt.close(); continue
                     plt.pie(y[mask], labels=df[x_col][mask].astype(str), autopct='%1.1f%%', colors=[color, '#3498db', '#e74c3c', '#2ecc71', '#9b59b6', '#f39c12'])
-                
-                if ptype != "5":
-                    plt.grid(show_grid, alpha=0.25)
-                final_title = title if title else f"{y_col if ptype!='3' else 'Distribution'} by {x_col}"
-                plt.title(final_title, color='#d4af37', pad=18, fontsize=15, fontweight='bold')
-                plt.tight_layout()
-                plt.show()
+                if ptype != "5": plt.grid(show_grid, alpha=0.25)
+                plt.title(title if title else f"{y_col if ptype!='3' else 'Distribution'} by {x_col}", color='#f5d365', pad=16, fontsize=14, fontweight='bold')
+                plt.tight_layout(); plt.show()
+                js_print("<span style='color:#2ecc71'>[System] Chart rendered to Output Dashboard!</span>")
             except Exception as e:
-                plt.close()
-                js_print(f"<span style='color:#e74c3c'>[Plot Error] {e}</span>")
+                plt.close(); js_print(f"<span style='color:#e74c3c'>[Plot Error] {e}</span>")
                 
         elif choice == "5":
             js_clear()
             
         elif choice == "6":
             py_files = [f for f in os.listdir('.') if f.endswith('.py')]
-            if not py_files:
-                js_print("<span style='color:#e74c3c'>[Error] No .py files in RAM. Mount one using the button below.</span>")
-                continue
-                
+            if not py_files: js_print("<span style='color:#e74c3c'>[Error] No .py files mounted.</span>"); continue
             file_resp = json.loads(await js_get_file_ui(",".join(py_files)))
             if file_resp.get("cancel"): continue
-                
-            py_fname = file_resp["file"]
-            old_stdout = sys.stdout
+            py_fname = file_resp["file"]; old_stdout = sys.stdout
             try:
-                js_print(f"<br><span style='color:#a6e22e'>--- Executing {py_fname} ---</span>")
-                js_clear_dashboard()
-                recent_stdout_buffer.clear()
-                with open(py_fname, 'r') as f:
-                    script_code = f.read()
-                sys.stdout = DashboardOut()
-                exec(script_code, globals())
-                sys.stdout = old_stdout
-                js_print(f"<span style='color:#2ecc71'>--- Execution Complete (Output on Right Dashboard) ---</span><br>")
-            except KeyboardInterrupt as ki:
-                sys.stdout = old_stdout
-                js_print(f"<span style='color:#f39c12'>[Aborted] {ki}</span>")
+                js_clear_dashboard(); recent_stdout_buffer.clear()
+                with open(py_fname, 'r') as f: script_code = f.read()
+                sys.stdout = DashboardOut(); exec(script_code, globals()); sys.stdout = old_stdout
+                js_print(f"<span style='color:#2ecc71'>--- Executed {py_fname} (Output on Dashboard) ---</span>")
             except Exception as e:
-                sys.stdout = old_stdout
-                js_print(f"<span style='color:#e74c3c'>[Execution Error] {e}</span>")
-        elif choice.lower() == "help":
-            js_print("<span style='color:#3498db'>Enter 1-6 to navigate Contract System Vr2.7. Mount custom .csv or .py files below.</span>")
+                sys.stdout = old_stdout; js_print(f"<span style='color:#e74c3c'>[Execution Error] {e}</span>")
         else:
-            js_print("<span style='color:#e74c3c'>Invalid choice. Enter 1-6.</span>")
+            js_print("<span style='color:#e74c3c'>Enter 1-6 or use the 1-Click Demo buttons above.</span>")
 
 import asyncio
 asyncio.ensure_future(main())
                 `;
-                
                 pyodideInstance.runPython(pythonCode);
             } catch (err) {
                 bootStatus.style.color = '#e74c3c';
                 bootStatus.innerText = "Fatal Error: WebAssembly engine failed to initialize.";
-                console.error(err);
             }
         }
-
         bootPython();
 
         (function initConstellation() {
@@ -774,10 +1035,12 @@ asyncio.ensure_future(main())
             window.addEventListener('resize', resize); resize();
             window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
             window.addEventListener('mouseout', () => { mouse.x = null; mouse.y = null; });
-            for (let i = 0; i < 70; i++) {
+            const count = window.innerWidth < 768 ? 24 : 70;
+            for (let i = 0; i < count; i++) {
                 particles.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, vx: (Math.random() - 0.5) * 0.55, vy: (Math.random() - 0.5) * 0.55, r: Math.random() * 1.9 + 0.9 });
             }
             function animate() {
+                if (document.hidden) return requestAnimationFrame(animate);
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
                 for (let i = 0; i < particles.length; i++) {
                     let p = particles[i];
@@ -808,6 +1071,5 @@ asyncio.ensure_future(main())
             animate();
         })();
     </script>
-    <script type="module" src="palette.js"></script>
 </body>
 </html>

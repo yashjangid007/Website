@@ -7,7 +7,7 @@
     <link rel="icon" type="image/jpeg" href="yash.jpg">
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#d4af37">
-    <link rel="stylesheet" href="style.css?v=5.0">
+    <link rel="stylesheet" href="style.css?v=6.0">
     <style>
         .studio-deck {
             max-width: 860px;
@@ -42,14 +42,7 @@
             overflow: hidden;
         }
         #waveform-canvas { width: 100%; height: 100%; display: block; }
-        .player-controls {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            flex-wrap: wrap;
-            margin-bottom: 14px;
-        }
+        .player-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
         .transport-btns { display: flex; align-items: center; gap: 10px; }
         .mixer-controls { display: flex; align-items: center; gap: 10px; }
         .seek-row { display: flex; align-items: center; gap: 10px; width: 100%; }
@@ -119,20 +112,17 @@
     </div>
 
     <nav class="navbar">
-        <button class="menu-toggle" onclick="document.querySelector('.nav-links').classList.toggle('show')">☰</button>
         <div class="nav-links">
             <a href="index.html">Home</a>
-            <a href="cv.html">MUN CV</a>
+            <a href="projects.html">Projects</a>
+            <a href="cv.html">Resume &amp; CV</a>
             <a href="achievements.html">Achievements</a>
             <a href="certifications.html">Certifications</a>
             <a href="lors.html">LORs</a>
             <a href="muns.html">MUNs</a>
-            <a href="projects.html">Projects</a>
             <a href="graphics.html">Graphics</a>
             <a href="music.html" class="active">Music</a>
             <a href="results.html">Results</a>
-            <a href="family.html">My Real Family</a>
-            <a href="secret.html">Secret Vault</a>
         </div>
     </nav>
 
@@ -191,15 +181,16 @@
         </div>
     </section>
 
+    <script type="module" src="palette.js"></script>
     <script type="module">
         import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getFirestore, collection, doc, getDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import { getFirestore, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
         const firebaseConfig = { apiKey: "AIzaSyCrR6sGSwG4i8GD3yVi0S7XIVIFA5O3C-8", authDomain: "yash-jangid.firebaseapp.com", projectId: "yash-jangid", storageBucket: "yash-jangid.firebasestorage.app", messagingSenderId: "413356747209", appId: "1:413356747209:web:5b7332a06e3865f6e5a018", measurementId: "G-BR856TNGE8" };
         const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
         const db = getFirestore(app);
 
-        let ghBase = "";
+        const PREF_FOLDERS = ["Audios", "audios", "Music", "music", ""];
         let allTracks = [];
         let filteredTracks = [];
         let currentIdx = -1;
@@ -207,55 +198,20 @@
 
         const audio = new Audio();
         audio.crossOrigin = "anonymous";
-        let audioCtx = null;
-        let analyser = null;
-        let dataArray = null;
-        let candidateQueue = [];
-        let candidateIndex = 0;
-
-        try {
-            const cfg = await getDoc(doc(db, "site_config", "github"));
-            if (cfg.exists() && cfg.data().enabled && cfg.data().user && cfg.data().repo) {
-                const d = cfg.data();
-                const folder = d.folder ? d.folder.replace(/^\/+|\/+$/g, '') + '/' : '';
-                ghBase = `https://raw.githubusercontent.com/${d.user}/${d.repo}/${d.branch || 'main'}/${folder}`;
-            }
-        } catch (e) {}
+        let audioCtx = null, analyser = null, dataArray = null;
+        let candidateQueue = [], candidateIndex = 0;
 
         function escapeHTML(str) {
             return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m]);
         }
 
-        function encodePath(pathStr) {
-            return String(pathStr || '').split('/').map(seg => encodeURIComponent(seg)).join('/');
-        }
-
-        function normalizeFilename(rawUrl) {
-            let s = String(rawUrl || '').trim().replace(/\\/g, '/');
-            if (/^https?:\/\//i.test(s)) return s;
-            const pubIdx = s.toLowerCase().lastIndexOf('/public/');
-            if (pubIdx !== -1) s = s.slice(pubIdx + 8);
-            const webIdx = s.toLowerCase().lastIndexOf('/yashwebsite/');
-            if (webIdx !== -1) s = s.slice(webIdx + 13);
-            return s.replace(/^\/+/, '');
-        }
-
-        function buildCandidateURLs(rawUrl) {
-            const clean = normalizeFilename(rawUrl);
-            if (/^https?:\/\//i.test(clean)) return [clean];
-
-            const hasAudiosPrefix = /^audios\//i.test(clean);
-            const baseFile = hasAudiosPrefix ? clean.replace(/^audios\//i, '') : clean;
-            const withAudios = `Audios/${baseFile}`;
-
-            const list = [];
-            if (ghBase) {
-                list.push(ghBase + encodePath(withAudios));
-                list.push(ghBase + encodePath(baseFile));
+        async function waitForSiteAssets() {
+            const start = Date.now();
+            while (!window.SiteAssets && Date.now() - start < 4000) {
+                await new Promise(r => setTimeout(r, 30));
             }
-            list.push(encodePath(withAudios));
-            list.push(encodePath(baseFile));
-            return [...new Set(list)];
+            if (window.SiteAssets) await window.SiteAssets.ready();
+            return window.SiteAssets;
         }
 
         audio.addEventListener('error', () => {
@@ -300,18 +256,14 @@
                 for (let i = 0; i < bars; i++) {
                     const val = dataArray[i] || 8;
                     const h = Math.max(6, (val / 255) * (H - 14));
-                    const x = i * (barW + 3);
-                    const y = (H - h) / 2;
                     wCtx.fillStyle = '#d4af37';
-                    wCtx.fillRect(x, y, barW, h);
+                    wCtx.fillRect(i * (barW + 3), (H - h) / 2, barW, h);
                 }
             } else {
                 for (let i = 0; i < bars; i++) {
                     const h = 6 + Math.sin(i * 0.35) * 4;
-                    const x = i * (barW + 3);
-                    const y = (H - h) / 2;
                     wCtx.fillStyle = 'rgba(212, 175, 55, 0.32)';
-                    wCtx.fillRect(x, y, barW, h);
+                    wCtx.fillRect(i * (barW + 3), (H - h) / 2, barW, h);
                 }
             }
         }
@@ -329,15 +281,16 @@
             if (!track) return;
 
             const isVid = track.type === 'video' || /\.(mp4|webm|mov)$/i.test(track.url || '');
-            const candidates = buildCandidateURLs(track.url);
+            const assets = window.SiteAssets;
+            const candidates = assets ? assets.resolveCandidates(track.url, PREF_FOLDERS) : [encodeURI(track.url || '')];
 
             if (isVid) {
                 audio.pause();
                 document.getElementById('play-pause-btn').innerText = "▶ PLAY";
                 const container = document.getElementById('lightbox-content-container');
-                const c0 = escapeHTML(candidates[0] || '');
-                const c1 = escapeHTML(candidates[1] || c0);
-                container.innerHTML = `<video src="${c0}" onerror="if(this.src!=='${c1}')this.src='${c1}';" controls autoplay style="max-width:92vw; max-height:84vh; border-radius:10px; border:2px solid var(--accent-gold);"></video>`;
+                const first = escapeHTML(candidates[0] || '');
+                const enc = escapeHTML(JSON.stringify(candidates));
+                container.innerHTML = `<video src="${first}" data-cands="${enc}" data-cidx="0" onerror="window.SiteAssets && window.SiteAssets.stepFallback(this)" controls autoplay style="max-width:92vw; max-height:84vh; border-radius:10px; border:2px solid var(--accent-gold);"></video>`;
                 document.getElementById('lightbox').style.display = 'flex';
                 return;
             }
@@ -363,10 +316,7 @@
         };
 
         window.togglePlay = function() {
-            if (currentIdx === -1 && filteredTracks.length > 0) {
-                window.playTrackByIndex(0);
-                return;
-            }
+            if (currentIdx === -1 && filteredTracks.length > 0) { window.playTrackByIndex(0); return; }
             if (audio.paused) {
                 if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
                 audio.play();
@@ -383,7 +333,6 @@
             if (filteredTracks.length === 0) return;
             window.playTrackByIndex(currentIdx > 0 ? currentIdx - 1 : filteredTracks.length - 1);
         };
-
         window.nextTrack = function() {
             if (filteredTracks.length === 0) return;
             window.playTrackByIndex((currentIdx + 1) % filteredTracks.length);
@@ -394,7 +343,6 @@
             document.getElementById('dur-time').innerText = formatTime(audio.duration);
             if (audio.duration) document.getElementById('seek-slider').value = (audio.currentTime / audio.duration) * 100;
         });
-
         audio.addEventListener('ended', () => window.nextTrack());
         document.getElementById('seek-slider').addEventListener('input', (e) => { if (audio.duration) audio.currentTime = (e.target.value / 100) * audio.duration; });
         document.getElementById('vol-slider').addEventListener('input', (e) => { audio.volume = parseFloat(e.target.value); });
@@ -459,12 +407,16 @@
             });
         }
 
-        onSnapshot(collection(db, "music"), (snap) => {
-            allTracks = [];
-            snap.forEach(d => allTracks.push({ id: d.id, ...d.data() }));
-            allTracks.sort((a, b) => (a.orderIndex || 0) - (b.orderIndex || 0));
-            renderTracks();
-        });
+        async function boot() {
+            await waitForSiteAssets();
+            onSnapshot(collection(db, "music"), (snap) => {
+                allTracks = [];
+                snap.forEach(d => allTracks.push({ id: d.id, ...d.data() }));
+                allTracks.sort((a, b) => (a.orderIndex || 0) - (b.orderIndex || 0));
+                renderTracks();
+            });
+        }
+        boot();
     </script>
     <script>
         (function initConstellation() {
@@ -511,6 +463,5 @@
             animate();
         })();
     </script>
-    <script type="module" src="palette.js"></script>
 </body>
 </html>

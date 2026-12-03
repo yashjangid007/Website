@@ -6,7 +6,7 @@
     <title>My Real Family | Yash Jangid</title>
     <link rel="icon" type="image/jpeg" href="yash.jpg">
     <link rel="manifest" href="manifest.json">
-    <link rel="stylesheet" href="style.css?v=4.5">
+    <link rel="stylesheet" href="style.css?v=6.0">
     <style>
         #toast-container { position: fixed; bottom: 20px; right: 20px; z-index: 100000; display: flex; flex-direction: column; gap: 10px; }
         .toast { min-width: 250px; padding: 15px 20px; background-color: #162a33; color: #fff; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.4); font-size: 0.95rem; animation: slideIn 0.4s ease forwards; opacity: 0; transform: translateX(100%); }
@@ -14,14 +14,13 @@
         .toast.success { border-left: 5px solid #2ecc71; }
         @keyframes slideIn { to { opacity: 1; transform: translateX(0); } }
         
-        .filter-nav { display: flex; justify-content: center; gap: 15px; margin-bottom: 30px; flex-wrap: wrap; }
-        .filter-btn { background: rgba(255, 255, 255, 0.05); color: var(--text-muted); border: 1px solid rgba(255,255,255,0.1); padding: 8px 22px; border-radius: 20px; cursor: pointer; transition: 0.3s; }
+        .filter-nav { display: flex; justify-content: center; gap: 12px; margin-bottom: 28px; flex-wrap: wrap; }
+        .filter-btn { background: rgba(255, 255, 255, 0.05); color: var(--text-muted); border: 1px solid rgba(255,255,255,0.1); padding: 8px 22px; border-radius: 20px; cursor: pointer; transition: 0.25s; }
         .filter-btn.active { background: var(--accent-gold); color: #000; font-weight: 600; border-color: var(--accent-gold); }
         
         .graphic-card video { width: 100%; height: 250px; object-fit: cover; border-bottom: 2px solid var(--accent-gold); cursor: zoom-in; display: block; }
         .video-indicator { position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,0.75); color: var(--accent-gold); border: 1px solid var(--accent-gold); padding: 4px 10px; border-radius: 5px; font-size: 0.8rem; pointer-events: none; font-weight: 600; }
 
-        /* Stealth heading — completely normal pointer on PC hover */
         #family-heading-trigger {
             font-size: 3rem;
             margin-bottom: 10px;
@@ -31,7 +30,6 @@
             -webkit-user-select: none;
         }
 
-        /* Discreet, plain 4-digit passcode popup */
         .discreet-overlay {
             display: none;
             position: fixed;
@@ -41,7 +39,7 @@
             backdrop-filter: blur(4px);
             justify-content: center;
             align-items: center;
-            padding: 20px;
+            padding: 16px;
         }
         .discreet-overlay.open { display: flex; }
         .discreet-box {
@@ -54,12 +52,7 @@
             text-align: center;
             box-shadow: 0 12px 35px rgba(0,0,0,0.65);
         }
-        .discreet-box h4 {
-            margin: 0 0 12px 0;
-            font-size: 0.95rem;
-            font-weight: 500;
-            color: #c8d3dc;
-        }
+        .discreet-box h4 { margin: 0 0 12px 0; font-size: 0.95rem; font-weight: 500; color: #c8d3dc; }
         #sp-pin-input {
             width: 100%;
             text-align: center;
@@ -75,31 +68,25 @@
         }
         #sp-pin-input:focus { border-color: rgba(212, 175, 55, 0.6); }
 
-        /* Unlocked Secret Hub Modal */
         .hub-box {
             width: 100%;
             max-width: 640px;
-            max-height: 90vh;
+            max-height: 88vh;
             overflow-y: auto;
             background: linear-gradient(150deg, #0b161f 0%, #142634 100%);
             border: 1px solid rgba(212, 175, 55, 0.45);
             border-top: 3px solid var(--accent-gold);
             border-radius: 14px;
-            padding: 26px;
+            padding: 24px;
             box-shadow: 0 22px 60px rgba(0,0,0,0.85);
         }
-        .hub-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 12px;
-            margin-top: 16px;
-        }
+        .hub-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 16px; }
         .hub-card {
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 14px;
-            padding: 16px 20px;
+            padding: 15px 18px;
             background: rgba(0, 0, 0, 0.34);
             border: 1px solid rgba(255, 255, 255, 0.1);
             border-left: 4px solid var(--accent-gold);
@@ -108,15 +95,10 @@
             color: var(--text-main);
             transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
         }
-        .hub-card:hover {
-            transform: translateX(4px);
-            background: rgba(212, 175, 55, 0.12);
-            border-color: var(--accent-gold);
-        }
-        .hub-card-title { font-size: 1.08rem; font-weight: 600; color: #fff; margin-bottom: 3px; }
-        .hub-card-sub { font-size: 0.84rem; color: var(--text-muted); }
+        .hub-card:hover { transform: translateX(4px); background: rgba(212, 175, 55, 0.12); border-color: var(--accent-gold); }
+        .hub-card-title { font-size: 1.05rem; font-weight: 600; color: #fff; margin-bottom: 3px; }
+        .hub-card-sub { font-size: 0.83rem; color: var(--text-muted); }
 
-        /* Hub Quick Action Bar & Inline Drawers */
         .hub-nextdate-strip {
             margin-top: 14px;
             padding: 12px 15px;
@@ -147,15 +129,16 @@
         }
         .hub-drawer.open { display: block; }
         .hub-quick-chip {
-            background: rgba(212, 175, 55, 0.14);
-            color: var(--accent-gold);
-            border: 1px solid rgba(212, 175, 55, 0.4);
-            border-radius: 16px;
-            padding: 5px 11px;
-            font-size: 0.78rem;
+            background: rgba(212, 175, 55, 0.14) !important;
+            color: var(--accent-gold) !important;
+            border: 1px solid rgba(212, 175, 55, 0.4) !important;
+            border-radius: 16px !important;
+            padding: 5px 11px !important;
+            font-size: 0.76rem !important;
+            text-transform: none !important;
             cursor: pointer;
         }
-        .hub-quick-chip:hover { background: var(--accent-gold); color: #000; }
+        .hub-quick-chip:hover { background: var(--accent-gold) !important; color: #000 !important; }
         .hub-input {
             width: 100%;
             background: #0a1218;
@@ -169,6 +152,14 @@
             outline: none;
         }
         .hub-input:focus { border-color: var(--accent-gold); }
+
+        @media (max-width: 768px) {
+            #toast-container { bottom: 84px; right: 12px; left: 12px; }
+            .toast { min-width: 0; width: 100%; }
+            .hub-box { padding: 18px 15px; max-height: 84vh; }
+            .hub-card { padding: 13px 14px; }
+            .hub-actions-row button { min-width: 100% !important; }
+        }
     </style>
 </head>
 <body>
@@ -176,19 +167,17 @@
     <div id="toast-container"></div>
 
     <nav class="navbar">
-        <button class="menu-toggle" onclick="document.querySelector('.nav-links').classList.toggle('show')">☰</button>
         <div class="nav-links">
             <a href="index.html">Home</a>
-            <a href="cv.html">MUN CV</a>
-            <a href="lors.html">LORs</a>
-            <a href="achievements.html">Achievements</a>
-            <a href="muns.html">MUNs</a>
             <a href="projects.html">Projects</a>
+            <a href="cv.html">Resume &amp; CV</a>
+            <a href="achievements.html">Achievements</a>
+            <a href="certifications.html">Certifications</a>
+            <a href="lors.html">LORs</a>
+            <a href="muns.html">MUNs</a>
             <a href="graphics.html">Graphics</a>
             <a href="music.html">Music</a>
             <a href="results.html">Results</a>
-            <a href="family.html" class="active">My Real Family</a>
-            <a href="secret.html">Secret Vault</a>
         </div>
     </nav>
 
@@ -214,31 +203,27 @@
         <div class="hub-box" onclick="event.stopPropagation()">
             <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(255,255,255,0.1); padding-bottom:12px;">
                 <div>
-                    <h2 style="margin:0; font-size:1.45rem; color:var(--accent-gold);">Private Archive</h2>
-                    <p style="margin:4px 0 0 0; font-size:0.84rem; color:var(--text-muted);">Select an item below, ping Yash directly, or set our next date.</p>
+                    <h2 style="margin:0; font-size:1.4rem; color:var(--accent-gold);">Private Archive</h2>
+                    <p style="margin:4px 0 0 0; font-size:0.83rem; color:var(--text-muted);">Select an item below, ping Yash directly, or set our next date.</p>
                 </div>
                 <span onclick="window.closeSpHub()" style="cursor:pointer; font-size:1.5rem; color:var(--text-muted); padding:0 6px;">&times;</span>
             </div>
 
-            <!-- LIVE "OUR NEXT DATE" STRIP -->
             <div class="hub-nextdate-strip">
                 <div>
                     <div style="font-size:0.7rem; text-transform:uppercase; letter-spacing:1.2px; color:var(--accent-gold); font-weight:700;">Our Next Date</div>
-                    <div id="hub-nd-summary" style="font-size:0.95rem; color:#fff; font-weight:600; margin-top:2px;">Planning our next date soon...</div>
+                    <div id="hub-nd-summary" style="font-size:0.93rem; color:#fff; font-weight:600; margin-top:2px;">Planning our next date soon...</div>
                 </div>
                 <button type="button" class="secondary-btn" onclick="window.toggleHubDrawer('hub-date-drawer')" style="padding:6px 12px !important; font-size:0.78rem;">📅 Set Date</button>
             </div>
 
-            <!-- PROGRAMS LIST -->
             <div id="sp-hub-list" class="hub-grid"></div>
 
-            <!-- DIRECT PING & DATE ACTION BUTTONS -->
             <div class="hub-actions-row">
-                <button type="button" onclick="window.toggleHubDrawer('hub-ping-drawer')" style="flex:1; min-width:190px; padding:10px 16px !important; font-size:0.88rem;">💗 Send a Ping to Yash</button>
-                <button type="button" class="secondary-btn" onclick="window.toggleHubDrawer('hub-date-drawer')" style="flex:1; min-width:170px; padding:10px 16px !important; font-size:0.88rem;">📅 Update Next Date</button>
+                <button type="button" onclick="window.toggleHubDrawer('hub-ping-drawer')" style="flex:1; min-width:190px; padding:10px 16px !important; font-size:0.86rem;">💗 Send a Ping to Yash</button>
+                <button type="button" class="secondary-btn" onclick="window.toggleHubDrawer('hub-date-drawer')" style="flex:1; min-width:170px; padding:10px 16px !important; font-size:0.86rem;">📅 Update Next Date</button>
             </div>
 
-            <!-- INLINE CUSTOM NTFY.SH PING DRAWER -->
             <div id="hub-ping-drawer" class="hub-drawer">
                 <h4 style="margin:0 0 8px 0; color:var(--accent-gold); font-size:0.95rem;">Send Instant Notification to Yash</h4>
                 <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;">
@@ -250,7 +235,6 @@
                 <button type="button" id="hub-ping-send-btn" onclick="window.sendHubPing()" style="width:100%; padding:9px 14px !important; font-size:0.86rem;">💗 Send Notification Now</button>
             </div>
 
-            <!-- INLINE SET "OUR NEXT DATE" DRAWER -->
             <div id="hub-date-drawer" class="hub-drawer">
                 <h4 style="margin:0 0 10px 0; color:var(--accent-gold); font-size:0.95rem;">Set / Update Our Next Date</h4>
                 <input type="text" id="hub-nd-title" class="hub-input" placeholder="Date Title / Place (e.g. Regular Cafe near MNIT)">
@@ -268,18 +252,17 @@
     </div>
 
     <section class="content-section">
-        <!-- 6-DIGIT PASSCODE LOCK -->
         <div id="login-screen" class="card" style="max-width: 400px; margin: 0 auto; text-align: center;">
             <h2 style="font-size: 2rem;">Family Vault</h2>
             <p style="color: var(--text-muted); margin-bottom: 25px;">Enter 6-digit access code.</p>
-            <input type="password" id="family-passcode" placeholder="••••••" maxlength="6" style="text-align: center; font-size: 1.5rem; letter-spacing: 10px; width: 100%; margin-bottom: 15px;">
+            <input type="password" id="family-passcode" placeholder="••••••" maxlength="6" inputmode="numeric" style="text-align: center; font-size: 1.5rem; letter-spacing: 10px; width: 100%; margin-bottom: 15px;">
             <button id="login-btn" style="width: 100%;">Unlock Album</button>
         </div>
 
         <div id="family-content" style="display: none;">
             <div style="text-align: center;">
                 <h1 id="family-heading-trigger">My Real Family</h1>
-                <p style="color: var(--text-muted); font-size: 1.1rem; margin-bottom: 30px; font-weight: 500;">
+                <p style="color: var(--text-muted); font-size: 1.05rem; margin-bottom: 26px; font-weight: 500;">
                     The people and moments that matter most.
                 </p>
             </div>
@@ -294,12 +277,13 @@
                 <p style="text-align: center; width: 100%; color: var(--text-muted);">Synchronizing media...</p>
             </div>
             
-            <div style="text-align: center; margin-top: 50px;">
-                <button id="lock-album-btn" class="danger">Secure & Lock Album</button>
+            <div style="text-align: center; margin-top: 44px;">
+                <button id="lock-album-btn" class="danger">Secure &amp; Lock Album</button>
             </div>
         </div>
     </section>
 
+    <script type="module" src="palette.js"></script>
     <script type="module">
         import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
         import { getFirestore, collection, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
@@ -312,19 +296,28 @@
 
         setPersistence(auth, browserSessionPersistence).catch(() => {});
 
+        const PREF_FOLDERS = ["Family", "family", ""];
         let globalMediaData = [];
         let customPrograms = [];
-        let ghBase = "";
-        let ntfyTopic = "yj-tanvi-hb-270511";
+        let ntfyTopic = "node-sync-7x94m2p8q";
         let nextDateCache = null;
         let dataLoaded = false;
         let navigatingToSpecial = false;
 
         const DEFAULT_PROGRAMS = [
             { title: "2nd Month Anniversary Program", subtitle: "Interactive music, letter & memories", url: "Special/anniversary_2nd.html" },
-            { title: "Small Gifts", subtitle: "Monthly anniversary pamphlets, images & videos", url: "Special/small_gifts.html" },
+            { title: "Small Gifts", subtitle: "Monthly anniversary pamphlets, images, videos & audio", url: "Special/small_gifts.html" },
             { title: "11:11:11:11 Special", subtitle: "Our midnight sanctuary, dates log & assurances", url: "Special/1111_special.html" }
         ];
+
+        async function waitForSiteAssets() {
+            const start = Date.now();
+            while (!window.SiteAssets && Date.now() - start < 4000) {
+                await new Promise(r => setTimeout(r, 30));
+            }
+            if (window.SiteAssets) await window.SiteAssets.ready();
+            return window.SiteAssets;
+        }
 
         async function lockVaultNow(reloadPage = true) {
             sessionStorage.removeItem('sp_unlocked');
@@ -335,9 +328,7 @@
         }
 
         document.addEventListener('visibilitychange', () => {
-            if (document.hidden && !navigatingToSpecial && dataLoaded) {
-                lockVaultNow(true);
-            }
+            if (document.hidden && !navigatingToSpecial && dataLoaded) lockVaultNow(true);
         });
 
         window.addEventListener('pagehide', () => {
@@ -349,13 +340,8 @@
         });
 
         async function loadSiteConfigs() {
+            await waitForSiteAssets();
             try {
-                const cfg = await getDoc(doc(db, "site_config", "github"));
-                if (cfg.exists() && cfg.data().enabled && cfg.data().user && cfg.data().repo) {
-                    const d = cfg.data();
-                    const folder = d.folder ? d.folder.replace(/^\/+|\/+$/g, '') + '/' : '';
-                    ghBase = `https://raw.githubusercontent.com/${d.user}/${d.repo}/${d.branch || 'main'}/${folder}`;
-                }
                 const ntfySnap = await getDoc(doc(db, "special_config", "ntfy"));
                 if (ntfySnap.exists() && ntfySnap.data().topic) {
                     ntfyTopic = ntfySnap.data().topic;
@@ -365,25 +351,6 @@
 
         function escapeHTML(str) {
             return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m]);
-        }
-        function normalizeFilename(rawUrl) {
-            return String(rawUrl || '').trim().replace(/\\/g, '/').replace(/^\/+/, '');
-        }
-        function resolveOriginalURL(rawUrl) {
-            const clean = normalizeFilename(rawUrl);
-            if (/^https?:\/\//i.test(clean)) return clean;
-            return ghBase ? (ghBase + encodeURI(clean)) : encodeURI(clean);
-        }
-        function resolveThumbURL(item) {
-            if (item.thumbData) return item.thumbData;
-            const clean = normalizeFilename(item.url);
-            if (/^https?:\/\//i.test(clean)) return clean;
-            const baseName = clean.split('/').pop().replace(/\.[^/.]+$/, "");
-            const relThumb = encodeURI(`thumbs/${baseName}.webp`);
-            return ghBase ? (ghBase + relThumb) : relThumb;
-        }
-        function localFallbackURL(rawUrl) {
-            return encodeURI(normalizeFilename(rawUrl));
         }
 
         function showToast(msg, type = 'error') {
@@ -395,14 +362,14 @@
             setTimeout(() => { t.style.opacity = '0'; setTimeout(() => t.remove(), 400); }, 3200);
         }
 
-        window.openLightbox = function(url, type, fallback) { 
+        window.openLightbox = function(cands, type) { 
             const container = document.getElementById('lightbox-content-container');
-            const sUrl = escapeHTML(url);
-            const sFall = escapeHTML(fallback || url);
+            const first = escapeHTML(cands[0] || '');
+            const enc = escapeHTML(JSON.stringify(cands));
             if (type === 'video') {
-                container.innerHTML = `<video src="${sUrl}" onerror="if(this.src!=='${sFall}')this.src='${sFall}';" controls autoplay style="max-width: 90vw; max-height: 90vh; border-radius: 8px; box-shadow: 0 0 40px rgba(0,0,0,0.8); animation: zoomIn 0.3s; outline: none;"></video>`;
+                container.innerHTML = `<video src="${first}" data-cands="${enc}" data-cidx="0" onerror="window.SiteAssets && window.SiteAssets.stepFallback(this)" controls autoplay style="max-width: 92vw; max-height: 85vh; border-radius: 8px; box-shadow: 0 0 40px rgba(0,0,0,0.8); outline: none;"></video>`;
             } else {
-                container.innerHTML = `<img src="${sUrl}" onerror="if(this.src!=='${sFall}')this.src='${sFall}';" style="max-width: 90vw; max-height: 90vh; object-fit: contain; border-radius: 8px; box-shadow: 0 0 40px rgba(0,0,0,0.8); animation: zoomIn 0.3s;">`;
+                container.innerHTML = `<img src="${first}" data-cands="${enc}" data-cidx="0" onerror="window.SiteAssets && window.SiteAssets.stepFallback(this)" style="max-width: 92vw; max-height: 85vh; object-fit: contain; border-radius: 8px; box-shadow: 0 0 40px rgba(0,0,0,0.8);">`;
             }
             document.getElementById('lightbox').style.display = 'flex'; 
         };
@@ -433,9 +400,8 @@
             return k.every((v, i) => (pin.charCodeAt(i) ^ 73) === v);
         }
 
-        // ───────── HUB DRAWERS, NTFY.SH PING & NEXT DATE CONTROLS ─────────
         async function sendNtfyNotification(asciiTitle, bodyText, tags = "sparkling_heart") {
-            const topic = (ntfyTopic || "yj-tanvi-hb-270511").trim();
+            const topic = (ntfyTopic || "node-sync-7x94m2p8q").trim();
             try {
                 await fetch(`https://ntfy.sh/${encodeURIComponent(topic)}`, {
                     method: "POST",
@@ -472,9 +438,7 @@
             });
         };
 
-        window.setHubPing = function(txt) {
-            document.getElementById('hub-ping-msg').value = txt;
-        };
+        window.setHubPing = function(txt) { document.getElementById('hub-ping-msg').value = txt; };
 
         window.sendHubPing = async function() {
             const msg = document.getElementById('hub-ping-msg').value.trim();
@@ -543,14 +507,11 @@
             showToast("Reset to 'Planning our next date soon...'", "success");
         };
 
-        // ───────── HUB RENDERING ─────────
         function renderSecretHub() {
             const listEl = document.getElementById('sp-hub-list');
             const combined = [...DEFAULT_PROGRAMS];
             customPrograms.forEach(p => {
-                if (!combined.some(d => d.url === p.url && d.title === p.title)) {
-                    combined.push(p);
-                }
+                if (!combined.some(d => d.url === p.url && d.title === p.title)) combined.push(p);
             });
 
             listEl.innerHTML = combined.map((item, idx) => `
@@ -584,10 +545,7 @@
         };
 
         document.getElementById('family-heading-trigger').addEventListener('click', () => {
-            if (sessionStorage.getItem('sp_unlocked') === '1') {
-                window.openSpHub();
-                return;
-            }
+            if (sessionStorage.getItem('sp_unlocked') === '1') { window.openSpHub(); return; }
             document.getElementById('sp-pin-modal').classList.add('open');
             setTimeout(() => document.getElementById('sp-pin-input').focus(), 40);
         });
@@ -604,11 +562,8 @@
             }
         }
         document.getElementById('sp-pin-submit').addEventListener('click', submitSpecialPin);
-        document.getElementById('sp-pin-input').addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') submitSpecialPin();
-        });
+        document.getElementById('sp-pin-input').addEventListener('keypress', (e) => { if (e.key === 'Enter') submitSpecialPin(); });
 
-        // ───────── FAMILY VAULT AUTH & DATA ─────────
         async function unlockSuccess(openHubAfter = false) {
             if (dataLoaded) return;
             dataLoaded = true;
@@ -618,9 +573,7 @@
             document.getElementById('family-content').style.display = 'block';
             loadFamilyData();
 
-            if (openHubAfter && sessionStorage.getItem('sp_unlocked') === '1') {
-                window.openSpHub();
-            }
+            if (openHubAfter && sessionStorage.getItem('sp_unlocked') === '1') window.openSpHub();
         }
 
         const urlParams = new URLSearchParams(window.location.search);
@@ -644,24 +597,16 @@
                 await signInWithEmailAndPassword(auth, "family-vault@yashjangid.com", code);
                 await unlockSuccess(false);
             } catch (err) {
-                if (verifyAccessCodeFallback(code)) {
-                    await unlockSuccess(false);
-                } else {
-                    showToast("Invalid Passcode", "error");
-                }
+                if (verifyAccessCodeFallback(code)) await unlockSuccess(false);
+                else showToast("Invalid Passcode", "error");
             }
         }
 
         document.getElementById('login-btn').addEventListener('click', attemptUnlock);
-        document.getElementById('family-passcode').addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') attemptUnlock();
-        });
+        document.getElementById('family-passcode').addEventListener('keypress', (e) => { if (e.key === 'Enter') attemptUnlock(); });
         document.getElementById('lock-album-btn').addEventListener('click', () => lockVaultNow(true));
 
-        function isVideo(url) {
-            const cleanUrl = (url || "").split('?')[0];
-            return cleanUrl.match(/\.(mp4|webm|ogg|mov)$/i);
-        }
+        function isVideo(url) { return /\.(mp4|webm|ogg|mov)$/i.test((url || "").split('?')[0]); }
 
         window.filterGallery = function(filterType, btnElement) {
             document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
@@ -671,43 +616,49 @@
 
         function renderGallery(filter = 'all') {
             const container = document.getElementById("gallery-container");
-            container.innerHTML = "";
+            const assets = window.SiteAssets;
             
             const filteredData = globalMediaData.filter(img => {
                 const mediaType = (img.type === 'video' || isVideo(img.url)) ? 'video' : 'image';
-                if (filter === 'all') return true;
-                return filter === mediaType;
+                return filter === 'all' || filter === mediaType;
             });
 
-            if(filteredData.length === 0) { 
-                container.innerHTML = "<p style='text-align:center; width:100%; color: var(--text-muted);'>No memories found in this category.</p>"; 
+            if (filteredData.length === 0) { 
+                container.innerHTML = "<p style='grid-column:1/-1; text-align:center; color: var(--text-muted);'>No memories found in this category.</p>"; 
                 return; 
             }
 
-            filteredData.forEach((img) => { 
+            container.innerHTML = filteredData.map((img, idx) => { 
                 const mediaType = (img.type === 'video' || isVideo(img.url)) ? 'video' : 'image';
-                const primaryUrl = escapeHTML(resolveOriginalURL(img.url));
-                const thumbUrl = escapeHTML(resolveThumbURL(img));
-                const fallbackUrl = escapeHTML(localFallbackURL(img.url));
+                const cands = assets ? assets.resolveCandidates(img.url, PREF_FOLDERS) : [encodeURI(img.url || '')];
+                const thumb = assets ? assets.resolveThumb(img, PREF_FOLDERS) : cands[0];
+                const startIdx = thumb === cands[0] ? "0" : "-1";
+                const enc = escapeHTML(JSON.stringify(cands));
                 const sCap = escapeHTML(img.caption || '');
-                let mediaHTML = "";
                 
-                if (mediaType === 'video') {
-                    mediaHTML = `
-                        <div style="position:relative;">
-                            <video src="${primaryUrl}" data-fallback="${fallbackUrl}" onerror="if(this.src!==this.dataset.fallback)this.src=this.dataset.fallback;" muted loop playsinline onmouseover="this.play()" onmouseout="this.pause()" onclick="window.openLightbox(this.src, 'video', this.dataset.fallback)"></video>
-                            <div class="video-indicator">▶ Video</div>
-                        </div>`;
-                } else {
-                    mediaHTML = `<img loading="lazy" src="${thumbUrl}" data-gh="${primaryUrl}" data-fallback="${fallbackUrl}" onerror="if(this.src!==this.dataset.gh){this.src=this.dataset.gh;}else if(this.src!==this.dataset.fallback){this.src=this.dataset.fallback;}" alt="${sCap || 'Memory'}" onclick="window.openLightbox('${primaryUrl}', 'image', '${fallbackUrl}')">`;
-                }
+                const mediaHTML = mediaType === 'video'
+                    ? `<div style="position:relative;">
+                           <video src="${escapeHTML(cands[0] || '')}" data-cands="${enc}" data-cidx="0" onerror="window.SiteAssets && window.SiteAssets.stepFallback(this)" muted loop playsinline onmouseover="this.play()" onmouseout="this.pause()"></video>
+                           <div class="video-indicator">▶ Video</div>
+                       </div>`
+                    : `<img loading="lazy" src="${escapeHTML(thumb)}" data-cands="${enc}" data-cidx="${startIdx}" onerror="window.SiteAssets && window.SiteAssets.stepFallback(this)" alt="${sCap || 'Memory'}">`;
 
-                container.innerHTML += `
-                    <div class="graphic-card">
+                return `
+                    <div class="graphic-card fam-item" data-idx="${idx}">
                         ${mediaHTML}
                         ${sCap ? `<div class="caption">${sCap}</div>` : ''}
                     </div>
                 `; 
+            }).join('');
+
+            container.querySelectorAll('.fam-item').forEach(card => {
+                card.addEventListener('click', () => {
+                    const img = filteredData[parseInt(card.dataset.idx, 10)];
+                    if (!img) return;
+                    const mediaType = (img.type === 'video' || isVideo(img.url)) ? 'video' : 'image';
+                    const cands = assets ? assets.resolveCandidates(img.url, PREF_FOLDERS) : [encodeURI(img.url || '')];
+                    window.openLightbox(cands, mediaType);
+                });
             });
         }
 
@@ -723,9 +674,7 @@
                 customPrograms = [];
                 snapshot.forEach((d) => { customPrograms.push({ id: d.id, ...d.data() }); });
                 customPrograms.sort((a, b) => (a.orderIndex || 0) - (b.orderIndex || 0));
-                if (document.getElementById('sp-hub-modal').classList.contains('open')) {
-                    renderSecretHub();
-                }
+                if (document.getElementById('sp-hub-modal').classList.contains('open')) renderSecretHub();
             }, () => {});
 
             onSnapshot(doc(db, "special_config", "next_date"), (s) => {
@@ -743,7 +692,8 @@
             window.addEventListener('resize', resize); resize();
             window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
             window.addEventListener('mouseout', () => { mouse.x = null; mouse.y = null; });
-            for (let i = 0; i < 70; i++) {
+            const count = window.innerWidth < 768 ? 24 : 70;
+            for (let i = 0; i < count; i++) {
                 particles.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, vx: (Math.random() - 0.5) * 0.55, vy: (Math.random() - 0.5) * 0.55, r: Math.random() * 1.9 + 0.9 });
             }
             function animate() {
@@ -778,6 +728,5 @@
             animate();
         })();
     </script>
-    <script type="module" src="palette.js"></script>
 </body>
 </html>

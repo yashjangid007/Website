@@ -1,21 +1,23 @@
+import json
 import os
 import re
 
-PUBLIC_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "public")
+ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
+PUBLIC_DIR = os.path.join(ROOT_DIR, "public")
+ASSET_INDEX_PATH = os.path.join(PUBLIC_DIR, "asset_index.json")
 
+# Public-only fallback tabs (My Real Family & Secret Vault live exclusively in the Stealth Dot popover)
 TABS = [
     ("index.html", "Home"),
-    ("cv.html", "MUN CV"),
+    ("projects.html", "Projects"),
+    ("cv.html", "Resume & CV"),
     ("achievements.html", "Achievements"),
     ("certifications.html", "Certifications"),
     ("lors.html", "LORs"),
     ("muns.html", "MUNs"),
-    ("projects.html", "Projects"),
     ("graphics.html", "Graphics"),
     ("music.html", "Music"),
     ("results.html", "Results"),
-    ("family.html", "My Real Family"),
-    ("secret.html", "Secret Vault"),
 ]
 
 NAV_PATTERN = re.compile(
@@ -24,6 +26,9 @@ NAV_PATTERN = re.compile(
 )
 CSS_VER_PATTERN = re.compile(r'style\.css\?v=[0-9.]+')
 
+SKIP_DIRS = {".git", "__pycache__", "node_modules", "special"}
+SKIP_EXTS = {".html", ".htm", ".css", ".js", ".json", ".py", ".bat", ".ps1"}
+
 def build_nav_html(current_file):
     lines = ["\n"]
     for href, label in TABS:
@@ -31,6 +36,23 @@ def build_nav_html(current_file):
         lines.append(f'            <a href="{href}"{active_attr}>{label}</a>\n')
     lines.append("        ")
     return "".join(lines)
+
+def generate_asset_index():
+    files = []
+    for dirpath, dirnames, filenames in os.walk(PUBLIC_DIR):
+        dirnames[:] = [d for d in dirnames if d.lower() not in SKIP_DIRS]
+        for fname in filenames:
+            ext = os.path.splitext(fname)[1].lower()
+            if ext in SKIP_EXTS or fname.startswith("."):
+                continue
+            full = os.path.join(dirpath, fname)
+            rel = os.path.relpath(full, PUBLIC_DIR).replace("\\", "/")
+            files.append(rel)
+
+    files.sort(key=lambda s: s.lower())
+    with open(ASSET_INDEX_PATH, "w", encoding="utf-8") as f:
+        json.dump({"count": len(files), "files": files}, f, indent=2)
+    print(f"[INDEXED] public/asset_index.json ({len(files)} media/document files across all subfolders)")
 
 def sync_all():
     if not os.path.isdir(PUBLIC_DIR):
@@ -45,7 +67,7 @@ def sync_all():
         with open(fpath, "r", encoding="utf-8") as f:
             content = f.read()
 
-        new_content = CSS_VER_PATTERN.sub("style.css?v=5.0", content)
+        new_content = CSS_VER_PATTERN.sub("style.css?v=6.0", content)
         if NAV_PATTERN.search(new_content):
             new_nav = build_nav_html(fname)
             new_content = NAV_PATTERN.sub(lambda m: m.group(1) + new_nav + m.group(3), new_content, count=1)
@@ -58,8 +80,9 @@ def sync_all():
         else:
             print(f"[OK]      {fname}")
 
-    print(f"\nDone! Synced {updated} file(s) to v5.0.")
+    generate_asset_index()
+    print(f"\nDone! Synced {updated} HTML file(s) to v6.0 and refreshed recursive asset index.")
 
 if __name__ == "__main__":
-    print("=== YashWebsite Tab & Theme Auto-Sync ===\n")
+    print("=== YashWebsite v6.0 Sync & Recursive Asset Indexer ===\n")
     sync_all()

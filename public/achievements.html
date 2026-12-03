@@ -3,114 +3,203 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Achievements & Certifications | Yash Jangid</title>
-    <meta name="description" content="Official achievements, technical certifications, and leadership milestones of Yash Jangid.">
+    <title>Achievements &amp; Honors | Yash Jangid</title>
+    <meta name="description" content="Official achievements, STEM awards, Olympiad rankings, technical certifications, and leadership milestones of Yash Jangid.">
     <link rel="icon" type="image/jpeg" href="yash.jpg">
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#d4af37">
-    <link rel="stylesheet" href="style.css?v=4.1">
+    <link rel="stylesheet" href="style.css?v=6.0">
     <style>
+        .ach-filters {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+        .ach-filter-btn {
+            background: rgba(255,255,255,0.05) !important;
+            color: var(--text-muted) !important;
+            border: 1px solid rgba(255,255,255,0.12) !important;
+            padding: 8px 18px !important;
+            border-radius: 20px !important;
+            font-size: 0.85rem !important;
+            text-transform: none !important;
+        }
+        .ach-filter-btn.active {
+            background: var(--accent-gold) !important;
+            color: #070e15 !important;
+            font-weight: 700 !important;
+            border-color: var(--accent-gold) !important;
+        }
         .achievement-card {
             display: flex;
             align-items: flex-start;
-            gap: 20px;
-            padding: 30px;
-            background: rgba(10, 20, 28, 0.75);
+            gap: 18px;
+            padding: 26px 28px;
+            background: rgba(10, 20, 28, 0.78);
             border: 1px solid rgba(255, 255, 255, 0.08);
             border-left: 4px solid var(--accent-gold);
             border-radius: 12px;
-            margin-bottom: 20px;
-            transition: transform 0.3s ease, border-color 0.3s ease;
+            margin-bottom: 18px;
+            transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
         }
         .achievement-card:hover {
             transform: translateY(-3px);
             border-color: var(--accent-gold);
             background: rgba(212, 175, 55, 0.08);
         }
-        .ach-content h3 { margin: 0 0 8px 0; font-size: 1.35rem; color: var(--text-main); }
-        .ach-content h4 { margin: 0 0 10px 0; font-size: 0.95rem; color: var(--accent-gold); font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; }
-        .ach-content p { margin: 0; font-size: 0.95rem; line-height: 1.6; color: var(--text-muted); }
+        .ach-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            background: rgba(212, 175, 55, 0.14);
+            border: 1px solid rgba(212, 175, 55, 0.36);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            flex-shrink: 0;
+        }
+        .ach-content h3 { margin: 0 0 5px 0; font-size: 1.3rem; color: var(--text-main); }
+        .ach-content h4 { margin: 0 0 8px 0; font-size: 0.86rem; color: var(--accent-gold); font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; font-family: 'Inter', sans-serif; }
+        .ach-content p { margin: 0; font-size: 0.93rem; line-height: 1.62; color: var(--text-muted); }
+
+        @media (max-width: 768px) {
+            .ach-filters { justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 8px; scrollbar-width: none; }
+            .ach-filters::-webkit-scrollbar { display: none; }
+            .ach-filter-btn { flex-shrink: 0; }
+            .achievement-card { padding: 18px 16px; gap: 14px; }
+            .achievement-card:hover { transform: none; }
+            .ach-icon { width: 40px; height: 40px; font-size: 1.15rem; }
+        }
     </style>
 </head>
 <body>
     <canvas id="bg-canvas-particles"></canvas>
 
     <nav class="navbar">
-        <button class="menu-toggle" onclick="document.querySelector('.nav-links').classList.toggle('show')">☰</button>
         <div class="nav-links">
             <a href="index.html">Home</a>
-            <a href="cv.html">MUN CV</a>
-            <a href="lors.html">LORs</a>
-            <a href="achievements.html" class="active">Achievements</a>
-            <a href="muns.html">MUNs</a>
             <a href="projects.html">Projects</a>
+            <a href="cv.html">Resume &amp; CV</a>
+            <a href="achievements.html" class="active">Achievements</a>
+            <a href="certifications.html">Certifications</a>
+            <a href="lors.html">LORs</a>
+            <a href="muns.html">MUNs</a>
             <a href="graphics.html">Graphics</a>
             <a href="music.html">Music</a>
             <a href="results.html">Results</a>
-            <a href="family.html">My Real Family</a>
-            <a href="secret.html">Secret Vault</a>
         </div>
     </nav>
 
-    <section class="content-section" style="margin-top: 50px;">
-        <div style="text-align: center; margin-bottom: 45px;">
-            <h1 style="font-size: 3rem; margin-bottom: 10px;">Official Milestones</h1>
-            <p style="color: var(--text-muted); font-size: 1.1rem; font-weight: 500;">
-                Executive Leadership, Technical Certifications & Artistic Accolades
+    <section class="content-section" style="margin-top: 40px;">
+        <div style="text-align: center; margin-bottom: 32px;">
+            <h1 style="font-size: 3rem; margin-bottom: 10px;">Official Milestones &amp; Honors</h1>
+            <p style="color: var(--text-muted); font-size: 1.06rem; font-weight: 500;">
+                STEM Awards, Technical Credentials, National Representation &amp; Executive Leadership
             </p>
         </div>
 
-        <div style="max-width: 900px; margin: 0 auto;">
-            
-            <!-- Vice President Delegation -->
-            <div class="achievement-card">
+        <div class="ach-filters">
+            <button type="button" class="ach-filter-btn active" onclick="window.filterAch('all', this)">All Honors</button>
+            <button type="button" class="ach-filter-btn" onclick="window.filterAch('tech', this)">💻 Tech &amp; STEM</button>
+            <button type="button" class="ach-filter-btn" onclick="window.filterAch('academic', this)">🏅 Olympiads &amp; Academic</button>
+            <button type="button" class="ach-filter-btn" onclick="window.filterAch('leadership', this)">🏛️ Leadership</button>
+            <button type="button" class="ach-filter-btn" onclick="window.filterAch('creative', this)">🎨 Design &amp; Music</button>
+        </div>
+
+        <div id="ach-list" style="max-width: 920px; margin: 0 auto;">
+
+            <div class="achievement-card" data-cat="tech">
+                <div class="ach-icon">🏆</div>
                 <div class="ach-content">
-                    <h3>Vice President of India Delegation</h3>
-                    <h4>National Representation • 2024–2025 Session</h4>
-                    <p>Selected for an exclusive educational delegation to officially meet the Vice President of India, engaging in high-level diplomatic discussions and national policy orientation.</p>
+                    <h3>1st Position — Inter-School STEM Model Making</h3>
+                    <h4>Techno Vet • Xpressions 2025, MGPS Jaipur • August 2025</h4>
+                    <p>Secured First Position for <strong>Cooling Using Buildings</strong>—a sustainable refrigerant-free passive cooling architectural prototype integrated with an Arduino dual-DHT22 interior/exterior thermal telemetry stream and real-time visualization dashboard.</p>
                 </div>
             </div>
 
-            <!-- The Indian Summit Foundation -->
-            <div class="achievement-card">
+            <div class="achievement-card" data-cat="tech">
+                <div class="ach-icon">🎓</div>
                 <div class="ach-content">
-                    <h3>The Indian Summit Foundation</h3>
-                    <h4>Director General • Jaipur Edition 3.0</h4>
-                    <p>Serving as Director General for The Indian Summit — Jaipur Edition 3.0 at MNIT Jaipur. Previously acted as Head of Conference Affairs, directing comprehensive branding, marketing campaigns, and stage collateral for massive-scale diplomatic events including Aawaaz 2.0.</p>
+                    <h3>IIT Madras C.O.D.E. Certifications</h3>
+                    <h4>Data Science &amp; Game Technology • School Connect (Jan 2026)</h4>
+                    <p>Completed rigorous 8-week certification programs from the Centre for Outreach and Digital Education, Indian Institute of Technology Madras—covering Data Science fundamentals and <em>Game Tech Explorers: Understanding Humans, Machines, and Play</em>.</p>
                 </div>
             </div>
 
-            <!-- IIT Madras -->
-            <div class="achievement-card">
+            <div class="achievement-card" data-cat="leadership">
+                <div class="ach-icon">🇮🇳</div>
                 <div class="ach-content">
-                    <h3>IIT Madras C.O.D.E.</h3>
-                    <h4>Data Science & Game Technology</h4>
-                    <p>Officially certified by the Indian Institute of Technology Madras in advanced technical disciplines, specializing in data architecture, statistical analysis, and game engine technologies.</p>
+                    <h3>Educational Delegation to the Vice President of India</h3>
+                    <h4>National Representation • Raj Bhavan • 2024–2025 Session</h4>
+                    <p>Selected among a small delegation of student representatives to formally meet the Vice President of India at Raj Bhavan, participating in high-level civic and educational dialogue.</p>
                 </div>
             </div>
 
-            <!-- Trinity College London -->
-            <div class="achievement-card">
+            <div class="achievement-card" data-cat="academic">
+                <div class="ach-icon">🥇</div>
                 <div class="ach-content">
-                    <h3>Trinity College London</h3>
-                    <h4>Grade 4 Certification • Music</h4>
-                    <p>Awarded international certification in musical arts and performance on the electric keyboard, mastering complex compositions and advanced acoustic techniques.</p>
+                    <h3>Class Rank 1 — SOF ICSO &amp; IEO Olympiads</h3>
+                    <h4>Computer Science &amp; English • Science Olympiad Foundation</h4>
+                    <p>Ranked <strong>1st in Class</strong> in both the International Computer Science Olympiad (ICSO — City Rank 55, Rajasthan Zone Rank 106) and International English Olympiad (IEO — 83.38 percentile), alongside a <strong>95%</strong> aggregate in CBSE Class 10 Board Examinations.</p>
                 </div>
             </div>
 
-            <!-- Aurellia Soul Studio / MPS -->
-            <div class="achievement-card">
+            <div class="achievement-card" data-cat="tech">
+                <div class="ach-icon">🚀</div>
                 <div class="ach-content">
-                    <h3>Visual Identity & Publication Design</h3>
-                    <h4>Aurellia Soul Studio, TCNC & MPS Kalwar Road</h4>
-                    <p>Lead graphic designer producing complete visual identity assets, corporate presentations, and visiting cards for Aurellia Soul Studio & TCNC, alongside extensive multi-year editorial and layout direction for official school magazines.</p>
+                    <h3>AI, Innovation &amp; Defense-Space Exposure</h3>
+                    <h4>MNIT Jaipur • Def-Space Internship • vivo Ignite • INN STEM LAB</h4>
+                    <p>Completed internship exposure at Malaviya National Institute of Technology (MNIT) Jaipur and the 6-week <strong>Def-Space Autumn Internship</strong> (drone, aircraft, and robotics systems). Certified in the INN STEM LAB AI Workshop and recognized in the 4th Edition <strong>vivo Ignite Changemakers Challenge</strong>.</p>
                 </div>
             </div>
 
+            <div class="achievement-card" data-cat="leadership">
+                <div class="ach-icon">🏛️</div>
+                <div class="ach-content">
+                    <h3>The Indian Summit Foundation — Executive Secretariat</h3>
+                    <h4>Director General (Jaipur Edition 3.0) &amp; Head of Conference Affairs (Aawaaz 2.0)</h4>
+                    <p>Led conference execution, stage collateral, publicity, and operations for flagship MNIT Jaipur youth diplomacy conferences (G20 &amp; Y20 accredited), plus 17+ appearances across Jaipur's MUN circuit as Executive Board Chair, Vice Chair, Rapporteur, and Best Delegate.</p>
+                </div>
+            </div>
+
+            <div class="achievement-card" data-cat="creative">
+                <div class="ach-icon">🎹</div>
+                <div class="ach-content">
+                    <h3>Trinity College London — Grade 4 Music</h3>
+                    <h4>Electric Keyboard Certification &amp; Performance Awards</h4>
+                    <p>Awarded international Grade 4 certification in Music from Trinity College London, complemented by <strong>1st Position</strong> in Solo Singing (English) and Outstanding Performance as an Instrumentalist.</p>
+                </div>
+            </div>
+
+            <div class="achievement-card" data-cat="creative">
+                <div class="ach-icon">🎨</div>
+                <div class="ach-content">
+                    <h3>Visual Identity, Publication &amp; A/V Direction</h3>
+                    <h4>30+ Delivered Assets • Aurellia Soul Studio, Raising Voices, TCNC &amp; MPS Spectrum</h4>
+                    <p>Designed brand identities, sponsorship decks, brochures, placards, and cover art across external clients and school publications—serving on the MPS <em>Spectrum</em> Magazine Editorial Team (2023–26) and directing annual stage audio mixes.</p>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 32px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+                <a href="certifications.html" style="text-decoration:none;"><button>📜 View Verified Certificates</button></a>
+                <a href="lors.html" style="text-decoration:none;"><button class="secondary-btn">✉️ View Letters of Recommendation</button></a>
+            </div>
         </div>
     </section>
 
+    <script type="module" src="palette.js"></script>
     <script>
+        window.filterAch = function(cat, btn) {
+            document.querySelectorAll('.ach-filter-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            document.querySelectorAll('.achievement-card').forEach(card => {
+                card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'flex' : 'none';
+            });
+        };
+
         (function initConstellation() {
             const canvas = document.getElementById('bg-canvas-particles');
             const ctx = canvas.getContext('2d');
@@ -119,10 +208,12 @@
             window.addEventListener('resize', resize); resize();
             window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
             window.addEventListener('mouseout', () => { mouse.x = null; mouse.y = null; });
-            for (let i = 0; i < 70; i++) {
+            const count = window.innerWidth < 768 ? 24 : 70;
+            for (let i = 0; i < count; i++) {
                 particles.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, vx: (Math.random() - 0.5) * 0.55, vy: (Math.random() - 0.5) * 0.55, r: Math.random() * 1.9 + 0.9 });
             }
             function animate() {
+                if (document.hidden) return requestAnimationFrame(animate);
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
                 for (let i = 0; i < particles.length; i++) {
                     let p = particles[i];
@@ -153,8 +244,5 @@
             animate();
         })();
     </script>
-    
-    <!-- Phase 1 Spotlight Integration -->
-    <script type="module" src="palette.js"></script>
 </body>
 </html>
