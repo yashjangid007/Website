@@ -6,7 +6,8 @@ ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
 PUBLIC_DIR = os.path.join(ROOT_DIR, "public")
 ASSET_INDEX_PATH = os.path.join(PUBLIC_DIR, "asset_index.json")
 
-# Public-only fallback tabs (My Real Family & Secret Vault live exclusively in the Stealth Dot popover)
+PRIVATE_FILES = {"family.html", "secret.html"}
+
 TABS = [
     ("index.html", "Home"),
     ("projects.html", "Projects"),
@@ -24,7 +25,7 @@ NAV_PATTERN = re.compile(
     r'(<div\s+class="nav-links"[^>]*>)(.*?)(</div>)',
     re.DOTALL | re.IGNORECASE
 )
-CSS_VER_PATTERN = re.compile(r'style\.css\?v=[0-9.]+')
+CSS_LINK_PATTERN = re.compile(r'(style|public)\.css\?v=[0-9.]+')
 
 SKIP_DIRS = {".git", "__pycache__", "node_modules", "special"}
 SKIP_EXTS = {".html", ".htm", ".css", ".js", ".json", ".py", ".bat", ".ps1"}
@@ -63,11 +64,15 @@ def sync_all():
     for fname in sorted(os.listdir(PUBLIC_DIR)):
         if not fname.lower().endswith(".html"):
             continue
+        if fname.lower() in PRIVATE_FILES:
+            print(f"[SKIPPED] {fname} (private page kept untouched)")
+            continue
+
         fpath = os.path.join(PUBLIC_DIR, fname)
         with open(fpath, "r", encoding="utf-8") as f:
             content = f.read()
 
-        new_content = CSS_VER_PATTERN.sub("style.css?v=6.0", content)
+        new_content = CSS_LINK_PATTERN.sub("public.css?v=1.0", content)
         if NAV_PATTERN.search(new_content):
             new_nav = build_nav_html(fname)
             new_content = NAV_PATTERN.sub(lambda m: m.group(1) + new_nav + m.group(3), new_content, count=1)
@@ -81,8 +86,8 @@ def sync_all():
             print(f"[OK]      {fname}")
 
     generate_asset_index()
-    print(f"\nDone! Synced {updated} HTML file(s) to v6.0 and refreshed recursive asset index.")
+    print(f"\nDone! Synced {updated} public HTML file(s) to public.css?v=1.0.")
 
 if __name__ == "__main__":
-    print("=== YashWebsite v6.0 Sync & Recursive Asset Indexer ===\n")
+    print("=== YashWebsite Public Theme Sync & Recursive Asset Indexer ===\n")
     sync_all()

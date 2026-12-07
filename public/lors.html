@@ -3,34 +3,49 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Letters of Recommendation | Yash Jangid</title>
+    <title>Letters of Recommendation — Yash Jangid</title>
     <link rel="icon" type="image/jpeg" href="yash.jpg">
     <link rel="manifest" href="manifest.json">
-    <link rel="stylesheet" href="style.css?v=6.0">
+    <meta name="theme-color" content="#070b12">
+    <link rel="stylesheet" href="public.css?v=1.0">
     <style>
         .pdf-preview-tile {
             width: 100%;
-            height: 245px;
+            height: 235px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             gap: 10px;
-            background: linear-gradient(150deg, rgba(16, 32, 46, 0.95), rgba(8, 16, 24, 0.95));
-            border-bottom: 2px solid var(--accent-gold);
-            color: var(--accent-gold);
+            background: #080e19;
+            border-bottom: 1px solid var(--border-hairline);
+            color: var(--accent);
             cursor: pointer;
+        }
+        .pdf-doc-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.76rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            padding: 4px 10px;
+            border-radius: 6px;
+            background: var(--accent-soft);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            color: var(--accent-hover);
         }
         .lb-caption {
             margin-top: 12px;
-            background: rgba(10, 20, 28, 0.92);
-            border: 1px solid var(--accent-gold);
-            color: #fff;
-            padding: 10px 20px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            color: var(--text-primary);
+            padding: 10px 18px;
             border-radius: 8px;
             max-width: 85vw;
             text-align: center;
-            font-size: 0.94rem;
+            font-size: 0.9rem;
+        }
+        @media (max-width: 768px) {
+            .graphic-card:hover { transform: none; }
         }
     </style>
 </head>
@@ -57,19 +72,20 @@
         <div id="lightbox-content-container" style="display:flex; flex-direction:column; align-items:center;"></div>
     </div>
 
-    <section class="content-section">
-        <div style="text-align: center; margin-bottom: 34px;">
-            <h1 style="font-size: 3rem; margin-bottom: 10px;">Letters of Recommendation</h1>
-            <p style="color: var(--text-muted); font-size: 1.06rem; font-weight: 500;">
-                Official executive references and commendations from institutions, principals, and conference leadership.
+    <main class="content-section">
+        <header class="page-header">
+            <h1>Letters of Recommendation</h1>
+            <p>
+                Official references and commendations from school principals, conference trustees, and debating organizations.
             </p>
-        </div>
+        </header>
 
         <div id="gallery-container" class="gallery-grid">
-            <p style="grid-column: 1 / -1; text-align: center; color: var(--text-muted);">Synchronizing documents...</p>
+            <p style="grid-column: 1 / -1; color: var(--text-secondary);">Loading letters of recommendation...</p>
         </div>
-    </section>
+    </main>
 
+    <script src="particles.js"></script>
     <script type="module" src="palette.js"></script>
     <script type="module">
         import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
@@ -80,6 +96,7 @@
         const db = getFirestore(app);
 
         const PREF_FOLDERS = ["LORs", "lors", "Certificates", "certificates", "Certifications", ""];
+        const DOC_SVG = `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>`;
         let allLors = [];
 
         function escapeHTML(str) {
@@ -105,10 +122,10 @@
             const capHTML = caption ? `<div class="lb-caption">${escapeHTML(caption)}</div>` : '';
             if (pdfMode) {
                 container.innerHTML = `
-                    <iframe src="${first}" style="width:90vw; height:80vh; border:1px solid var(--accent-gold); border-radius:8px; background:#fff;"></iframe>
+                    <iframe src="${first}" style="width:90vw; height:80vh; border:1px solid var(--border-hairline); border-radius:8px; background:#fff;"></iframe>
                     <div style="margin-top:12px; display:flex; gap:12px; align-items:center; flex-wrap:wrap; justify-content:center;">
                         ${capHTML}
-                        <a href="${first}" target="_blank" rel="noopener" style="text-decoration:none;"><button style="padding:8px 16px !important;">↗ Open Full PDF</button></a>
+                        <a href="${first}" target="_blank" rel="noopener" style="text-decoration:none;"><button style="padding:8px 16px !important;">Open Full PDF ↗</button></a>
                     </div>
                 `;
             } else {
@@ -128,7 +145,7 @@
             const container = document.getElementById("gallery-container");
             const assets = window.SiteAssets;
             if (allLors.length === 0) {
-                container.innerHTML = `<div class="card" style="grid-column:1/-1; text-align:center; color:var(--text-muted);">No letters of recommendation uploaded yet.</div>`;
+                container.innerHTML = `<div class="card" style="grid-column:1/-1; color:var(--text-secondary);">No letters of recommendation uploaded yet.</div>`;
                 return;
             }
 
@@ -141,12 +158,13 @@
                 const cap = escapeHTML(item.caption || (item.url || '').split('/').pop().replace(/\.[^/.]+$/, ''));
 
                 const mediaHTML = pdf
-                    ? `<div class="pdf-preview-tile"><span style="font-size:2.5rem;">✉️</span><span style="font-size:0.8rem; font-weight:700; letter-spacing:1px;">PDF REFERENCE • TAP TO VIEW</span></div>`
+                    ? `<div class="pdf-preview-tile">${DOC_SVG}<span class="pdf-doc-badge">PDF REFERENCE</span></div>`
                     : `<img loading="lazy" src="${escapeHTML(thumb)}" data-cands="${enc}" data-cidx="${startIdx}" onerror="window.SiteAssets && window.SiteAssets.stepFallback(this)" alt="${cap || 'LOR'}">`;
 
                 return `
                     <div class="graphic-card lor-item" data-idx="${idx}">
-                        ${mediaHTML}${cap ? `<div class="caption">${cap}</div>` : ''}
+                        ${mediaHTML}
+                        ${cap ? `<div class="caption">${cap}</div>` : ''}
                     </div>
                 `;
             }).join('');
@@ -171,43 +189,6 @@
             });
         }
         boot();
-    </script>
-    <script>
-        (function initConstellation() {
-            const canvas = document.getElementById('bg-canvas-particles');
-            const ctx = canvas.getContext('2d');
-            let particles = [], mouse = { x: null, y: null };
-            function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
-            window.addEventListener('resize', resize); resize();
-            window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
-            window.addEventListener('mouseout', () => { mouse.x = null; mouse.y = null; });
-            const count = window.innerWidth < 768 ? 24 : 70;
-            for (let i = 0; i < count; i++) {
-                particles.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, vx: (Math.random() - 0.5) * 0.55, vy: (Math.random() - 0.5) * 0.55, r: Math.random() * 1.9 + 0.9 });
-            }
-            function animate() {
-                if (document.hidden) return requestAnimationFrame(animate);
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-                for (let i = 0; i < particles.length; i++) {
-                    let p = particles[i];
-                    p.x += p.vx; p.y += p.vy;
-                    if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
-                    if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
-                    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                    ctx.fillStyle = 'rgba(212, 175, 55, 0.85)'; ctx.fill();
-                    for (let j = i + 1; j < particles.length; j++) {
-                        let p2 = particles[j], d = Math.hypot(p.x - p2.x, p.y - p2.y);
-                        if (d < 140) {
-                            ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p2.x, p2.y);
-                            ctx.strokeStyle = `rgba(212, 175, 55, ${0.38 * (1 - d / 140)})`; ctx.lineWidth = 1.05; ctx.stroke(); } } if (mouse.x !== null) { let md = Math.hypot(p.x - mouse.x, p.y - mouse.y); if (md < 195) { ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y); ctx.strokeStyle = `rgba(255, 215, 70, ${0.88 * (1 - md / 195)})`;
-                            ctx.lineWidth = 1.75; ctx.stroke();
-                        }
-                    }
-                }
-                requestAnimationFrame(animate);
-            }
-            animate();
-        })();
     </script>
 </body>
 </html>

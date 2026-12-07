@@ -3,114 +3,247 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Yash Jangid | Data Science, Python &amp; Systems Portfolio</title>
-    <meta name="description" content="Portfolio of Yash Jangid — Applied Data Science, Python & Web Systems Builder | IIT Madras C.O.D.E. Certified | Class 12 PCM & IP, Jaipur.">
-    <meta property="og:title" content="Yash Jangid | Data Science, Python & Web Systems">
-    <meta property="og:description" content="Builder of SetuLedger (WebAssembly Python Analytics), Arduino IoT Thermal Telemetry (1st Prize STEM), and Full-Stack MUN Evaluation Platforms.">
+    <title>Yash Jangid — Data Science, Python &amp; Web Systems</title>
+    <meta name="description" content="Portfolio of Yash Jangid — Class 12 student in Jaipur building Python data tools, Arduino telemetry setups, and web software.">
+    <meta property="og:title" content="Yash Jangid — Data Science, Python & Web Systems">
+    <meta property="og:description" content="Builder of SetuLedger (WebAssembly Python Analytics), Arduino DHT22 thermal telemetry (1st Prize STEM), and full-stack web tools.">
     <meta property="og:image" content="https://yash-jangid.web.app/yash.jpg">
     <meta property="og:url" content="https://yash-jangid.web.app">
     <meta property="og:type" content="website">
     <link rel="icon" type="image/jpeg" href="yash.jpg">
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#d4af37">
-    <link rel="stylesheet" href="style.css?v=6.0">
+    <meta name="theme-color" content="#070b12">
+    <link rel="stylesheet" href="public.css?v=1.0">
     <style>
-        .hero-kicker {
-            display: inline-block;
-            font-size: 0.76rem;
-            font-weight: 700;
-            letter-spacing: 1.6px;
-            text-transform: uppercase;
-            color: var(--accent-gold-bright);
-            background: rgba(212, 175, 55, 0.12);
-            border: 1px solid rgba(212, 175, 55, 0.36);
-            padding: 5px 14px;
-            border-radius: 999px;
-            margin-bottom: 14px;
-        }
-        .hero-subtitle {
-            color: var(--text-muted);
-            font-size: 1.08rem;
-            max-width: 740px;
-            margin: 0 auto 12px auto;
-            font-weight: 400;
-        }
-        .metrics-bar {
+        /* Editorial Two-Column Hero */
+        .hero-split {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 14px;
-            max-width: 980px;
-            margin: 0 auto 38px auto;
+            grid-template-columns: 1.45fr 0.85fr;
+            gap: 44px;
+            align-items: center;
+            padding: 16px 0 48px 0;
+            border-bottom: 1px solid var(--border-hairline);
+            margin-bottom: 48px;
         }
-        .metric-tile {
-            background: rgba(10, 20, 29, 0.78);
-            border: 1px solid rgba(212, 175, 55, 0.25);
-            border-top: 2px solid var(--accent-gold);
-            border-radius: 12px;
-            padding: 16px 12px;
-            text-align: center;
+        .hero-eyebrow {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            color: var(--accent);
+            margin-bottom: 14px;
+            letter-spacing: 0.03em;
         }
-        .metric-val {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.55rem;
-            font-weight: 700;
-            color: var(--accent-gold-bright);
-            line-height: 1.15;
+        .hero-title {
+            font-size: clamp(2.4rem, 5vw, 3.5rem);
+            color: var(--text-primary);
+            letter-spacing: -0.03em;
+            margin-bottom: 16px;
+            line-height: 1.12;
         }
-        .metric-lbl {
-            font-size: 0.76rem;
+        .hero-lead {
+            font-size: 1.06rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            max-width: 580px;
+            margin-bottom: 24px;
+        }
+        .hero-links {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px 20px;
+            margin-bottom: 22px;
+        }
+        .hero-cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: 8px;
+            background: var(--accent);
+            color: #050a12;
+            font-weight: 600;
+            font-size: 0.88rem;
+            text-decoration: none;
+            transition: transform 0.18s ease, background-color 0.18s ease;
+        }
+        .hero-cta-btn:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+        .hero-text-link {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding-bottom: 2px;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.35);
+            transition: color 0.18s ease, border-color 0.18s ease;
+        }
+        .hero-text-link:hover {
+            color: var(--accent-hover);
+            border-color: var(--accent);
+        }
+        .hero-stack-line {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
             color: var(--text-muted);
-            margin-top: 5px;
-            text-transform: uppercase;
-            letter-spacing: 0.6px;
+            line-height: 1.7;
         }
-        .featured-grid {
+
+        .hero-photo-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            border-radius: 14px;
+            padding: 12px;
+            max-width: 300px;
+            margin-left: auto;
+            transition: transform 0.22s ease, border-color 0.22s ease;
+        }
+        .hero-photo-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--border-hover);
+        }
+        .hero-photo-card img {
+            width: 100%;
+            aspect-ratio: 4 / 4.4;
+            object-fit: cover;
+            border-radius: 9px;
+            display: block;
+        }
+        .hero-photo-caption {
+            padding: 10px 4px 2px 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.73rem;
+            color: var(--text-secondary);
+        }
+
+        /* Section Header */
+        .sec-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .sec-head h2 {
+            font-size: 1.45rem;
+            color: var(--text-primary);
+        }
+        .sec-head a {
+            font-size: 0.86rem;
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .sec-head a:hover { color: var(--accent-hover); }
+
+        /* Selected Work Cards */
+        .work-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 18px;
-            max-width: 1300px;
-            margin: 0 auto 34px auto;
-            text-align: left;
+            margin-bottom: 48px;
         }
         .work-card {
-            background: rgba(10, 20, 29, 0.8);
-            border: 1px solid rgba(212, 175, 55, 0.28);
-            border-left: 4px solid var(--accent-gold);
-            border-radius: 14px;
-            padding: 22px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            border-radius: 12px;
+            padding: 24px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            gap: 12px;
+            gap: 16px;
             text-decoration: none;
-            color: var(--text-main);
-            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+            color: var(--text-primary);
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                        background-color 0.22s ease,
+                        border-color 0.22s ease,
+                        box-shadow 0.22s ease;
         }
         .work-card:hover {
-            transform: translateY(-4px);
-            border-color: var(--accent-gold-bright);
-            box-shadow: 0 14px 36px rgba(0,0,0,0.6), 0 0 18px rgba(212,175,55,0.18);
+            transform: translateY(-3px);
+            background: var(--bg-surface-hover);
+            border-color: var(--border-hover);
+            box-shadow: 0 12px 30px rgba(2, 6, 14, 0.65);
         }
-        .work-tag {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.72rem;
-            color: var(--accent-gold);
-            text-transform: uppercase;
-            letter-spacing: 0.6px;
+        .work-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 8px;
         }
-        .work-card h3 { font-size: 1.2rem; color: #fff; margin: 4px 0 6px 0; }
-        .work-card p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.55; }
-        .work-cta { font-size: 0.82rem; font-weight: 700; color: var(--accent-gold-bright); margin-top: 4px; }
+        .work-card h3 {
+            font-size: 1.12rem;
+            color: var(--text-primary);
+        }
+        .work-arrow {
+            color: var(--text-muted);
+            font-size: 1rem;
+            transition: transform 0.2s ease, color 0.2s ease;
+            flex-shrink: 0;
+        }
+        .work-card:hover .work-arrow {
+            color: var(--accent);
+            transform: translate(2px, -2px);
+        }
+        .work-card p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
 
-        .contact-form { display: flex; flex-direction: column; gap: 14px; margin-top: 15px; }
-        .contact-form input, .contact-form textarea { width: 100%; font-family: inherit; }
-        .contact-form textarea { resize: vertical; min-height: 120px; }
-        .competencies-list { list-style-type: disc !important; padding-left: 20px !important; margin: 0 !important; }
-        .competencies-list li { margin-bottom: 11px !important; line-height: 1.65 !important; font-size: 0.94rem !important; color: var(--text-main) !important; }
+        /* Background + Contact Grid */
+        .bottom-split {
+            display: grid;
+            grid-template-columns: 1.2fr 0.95fr;
+            gap: 24px;
+            align-items: start;
+        }
+        .bg-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-top: 16px;
+        }
+        .bg-list li {
+            padding-left: 14px;
+            border-left: 2px solid rgba(56, 189, 248, 0.32);
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+        .bg-list strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
 
-        @media (max-width: 900px) {
-            .featured-grid { grid-template-columns: 1fr; }
-            .metrics-bar { grid-template-columns: repeat(2, 1fr); }
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 16px;
+        }
+        .contact-form input, .contact-form textarea { width: 100%; }
+        .contact-form textarea { resize: vertical; min-height: 112px; }
+
+        @media (max-width: 880px) {
+            .hero-split {
+                grid-template-columns: 1fr;
+                gap: 28px;
+                padding-top: 4px;
+            }
+            .hero-photo-card {
+                max-width: 240px;
+                margin-left: 0;
+            }
+            .work-grid { grid-template-columns: 1fr; }
+            .bottom-split { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -132,120 +265,130 @@
         </div>
     </nav>
 
-    <section class="content-section" style="text-align: center; margin-top: 42px;">
-        <img src="yash.jpg" alt="Yash Jangid" class="profile-pic">
-        <div class="hero-kicker">Applied Data Science • Python Engineering • Systems Builder</div>
-        <h1 style="font-size: 3.1rem; margin-bottom: 10px;">Yash Jangid</h1>
-        <p class="hero-subtitle">
-            Class 12 PCM &amp; Informatics Practices student in Jaipur building practical Python analytics engines, Arduino sensor telemetry systems, and real-time full-stack web applications.
-        </p>
+    <main class="content-section">
+        <!-- LEFT-ALIGNED EDITORIAL HERO -->
+        <section class="hero-split">
+            <div>
+                <div class="hero-eyebrow">Jaipur, India · Class 12 PCM &amp; Informatics Practices</div>
+                <h1 class="hero-title">Yash Jangid</h1>
+                <p class="hero-lead">
+                    I build offline-first Python data tools, Arduino sensor telemetry setups, and full-stack web software—alongside designing brand identities and leading student conferences.
+                </p>
 
-        <!-- DIRECT LINKS BAR -->
-        <div class="social-pill-row">
-            <a href="projects.html" class="social-pill primary-pill">🚀 Explore Projects Lab</a>
-            <a href="cv.html" class="social-pill">📄 Tech Resume &amp; CV</a>
-            <a href="https://github.com/yashjangid007" target="_blank" rel="noopener" class="social-pill">💻 GitHub (@yashjangid007)</a>
-            <a href="https://www.linkedin.com/in/yash-jangid-a3a647330/" target="_blank" rel="noopener" class="social-pill">🔗 LinkedIn</a>
-            <a href="mailto:yashjangid.2729@gmail.com" class="social-pill">✉️ Email</a>
-        </div>
-
-        <!-- TECH STACK STRIP -->
-        <div class="tech-stack-strip">
-            <span class="stack-chip">Python 3</span>
-            <span class="stack-chip">Pandas</span>
-            <span class="stack-chip">NumPy</span>
-            <span class="stack-chip">Matplotlib</span>
-            <span class="stack-chip">Arduino / C++</span>
-            <span class="stack-chip">C</span>
-            <span class="stack-chip">JavaScript (ES6)</span>
-            <span class="stack-chip">Firebase Firestore</span>
-            <span class="stack-chip">WebAssembly (Pyodide)</span>
-            <span class="stack-chip">Git &amp; GitHub Actions</span>
-        </div>
-
-        <!-- KEY PROOF-OF-WORK METRICS -->
-        <div class="metrics-bar">
-            <div class="metric-tile">
-                <div class="metric-val">95%</div>
-                <div class="metric-lbl">CBSE Class 10 Boards</div>
-            </div>
-            <div class="metric-tile">
-                <div class="metric-val">1st Prize</div>
-                <div class="metric-lbl">Inter-School STEM Model</div>
-            </div>
-            <div class="metric-tile">
-                <div class="metric-val">IITM C.O.D.E.</div>
-                <div class="metric-lbl">Data Science &amp; Game Tech</div>
-            </div>
-            <div class="metric-tile">
-                <div class="metric-val">Rank 1</div>
-                <div class="metric-lbl">Class Rank • ICSO &amp; IEO</div>
-            </div>
-        </div>
-
-        <!-- FEATURED PROOF OF WORK -->
-        <div class="featured-grid">
-            <a href="projects.html#setuledger-lab" class="work-card">
-                <div>
-                    <span class="work-tag">Python • Pandas • WebAssembly</span>
-                    <h3>SetuLedger Analytics Engine</h3>
-                    <p>Offline-first CSV contract ledger &amp; visual analytics engine built for small Indian vendors—now running live inside the browser via Pyodide with 1-click Matplotlib chart demos.</p>
+                <div class="hero-links">
+                    <a href="projects.html" class="hero-cta-btn">Explore Projects →</a>
+                    <a href="cv.html" class="hero-text-link">Resume &amp; CV</a>
+                    <a href="https://github.com/yashjangid007" target="_blank" rel="noopener" class="hero-text-link">GitHub ↗</a>
+                    <a href="https://www.linkedin.com/in/yash-jangid-a3a647330/" target="_blank" rel="noopener" class="hero-text-link">LinkedIn ↗</a>
+                    <a href="mailto:yashjangid.2729@gmail.com" class="hero-text-link">Email</a>
                 </div>
-                <span class="work-cta">Launch Live Python Shell →</span>
-            </a>
 
-            <a href="projects.html#stem-cooling" class="work-card">
-                <div>
-                    <span class="work-tag">Arduino C++ • Dual DHT22 • 1st Prize</span>
-                    <h3>Cooling Using Buildings (IoT)</h3>
-                    <p>Inter-school 1st-prize passive sustainable cooling prototype pairing dual interior/exterior DHT22 sensors with real-time serial CSV telemetry and live Python thermal plots.</p>
+                <div class="hero-stack-line">
+                    Python · Pandas · NumPy · Matplotlib · Arduino / C++ · C · JavaScript · Firebase · Git
                 </div>
-                <span class="work-cta">Inspect Hardware &amp; Code →</span>
-            </a>
+            </div>
 
-            <a href="results.html" class="work-card">
-                <div>
-                    <span class="work-tag">Firebase • HTML5 Canvas • QR</span>
-                    <h3>Real-Time MUN Marksheet Engine</h3>
-                    <p>Production platform powering cross-conference delegate search, Excel-to-Firestore sync, and client-side 2x Retina QR-verified PNG Scorecard generation.</p>
+            <div class="hero-photo-card">
+                <img src="yash.jpg" alt="Yash Jangid">
+                <div class="hero-photo-caption">
+                    <span>MPS Kalwar Road</span>
+                    <span>Batch of 2027</span>
                 </div>
-                <span class="work-cta">Try Live Marksheet Search →</span>
-            </a>
-        </div>
+            </div>
+        </section>
 
-        <!-- ABOUT & CONTACT -->
-        <div class="dashboard-layout">
-            <div class="card dashboard-card">
-                <h2 style="text-align: center; margin-bottom: 18px; font-size: 1.9rem;">Profile &amp; Core Pillars</h2>
-                <div style="text-align: justify; font-size: 0.94rem; line-height: 1.7; margin-bottom: 24px; color: var(--text-main);">
-                    <p>I combine analytical software building with real-world operational leadership. From designing offline Python analytics tools for local Jaipur contractors and wiring Arduino sensor dashboards to directing city-scale youth conferences at MNIT Jaipur, I focus on shipping systems that solve tangible problems.</p>
-                </div>
-                <h3 style="color: var(--accent-gold); margin-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 8px; font-size: 1.25rem;">Verified Highlights</h3>
-                <ul class="competencies-list">
-                    <li><strong>Data Science &amp; Engineering:</strong> Certified in Data Science and Game Technology via <strong>IIT Madras C.O.D.E.</strong>; completed internship exposure at <strong>MNIT Jaipur</strong> and the 6-week <strong>Def-Space Autumn Internship</strong>.</li>
-                    <li><strong>Hardware &amp; Prototyping:</strong> Secured <strong>1st Position</strong> in Inter-School STEM Model Making (Xpressions 2025) with an Arduino dual-DHT22 thermal monitoring prototype.</li>
-                    <li><strong>Executive Leadership:</strong> Served as <strong>Head Boy</strong> (2026–27) at Maheshwari Public School, Kalwar Road; selected for an exclusive delegation to meet the <strong>Vice President of India</strong>.</li>
-                    <li><strong>Conference Operations:</strong> Former <strong>Director General</strong> (Jaipur Edition 3.0) and <strong>Head of Conference Affairs</strong> (Aawaaz 2.0) at The Indian Summit Foundation, MNIT Jaipur, plus 17+ MUN appearances as Chair &amp; Delegate.</li>
-                    <li><strong>Design &amp; Musical Arts:</strong> Brand identity designer (30+ campaigns, brochures, and magazines) and <strong>Trinity College London Grade 4</strong> certified electric keyboardist.</li>
+        <!-- SELECTED WORK -->
+        <section>
+            <div class="sec-head">
+                <h2>Selected Work</h2>
+                <a href="projects.html">View all projects &amp; live Python shell →</a>
+            </div>
+
+            <div class="work-grid">
+                <a href="projects.html#setuledger-lab" class="work-card">
+                    <div>
+                        <div class="work-card-top">
+                            <h3>SetuLedger</h3>
+                            <span class="work-arrow">↗</span>
+                        </div>
+                        <p>
+                            Offline CSV contract ledger and visual analytics engine built for small Indian vendors—ported to run live inside the browser via Pyodide WebAssembly.
+                        </p>
+                    </div>
+                    <div class="mono-meta">Python · Pandas · Matplotlib · Pyodide</div>
+                </a>
+
+                <a href="projects.html#stem-cooling" class="work-card">
+                    <div>
+                        <div class="work-card-top">
+                            <h3>Cooling Using Buildings</h3>
+                            <span class="work-arrow">↗</span>
+                        </div>
+                        <p>
+                            Inter-school 1st-prize passive cooling prototype pairing dual interior and exterior DHT22 sensors with 9600-baud serial telemetry and live thermal plots.
+                        </p>
+                    </div>
+                    <div class="mono-meta">Arduino C++ · Dual DHT22 · Serial CSV</div>
+                </a>
+
+                <a href="results.html" class="work-card">
+                    <div>
+                        <div class="work-card-top">
+                            <h3>MUN Marksheet &amp; QR Engine</h3>
+                            <span class="work-arrow">↗</span>
+                        </div>
+                        <p>
+                            Real-time evaluation archive supporting cross-conference search, Excel ingestion, and client-side 2x Retina QR-verified PNG scorecards.
+                        </p>
+                    </div>
+                    <div class="mono-meta">JavaScript · Firestore · HTML5 Canvas</div>
+                </a>
+            </div>
+        </section>
+
+        <!-- BACKGROUND & CONTACT -->
+        <section class="bottom-split">
+            <div class="card" style="margin-bottom: 0;">
+                <h2 style="font-size: 1.35rem; margin-bottom: 10px;">Background</h2>
+                <p style="font-size: 0.93rem; color: var(--text-secondary); line-height: 1.65;">
+                    I enjoy working where code, visual design, and on-ground execution overlap—whether that means turning messy spreadsheet workflows into clean Python utilities or organizing 15-committee conferences at MNIT Jaipur.
+                </p>
+
+                <ul class="bg-list">
+                    <li>
+                        <strong>Data Science &amp; Hardware:</strong> Certified in Data Science and Game Technology via <strong>IIT Madras C.O.D.E.</strong>; 1st Prize in Inter-School STEM Model Making (Xpressions 2025); internship exposure at <strong>MNIT Jaipur</strong> and the 6-week <strong>Def-Space Autumn Internship</strong>.
+                    </li>
+                    <li>
+                        <strong>Academics:</strong> <strong>95%</strong> in CBSE Class 10 Boards; Class Rank 1 in both SOF International Computer Science Olympiad (ICSO) and International English Olympiad (IEO).
+                    </li>
+                    <li>
+                        <strong>Leadership &amp; Diplomacy:</strong> Served as <strong>Head Boy</strong> (2026–27) at Maheshwari Public School, Kalwar Road; selected for an educational delegation to meet the <strong>Vice President of India</strong>; former Director General (Jaipur Edition 3.0) and Head of Conference Affairs (Aawaaz 2.0) at The Indian Summit Foundation.
+                    </li>
+                    <li>
+                        <strong>Design &amp; Music:</strong> Produced 30+ brand identities, brochures, and school magazine editions; certified <strong>Grade 4 in Music</strong> (Electric Keyboard) by Trinity College London.
+                    </li>
                 </ul>
             </div>
 
-            <div class="card dashboard-card">
-                <h2 style="text-align: center; margin-bottom: 16px; font-size: 1.9rem;">Direct Communiqué</h2>
-                <p style="text-align: center; font-size: 0.92rem; color: var(--text-muted); margin-bottom: 20px;">
-                    Reach out directly for university admissions inquiries, technical collaborations, design work, or MUN invitations — or email <a href="mailto:yashjangid.2729@gmail.com" style="color:var(--accent-gold); text-decoration:none;">yashjangid.2729@gmail.com</a>.
+            <div class="card" style="margin-bottom: 0;">
+                <h2 style="font-size: 1.35rem; margin-bottom: 8px;">Contact</h2>
+                <p style="font-size: 0.9rem; color: var(--text-secondary);">
+                    For admissions follow-ups, technical collaborations, design projects, or MUN invitations—or write directly to <a href="mailto:yashjangid.2729@gmail.com" style="color:var(--accent); text-decoration:none;">yashjangid.2729@gmail.com</a>.
                 </p>
+
                 <div class="contact-form">
-                    <input type="text" id="contact-name" placeholder="Your Name or Organization">
-                    <input type="email" id="contact-email" placeholder="Email Address">
-                    <textarea id="contact-message" placeholder="Type your message details here..."></textarea>
-                    <button id="send-message-btn" style="width: 100%; margin-top: 8px;">Transmit Message</button>
-                    <p id="form-status" style="text-align: center; font-size: 0.9rem;"></p>
+                    <input type="text" id="contact-name" placeholder="Name or organization">
+                    <input type="email" id="contact-email" placeholder="Email address">
+                    <textarea id="contact-message" placeholder="Write your message..."></textarea>
+                    <button id="send-message-btn" style="width: 100%;">Send message</button>
+                    <p id="form-status" style="font-size: 0.86rem; min-height: 20px;"></p>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
+    <script src="particles.js"></script>
+    <script type="module" src="palette.js"></script>
     <script type="module">
         import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
         import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
@@ -263,8 +406,8 @@
             const s = document.getElementById('form-status');
 
             if (!n || !e || !m) {
-                s.style.color = "#e74c3c";
-                s.innerText = "Complete all fields.";
+                s.style.color = "#ef4444";
+                s.innerText = "Please fill in all fields.";
                 return;
             }
 
@@ -272,72 +415,26 @@
             const elapsed = Date.now() - lastSent;
             if (elapsed < COOLDOWN_MS) {
                 const waitSec = Math.ceil((COOLDOWN_MS - elapsed) / 1000);
-                s.style.color = "#e74c3c";
-                s.innerText = `Please wait ${waitSec}s before transmitting another message.`;
+                s.style.color = "#ef4444";
+                s.innerText = `Please wait ${waitSec}s before sending another message.`;
                 return;
             }
 
-            s.style.color = "#f39c12";
-            s.innerText = "Transmitting...";
+            s.style.color = "#94a3b8";
+            s.innerText = "Sending...";
             try {
                 await addDoc(collection(db, "inbox_messages"), { name: n, email: e, message: m, timestamp: Date.now() });
                 localStorage.setItem('last_msg_ts', Date.now().toString());
-                s.style.color = "#2ecc71";
-                s.innerText = "Transmission successful.";
+                s.style.color = "#22c55e";
+                s.innerText = "Message sent.";
                 document.getElementById('contact-name').value = '';
                 document.getElementById('contact-email').value = '';
                 document.getElementById('contact-message').value = '';
-            } catch(err) {
-                s.style.color = "#e74c3c";
-                s.innerText = "Transmission failed.";
+            } catch (err) {
+                s.style.color = "#ef4444";
+                s.innerText = "Could not send message. Try emailing directly.";
             }
         });
     </script>
-    <script>
-        (function initConstellation() {
-            const canvas = document.getElementById('bg-canvas-particles');
-            const ctx = canvas.getContext('2d');
-            let particles = [], mouse = { x: null, y: null };
-            function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
-            window.addEventListener('resize', resize); resize();
-            window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
-            window.addEventListener('mouseout', () => { mouse.x = null; mouse.y = null; });
-            const count = window.innerWidth < 768 ? 24 : 70;
-            for (let i = 0; i < count; i++) {
-                particles.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, vx: (Math.random() - 0.5) * 0.55, vy: (Math.random() - 0.5) * 0.55, r: Math.random() * 1.9 + 0.9 });
-            }
-            function animate() {
-                if (document.hidden) return requestAnimationFrame(animate);
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-                for (let i = 0; i < particles.length; i++) {
-                    let p = particles[i];
-                    p.x += p.vx; p.y += p.vy;
-                    if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
-                    if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
-                    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                    ctx.fillStyle = 'rgba(212, 175, 55, 0.85)'; ctx.fill();
-                    for (let j = i + 1; j < particles.length; j++) {
-                        let p2 = particles[j], d = Math.hypot(p.x - p2.x, p.y - p2.y);
-                        if (d < 140) {
-                            ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p2.x, p2.y);
-                            ctx.strokeStyle = `rgba(212, 175, 55, ${0.38 * (1 - d / 140)})`;
-                            ctx.lineWidth = 1.05; ctx.stroke();
-                        }
-                    }
-                    if (mouse.x !== null) {
-                        let md = Math.hypot(p.x - mouse.x, p.y - mouse.y);
-                        if (md < 195) {
-                            ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y);
-                            ctx.strokeStyle = `rgba(255, 215, 70, ${0.88 * (1 - md / 195)})`;
-                            ctx.lineWidth = 1.75; ctx.stroke();
-                        }
-                    }
-                }
-                requestAnimationFrame(animate);
-            }
-            animate();
-        })();
-    </script>
-    <script type="module" src="palette.js"></script>
 </body>
 </html>

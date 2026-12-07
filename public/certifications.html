@@ -3,116 +3,137 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Certifications &amp; Credentials | Yash Jangid</title>
+    <title>Certifications &amp; Credentials — Yash Jangid</title>
     <link rel="icon" type="image/jpeg" href="yash.jpg">
     <link rel="manifest" href="manifest.json">
-    <link rel="stylesheet" href="style.css?v=6.0">
+    <meta name="theme-color" content="#070b12">
+    <link rel="stylesheet" href="public.css?v=1.0">
     <style>
         .cert-filters {
             display: flex;
-            justify-content: center;
-            gap: 12px;
+            gap: 8px;
             flex-wrap: wrap;
-            margin-bottom: 32px;
+            margin-bottom: 28px;
         }
         .cert-folder-pill {
             display: inline-flex;
             align-items: center;
-            gap: 10px;
-            padding: 10px 18px;
-            background: rgba(10, 20, 28, 0.76);
-            border: 1px solid rgba(212, 175, 55, 0.3);
-            border-left: 3px solid var(--accent-gold);
-            border-radius: 10px;
-            color: var(--text-main);
-            font-weight: 600;
-            font-size: 0.9rem;
+            gap: 8px;
+            padding: 8px 15px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            border-radius: 8px;
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 0.85rem;
             cursor: pointer;
-            transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+            transition: all 0.18s ease;
         }
         .cert-folder-pill:hover {
-            transform: translateY(-2px);
-            border-color: var(--accent-gold);
-            background: rgba(212, 175, 55, 0.14);
+            color: var(--text-primary);
+            border-color: var(--border-hover);
         }
         .cert-folder-pill.active {
-            background: var(--accent-gold);
-            color: #050b14;
-            border-color: var(--accent-gold);
+            background: var(--accent);
+            color: #050a12;
+            font-weight: 600;
+            border-color: var(--accent);
         }
         .cert-count-badge {
-            background: rgba(0, 0, 0, 0.35);
-            color: var(--accent-gold);
-            border: 1px solid rgba(212, 175, 55, 0.45);
-            padding: 2px 8px;
-            border-radius: 12px;
-            font-size: 0.76rem;
+            font-family: 'JetBrains Mono', monospace;
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-secondary);
+            padding: 1px 7px;
+            border-radius: 5px;
+            font-size: 0.74rem;
         }
         .cert-folder-pill.active .cert-count-badge {
-            background: rgba(5, 11, 20, 0.2);
-            color: #050b14;
-            border-color: rgba(5, 11, 20, 0.35);
+            background: rgba(5, 10, 18, 0.16);
+            color: #050a12;
         }
 
         .cert-card {
-            background: rgba(10, 20, 28, 0.82);
-            border: 1px solid rgba(212, 175, 55, 0.24);
+            background: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
             border-radius: 12px;
             overflow: hidden;
             cursor: pointer;
             display: flex;
             flex-direction: column;
-            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                        background-color 0.22s ease,
+                        border-color 0.22s ease,
+                        box-shadow 0.22s ease;
         }
         .cert-card:hover {
-            transform: translateY(-4px);
-            border-color: var(--accent-gold);
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+            transform: translateY(-3px);
+            background: var(--bg-surface-hover);
+            border-color: var(--border-hover);
+            box-shadow: 0 12px 30px rgba(2, 6, 14, 0.65);
         }
         .cert-card img {
             width: 100%;
-            height: 230px;
+            height: 225px;
             object-fit: contain;
             display: block;
-            border-bottom: 2px solid var(--accent-gold);
-            background: rgba(4, 10, 16, 0.88);
+            border-bottom: 1px solid var(--border-hairline);
+            background: #060a11;
         }
         .pdf-preview-tile {
             width: 100%;
-            height: 230px;
+            height: 225px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             gap: 10px;
-            background: linear-gradient(150deg, rgba(16, 32, 46, 0.95), rgba(8, 16, 24, 0.95));
-            border-bottom: 2px solid var(--accent-gold);
-            color: var(--accent-gold);
+            background: #080e19;
+            border-bottom: 1px solid var(--border-hairline);
+            color: var(--accent);
         }
-        .cert-body { padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+        .pdf-doc-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.76rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            padding: 4px 10px;
+            border-radius: 6px;
+            background: var(--accent-soft);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            color: var(--accent-hover);
+        }
+        .cert-body {
+            padding: 15px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
         .cert-cat-tag {
-            align-self: flex-start;
+            font-family: 'JetBrains Mono', monospace;
             font-size: 0.72rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            color: var(--accent-gold);
-            background: rgba(212, 175, 55, 0.14);
-            border: 1px solid rgba(212, 175, 55, 0.35);
-            padding: 2px 8px;
-            border-radius: 12px;
+            color: var(--accent);
         }
-        .cert-title { font-size: 0.98rem; font-weight: 600; color: #fff; line-height: 1.4; }
+        .cert-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            line-height: 1.45;
+        }
         .lb-caption {
             margin-top: 12px;
-            background: rgba(10, 20, 28, 0.92);
-            border: 1px solid var(--accent-gold);
-            color: #fff;
-            padding: 10px 20px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            color: var(--text-primary);
+            padding: 10px 18px;
             border-radius: 8px;
             max-width: 85vw;
             text-align: center;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .cert-folder-pill { flex-shrink: 0; }
+            .cert-card:hover { transform: none; }
         }
     </style>
 </head>
@@ -139,21 +160,22 @@
         <div id="lightbox-content-container" style="display:flex; flex-direction:column; align-items:center;"></div>
     </div>
 
-    <section class="content-section">
-        <div style="text-align: center; margin-bottom: 32px;">
-            <h1 style="font-size: 3rem; margin-bottom: 10px;">Certifications &amp; Credentials</h1>
-            <p style="color: var(--text-muted); font-size: 1.06rem;">
-                Verified technical certifications, internships, music grades, and official recognitions.
+    <main class="content-section">
+        <header class="page-header">
+            <h1>Certifications &amp; Credentials</h1>
+            <p>
+                Verified technical certifications, internships, music grades, and competition recognitions.
             </p>
-        </div>
+        </header>
 
         <div id="cert-filters" class="cert-filters"></div>
 
         <div id="cert-grid" class="gallery-grid">
-            <p style="grid-column: 1 / -1; text-align: center; color: var(--text-muted);">Loading certifications...</p>
+            <p style="grid-column: 1 / -1; color: var(--text-secondary);">Loading credentials...</p>
         </div>
-    </section>
+    </main>
 
+    <script src="particles.js"></script>
     <script type="module" src="palette.js"></script>
     <script type="module">
         import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
@@ -164,6 +186,8 @@
         const db = getFirestore(app);
 
         const PREF_FOLDERS = ["Certificates", "certificates", "Certifications", "certifications", ""];
+        const DOC_SVG = `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>`;
+
         let allCerts = [];
         let activeCategory = "ALL";
 
@@ -190,10 +214,10 @@
             const capHTML = caption ? `<div class="lb-caption">${escapeHTML(caption)}</div>` : '';
             if (pdfMode) {
                 container.innerHTML = `
-                    <iframe src="${first}" style="width:90vw; height:80vh; border:1px solid var(--accent-gold); border-radius:8px; background:#fff;"></iframe>
+                    <iframe src="${first}" style="width:90vw; height:80vh; border:1px solid var(--border-hairline); border-radius:8px; background:#fff;"></iframe>
                     <div style="margin-top:12px; display:flex; gap:12px; align-items:center; flex-wrap:wrap; justify-content:center;">
                         ${capHTML}
-                        <a href="${first}" target="_blank" rel="noopener" style="text-decoration:none;"><button style="padding:8px 16px !important;">↗ Open Full PDF</button></a>
+                        <a href="${first}" target="_blank" rel="noopener" style="text-decoration:none;"><button style="padding:8px 16px !important;">Open Full PDF ↗</button></a>
                     </div>
                 `;
             } else {
@@ -226,7 +250,7 @@
             if (cats.length <= 1) { bar.innerHTML = ""; return; }
             let html = `<div class="cert-folder-pill ${activeCategory === 'ALL' ? 'active' : ''}" onclick="window.setCertFilter('ALL')">All <span class="cert-count-badge">${allCerts.length}</span></div>`;
             cats.forEach(cat => {
-                html += `<div class="cert-folder-pill ${activeCategory === cat ? 'active' : ''}" onclick="window.setCertFilter('${escapeHTML(cat)}')">📁 ${escapeHTML(cat)} <span class="cert-count-badge">${counts[cat]}</span></div>`;
+                html += `<div class="cert-folder-pill ${activeCategory === cat ? 'active' : ''}" onclick="window.setCertFilter('${escapeHTML(cat)}')">${escapeHTML(cat)} <span class="cert-count-badge">${counts[cat]}</span></div>`;
             });
             bar.innerHTML = html;
         }
@@ -239,7 +263,7 @@
                 : allCerts.filter(c => (c.category || 'General') === activeCategory);
 
             if (list.length === 0) {
-                grid.innerHTML = `<div class="card" style="grid-column:1/-1; text-align:center; color:var(--text-muted);">No certifications uploaded yet.</div>`;
+                grid.innerHTML = `<div class="card" style="grid-column:1/-1; color:var(--text-secondary);">No certifications uploaded in this category yet.</div>`;
                 return;
             }
 
@@ -250,10 +274,10 @@
                 const enc = escapeHTML(JSON.stringify(cands));
                 const pdf = isPDF(item);
                 const cap = escapeHTML(item.caption || (item.url || '').split('/').pop().replace(/\.[^/.]+$/, ''));
-                const cat = escapeHTML(item.category || 'Certification');
+                const cat = escapeHTML(item.category || 'Credential');
 
                 const mediaHTML = pdf
-                    ? `<div class="pdf-preview-tile"><span style="font-size:2.6rem;">📜</span><span style="font-size:0.8rem; font-weight:700; letter-spacing:1px;">PDF CREDENTIAL • TAP TO VIEW</span></div>`
+                    ? `<div class="pdf-preview-tile">${DOC_SVG}<span class="pdf-doc-badge">PDF CREDENTIAL</span></div>`
                     : `<img loading="lazy" src="${escapeHTML(thumb)}" data-cands="${enc}" data-cidx="${startIdx}" onerror="window.SiteAssets && window.SiteAssets.stepFallback(this)" alt="${cap}">`;
 
                 return `
@@ -288,51 +312,6 @@
             });
         }
         init();
-    </script>
-    <script>
-        (function initConstellation() {
-            const canvas = document.getElementById('bg-canvas-particles');
-            const ctx = canvas.getContext('2d');
-            let particles = [], mouse = { x: null, y: null };
-            function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
-            window.addEventListener('resize', resize); resize();
-            window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
-            window.addEventListener('mouseout', () => { mouse.x = null; mouse.y = null; });
-            const count = window.innerWidth < 768 ? 24 : 70;
-            for (let i = 0; i < count; i++) {
-                particles.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, vx: (Math.random() - 0.5) * 0.55, vy: (Math.random() - 0.5) * 0.55, r: Math.random() * 1.9 + 0.9 });
-            }
-            function animate() {
-                if (document.hidden) return requestAnimationFrame(animate);
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-                for (let i = 0; i < particles.length; i++) {
-                    let p = particles[i];
-                    p.x += p.vx; p.y += p.vy;
-                    if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
-                    if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
-                    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                    ctx.fillStyle = 'rgba(212, 175, 55, 0.85)'; ctx.fill();
-                    for (let j = i + 1; j < particles.length; j++) {
-                        let p2 = particles[j], d = Math.hypot(p.x - p2.x, p.y - p2.y);
-                        if (d < 140) {
-                            ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p2.x, p2.y);
-                            ctx.strokeStyle = `rgba(212, 175, 55, ${0.38 * (1 - d / 140)})`;
-                            ctx.lineWidth = 1.05; ctx.stroke();
-                        }
-                    }
-                    if (mouse.x !== null) {
-                        let md = Math.hypot(p.x - mouse.x, p.y - mouse.y);
-                        if (md < 195) {
-                            ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y);
-                            ctx.strokeStyle = `rgba(255, 215, 70, ${0.88 * (1 - md / 195)})`;
-                            ctx.lineWidth = 1.75; ctx.stroke();
-                        }
-                    }
-                }
-                requestAnimationFrame(animate);
-            }
-            animate();
-        })();
     </script>
 </body>
 </html>

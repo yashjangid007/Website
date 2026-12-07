@@ -3,99 +3,187 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Music &amp; Audio Studio | Yash Jangid</title>
+    <title>Music &amp; Audio Studio — Yash Jangid</title>
     <link rel="icon" type="image/jpeg" href="yash.jpg">
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#d4af37">
-    <link rel="stylesheet" href="style.css?v=6.0">
+    <meta name="theme-color" content="#070b12">
+    <link rel="stylesheet" href="public.css?v=1.0">
     <style>
         .studio-deck {
             max-width: 860px;
-            margin: 0 auto 32px auto;
-            background: linear-gradient(145deg, rgba(10, 20, 28, 0.92), rgba(16, 32, 44, 0.92));
-            border: 1px solid rgba(212, 175, 55, 0.45);
-            border-top: 4px solid var(--accent-gold);
-            border-radius: 16px;
+            margin-bottom: 30px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            border-radius: 12px;
             padding: 26px;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), 0 0 25px rgba(212, 175, 55, 0.12);
+            transition: border-color 0.22s ease;
         }
-        .deck-status-pill {
-            display: inline-block;
-            background: rgba(212, 175, 55, 0.14);
-            color: var(--accent-gold);
-            border: 1px solid rgba(212, 175, 55, 0.4);
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 0.72rem;
-            font-weight: 700;
-            letter-spacing: 0.8px;
+        .studio-deck:hover {
+            border-color: var(--border-hover);
+        }
+        .deck-status-line {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.74rem;
+            color: var(--accent);
+            letter-spacing: 0.04em;
             text-transform: uppercase;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
+            display: block;
         }
         .visualizer-box {
             width: 100%;
-            height: 92px;
-            background: rgba(5, 11, 16, 0.75);
-            border: 1px solid rgba(212, 175, 55, 0.22);
-            border-radius: 10px;
+            height: 88px;
+            background: #060a11;
+            border: 1px solid var(--border-hairline);
+            border-radius: 8px;
             margin: 16px 0;
             overflow: hidden;
         }
         #waveform-canvas { width: 100%; height: 100%; display: block; }
-        .player-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
-        .transport-btns { display: flex; align-items: center; gap: 10px; }
-        .mixer-controls { display: flex; align-items: center; gap: 10px; }
-        .seek-row { display: flex; align-items: center; gap: 10px; width: 100%; }
-        .seek-slider { flex: 1; accent-color: var(--accent-gold); cursor: pointer; height: 6px; }
-        .time-label { font-size: 0.8rem; color: var(--text-muted); font-variant-numeric: tabular-nums; min-width: 38px; }
-        .track-filters { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
+
+        .player-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+        .transport-btns {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .mixer-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-secondary);
+        }
+        .seek-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+        }
+        .seek-slider {
+            flex: 1;
+            accent-color: var(--accent);
+            cursor: pointer;
+            height: 5px;
+        }
+        .time-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            min-width: 40px;
+        }
+
+        .track-filters {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+        }
         .filter-btn {
-            background: rgba(255, 255, 255, 0.05) !important;
-            color: var(--text-muted) !important;
-            border: 1px solid rgba(255, 255, 255, 0.12) !important;
-            padding: 8px 18px !important;
-            border-radius: 20px !important;
+            background: var(--bg-surface) !important;
+            color: var(--text-secondary) !important;
+            border: 1px solid var(--border-hairline) !important;
+            padding: 8px 16px !important;
+            border-radius: 8px !important;
             cursor: pointer;
             font-size: 0.85rem !important;
-            text-transform: none !important;
-            transition: 0.25s;
+            font-weight: 500;
+            transition: all 0.18s ease;
         }
-        .filter-btn:hover, .filter-btn.active {
-            background: var(--accent-gold) !important;
-            color: #000 !important;
-            font-weight: 700 !important;
-            border-color: var(--accent-gold) !important;
+        .filter-btn:hover {
+            color: var(--text-primary) !important;
+            border-color: var(--border-hover) !important;
         }
-        .tracks-grid { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+        .filter-btn.active {
+            background: var(--accent) !important;
+            color: #050a12 !important;
+            font-weight: 600 !important;
+            border-color: var(--accent) !important;
+        }
+
+        .tracks-grid {
+            max-width: 860px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
         .track-card {
-            background: rgba(10, 20, 28, 0.78);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-left: 4px solid rgba(212, 175, 55, 0.45);
-            border-radius: 12px;
-            padding: 15px 18px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            border-radius: 10px;
+            padding: 14px 18px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 14px;
             cursor: pointer;
-            transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                        background-color 0.2s ease,
+                        border-color 0.2s ease;
         }
-        .track-card:hover, .track-card.playing {
-            transform: translateX(4px);
-            background: rgba(212, 175, 55, 0.14);
-            border-color: var(--accent-gold);
-            border-left: 4px solid var(--accent-gold);
+        .track-card:hover {
+            transform: translateY(-2px);
+            background: var(--bg-surface-hover);
+            border-color: var(--border-hover);
         }
-        .track-title { font-size: 1.04rem; font-weight: 600; color: var(--text-main); margin-bottom: 3px; word-break: break-word; }
-        .track-meta { font-size: 0.78rem; color: var(--accent-gold); text-transform: uppercase; letter-spacing: 0.5px; }
-        .track-action-label { font-size: 0.82rem; color: var(--accent-gold); font-weight: 600; white-space: nowrap; }
+        .track-card.playing {
+            background: var(--accent-soft);
+            border-color: var(--accent);
+        }
+        .track-icon-box {
+            width: 38px;
+            height: 38px;
+            border-radius: 8px;
+            background: #080d17;
+            border: 1px solid var(--border-hairline);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            flex-shrink: 0;
+        }
+        .track-card.playing .track-icon-box {
+            background: var(--accent);
+            color: #050a12;
+            border-color: var(--accent);
+        }
+        .track-title {
+            font-size: 0.98rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 2px;
+            word-break: break-word;
+        }
+        .track-meta {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.74rem;
+            color: var(--text-secondary);
+        }
+        .track-action-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.76rem;
+            color: var(--accent);
+            white-space: nowrap;
+        }
 
         @media (max-width: 768px) {
-            .studio-deck { padding: 18px 15px; border-radius: 14px; }
-            .visualizer-box { height: 70px; margin: 12px 0; }
+            .studio-deck { padding: 18px 15px; }
+            .visualizer-box { height: 68px; margin: 12px 0; }
             .player-controls { flex-direction: column; align-items: stretch; gap: 12px; }
             .transport-btns { justify-content: center; }
-            .mixer-controls { justify-content: space-between; background: rgba(0,0,0,0.28); padding: 8px 12px; border-radius: 10px; }
+            .mixer-controls {
+                justify-content: space-between;
+                background: #080d17;
+                padding: 8px 12px;
+                border-radius: 8px;
+                border: 1px solid var(--border-hairline);
+            }
             #vol-slider { flex: 1; width: auto !important; }
             .track-card { padding: 12px 14px; }
             .track-card:hover { transform: none; }
@@ -126,18 +214,18 @@
         </div>
     </nav>
 
-    <section class="content-section">
-        <div style="text-align: center; margin-bottom: 30px;">
-            <h1 style="font-size: 3rem; margin-bottom: 10px;">Music &amp; Audio Studio</h1>
-            <p style="color: var(--text-muted); font-size: 1.02rem;">
-                Trinity College London Grade 4 Electric Keyboard Performances, Vocal Covers &amp; Event Mixes
+    <main class="content-section">
+        <header class="page-header">
+            <h1>Music &amp; Audio Studio</h1>
+            <p>
+                Trinity College London Grade 4 electric keyboard performances, vocal recordings, and event mixes.
             </p>
-        </div>
+        </header>
 
         <div class="studio-deck">
-            <span id="deck-status" class="deck-status-pill">STANDBY • GOLD ACOUSTIC ENGINE</span>
-            <h2 id="now-playing-title" style="margin: 0 0 5px 0; font-size: 1.55rem;">Select a track below to begin playback</h2>
-            <p id="now-playing-cat" style="margin: 0; color: var(--text-muted); font-size: 0.88rem;">Trinity Grade 4 Electric Keyboard &amp; Production Archive</p>
+            <span id="deck-status" class="deck-status-line">Standby · Web Audio Engine</span>
+            <h2 id="now-playing-title" style="font-size: 1.35rem; margin-bottom: 4px;">Select a track below to start playback</h2>
+            <p id="now-playing-cat" style="color: var(--text-secondary); font-size: 0.88rem;">Trinity Grade 4 Keyboard &amp; Production Archive</p>
 
             <div class="visualizer-box">
                 <canvas id="waveform-canvas"></canvas>
@@ -145,15 +233,19 @@
 
             <div class="player-controls">
                 <div class="transport-btns">
-                    <button class="secondary-btn" onclick="window.prevTrack()" style="padding: 8px 14px !important;">⏮</button>
-                    <button id="play-pause-btn" onclick="window.togglePlay()" style="min-width: 112px;">▶ PLAY</button>
-                    <button class="secondary-btn" onclick="window.nextTrack()" style="padding: 8px 14px !important;">⏭</button>
+                    <button type="button" class="secondary-btn" onclick="window.prevTrack()" aria-label="Previous track" style="padding: 8px 12px !important;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="19 20 9 12 19 4 19 20"></polygon><line x1="5" y1="19" x2="5" y2="5"></line></svg>
+                    </button>
+                    <button type="button" id="play-pause-btn" onclick="window.togglePlay()" style="min-width: 108px;">Play</button>
+                    <button type="button" class="secondary-btn" onclick="window.nextTrack()" aria-label="Next track" style="padding: 8px 12px !important;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19"></line></svg>
+                    </button>
                 </div>
 
                 <div class="mixer-controls">
-                    <span style="font-size: 0.85rem; color: var(--text-muted);">🔊</span>
-                    <input type="range" id="vol-slider" min="0" max="1" step="0.02" value="1" style="width: 95px; accent-color: var(--accent-gold); cursor: pointer;">
-                    <select id="speed-select" style="padding: 5px 10px !important; font-size: 0.8rem; width: auto;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+                    <input type="range" id="vol-slider" min="0" max="1" step="0.02" value="1" style="width: 95px; accent-color: var(--accent); cursor: pointer;">
+                    <select id="speed-select" style="padding: 5px 9px !important; font-size: 0.8rem; width: auto;">
                         <option value="0.75">0.75x</option>
                         <option value="1" selected>1.0x</option>
                         <option value="1.25">1.25x</option>
@@ -170,17 +262,18 @@
         </div>
 
         <div class="track-filters">
-            <button class="filter-btn active" onclick="window.filterTracks('ALL', this)">All Tracks</button>
-            <button class="filter-btn" onclick="window.filterTracks('Keyboard & Trinity', this)">Keyboard &amp; Trinity</button>
-            <button class="filter-btn" onclick="window.filterTracks('Event Mixes', this)">Event Mixes</button>
-            <button class="filter-btn" onclick="window.filterTracks('Video Performance', this)">Video Performances</button>
+            <button type="button" class="filter-btn active" onclick="window.filterTracks('ALL', this)">All Tracks</button>
+            <button type="button" class="filter-btn" onclick="window.filterTracks('Keyboard & Trinity', this)">Keyboard &amp; Trinity</button>
+            <button type="button" class="filter-btn" onclick="window.filterTracks('Event Mixes', this)">Event Mixes</button>
+            <button type="button" class="filter-btn" onclick="window.filterTracks('Video Performance', this)">Video Performances</button>
         </div>
 
         <div id="tracks-container" class="tracks-grid">
-            <p style="text-align: center; color: var(--text-muted);">Synchronizing studio archive...</p>
+            <p style="color: var(--text-secondary);">Loading studio archive...</p>
         </div>
-    </section>
+    </main>
 
+    <script src="particles.js"></script>
     <script type="module" src="palette.js"></script>
     <script type="module">
         import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
@@ -191,6 +284,10 @@
         const db = getFirestore(app);
 
         const PREF_FOLDERS = ["Audios", "audios", "Music", "music", ""];
+        const SVG_PLAY = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>`;
+        const SVG_PAUSE = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>`;
+        const SVG_VIDEO = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>`;
+
         let allTracks = [];
         let filteredTracks = [];
         let currentIdx = -1;
@@ -220,8 +317,8 @@
                 audio.src = candidateQueue[candidateIndex];
                 audio.play().catch(() => {});
             } else {
-                document.getElementById('deck-status').innerText = "STREAM ERROR • FILE NOT FOUND";
-                document.getElementById('play-pause-btn').innerText = "▶ PLAY";
+                document.getElementById('deck-status').innerText = "Error · Audio file not found";
+                document.getElementById('play-pause-btn').innerText = "Play";
             }
         });
 
@@ -255,14 +352,14 @@
                 analyser.getByteFrequencyData(dataArray);
                 for (let i = 0; i < bars; i++) {
                     const val = dataArray[i] || 8;
-                    const h = Math.max(6, (val / 255) * (H - 14));
-                    wCtx.fillStyle = '#d4af37';
+                    const h = Math.max(5, (val / 255) * (H - 14));
+                    wCtx.fillStyle = '#38bdf8';
                     wCtx.fillRect(i * (barW + 3), (H - h) / 2, barW, h);
                 }
             } else {
                 for (let i = 0; i < bars; i++) {
-                    const h = 6 + Math.sin(i * 0.35) * 4;
-                    wCtx.fillStyle = 'rgba(212, 175, 55, 0.32)';
+                    const h = 5 + Math.sin(i * 0.35) * 3.5;
+                    wCtx.fillStyle = 'rgba(56, 189, 248, 0.26)';
                     wCtx.fillRect(i * (barW + 3), (H - h) / 2, barW, h);
                 }
             }
@@ -286,11 +383,11 @@
 
             if (isVid) {
                 audio.pause();
-                document.getElementById('play-pause-btn').innerText = "▶ PLAY";
+                document.getElementById('play-pause-btn').innerText = "Play";
                 const container = document.getElementById('lightbox-content-container');
                 const first = escapeHTML(candidates[0] || '');
                 const enc = escapeHTML(JSON.stringify(candidates));
-                container.innerHTML = `<video src="${first}" data-cands="${enc}" data-cidx="0" onerror="window.SiteAssets && window.SiteAssets.stepFallback(this)" controls autoplay style="max-width:92vw; max-height:84vh; border-radius:10px; border:2px solid var(--accent-gold);"></video>`;
+                container.innerHTML = `<video src="${first}" data-cands="${enc}" data-cidx="0" onerror="window.SiteAssets && window.SiteAssets.stepFallback(this)" controls autoplay style="max-width:92vw; max-height:84vh; border-radius:8px; border:1px solid var(--border-hairline);"></video>`;
                 document.getElementById('lightbox').style.display = 'flex';
                 return;
             }
@@ -304,12 +401,13 @@
 
             document.getElementById('now-playing-title').innerText = track.title || track.caption || track.url;
             document.getElementById('now-playing-cat').innerText = track.category || "Trinity Grade 4 & Studio Archive";
-            document.getElementById('deck-status').innerText = "STREAMING • GOLD ACOUSTIC ENGINE";
+            document.getElementById('deck-status').innerText = "Playing · Web Audio Engine";
 
             audio.src = candidateQueue[0];
             audio.playbackRate = parseFloat(document.getElementById('speed-select').value || '1');
             audio.play().then(() => {
-                document.getElementById('play-pause-btn').innerText = "⏸ PAUSE";
+                document.getElementById('play-pause-btn').innerText = "Pause";
+                renderTracks();
             }).catch(() => {});
 
             renderTracks();
@@ -320,13 +418,14 @@
             if (audio.paused) {
                 if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
                 audio.play();
-                document.getElementById('play-pause-btn').innerText = "⏸ PAUSE";
-                document.getElementById('deck-status').innerText = "STREAMING • GOLD ACOUSTIC ENGINE";
+                document.getElementById('play-pause-btn').innerText = "Pause";
+                document.getElementById('deck-status').innerText = "Playing · Web Audio Engine";
             } else {
                 audio.pause();
-                document.getElementById('play-pause-btn').innerText = "▶ PLAY";
-                document.getElementById('deck-status').innerText = "PAUSED • GOLD ACOUSTIC ENGINE";
+                document.getElementById('play-pause-btn').innerText = "Play";
+                document.getElementById('deck-status').innerText = "Paused · Web Audio Engine";
             }
+            renderTracks();
         };
 
         window.prevTrack = function() {
@@ -370,7 +469,7 @@
                 : allTracks.filter(t => (t.category || 'Keyboard & Trinity') === activeCategory);
 
             if (filteredTracks.length === 0) {
-                box.innerHTML = `<div class="card" style="text-align:center; color:var(--text-muted);">No tracks in this category yet.</div>`;
+                box.innerHTML = `<div class="card" style="color:var(--text-secondary);">No tracks in this category yet.</div>`;
                 return;
             }
 
@@ -379,20 +478,19 @@
                 const isVid = t.type === 'video' || /\.(mp4|webm|mov)$/i.test(t.url || '');
                 const title = escapeHTML(t.title || t.caption || t.url || 'Untitled Track');
                 const cat = escapeHTML(t.category || 'Keyboard & Trinity');
+                const iconSvg = isVid ? SVG_VIDEO : (isPlaying ? SVG_PAUSE : SVG_PLAY);
 
                 return `
                     <div class="track-card ${idx === currentIdx ? 'playing' : ''}" data-idx="${idx}">
                         <div style="display:flex; align-items:center; gap:14px; min-width:0;">
-                            <div style="width:42px; height:42px; border-radius:50%; background:rgba(212,175,55,0.16); border:1px solid var(--accent-gold); display:flex; align-items:center; justify-content:center; color:var(--accent-gold); font-weight:bold; flex-shrink:0;">
-                                ${isVid ? '🎬' : (isPlaying ? '⏸' : '▶')}
-                            </div>
+                            <div class="track-icon-box">${iconSvg}</div>
                             <div style="min-width:0;">
                                 <div class="track-title">${title}</div>
                                 <div class="track-meta">${cat}</div>
                             </div>
                         </div>
                         <span class="track-action-label">
-                            ${isVid ? 'Watch Video ↗' : (idx === currentIdx ? 'Active Track' : 'Play Track')}
+                            ${isVid ? 'Watch ↗' : (idx === currentIdx ? (isPlaying ? 'Playing' : 'Paused') : 'Play')}
                         </span>
                     </div>
                 `;
@@ -417,51 +515,6 @@
             });
         }
         boot();
-    </script>
-    <script>
-        (function initConstellation() {
-            const canvas = document.getElementById('bg-canvas-particles');
-            const ctx = canvas.getContext('2d');
-            let particles = [], mouse = { x: null, y: null };
-            function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
-            window.addEventListener('resize', resize); resize();
-            window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
-            window.addEventListener('mouseout', () => { mouse.x = null; mouse.y = null; });
-            const count = window.innerWidth < 768 ? 24 : 70;
-            for (let i = 0; i < count; i++) {
-                particles.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, vx: (Math.random() - 0.5) * 0.55, vy: (Math.random() - 0.5) * 0.55, r: Math.random() * 1.9 + 0.9 });
-            }
-            function animate() {
-                if (document.hidden) return requestAnimationFrame(animate);
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-                for (let i = 0; i < particles.length; i++) {
-                    let p = particles[i];
-                    p.x += p.vx; p.y += p.vy;
-                    if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
-                    if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
-                    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                    ctx.fillStyle = 'rgba(212, 175, 55, 0.85)'; ctx.fill();
-                    for (let j = i + 1; j < particles.length; j++) {
-                        let p2 = particles[j], d = Math.hypot(p.x - p2.x, p.y - p2.y);
-                        if (d < 140) {
-                            ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p2.x, p2.y);
-                            ctx.strokeStyle = `rgba(212, 175, 55, ${0.38 * (1 - d / 140)})`;
-                            ctx.lineWidth = 1.05; ctx.stroke();
-                        }
-                    }
-                    if (mouse.x !== null) {
-                        let md = Math.hypot(p.x - mouse.x, p.y - mouse.y);
-                        if (md < 195) {
-                            ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y);
-                            ctx.strokeStyle = `rgba(255, 215, 70, ${0.88 * (1 - md / 195)})`;
-                            ctx.lineWidth = 1.75; ctx.stroke();
-                        }
-                    }
-                }
-                requestAnimationFrame(animate);
-            }
-            animate();
-        })();
     </script>
 </body>
 </html>

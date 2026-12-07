@@ -3,93 +3,97 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Resume &amp; MUN CV | Yash Jangid</title>
+    <title>Resume &amp; MUN CV — Yash Jangid</title>
     <link rel="icon" type="image/jpeg" href="yash.jpg">
     <link rel="manifest" href="manifest.json">
-    <link rel="stylesheet" href="style.css?v=6.0">
+    <meta name="theme-color" content="#070b12">
+    <link rel="stylesheet" href="public.css?v=1.0">
     <style>
         .cv-toggle-bar {
             display: flex;
-            justify-content: center;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
             flex-wrap: wrap;
-            margin-bottom: 28px;
+            margin-bottom: 26px;
         }
         .cv-tab-btn {
-            background: rgba(255,255,255,0.06) !important;
-            color: var(--text-muted) !important;
-            border: 1px solid rgba(212, 175, 55, 0.35) !important;
-            padding: 10px 20px !important;
-            border-radius: 999px !important;
+            background: var(--bg-surface) !important;
+            color: var(--text-secondary) !important;
+            border: 1px solid var(--border-hairline) !important;
+            padding: 9px 18px !important;
+            border-radius: 8px !important;
             font-size: 0.86rem !important;
-            text-transform: none !important;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+        .cv-tab-btn:hover {
+            color: var(--text-primary) !important;
+            border-color: var(--border-hover) !important;
         }
         .cv-tab-btn.active {
-            background: linear-gradient(135deg, #d4af37, #ecc85d) !important;
-            color: #070e15 !important;
-            font-weight: 700 !important;
-            border-color: var(--accent-gold) !important;
+            background: var(--accent) !important;
+            color: #050a12 !important;
+            font-weight: 600 !important;
+            border-color: var(--accent) !important;
         }
 
-        /* ATS Tech & Data Science Resume Sheet */
+        /* ATS Resume Sheet */
         .resume-sheet {
             max-width: 920px;
-            margin: 0 auto;
-            background: rgba(9, 18, 27, 0.92);
-            border: 1px solid rgba(212, 175, 55, 0.42);
-            border-top: 4px solid var(--accent-gold);
-            border-radius: 14px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            border-radius: 12px;
             padding: 40px 44px;
-            box-shadow: 0 20px 55px rgba(0, 0, 0, 0.65);
             text-align: left;
         }
         .res-header {
-            border-bottom: 1.5px solid rgba(212, 175, 55, 0.38);
+            border-bottom: 1px solid var(--border-hairline);
             padding-bottom: 18px;
             margin-bottom: 22px;
         }
         .res-name {
-            font-family: 'Playfair Display', Georgia, serif;
-            font-size: 2.3rem;
-            color: #fff;
+            font-size: 2.15rem;
+            color: var(--text-primary);
             margin: 0 0 4px 0;
-            letter-spacing: 0.5px;
         }
         .res-role {
-            color: var(--accent-gold-bright);
-            font-size: 1rem;
-            font-weight: 600;
-            margin-bottom: 10px;
+            color: var(--accent);
+            font-size: 0.96rem;
+            font-weight: 500;
+            margin-bottom: 12px;
         }
         .res-meta-links {
             display: flex;
             flex-wrap: wrap;
-            gap: 10px 18px;
-            font-size: 0.86rem;
-            color: var(--text-muted);
+            gap: 8px 18px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
         }
         .res-meta-links a {
-            color: var(--text-main);
+            color: var(--text-primary);
             text-decoration: none;
-            border-bottom: 1px dotted rgba(212, 175, 55, 0.5);
+            border-bottom: 1px solid rgba(148, 163, 184, 0.35);
         }
-        .res-meta-links a:hover { color: var(--accent-gold-bright); }
+        .res-meta-links a:hover {
+            color: var(--accent-hover);
+            border-color: var(--accent);
+        }
 
         .res-section { margin-bottom: 22px; }
         .res-section:last-child { margin-bottom: 0; }
         .res-sec-title {
-            font-family: 'Inter', sans-serif;
-            font-size: 0.84rem;
-            font-weight: 700;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            font-weight: 600;
             text-transform: uppercase;
-            letter-spacing: 1.4px;
-            color: var(--accent-gold);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-            padding-bottom: 5px;
+            letter-spacing: 0.08em;
+            color: var(--accent);
+            border-bottom: 1px solid var(--border-hairline);
+            padding-bottom: 6px;
             margin-bottom: 12px;
         }
-        .res-entry { margin-bottom: 13px; }
+        .res-entry { margin-bottom: 14px; }
         .res-entry:last-child { margin-bottom: 0; }
         .res-entry-top {
             display: flex;
@@ -98,55 +102,59 @@
             flex-wrap: wrap;
             gap: 6px;
         }
-        .res-entry-title { font-weight: 700; font-size: 0.98rem; color: #fff; }
-        .res-entry-date { font-size: 0.82rem; color: var(--accent-gold); font-weight: 600; }
-        .res-entry-sub { font-size: 0.86rem; color: var(--text-muted); margin-bottom: 5px; font-style: italic; }
+        .res-entry-title { font-weight: 600; font-size: 0.97rem; color: var(--text-primary); }
+        .res-entry-date { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--text-secondary); }
+        .res-entry-sub { font-size: 0.86rem; color: var(--text-secondary); margin-bottom: 5px; }
         .res-bullets { padding-left: 19px; margin: 4px 0 0 0; }
-        .res-bullets li { font-size: 0.9rem; color: var(--text-main); margin-bottom: 4px; line-height: 1.55; }
+        .res-bullets li { font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 4px; line-height: 1.58; }
+        .res-bullets strong { color: var(--text-primary); font-weight: 600; }
 
         .res-skills-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 8px 20px;
-            font-size: 0.89rem;
+            font-size: 0.88rem;
+            color: var(--text-secondary);
         }
-        .res-skills-grid strong { color: var(--accent-gold-bright); }
+        .res-skills-grid strong { color: var(--text-primary); font-weight: 600; }
 
         /* MUN CV Image Panel */
-        .cv-container { max-width: 900px; margin: 0 auto; text-align: center; }
+        .cv-container { max-width: 900px; }
         .cv-image {
-            width: 100%; height: auto; border-radius: 12px;
-            box-shadow: 0 12px 40px rgba(0,0,0,0.6), 0 0 20px rgba(212, 175, 55, 0.15);
-            border: 2px solid var(--accent-gold); display: block;
-            transition: transform 0.3s ease; cursor: zoom-in;
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+            border: 1px solid var(--border-hairline);
+            display: block;
+            cursor: zoom-in;
+            transition: border-color 0.2s ease;
         }
-        .cv-image:hover { transform: scale(1.01); }
+        .cv-image:hover { border-color: var(--border-hover); }
 
         @media (max-width: 768px) {
             .resume-sheet { padding: 24px 18px; }
-            .res-name { font-size: 1.85rem; }
+            .res-name { font-size: 1.8rem; }
             .res-skills-grid { grid-template-columns: 1fr; }
         }
 
-        /* Crisp ATS Black-on-White Print / PDF Export */
+        /* Crisp Black-on-White Print / PDF Export */
         @media print {
-            body { background: #fff !important; color: #111 !important; padding: 0 !important; animation: none !important; }
+            body { background: #fff !important; background-image: none !important; color: #111 !important; padding: 0 !important; }
             #bg-canvas-particles, .navbar, .site-footer, .mob-bottom-dock, .cv-toggle-bar, .no-print, #mun-cv-panel, #cmd-palette-overlay { display: none !important; }
             .content-section { margin: 0 !important; padding: 0 !important; max-width: 100% !important; }
             .resume-sheet {
                 background: #fff !important;
                 border: none !important;
-                box-shadow: none !important;
-                padding: 12px 18px !important;
+                padding: 10px 16px !important;
                 max-width: 100% !important;
                 color: #111 !important;
             }
             .res-header { border-bottom: 2px solid #111 !important; padding-bottom: 10px !important; margin-bottom: 14px !important; }
-            .res-name { color: #000 !important; font-size: 1.9rem !important; }
-            .res-role, .res-sec-title, .res-entry-date, .res-skills-grid strong { color: #1a365d !important; }
+            .res-name { color: #000 !important; font-size: 1.85rem !important; }
+            .res-role, .res-sec-title, .res-skills-grid strong { color: #0f172a !important; }
             .res-sec-title { border-bottom: 1px solid #999 !important; margin-bottom: 8px !important; }
-            .res-entry-title, .res-bullets li, .res-meta-links, .res-meta-links a, .res-skills-grid { color: #111 !important; border: none !important; }
-            .res-entry-sub { color: #444 !important; }
+            .res-entry-title, .res-bullets li, .res-bullets strong, .res-meta-links, .res-meta-links a, .res-skills-grid { color: #111 !important; border: none !important; }
+            .res-entry-sub, .res-entry-date { color: #444 !important; }
             .res-section { margin-bottom: 14px !important; }
             .res-entry { margin-bottom: 8px !important; }
         }
@@ -175,44 +183,43 @@
         <img id="lightbox-img" src="" alt="Fullscreen CV">
     </div>
 
-    <section class="content-section" style="margin-top: 34px;">
-        <div class="no-print" style="text-align: center; margin-bottom: 22px;">
-            <h1 style="font-size: 2.9rem; margin-bottom: 8px;">Curriculum Vitae &amp; Resume</h1>
-            <p style="color: var(--text-muted); font-size: 1.02rem;">
-                Switch between my Data Science &amp; Engineering Resume (Print/PDF-ready) and Official MUN CV.
+    <main class="content-section">
+        <header class="page-header no-print">
+            <h1>Resume &amp; Curriculum Vitae</h1>
+            <p>
+                Switch between my Data Science &amp; Engineering Resume (print/PDF-ready) and Official MUN CV.
             </p>
-        </div>
+        </header>
 
         <div class="cv-toggle-bar no-print">
-            <button type="button" id="btn-tech-cv" class="cv-tab-btn active" onclick="window.switchCvMode('tech')">💻 Tech &amp; Data Science Resume</button>
-            <button type="button" id="btn-mun-cv" class="cv-tab-btn" onclick="window.switchCvMode('mun')">🌍 Official MUN CV</button>
-            <button type="button" id="btn-print-cv" class="secondary-btn" onclick="window.print()" style="padding:10px 18px !important; border-radius:999px !important; font-size:0.84rem !important; text-transform:none !important;">🖨️ Print / Save PDF</button>
+            <button type="button" id="btn-tech-cv" class="cv-tab-btn active" onclick="window.switchCvMode('tech')">Tech &amp; Data Science Resume</button>
+            <button type="button" id="btn-mun-cv" class="cv-tab-btn" onclick="window.switchCvMode('mun')">Official MUN CV</button>
+            <button type="button" id="btn-print-cv" class="secondary-btn" onclick="window.print()" style="padding:9px 16px !important; font-size:0.84rem !important;">Print / Save PDF</button>
         </div>
 
-        <!-- VIEW 1: HARDCODED ATS TECH & DATA SCIENCE RESUME -->
+        <!-- VIEW 1: ATS TECH & DATA SCIENCE RESUME -->
         <div id="tech-resume-panel">
             <div class="resume-sheet">
                 <header class="res-header">
                     <h2 class="res-name">Yash Jangid</h2>
-                    <div class="res-role">Aspiring Data Science &amp; AI Undergraduate • Python, Embedded Telemetry &amp; Full-Stack Builder</div>
+                    <div class="res-role">Aspiring Data Science &amp; AI Undergraduate · Python, Embedded Telemetry &amp; Web Systems</div>
                     <div class="res-meta-links">
-                        <span>📍 Jaipur, Rajasthan, India</span>
-                        <a href="mailto:yashjangid.2729@gmail.com">✉️ yashjangid.2729@gmail.com</a>
-                        <a href="https://github.com/yashjangid007" target="_blank" rel="noopener">GitHub: github.com/yashjangid007</a>
-                        <a href="https://www.linkedin.com/in/yash-jangid-a3a647330/" target="_blank" rel="noopener">LinkedIn: /in/yash-jangid-a3a647330</a>
-                        <a href="https://yash-jangid.web.app" target="_blank" rel="noopener">Portfolio: yash-jangid.web.app</a>
+                        <span>Jaipur, Rajasthan, India</span>
+                        <a href="mailto:yashjangid.2729@gmail.com">yashjangid.2729@gmail.com</a>
+                        <a href="https://github.com/yashjangid007" target="_blank" rel="noopener">github.com/yashjangid007</a>
+                        <a href="https://www.linkedin.com/in/yash-jangid-a3a647330/" target="_blank" rel="noopener">linkedin.com/in/yash-jangid-a3a647330</a>
+                        <a href="https://yash-jangid.web.app" target="_blank" rel="noopener">yash-jangid.web.app</a>
                     </div>
                 </header>
 
-                <!-- EDUCATION -->
                 <div class="res-section">
                     <div class="res-sec-title">Education</div>
                     <div class="res-entry">
                         <div class="res-entry-top">
                             <span class="res-entry-title">Maheshwari Public School, Kalwar Road, Jaipur (CBSE)</span>
-                            <span class="res-entry-date">Expected Graduation: 2027</span>
+                            <span class="res-entry-date">Expected 2027</span>
                         </div>
-                        <div class="res-entry-sub">Senior Secondary (Class 12) — Physics, Chemistry, Mathematics (PCM), English &amp; Informatics Practices (Python/SQL/Data Analytics)</div>
+                        <div class="res-entry-sub">Senior Secondary (Class 12) — Physics, Chemistry, Mathematics (PCM), English &amp; Informatics Practices (Python, SQL, Data Analytics)</div>
                         <ul class="res-bullets">
                             <li><strong>Class 10 CBSE Board Examinations:</strong> 95% aggregate.</li>
                             <li><strong>Olympiad Distinctions:</strong> Class Rank 1 in SOF International Computer Science Olympiad (ICSO) and Class Rank 1 in SOF International English Olympiad (IEO, 83.38 percentile).</li>
@@ -220,7 +227,6 @@
                     </div>
                 </div>
 
-                <!-- TECHNICAL PROJECTS -->
                 <div class="res-section">
                     <div class="res-sec-title">Applied Engineering &amp; Data Projects</div>
                     <div class="res-entry">
@@ -229,8 +235,8 @@
                             <span class="res-entry-date">Python, Pandas, NumPy, Matplotlib, Pyodide</span>
                         </div>
                         <ul class="res-bullets">
-                            <li>Built an offline-first, schema-flexible CSV ledger tailored for small Indian contractors and vendors with real-time CRUD operations, automatic disk persistence, and layered <code>try-except</code> / <code>NaN</code> validation guardrails.</li>
-                            <li>Engineered multi-chart analytics (Line, Bar, Histogram, Scatter with linear regression fit, and Pie) and ported the full interpreter to run natively in-browser via Pyodide WebAssembly at <code>yash-jangid.web.app/projects.html</code>.</li>
+                            <li>Built an offline-first, schema-flexible CSV ledger for small Indian contractors and vendors with CRUD operations, immediate disk persistence, and layered <code>try-except</code> / <code>NaN</code> validation guardrails.</li>
+                            <li>Engineered multi-chart analytics (Line, Bar, Histogram, Scatter with linear regression fit, and Pie) and ported the interpreter to run in-browser via Pyodide WebAssembly at <code>yash-jangid.web.app/projects.html</code>.</li>
                         </ul>
                     </div>
                     <div class="res-entry">
@@ -239,8 +245,8 @@
                             <span class="res-entry-date">Arduino C++, DHT22, Serial CSV, Python Plotting</span>
                         </div>
                         <ul class="res-bullets">
-                            <li>Designed a refrigerant-free passive building cooling prototype paired with dual interior/exterior DHT22 sensors streaming real-time CSV thermal telemetry at 9600 baud into a live comparative temperature/humidity dashboard.</li>
-                            <li>Won <strong>1st Position</strong> in Inter-School STEM Model Making (<em>Techno Vet</em>, Xpressions 2025, MGPS Jaipur).</li>
+                            <li>Designed a refrigerant-free passive building cooling prototype paired with dual interior/exterior DHT22 sensors streaming real-time CSV thermal telemetry at 9600 baud into a live comparative temperature and humidity dashboard.</li>
+                            <li>Awarded <strong>1st Position</strong> in Inter-School STEM Model Making (<em>Techno Vet</em>, Xpressions 2025, MGPS Jaipur).</li>
                         </ul>
                     </div>
                     <div class="res-entry">
@@ -250,14 +256,13 @@
                         </div>
                         <ul class="res-bullets">
                             <li>Architected a full-stack cloud platform with live cross-conference delegate search, Excel-to-Firestore ingestion, automated GitHub Actions deployments, and recursive asset discovery.</li>
-                            <li>Built a client-side 2x Retina HTML5 Canvas generator producing verifiable PNG Delegate Scorecards with FNV-1a verification hashes and scannable QR codes.</li>
+                            <li>Built a client-side 2x Retina HTML5 Canvas generator producing verifiable PNG Delegate Scorecards with FNV-1a verification hashes and scannable vector QR codes.</li>
                         </ul>
                     </div>
                 </div>
 
-                <!-- CERTIFICATIONS & INTERNSHIPS -->
                 <div class="res-section">
-                    <div class="res-sec-title">Technical Certifications &amp; Programs</div>
+                    <div class="res-sec-title">Certifications &amp; Technical Exposure</div>
                     <ul class="res-bullets">
                         <li><strong>IIT Madras C.O.D.E. (School Connect):</strong> Certified in <em>Data Science</em> and <em>Game Technology</em> (<em>Game Tech Explorers: Understanding Humans, Machines, and Play</em>, Jan 2026).</li>
                         <li><strong>Internship Exposure:</strong> Completed internship exposure at <strong>MNIT Jaipur</strong> and the 6-week <strong>Def-Space Autumn Internship</strong> (Bharat Space Education Research Centre — drone, aircraft, and robotics systems).</li>
@@ -266,9 +271,8 @@
                     </ul>
                 </div>
 
-                <!-- LEADERSHIP & IMPACT -->
                 <div class="res-section">
-                    <div class="res-sec-title">Executive Leadership, Diplomacy &amp; Design Impact</div>
+                    <div class="res-sec-title">Leadership, Diplomacy &amp; Design</div>
                     <div class="res-entry">
                         <div class="res-entry-top">
                             <span class="res-entry-title">Director General &amp; Head of Conference Affairs — The Indian Summit Foundation (MNIT Jaipur)</span>
@@ -284,21 +288,20 @@
                             <span class="res-entry-date">2026 – 2027 Session</span>
                         </div>
                         <ul class="res-bullets">
-                            <li>Selected for an exclusive educational delegation to meet the <strong>Vice President of India</strong> at Raj Bhavan (2024–25).</li>
+                            <li>Selected for an educational delegation to meet the <strong>Vice President of India</strong> at Raj Bhavan (2024–25).</li>
                             <li>Led 17+ Model United Nations conferences across UNSC, UNHRC, UNGA, and G20+1 as Chair, Vice Chair, Rapporteur, and Award-winning Delegate (Best Delegate, High Commendation, Special Mention).</li>
                             <li>Produced 30+ visual identity, brochure, and publication systems for Aurellia Soul Studio, Raising Voices, TCNC, TISF, and MPS <em>Spectrum</em> Magazine (Editorial Team 2023–26).</li>
                         </ul>
                     </div>
                 </div>
 
-                <!-- TECHNICAL SKILLS -->
                 <div class="res-section">
-                    <div class="res-sec-title">Technical Stack &amp; Core Competencies</div>
+                    <div class="res-sec-title">Technical Stack</div>
                     <div class="res-skills-grid">
                         <div><strong>Languages:</strong> Python 3, C, C++ (Arduino), JavaScript (ES6), SQL, HTML5/CSS3</div>
                         <div><strong>Data &amp; Analytics:</strong> Pandas, NumPy, Matplotlib, Orange Data Mining, Excel/CSV Pipelines</div>
                         <div><strong>Cloud &amp; Tooling:</strong> Firebase (Firestore, Auth, Hosting), Git, GitHub Actions, Pyodide, VS Code</div>
-                        <div><strong>Creative &amp; Soft Skills:</strong> Brand Identity Design, A/V Production, Public Speaking, Team Operations</div>
+                        <div><strong>Design &amp; Production:</strong> Brand Identity, Editorial Layout, Audio/Video Editing</div>
                     </div>
                 </div>
             </div>
@@ -307,16 +310,17 @@
         <!-- VIEW 2: OFFICIAL MUN CV IMAGE -->
         <div id="mun-cv-panel" style="display: none;">
             <div class="cv-container">
-                <img id="mun-cv-img" src="your_cv_image.png" alt="Yash Jangid - MUN Curriculum Vitae" class="cv-image" onclick="openLightbox(this.src)">
-                <div style="margin-top: 24px;">
+                <img id="mun-cv-img" src="your_cv_image.png" alt="Yash Jangid — MUN Curriculum Vitae" class="cv-image" onclick="openLightbox(this.src)">
+                <div style="margin-top: 20px;">
                     <a id="mun-cv-dl" href="your_cv_image.png" download="Yash_Jangid_MUN_CV.png" style="text-decoration: none;">
-                        <button>⬇️ Download Official MUN CV (.PNG)</button>
+                        <button>Download Official MUN CV (.PNG)</button>
                     </a>
                 </div>
             </div>
         </div>
-    </section>
+    </main>
 
+    <script src="particles.js"></script>
     <script type="module" src="palette.js"></script>
     <script>
         window.switchCvMode = function(mode) {
@@ -337,7 +341,6 @@
         }
         document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
 
-        // Resolve MUN CV image across any subfolder via SiteAssets
         (async function resolveCvImg() {
             const waitAssets = () => new Promise(res => {
                 if (window.SiteAssets) return res(window.SiteAssets);
@@ -357,50 +360,6 @@
                 img.src = cands[0];
                 if (dl) dl.href = cands[0];
             }
-        })();
-
-        (function initConstellation() {
-            const canvas = document.getElementById('bg-canvas-particles');
-            const ctx = canvas.getContext('2d');
-            let particles = [], mouse = { x: null, y: null };
-            function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
-            window.addEventListener('resize', resize); resize();
-            window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
-            window.addEventListener('mouseout', () => { mouse.x = null; mouse.y = null; });
-            const count = window.innerWidth < 768 ? 24 : 70;
-            for (let i = 0; i < count; i++) {
-                particles.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, vx: (Math.random() - 0.5) * 0.55, vy: (Math.random() - 0.5) * 0.55, r: Math.random() * 1.9 + 0.9 });
-            }
-            function animate() {
-                if (document.hidden) return requestAnimationFrame(animate);
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-                for (let i = 0; i < particles.length; i++) {
-                    let p = particles[i];
-                    p.x += p.vx; p.y += p.vy;
-                    if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
-                    if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
-                    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                    ctx.fillStyle = 'rgba(212, 175, 55, 0.85)'; ctx.fill();
-                    for (let j = i + 1; j < particles.length; j++) {
-                        let p2 = particles[j], d = Math.hypot(p.x - p2.x, p.y - p2.y);
-                        if (d < 140) {
-                            ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p2.x, p2.y);
-                            ctx.strokeStyle = `rgba(212, 175, 55, ${0.38 * (1 - d / 140)})`;
-                            ctx.lineWidth = 1.05; ctx.stroke();
-                        }
-                    }
-                    if (mouse.x !== null) {
-                        let md = Math.hypot(p.x - mouse.x, p.y - mouse.y);
-                        if (md < 195) {
-                            ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y);
-                            ctx.strokeStyle = `rgba(255, 215, 70, ${0.88 * (1 - md / 195)})`;
-                            ctx.lineWidth = 1.75; ctx.stroke();
-                        }
-                    }
-                }
-                requestAnimationFrame(animate);
-            }
-            animate();
         })();
     </script>
 </body>
