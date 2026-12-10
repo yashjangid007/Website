@@ -2,11 +2,15 @@ import json
 import os
 import re
 
-ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
-PUBLIC_DIR = os.path.join(ROOT_DIR, "public")
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+if os.path.basename(SCRIPT_DIR).lower() == "public":
+    PUBLIC_DIR = SCRIPT_DIR
+else:
+    PUBLIC_DIR = os.path.join(SCRIPT_DIR, "public")
+
 ASSET_INDEX_PATH = os.path.join(PUBLIC_DIR, "asset_index.json")
 
-PRIVATE_FILES = {"family.html", "secret.html"}
+PRIVATE_FILES = {"family.html", "secret.html", "mu.html"}
 
 TABS = [
     ("index.html", "Home"),
@@ -30,6 +34,7 @@ CSS_LINK_PATTERN = re.compile(r'(style|public)\.css\?v=[0-9.]+')
 SKIP_DIRS = {".git", "__pycache__", "node_modules", "special"}
 SKIP_EXTS = {".html", ".htm", ".css", ".js", ".json", ".py", ".bat", ".ps1"}
 
+
 def build_nav_html(current_file):
     lines = ["\n"]
     for href, label in TABS:
@@ -37,6 +42,7 @@ def build_nav_html(current_file):
         lines.append(f'            <a href="{href}"{active_attr}>{label}</a>\n')
     lines.append("        ")
     return "".join(lines)
+
 
 def generate_asset_index():
     files = []
@@ -53,7 +59,8 @@ def generate_asset_index():
     files.sort(key=lambda s: s.lower())
     with open(ASSET_INDEX_PATH, "w", encoding="utf-8") as f:
         json.dump({"count": len(files), "files": files}, f, indent=2)
-    print(f"[INDEXED] public/asset_index.json ({len(files)} media/document files across all subfolders)")
+    print(f"[INDEXED] {ASSET_INDEX_PATH} ({len(files)} media/document files across all subfolders)")
+
 
 def sync_all():
     if not os.path.isdir(PUBLIC_DIR):
@@ -65,7 +72,7 @@ def sync_all():
         if not fname.lower().endswith(".html"):
             continue
         if fname.lower() in PRIVATE_FILES:
-            print(f"[SKIPPED] {fname} (private page kept untouched)")
+            print(f"[SKIPPED] {fname} (standalone/private page kept untouched)")
             continue
 
         fpath = os.path.join(PUBLIC_DIR, fname)
@@ -87,6 +94,7 @@ def sync_all():
 
     generate_asset_index()
     print(f"\nDone! Synced {updated} public HTML file(s) to public.css?v=1.0.")
+
 
 if __name__ == "__main__":
     print("=== YashWebsite Public Theme Sync & Recursive Asset Indexer ===\n")
