@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yash Jangid — Introduction Video</title>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="Personal introduction and interactive proof-of-work companion for Masters' Union UG Data Science & AI application.">
+    <meta property="og:title" content="Yash Jangid — Introduction Video">
+    <meta property="og:description" content="Application video and live project links for Masters' Union School of Engineering & Technology.">
+    <meta property="og:image" content="https://yash-jangid.web.app/yash.jpg">
+    <link rel="icon" type="image/jpeg" href="yash.jpg">
+    <meta name="theme-color" content="#060a10">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #060a10;
+            --surface: #0c121e;
+            --surface-hover: #111a2b;
+            --surface-subtle: #090e17;
+            --border: rgba(148, 163, 184, 0.14);
+            --border-active: rgba(56, 189, 248, 0.45);
+            --text: #f1f5f9;
+            --text-dim: #94a3b8;
+            --text-faint: #64748b;
+            --accent: #38bdf8;
+            --accent-bright: #7dd3fc;
+            --accent-tint: rgba(56, 189, 248, 0.11);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            background-image: radial-gradient(ellipse 75% 45% at 50% -12%, rgba(29, 78, 137, 0.22), transparent);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Minimal Screening-Room Top Bar */
+        .top-bar {
+            width: 100%;
+            border-bottom: 1px solid var(--border);
+            background: rgba(6, 10, 16, 0.92);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .top-bar-inner {
+            max-width: 1220px;
+            margin: 0 auto;
+            padding: 13px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--text);
+        }
+        .brand-mark {
+            width: 30px;
+            height: 30px;
+            border-radius: 7px;
+            background: var(--surface);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            color: var(--accent);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .brand-name {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 700;
+            font-size: 0.98rem;
+            letter-spacing: -0.01em;
+        }
+        .context-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.74rem;
+            color: var(--text-dim);
+            letter-spacing: 0.02em;
+        }
+        .top-links {
+            display: inline-flex;
+            align-items: center;
+            gap: 18px;
+        }
+        .top-links a {
+            color: var(--text-dim);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: color 0.18s ease;
+        }
+        .top-links a:hover { color: var(--text); }
+        .top-links a.primary-link { color: var(--accent-bright); }
+
+        /* Main Screening Container */
+        .stage-wrap {
+            max-width: 1220px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 34px 24px 56px 24px;
+            flex: 1 0 auto;
+        }
+
+        .intro-strip {
+            margin-bottom: 24px;
+        }
+        .eyebrow {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.74rem;
+            color: var(--accent);
+            margin-bottom: 6px;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+        .intro-strip h1 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: clamp(1.75rem, 3.2vw, 2.35rem);
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            line-height: 1.2;
+        }
+
+        /* Asymmetric Split: Video Stage + Companion Rail */
+        .screening-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.65fr) minmax(300px, 0.95fr);
+            gap: 24px;
+            align-items: start;
+        }
+
+        /* Video Frame */
+        .video-shell {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+        }
+
+        .video-viewport {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: #03060b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .video-viewport iframe,
+        .video-viewport video {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
+            object-fit: contain;
+            background: #03060b;
+        }
+
+        /* Interactive Chapter Scrubber Bar */
+        .chapters-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            border-top: 1px solid var(--border);
+            background: var(--surface-subtle);
+        }
+        .chapter-btn {
+            background: transparent;
+            border: none;
+            border-right: 1px solid var(--border);
+            padding: 13px 14px;
+            text-align: left;
+            cursor: pointer;
+            transition: background-color 0.18s ease;
+            position: relative;
+        }
+        .chapter-btn:last-child { border-right: none; }
+        .chapter-btn:hover { background: rgba(255, 255, 255, 0.03); }
+        .chapter-btn.active { background: var(--accent-tint); }
+        .chapter-btn.active::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--accent);
+        }
+        .ch-time {
+            display: block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--text-faint);
+            margin-bottom: 3px;
+        }
+        .chapter-btn.active .ch-time { color: var(--accent); }
+        .ch-name {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text-dim);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .chapter-btn.active .ch-name,
+        .chapter-btn:hover .ch-name { color: var(--text); }
+
+        /* Action Row Under Video */
+        .video-foot {
+            margin-top: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 0.84rem;
+            color: var(--text-dim);
+        }
+        .video-foot-links {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .video-foot a {
+            color: var(--text-dim);
+            text-decoration: none;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.3);
+            padding-bottom: 1px;
+            transition: color 0.18s ease, border-color 0.18s ease;
+        }
+        .video-foot a:hover {
+            color: var(--accent-bright);
+            border-color: var(--accent);
+        }
+
+        /* Companion Right Rail */
+        .companion-panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+        }
+        .companion-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border-bottom: 1px solid var(--border);
+            background: var(--surface-subtle);
+        }
+        .comp-tab {
+            background: transparent;
+            border: none;
+            padding: 13px 14px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--text-dim);
+            cursor: pointer;
+            position: relative;
+            transition: color 0.18s ease, background-color 0.18s ease;
+        }
+        .comp-tab:hover { color: var(--text); }
+        .comp-tab.active {
+            color: var(--text);
+            background: var(--surface);
+        }
+        .comp-tab.active::after {
+            content: "";
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--accent);
+        }
+
+        .companion-body {
+            padding: 16px;
+            max-height: 540px;
+            overflow-y: auto;
+        }
+
+        /* Proof Cards */
+        .proof-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .proof-item {
+            display: block;
+            text-decoration: none;
+            background: var(--surface-subtle);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 14px 15px;
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                        background-color 0.2s ease,
+                        border-color 0.2s ease;
+        }
+        .proof-item:hover {
+            transform: translateY(-2px);
+            background: var(--surface-hover);
+            border-color: var(--border-active);
+        }
+        .proof-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 5px;
+        }
+        .proof-kicker {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--accent);
+        }
+        .proof-arrow {
+            color: var(--text-faint);
+            font-size: 0.88rem;
+            transition: transform 0.18s ease, color 0.18s ease;
+        }
+        .proof-item:hover .proof-arrow {
+            color: var(--accent-bright);
+            transform: translate(2px, -2px);
+        }
+        .proof-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.94rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+        .proof-desc {
+            font-size: 0.82rem;
+            color: var(--text-dim);
+            line-height: 1.5;
+        }
+
+        /* Interactive Transcript */
+        .transcript-block {
+            padding: 12px 13px;
+            border-radius: 9px;
+            border: 1px solid transparent;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: background-color 0.18s ease, border-color 0.18s ease;
+        }
+        .transcript-block:hover {
+            background: rgba(255, 255, 255, 0.03);
+            border-color: var(--border);
+        }
+        .transcript-block.active {
+            background: var(--accent-tint);
+            border-color: rgba(56, 189, 248, 0.3);
+        }
+        .tr-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 5px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--accent);
+        }
+        .transcript-block p {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            line-height: 1.62;
+        }
+        .transcript-block.active p { color: var(--text); }
+
+        /* Minimal Footer */
+        .mini-footer {
+            border-top: 1px solid var(--border);
+            padding: 18px 24px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-faint);
+        }
+        .mini-footer a {
+            color: var(--text-dim);
+            text-decoration: none;
+        }
+        .mini-footer a:hover { color: var(--accent-bright); }
+
+        .companion-body::-webkit-scrollbar { width: 6px; }
+        .companion-body::-webkit-scrollbar-track { background: transparent; }
+        .companion-body::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
+
+        @media (max-width: 960px) {
+            .screening-grid { grid-template-columns: 1fr; }
+            .context-label { display: none; }
+            .companion-body { max-height: none; }
+        }
+        @media (max-width: 640px) {
+            .top-bar-inner { padding: 12px 16px; }
+            .stage-wrap { padding: 22px 15px 40px 15px; }
+            .chapters-bar { grid-template-columns: repeat(2, 1fr); }
+            .chapter-btn:nth-child(2) { border-right: none; }
+            .chapter-btn:nth-child(1), .chapter-btn:nth-child(2) { border-bottom: 1px solid var(--border); }
+            .proof-item:hover { transform: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="top-bar">
+        <div class="top-bar-inner">
+            <a href="index.html" class="brand">
+                <span class="brand-mark">YJ</span>
+                <span class="brand-name">Yash Jangid</span>
+            </a>
+
+            <span class="context-label">UG Programme · School of Engineering &amp; Technology (Data Science &amp; AI)</span>
+
+            <nav class="top-links">
+                <a href="cv.html">Resume</a>
+                <a href="projects.html">Projects</a>
+                <a href="index.html" class="primary-link">Full Portfolio ↗</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="stage-wrap">
+        <div class="intro-strip">
+            <div class="eyebrow">Introduction Video</div>
+            <h1>Yash Jangid</h1>
+        </div>
+
+        <div class="screening-grid">
+            <!-- LEFT: VIDEO STAGE + CHAPTERS -->
+            <div>
+                <div class="video-shell">
+                    <div id="video-viewport" class="video-viewport"></div>
+
+                    <div class="chapters-bar" id="chapters-bar">
+                        <button type="button" class="chapter-btn active" data-idx="0" onclick="window.seekChapter(0)">
+                            <span class="ch-time" id="ch-t-0">0:00</span>
+                            <span class="ch-name">01 · Origin</span>
+                        </button>
+                        <button type="button" class="chapter-btn" data-idx="1" onclick="window.seekChapter(1)">
+                            <span class="ch-time" id="ch-t-1">0:22</span>
+                            <span class="ch-name">02 · Data &amp; Systems</span>
+                        </button>
+                        <button type="button" class="chapter-btn" data-idx="2" onclick="window.seekChapter(2)">
+                            <span class="ch-time" id="ch-t-2">1:17</span>
+                            <span class="ch-name">03 · Beyond Code</span>
+                        </button>
+                        <button type="button" class="chapter-btn" data-idx="3" onclick="window.seekChapter(3)">
+                            <span class="ch-time" id="ch-t-3">1:45</span>
+                            <span class="ch-name">04 · Why MU</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="video-foot">
+                    <span>Click any chapter above or transcript block to jump directly.</span>
+                    <div class="video-foot-links">
+                        <a id="direct-video-link" href="Intro.mp4" target="_blank" rel="noopener">Open video directly ↗</a>
+                        <a href="https://github.com/yashjangid007" target="_blank" rel="noopener">GitHub ↗</a>
+                        <a href="https://www.linkedin.com/in/yash-jangid-a3a647330/" target="_blank" rel="noopener">LinkedIn ↗</a>
+                        <a href="mailto:yashjangid.2729@gmail.com">yashjangid.2729@gmail.com</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT: COMPANION PROOF & TRANSCRIPT -->
+            <aside class="companion-panel">
+                <div class="companion-tabs">
+                    <button type="button" id="tab-proof" class="comp-tab active" onclick="window.switchCompanion('proof')">Mentioned in Video</button>
+                    <button type="button" id="tab-transcript" class="comp-tab" onclick="window.switchCompanion('transcript')">Transcript</button>
+                </div>
+
+                <div class="companion-body">
+                    <!-- TAB 1: LIVE PROOF LINKS -->
+                    <div id="panel-proof" class="proof-list">
+                        <a href="projects.html#setuledger-lab" class="proof-item">
+                            <div class="proof-top">
+                                <span class="proof-kicker">Python · Pandas · Pyodide WebAssembly</span>
+                                <span class="proof-arrow">↗</span>
+                            </div>
+                            <div class="proof-title">SetuLedger — Live Browser Analytics Engine</div>
+                            <div class="proof-desc">Test the offline CSV vendor ledger and 1-click Matplotlib charts running live in WebAssembly.</div>
+                        </a>
+
+                        <a href="projects.html#stem-cooling" class="proof-item">
+                            <div class="proof-top">
+                                <span class="proof-kicker">Arduino C++ · Dual DHT22 · 1st Prize STEM</span>
+                                <span class="proof-arrow">↗</span>
+                            </div>
+                            <div class="proof-title">Cooling Using Buildings — Thermal Telemetry</div>
+                            <div class="proof-desc">Inspect the competition prototype photo and 9600-baud dual-sensor Arduino firmware.</div>
+                        </a>
+
+                        <a href="results.html" class="proof-item">
+                            <div class="proof-top">
+                                <span class="proof-kicker">Firebase Firestore · HTML5 Canvas · QR</span>
+                                <span class="proof-arrow">↗</span>
+                            </div>
+                            <div class="proof-title">Live MUN Marksheet &amp; Scorecard Engine</div>
+                            <div class="proof-desc">Search across conference marksheets and generate 2x Retina QR-verified PNG scorecards.</div>
+                        </a>
+
+                        <a href="certifications.html" class="proof-item">
+                            <div class="proof-top">
+                                <span class="proof-kicker">IIT Madras C.O.D.E. · Trinity Grade 4 · LORs</span>
+                                <span class="proof-arrow">↗</span>
+                            </div>
+                            <div class="proof-title">Verified Credentials &amp; Recommendations</div>
+                            <div class="proof-desc">Data Science, Game Technology, Grade 4 Electronic Keyboard, and executive references.</div>
+                        </a>
+
+                        <a href="cv.html" class="proof-item">
+                            <div class="proof-top">
+                                <span class="proof-kicker">1-Page ATS Format · Print / PDF</span>
+                                <span class="proof-arrow">↗</span>
+                            </div>
+                            <div class="proof-title">Tech &amp; Leadership Resume</div>
+                            <div class="proof-desc">Complete academic record (95% Class 10), engineering projects, and MNIT Jaipur leadership.</div>
+                        </a>
+                    </div>
+
+                    <!-- TAB 2: INTERACTIVE TRANSCRIPT -->
+                    <div id="panel-transcript" style="display:none;">
+                        <div class="transcript-block active" data-idx="0" onclick="window.seekChapter(0)">
+                            <div class="tr-head"><span>01 · Origin</span><span class="tr-time">0:00</span></div>
+                            <p>Hi, I’m Yash Jangid, from Jaipur—a city known for its heritage, where I’ve always wondered: how can we take messy, everyday systems and engineer them into something better? I’m a Class 12 PCM and IP student, and somewhere between writing Python code, wiring sensors, running large events, and debating, I realized that I don’t just want to study technology—I want to build with it.</p>
+                        </div>
+
+                        <div class="transcript-block" data-idx="1" onclick="window.seekChapter(1)">
+                            <div class="tr-head"><span>02 · Data &amp; Systems</span><span class="tr-time">0:22</span></div>
+                            <p>My obsession with Data Science didn’t start from a textbook—it started from real problems around me. Watching local vendors track payments in torn paper receipts, I built SetuLedger, an analytics engine that turns raw CSV records into instant visual insights and ported it to run live in the browser using WebAssembly on my own website. I have also won prizes in inter-school STEM competitions using Arduino sensors to stream real-time telemetry data for projects such as passively cooling buildings without using CFCs. While in Jaipur’s MUN circuit, I built a live Firebase platform that generates digital scorecards for delegates. Seeing raw data turn into real decisions is what genuinely drives me, which is also why I got certified in Data Science and Game Technology from IIT Madras C.O.D.E., alongside Grade 4 in Electronic Keyboard from Trinity College London.</p>
+                        </div>
+
+                        <div class="transcript-block" data-idx="2" onclick="window.seekChapter(2)">
+                            <div class="tr-head"><span>03 · Beyond Code</span><span class="tr-time">1:17</span></div>
+                            <p>Beyond code, I love creating across mediums—whether it’s singing, playing instruments, designing brand identities, representing my school in educational delegations such as meeting the Vice President of India, or serving as Director General for a 12-committee conference at MNIT Jaipur. That mix of analytical thinking, design, and leadership is my biggest strength: I don’t just build a model, I think about the human using it.</p>
+                        </div>
+
+                        <div class="transcript-block" data-idx="3" onclick="window.seekChapter(3)">
+                            <div class="tr-head"><span>04 · Why Masters' Union</span><span class="tr-time">1:45</span></div>
+                            <p>Right now, I know I have a habit of over-iterating on small details—and while I’ve taught myself to build standalone tools, what’s still missing is the deeper math, scale, and industry mentorship needed to turn them into real AI products. That’s why Masters’ Union’s School of Engineering and Technology is where I want to be—learning from practitioners, shipping from Year 1, and growing with builders who push me further. You can check out everything I mentioned live at yash-jangid.web.app, because right now, this is just Version 1—the real system is yet to be built. See you at Masters’ Union.</p>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <footer class="mini-footer">
+        Built by Yash Jangid · <a href="index.html">yash-jangid.web.app</a> · <a href="mailto:yashjangid.2729@gmail.com">yashjangid.2729@gmail.com</a>
+    </footer>
+
+    <script>
+        const VIDEO_CONFIG = {
+            LOCAL_VIDEO_FILE: "Intro.mp4",
+            CHAPTER_SECONDS: [0, 22, 77, 105]
+        };
+
+        let htmlVideo = null;
+        let activeChapter = 0;
+
+        function fmtSec(sec) {
+            const m = Math.floor(sec / 60);
+            const s = Math.floor(sec % 60);
+            return `${m}:${s < 10 ? '0' : ''}${s}`;
+        }
+
+        VIDEO_CONFIG.CHAPTER_SECONDS.forEach((sec, idx) => {
+            const label = fmtSec(sec);
+            const chEl = document.getElementById(`ch-t-${idx}`);
+            if (chEl) chEl.textContent = label;
+            const trEl = document.querySelector(`.transcript-block[data-idx="${idx}"] .tr-time`);
+            if (trEl) trEl.textContent = label;
+        });
+
+        function setActiveChapterUI(idx) {
+            if (idx === activeChapter) return;
+            activeChapter = idx;
+            document.querySelectorAll('.chapter-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+            document.querySelectorAll('.transcript-block').forEach((b, i) => b.classList.toggle('active', i === idx));
+        }
+
+        function syncChapterByTime(currentSec) {
+            const times = VIDEO_CONFIG.CHAPTER_SECONDS;
+            let idx = 0;
+            for (let i = 0; i < times.length; i++) {
+                if (currentSec >= times[i] - 0.5) idx = i;
+            }
+            setActiveChapterUI(idx);
+        }
+
+        window.seekChapter = function(idx) {
+            const targetSec = VIDEO_CONFIG.CHAPTER_SECONDS[idx] || 0;
+            setActiveChapterUI(idx);
+            if (htmlVideo) {
+                htmlVideo.currentTime = targetSec;
+                htmlVideo.play().catch(() => {});
+            }
+        };
+
+        window.switchCompanion = function(tab) {
+            const isProof = tab === 'proof';
+            document.getElementById('panel-proof').style.display = isProof ? 'flex' : 'none';
+            document.getElementById('panel-transcript').style.display = isProof ? 'none' : 'block';
+            document.getElementById('tab-proof').classList.toggle('active', isProof);
+            document.getElementById('tab-transcript').classList.toggle('active', !isProof);
+        };
+
+        (function initPlayer() {
+            const viewport = document.getElementById('video-viewport');
+            const directLink = document.getElementById('direct-video-link');
+            const src = VIDEO_CONFIG.LOCAL_VIDEO_FILE.split('/').map(encodeURIComponent).join('/');
+            directLink.href = src;
+
+            viewport.innerHTML = `<video id="mu-html-video" src="${src}#t=0.05" controls playsinline preload="metadata"></video>`;
+            htmlVideo = document.getElementById('mu-html-video');
+            htmlVideo.addEventListener('timeupdate', () => syncChapterByTime(htmlVideo.currentTime));
+        })();
+    </script>
+</body>
+</html>

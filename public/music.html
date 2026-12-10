@@ -16,6 +16,7 @@
             border: 1px solid var(--border-hairline);
             border-radius: 12px;
             padding: 26px;
+            scroll-margin-top: 84px;
             transition: border-color 0.22s ease;
         }
         .studio-deck:hover {
@@ -40,6 +41,29 @@
             overflow: hidden;
         }
         #waveform-canvas { width: 100%; height: 100%; display: block; }
+
+        /* Inline Video Stage inside the Top Deck */
+        .video-stage-box {
+            display: none;
+            width: 100%;
+            background: #04070d;
+            border: 1px solid var(--border-hairline);
+            border-radius: 10px;
+            margin: 16px 0;
+            overflow: hidden;
+            justify-content: center;
+            align-items: center;
+        }
+        .video-stage-box.active {
+            display: flex;
+        }
+        #deck-video {
+            width: 100%;
+            max-height: 460px;
+            object-fit: contain;
+            display: block;
+            background: #04070d;
+        }
 
         .player-controls {
             display: flex;
@@ -173,8 +197,9 @@
         }
 
         @media (max-width: 768px) {
-            .studio-deck { padding: 18px 15px; }
+            .studio-deck { padding: 18px 15px; scroll-margin-top: 72px; }
             .visualizer-box { height: 68px; margin: 12px 0; }
+            #deck-video { max-height: 380px; }
             .player-controls { flex-direction: column; align-items: stretch; gap: 12px; }
             .transport-btns { justify-content: center; }
             .mixer-controls {
@@ -193,11 +218,6 @@
 </head>
 <body>
     <canvas id="bg-canvas-particles"></canvas>
-
-    <div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
-        <span class="lightbox-close" onclick="closeLightbox(event)">&times;</span>
-        <div id="lightbox-content-container"></div>
-    </div>
 
     <nav class="navbar">
         <div class="nav-links">
@@ -222,13 +242,19 @@
             </p>
         </header>
 
-        <div class="studio-deck">
+        <div id="studio-deck" class="studio-deck">
             <span id="deck-status" class="deck-status-line">Standby · Web Audio Engine</span>
             <h2 id="now-playing-title" style="font-size: 1.35rem; margin-bottom: 4px;">Select a track below to start playback</h2>
             <p id="now-playing-cat" style="color: var(--text-secondary); font-size: 0.88rem;">Trinity Grade 4 Keyboard &amp; Production Archive</p>
 
-            <div class="visualizer-box">
+            <!-- AUDIO WAVEFORM STAGE -->
+            <div id="visualizer-box" class="visualizer-box">
                 <canvas id="waveform-canvas"></canvas>
+            </div>
+
+            <!-- INLINE VIDEO STAGE (SHOWN ONLY FOR VIDEO PERFORMANCES) -->
+            <div id="video-stage-box" class="video-stage-box">
+                <video id="deck-video" controls playsinline></video>
             </div>
 
             <div class="player-controls">
@@ -292,11 +318,21 @@
         let filteredTracks = [];
         let currentIdx = -1;
         let activeCategory = "ALL";
+        let isVideoMode = false;
+
+        const deckEl = document.getElementById('studio-deck');
+        const visualizerBox = document.getElementById('visualizer-box');
+        const videoStageBox = document.getElementById('video-stage-box');
+        const videoEl = document.getElementById('deck-video');
 
         const audio = new Audio();
         audio.crossOrigin = "anonymous";
         let audioCtx = null, analyser = null, dataArray = null;
         let candidateQueue = [], candidateIndex = 0;
+
+        function getActiveMedia() {
+            return isVideoMode ? videoEl : audio;
+        }
 
         function escapeHTML(str) {
             return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m]);
@@ -311,16 +347,20 @@
             return window.SiteAssets;
         }
 
-        audio.addEventListener('error', () => {
+        function handleMediaError(mediaEl, expectedVideoMode) {
+            if (isVideoMode !== expectedVideoMode) return;
             if (candidateIndex + 1 < candidateQueue.length) {
                 candidateIndex++;
-                audio.src = candidateQueue[candidateIndex];
-                audio.play().catch(() => {});
+                mediaEl.src = candidateQueue[candidateIndex];
+                mediaEl.play().catch(() => {});
             } else {
-                document.getElementById('deck-status').innerText = "Error · Audio file not found";
+                document.getElementById('deck-status').innerText = expectedVideoMode ? "Error · Video file not found" : "Error · Audio file not found";
                 document.getElementById('play-pause-btn').innerText = "Play";
             }
-        });
+        }
+
+        audio.addEventListener('error', () => handleMediaError(audio, false));
+        videoEl.addEventListener('error', () => handleMediaError(videoEl, true));
 
         function initAudioGraph() {
             if (audioCtx) return;
@@ -340,7 +380,7 @@
         const wCtx = waveCanvas.getContext('2d');
         function drawVisualizer() {
             requestAnimationFrame(drawVisualizer);
-            if (document.hidden) return;
+            if (document.hidden || isVideoMode) return;
             waveCanvas.width = waveCanvas.clientWidth;
             waveCanvas.height = waveCanvas.clientHeight;
             const W = waveCanvas.width, H = waveCanvas.height;
@@ -373,6 +413,16 @@
             return `${m}:${s < 10 ? '0' : ''}${s}`;
         }
 
+        function syncDeckTime(mediaEl) {
+            document.getElementById('curr-time').innerText = formatTime(mediaEl.currentTime);
+            document.getElementById('dur-time').innerText = formatTime(mediaEl.duration);
+            if (mediaEl.duration) {
+                document.getElementById('seek-slider').value = (mediaEl.currentTime / mediaEl.duration) * 100;
+            } else {
+                document.getElementById('seek-slider').value = 0;
+            }
+        }
+
         window.playTrackByIndex = function(idx) {
             const track = filteredTracks[idx];
             if (!track) return;
@@ -381,51 +431,70 @@
             const assets = window.SiteAssets;
             const candidates = assets ? assets.resolveCandidates(track.url, PREF_FOLDERS) : [encodeURI(track.url || '')];
 
-            if (isVid) {
-                audio.pause();
-                document.getElementById('play-pause-btn').innerText = "Play";
-                const container = document.getElementById('lightbox-content-container');
-                const first = escapeHTML(candidates[0] || '');
-                const enc = escapeHTML(JSON.stringify(candidates));
-                container.innerHTML = `<video src="${first}" data-cands="${enc}" data-cidx="0" onerror="window.SiteAssets && window.SiteAssets.stepFallback(this)" controls autoplay style="max-width:92vw; max-height:84vh; border-radius:8px; border:1px solid var(--border-hairline);"></video>`;
-                document.getElementById('lightbox').style.display = 'flex';
-                return;
-            }
-
-            initAudioGraph();
-            if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
-
             currentIdx = idx;
             candidateQueue = candidates;
             candidateIndex = 0;
 
+            const vol = parseFloat(document.getElementById('vol-slider').value || '1');
+            const speed = parseFloat(document.getElementById('speed-select').value || '1');
+
             document.getElementById('now-playing-title').innerText = track.title || track.caption || track.url;
             document.getElementById('now-playing-cat').innerText = track.category || "Trinity Grade 4 & Studio Archive";
-            document.getElementById('deck-status').innerText = "Playing · Web Audio Engine";
+            document.getElementById('curr-time').innerText = "0:00";
+            document.getElementById('dur-time').innerText = "0:00";
+            document.getElementById('seek-slider').value = 0;
 
-            audio.src = candidateQueue[0];
-            audio.playbackRate = parseFloat(document.getElementById('speed-select').value || '1');
-            audio.play().then(() => {
-                document.getElementById('play-pause-btn').innerText = "Pause";
-                renderTracks();
-            }).catch(() => {});
+            if (isVid) {
+                audio.pause();
+                isVideoMode = true;
+                visualizerBox.style.display = 'none';
+                videoStageBox.classList.add('active');
+                document.getElementById('deck-status').innerText = "Playing · Video Performance";
+
+                videoEl.src = candidateQueue[0];
+                videoEl.volume = vol;
+                videoEl.playbackRate = speed;
+                videoEl.play().then(() => {
+                    document.getElementById('play-pause-btn').innerText = "Pause";
+                    renderTracks();
+                }).catch(() => {});
+
+                // Smoothly scroll up to the top video deck (only for video)
+                deckEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else {
+                videoEl.pause();
+                isVideoMode = false;
+                videoStageBox.classList.remove('active');
+                visualizerBox.style.display = 'block';
+
+                initAudioGraph();
+                if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+
+                document.getElementById('deck-status').innerText = "Playing · Web Audio Engine";
+                audio.src = candidateQueue[0];
+                audio.volume = vol;
+                audio.playbackRate = speed;
+                audio.play().then(() => {
+                    document.getElementById('play-pause-btn').innerText = "Pause";
+                    renderTracks();
+                }).catch(() => {});
+            }
 
             renderTracks();
         };
 
         window.togglePlay = function() {
-            if (currentIdx === -1 && filteredTracks.length > 0) { window.playTrackByIndex(0); return; }
-            if (audio.paused) {
-                if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
-                audio.play();
-                document.getElementById('play-pause-btn').innerText = "Pause";
-                document.getElementById('deck-status').innerText = "Playing · Web Audio Engine";
-            } else {
-                audio.pause();
-                document.getElementById('play-pause-btn').innerText = "Play";
-                document.getElementById('deck-status').innerText = "Paused · Web Audio Engine";
+            if (currentIdx === -1 && filteredTracks.length > 0) {
+                window.playTrackByIndex(0);
+                return;
             }
-            renderTracks();
+            const media = getActiveMedia();
+            if (media.paused) {
+                if (!isVideoMode && audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+                media.play().catch(() => {});
+            } else {
+                media.pause();
+            }
         };
 
         window.prevTrack = function() {
@@ -437,22 +506,46 @@
             window.playTrackByIndex((currentIdx + 1) % filteredTracks.length);
         };
 
-        audio.addEventListener('timeupdate', () => {
-            document.getElementById('curr-time').innerText = formatTime(audio.currentTime);
-            document.getElementById('dur-time').innerText = formatTime(audio.duration);
-            if (audio.duration) document.getElementById('seek-slider').value = (audio.currentTime / audio.duration) * 100;
+        // Keep deck buttons & track cards synced with both audio and native video controls
+        [audio, videoEl].forEach((mediaEl) => {
+            const forVideo = mediaEl === videoEl;
+            mediaEl.addEventListener('timeupdate', () => {
+                if (isVideoMode === forVideo) syncDeckTime(mediaEl);
+            });
+            mediaEl.addEventListener('loadedmetadata', () => {
+                if (isVideoMode === forVideo) syncDeckTime(mediaEl);
+            });
+            mediaEl.addEventListener('play', () => {
+                if (isVideoMode !== forVideo) return;
+                document.getElementById('play-pause-btn').innerText = "Pause";
+                document.getElementById('deck-status').innerText = forVideo ? "Playing · Video Performance" : "Playing · Web Audio Engine";
+                renderTracks();
+            });
+            mediaEl.addEventListener('pause', () => {
+                if (isVideoMode !== forVideo) return;
+                document.getElementById('play-pause-btn').innerText = "Play";
+                document.getElementById('deck-status').innerText = forVideo ? "Paused · Video Performance" : "Paused · Web Audio Engine";
+                renderTracks();
+            });
+            mediaEl.addEventListener('ended', () => {
+                if (isVideoMode === forVideo) window.nextTrack();
+            });
         });
-        audio.addEventListener('ended', () => window.nextTrack());
-        document.getElementById('seek-slider').addEventListener('input', (e) => { if (audio.duration) audio.currentTime = (e.target.value / 100) * audio.duration; });
-        document.getElementById('vol-slider').addEventListener('input', (e) => { audio.volume = parseFloat(e.target.value); });
-        document.getElementById('speed-select').addEventListener('change', (e) => { audio.playbackRate = parseFloat(e.target.value); });
 
-        window.closeLightbox = function(e) {
-            if (e && e.target && e.target.tagName === 'VIDEO') return;
-            document.getElementById('lightbox-content-container').innerHTML = '';
-            document.getElementById('lightbox').style.display = 'none';
-        };
-        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') window.closeLightbox(); });
+        document.getElementById('seek-slider').addEventListener('input', (e) => {
+            const media = getActiveMedia();
+            if (media.duration) media.currentTime = (e.target.value / 100) * media.duration;
+        });
+        document.getElementById('vol-slider').addEventListener('input', (e) => {
+            const v = parseFloat(e.target.value);
+            audio.volume = v;
+            videoEl.volume = v;
+        });
+        document.getElementById('speed-select').addEventListener('change', (e) => {
+            const r = parseFloat(e.target.value);
+            audio.playbackRate = r;
+            videoEl.playbackRate = r;
+        });
 
         window.filterTracks = function(cat, btnEl) {
             activeCategory = cat;
@@ -473,15 +566,18 @@
                 return;
             }
 
+            const activeMedia = getActiveMedia();
+
             box.innerHTML = filteredTracks.map((t, idx) => {
-                const isPlaying = idx === currentIdx && !audio.paused;
+                const isActive = idx === currentIdx;
+                const isPlaying = isActive && !activeMedia.paused;
                 const isVid = t.type === 'video' || /\.(mp4|webm|mov)$/i.test(t.url || '');
                 const title = escapeHTML(t.title || t.caption || t.url || 'Untitled Track');
                 const cat = escapeHTML(t.category || 'Keyboard & Trinity');
-                const iconSvg = isVid ? SVG_VIDEO : (isPlaying ? SVG_PAUSE : SVG_PLAY);
+                const iconSvg = isPlaying ? SVG_PAUSE : (isVid ? SVG_VIDEO : SVG_PLAY);
 
                 return `
-                    <div class="track-card ${idx === currentIdx ? 'playing' : ''}" data-idx="${idx}">
+                    <div class="track-card ${isActive ? 'playing' : ''}" data-idx="${idx}">
                         <div style="display:flex; align-items:center; gap:14px; min-width:0;">
                             <div class="track-icon-box">${iconSvg}</div>
                             <div style="min-width:0;">
@@ -490,7 +586,7 @@
                             </div>
                         </div>
                         <span class="track-action-label">
-                            ${isVid ? 'Watch ↗' : (idx === currentIdx ? (isPlaying ? 'Playing' : 'Paused') : 'Play')}
+                            ${isActive ? (isPlaying ? 'Playing' : 'Paused') : (isVid ? 'Watch' : 'Play')}
                         </span>
                     </div>
                 `;
@@ -499,8 +595,12 @@
             box.querySelectorAll('.track-card').forEach(card => {
                 card.addEventListener('click', () => {
                     const idx = parseInt(card.dataset.idx, 10);
-                    if (idx === currentIdx) window.togglePlay();
-                    else window.playTrackByIndex(idx);
+                    if (idx === currentIdx) {
+                        window.togglePlay();
+                        if (isVideoMode) deckEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    } else {
+                        window.playTrackByIndex(idx);
+                    }
                 });
             });
         }
