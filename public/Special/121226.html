@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>12 · 12 · 26 — Tanvi</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/jpeg" href="../yash.jpg">
+    <meta name="theme-color" content="#0d0a08">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #0c0907;
+            --surface: #15100d;
+            --surface-soft: #110d0a;
+            --surface-hover: #1c1511;
+            --border: rgba(212, 175, 55, 0.16);
+            --border-strong: rgba(212, 175, 55, 0.42);
+            --gold: #d4af37;
+            --gold-soft: #e6c97a;
+            --gold-tint: rgba(212, 175, 55, 0.08);
+            --text: #f5efe6;
+            --text-dim: #aba092;
+            --text-faint: #73685c;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            background-image:
+                radial-gradient(ellipse 70% 45% at 50% -10%, rgba(212, 175, 55, 0.11), transparent),
+                radial-gradient(ellipse 55% 40% at 85% 95%, rgba(120, 74, 38, 0.12), transparent);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Quiet Top Navigation */
+        .top-bar {
+            width: 100%;
+            border-bottom: 1px solid var(--border);
+            background: rgba(12, 9, 7, 0.88);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+        .top-bar-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 14px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-dim);
+            text-decoration: none;
+            font-size: 0.84rem;
+            letter-spacing: 0.01em;
+            transition: color 0.2s ease;
+        }
+        .back-link:hover { color: var(--gold-soft); }
+        .date-stamp {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.74rem;
+            color: var(--gold);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        /* Main Stage */
+        .keepsake-wrap {
+            max-width: 1120px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 38px 24px 64px 24px;
+            flex: 1 0 auto;
+        }
+
+        .header-block {
+            margin-bottom: 34px;
+            max-width: 680px;
+        }
+        .eyebrow {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.73rem;
+            color: var(--gold);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+        .header-block h1 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: clamp(2.1rem, 4.2vw, 3.1rem);
+            font-weight: 500;
+            letter-spacing: -0.01em;
+            line-height: 1.12;
+            color: var(--text);
+            margin-bottom: 10px;
+        }
+        .header-sub {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-style: italic;
+            font-size: 1.15rem;
+            color: var(--text-dim);
+        }
+
+        /* Split Stage: Video + Synced Verses */
+        .recitation-grid {
+            display: grid;
+            grid-template-columns: minmax(280px, 0.92fr) minmax(0, 1.25fr);
+            gap: 34px;
+            align-items: start;
+        }
+        .recitation-grid.is-landscape {
+            grid-template-columns: minmax(0, 1.25fr) minmax(320px, 1fr);
+        }
+
+        /* Video Frame */
+        .video-column {
+            position: sticky;
+            top: 82px;
+        }
+        .video-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 12px;
+            box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+        }
+        .video-viewport {
+            width: 100%;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #070504;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+        .video-viewport video {
+            width: 100%;
+            max-height: 70vh;
+            object-fit: contain;
+            display: block;
+            background: #070504;
+        }
+        .video-caption-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 4px 2px 4px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--text-faint);
+        }
+        .source-indicator {
+            color: var(--text-dim);
+        }
+
+        /* Poetry Card */
+        .poetry-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 36px 34px 30px 34px;
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+        }
+        .poetry-hint {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.71rem;
+            color: var(--text-faint);
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 14px;
+        }
+
+        .stanza {
+            position: relative;
+            padding: 16px 20px 16px 22px;
+            margin-bottom: 14px;
+            border-radius: 10px;
+            border-left: 2px solid rgba(212, 175, 55, 0.14);
+            background: transparent;
+            cursor: pointer;
+            opacity: 0.62;
+            transition: opacity 0.35s ease,
+                        background-color 0.35s ease,
+                        border-color 0.35s ease,
+                        transform 0.25s ease;
+        }
+        .stanza:last-of-type { margin-bottom: 0; }
+        .stanza:hover {
+            opacity: 0.92;
+            background: rgba(212, 175, 55, 0.04);
+            border-left-color: rgba(212, 175, 55, 0.45);
+        }
+        .stanza.active {
+            opacity: 1;
+            background: var(--gold-tint);
+            border-left-color: var(--gold);
+            transform: translateX(3px);
+        }
+        .stanza-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.68rem;
+            color: var(--text-faint);
+            letter-spacing: 0.06em;
+        }
+        .stanza.active .stanza-meta {
+            color: var(--gold);
+        }
+        .stanza-lines {
+            font-family: 'Tiro Devanagari Hindi', Georgia, serif;
+            font-size: clamp(1.18rem, 2vw, 1.38rem);
+            line-height: 2.05;
+            color: var(--text);
+            letter-spacing: 0.01em;
+        }
+
+        .poetry-signature {
+            margin-top: 28px;
+            padding-top: 18px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .sig-name {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-style: italic;
+            font-size: 1.25rem;
+            color: var(--gold-soft);
+        }
+        .sig-note {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--text-faint);
+        }
+
+        .mini-footer {
+            border-top: 1px solid var(--border);
+            padding: 18px 24px;
+            text-align: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--text-faint);
+        }
+        .mini-footer a {
+            color: var(--text-dim);
+            text-decoration: none;
+        }
+        .mini-footer a:hover { color: var(--gold-soft); }
+
+        @media (max-width: 880px) {
+            .recitation-grid,
+            .recitation-grid.is-landscape {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+            .video-column { position: static; }
+            .video-viewport video { max-height: 62vh; }
+            .poetry-card { padding: 24px 18px 22px 18px; }
+            .stanza { padding: 14px 14px 14px 16px; }
+            .stanza.active { transform: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="top-bar">
+        <div class="top-bar-inner">
+            <a href="anniversary_1st.html" class="back-link">← Chapter One · Our First Year</a>
+            <span class="date-stamp">12 · 12 · 26</span>
+        </div>
+    </header>
+
+    <main class="keepsake-wrap">
+        <div class="header-block">
+            <div class="eyebrow">Eight Days Before One Year</div>
+            <h1>आलम और सितम</h1>
+            <p class="header-sub">Written &amp; spoken by Tanvi — December 12, 2026</p>
+        </div>
+
+        <section id="recitation-grid" class="recitation-grid">
+            <!-- LEFT: VIDEO RECITATION -->
+            <div class="video-column">
+                <div class="video-card">
+                    <div class="video-viewport">
+                        <video id="recitation-video" controls playsinline preload="metadata"></video>
+                    </div>
+                    <div class="video-caption-bar">
+                        <span>Recitation · 12.12.26</span>
+                        <span id="source-status" class="source-indicator">Loading...</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT: SYNCED DEVANAGARI VERSES -->
+            <article class="poetry-card">
+                <div class="poetry-hint">
+                    <span>Tap any verse to jump in the video</span>
+                    <span id="active-stanza-label">Verse 01 / 04</span>
+                </div>
+
+                <div class="stanza active" data-idx="0" onclick="window.seekStanza(0)">
+                    <div class="stanza-meta">
+                        <span>I</span>
+                        <span class="stanza-time" id="st-time-0">0:00</span>
+                    </div>
+                    <div class="stanza-lines">
+                        दिल दुखेगा, पर बताएंगे नहीं,<br>
+                        थोड़ा सह लेंगे, पर जताएंगे नहीं।<br>
+                        तेरी राह देखेंगे, पर तुझे बुलाएंगे नहीं,<br>
+                        तेरा इंतज़ार रहेगा, पर तुझे अपनाएंगे नहीं।
+                    </div>
+                </div>
+
+                <div class="stanza" data-idx="1" onclick="window.seekStanza(1)">
+                    <div class="stanza-meta">
+                        <span>II</span>
+                        <span class="stanza-time" id="st-time-1">0:14</span>
+                    </div>
+                    <div class="stanza-lines">
+                        था एक आलम, जब हम जता भी देते,<br>
+                        बुला भी लेते, अपना भी लेते,<br>
+                        और दिल की हर बात बता भी देते।
+                    </div>
+                </div>
+
+                <div class="stanza" data-idx="2" onclick="window.seekStanza(2)">
+                    <div class="stanza-meta">
+                        <span>III</span>
+                        <span class="stanza-time" id="st-time-2">0:24</span>
+                    </div>
+                    <div class="stanza-lines">
+                        पर अब शायद वो आलम भी नहीं,<br>
+                        और वो सितम भी नहीं।
+                    </div>
+                </div>
+
+                <div class="stanza" data-idx="3" onclick="window.seekStanza(3)">
+                    <div class="stanza-meta">
+                        <span>IV</span>
+                        <span class="stanza-time" id="st-time-3">0:31</span>
+                    </div>
+                    <div class="stanza-lines">
+                        सितम है तो बस इतना कि<br>
+                        अब दिल दुखेगा, पर हम बताएंगे नहीं,<br>
+                        तेरी राह देखेंगे, पर तुझे बुलाएंगे नहीं।
+                    </div>
+                </div>
+
+                <div class="poetry-signature">
+                    <span class="sig-name">— Tanvi</span>
+                    <span class="sig-note">12 December 2026 · 8 days to 1 year</span>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <footer class="mini-footer">
+        <a href="anniversary_1st.html">Chapter One</a> &nbsp;·&nbsp; <a href="../family.html">Private Archive</a>
+    </footer>
+
+    <script type="module">
+        import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        /* =====================================================================
+           FINE-TUNE STANZA TIMESTAMPS HERE (in seconds)
+           Adjust these 4 numbers to match the exact second each verse begins.
+           ===================================================================== */
+        const VIDEO_FILE = "WhatsApp Video 2026-12-12 at 11.09.42 PM.mp4";
+        const STANZA_SECONDS = [0, 14, 24, 31];
+        const GITHUB_TIMEOUT_MS = 5000; // If GitHub doesn't respond in 5s, switch to Firebase
+
+        const firebaseConfig = { apiKey: "AIzaSyCrR6sGSwG4i8GD3yVi0S7XIVIFA5O3C-8", authDomain: "yash-jangid.firebaseapp.com", projectId: "yash-jangid", storageBucket: "yash-jangid.firebasestorage.app", messagingSenderId: "413356747209", appId: "1:413356747209:web:5b7332a06e3865f6e5a018", measurementId: "G-BR856TNGE8" };
+        const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        const videoEl = document.getElementById('recitation-video');
+        const gridEl = document.getElementById('recitation-grid');
+        const statusEl = document.getElementById('source-status');
+        const activeLabelEl = document.getElementById('active-stanza-label');
+        const stanzaEls = Array.from(document.querySelectorAll('.stanza'));
+
+        let activeIdx = 0;
+
+        function fmtSec(sec) {
+            const m = Math.floor(sec / 60);
+            const s = Math.floor(sec % 60);
+            return `${m}:${s < 10 ? '0' : ''}${s}`;
+        }
+
+        STANZA_SECONDS.forEach((sec, i) => {
+            const el = document.getElementById(`st-time-${i}`);
+            if (el) el.textContent = fmtSec(sec);
+        });
+
+        function setActiveStanza(idx) {
+            if (idx === activeIdx) return;
+            activeIdx = idx;
+            stanzaEls.forEach((el, i) => el.classList.toggle('active', i === idx));
+            activeLabelEl.textContent = `Verse 0${idx + 1} / 0${STANZA_SECONDS.length}`;
+        }
+
+        function syncStanza(t) {
+            let idx = 0;
+            for (let i = 0; i < STANZA_SECONDS.length; i++) {
+                if (t >= STANZA_SECONDS[i] - 0.35) idx = i;
+            }
+            setActiveStanza(idx);
+        }
+
+        window.seekStanza = function(idx) {
+            const sec = STANZA_SECONDS[idx] || 0;
+            setActiveStanza(idx);
+            try {
+                videoEl.currentTime = sec;
+                videoEl.play().catch(() => {});
+            } catch (e) {}
+        };
+
+        videoEl.addEventListener('timeupdate', () => syncStanza(videoEl.currentTime));
+
+        // Automatically adapt layout to portrait (9:16) or landscape (16:9) video
+        videoEl.addEventListener('loadedmetadata', () => {
+            if (videoEl.videoWidth > videoEl.videoHeight) {
+                gridEl.classList.add('is-landscape');
+            } else {
+                gridEl.classList.remove('is-landscape');
+            }
+        });
+
+        // GitHub-first loader with timeout & error fallback to Firebase Hosting
+        async function loadVideoSource() {
+            const encodedName = encodeURIComponent(VIDEO_FILE);
+            const sources = [];
+
+            try {
+                const snap = await getDoc(doc(db, "site_config", "github"));
+                if (snap.exists() && snap.data().enabled && snap.data().user && snap.data().repo) {
+                    const cfg = snap.data();
+                    const branch = cfg.branch || 'main';
+                    const folder = cfg.folder ? cfg.folder.replace(/^\/+|\/+$/g, '') + '/' : '';
+                    sources.push({
+                        label: "GitHub",
+                        url: `https://raw.githubusercontent.com/${cfg.user}/${cfg.repo}/${branch}/${folder}${encodedName}`
+                    });
+                }
+            } catch (e) {}
+
+            // Local Firebase Hosting fallback (video is stored directly inside /public)
+            sources.push({
+                label: "Firebase",
+                url: `../${encodedName}`
+            });
+
+            let sIdx = 0;
+            let fallbackTimer = null;
+
+            function clearTimer() {
+                if (fallbackTimer) { clearTimeout(fallbackTimer); fallbackTimer = null; }
+            }
+
+            function trySource(idx) {
+                clearTimer();
+                if (idx >= sources.length) {
+                    statusEl.textContent = "Video unavailable";
+                    return;
+                }
+                sIdx = idx;
+                const current = sources[idx];
+                statusEl.textContent = `Ready · ${current.label}`;
+                videoEl.src = current.url;
+                videoEl.load();
+
+                // If GitHub takes too long to respond, automatically switch to Firebase
+                if (idx + 1 < sources.length) {
+                    fallbackTimer = setTimeout(() => {
+                        if (videoEl.readyState < 1) {
+                            trySource(idx + 1);
+                        }
+                    }, GITHUB_TIMEOUT_MS);
+                }
+            }
+
+            videoEl.addEventListener('loadedmetadata', () => {
+                clearTimer();
+                if (sources[sIdx]) statusEl.textContent = `Synced · ${sources[sIdx].label}`;
+            });
+
+            videoEl.addEventListener('error', () => {
+                clearTimer();
+                if (sIdx + 1 < sources.length) {
+                    trySource(sIdx + 1);
+                } else {
+                    statusEl.textContent = "Video file not found";
+                }
+            });
+
+            trySource(0);
+        }
+
+        loadVideoSource();
+    </script>
+</body>
+</html>

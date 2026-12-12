@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter One — Our First Year</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/jpeg" href="../yash.jpg">
+    <meta name="theme-color" content="#0d0a08">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #0c0907;
+            --surface: #15100d;
+            --surface-hover: #1d1612;
+            --border: rgba(212, 175, 55, 0.16);
+            --border-hover: rgba(212, 175, 55, 0.48);
+            --gold: #d4af37;
+            --gold-soft: #e6c97a;
+            --gold-tint: rgba(212, 175, 55, 0.09);
+            --text: #f5efe6;
+            --text-dim: #aba092;
+            --text-faint: #73685c;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            background-image:
+                radial-gradient(ellipse 75% 45% at 50% -10%, rgba(212, 175, 55, 0.12), transparent),
+                radial-gradient(ellipse 50% 35% at 15% 100%, rgba(120, 74, 38, 0.1), transparent);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .top-bar {
+            width: 100%;
+            border-bottom: 1px solid var(--border);
+            background: rgba(12, 9, 7, 0.88);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+        .top-bar-inner {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 14px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        .back-link {
+            color: var(--text-dim);
+            text-decoration: none;
+            font-size: 0.84rem;
+            transition: color 0.2s ease;
+        }
+        .back-link:hover { color: var(--gold-soft); }
+        .top-meta {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--gold);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .hub-wrap {
+            max-width: 980px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 52px 24px 72px 24px;
+            flex: 1 0 auto;
+        }
+
+        .hero-head {
+            margin-bottom: 42px;
+            padding-bottom: 28px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .eyebrow {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.74rem;
+            color: var(--gold);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+        .hero-head h1 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: clamp(2.3rem, 5vw, 3.4rem);
+            font-weight: 500;
+            line-height: 1.08;
+            letter-spacing: -0.015em;
+            color: var(--text);
+            margin-bottom: 10px;
+        }
+        .hero-sub {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-style: italic;
+            font-size: 1.18rem;
+            color: var(--text-dim);
+            max-width: 520px;
+        }
+
+        .milestone-pill {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 13px 18px;
+            text-align: right;
+            min-width: 210px;
+        }
+        .milestone-lbl {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.68rem;
+            color: var(--text-faint);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+        .milestone-val {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.92rem;
+            color: var(--gold-soft);
+            font-weight: 500;
+        }
+
+        .chapters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 18px;
+        }
+
+        .chapter-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 20px;
+            text-decoration: none;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--gold);
+            border-radius: 14px;
+            padding: 26px 24px;
+            color: var(--text);
+            opacity: 0;
+            transform: translateY(10px);
+            animation: cardRise 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                        background-color 0.24s ease,
+                        border-color 0.24s ease,
+                        box-shadow 0.24s ease;
+        }
+        .chapter-card:hover {
+            transform: translateY(-4px);
+            background: var(--surface-hover);
+            border-color: var(--border-hover);
+            border-left-color: var(--gold-soft);
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+        }
+
+        @keyframes cardRise {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        .card-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--gold);
+            letter-spacing: 0.08em;
+        }
+        .card-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.68rem;
+            color: var(--text-dim);
+            background: var(--gold-tint);
+            border: 1px solid var(--border);
+            padding: 3px 9px;
+            border-radius: 999px;
+        }
+        .card-title {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.7rem;
+            font-weight: 600;
+            color: var(--text);
+            line-height: 1.2;
+            margin-bottom: 8px;
+        }
+        .card-desc {
+            font-size: 0.9rem;
+            color: var(--text-dim);
+            line-height: 1.6;
+        }
+
+        .card-foot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 14px;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.74rem;
+            color: var(--text-faint);
+        }
+        .card-arrow {
+            color: var(--gold);
+            transition: transform 0.2s ease;
+        }
+        .chapter-card:hover .card-arrow {
+            transform: translateX(4px);
+        }
+
+        .mini-footer {
+            border-top: 1px solid var(--border);
+            padding: 18px 24px;
+            text-align: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--text-faint);
+        }
+
+        @media (max-width: 640px) {
+            .hub-wrap { padding: 34px 16px 52px 16px; }
+            .milestone-pill { width: 100%; text-align: left; }
+            .chapter-card { padding: 22px 18px; }
+            .chapter-card:hover { transform: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="top-bar">
+        <div class="top-bar-inner">
+            <a href="../family.html" class="back-link">← Back to Private Archive</a>
+            <span class="top-meta">Dec 20, 2025 — Dec 20, 2026</span>
+        </div>
+    </header>
+
+    <main class="hub-wrap">
+        <section class="hero-head">
+            <div>
+                <div class="eyebrow">Private Keepsake Anthology</div>
+                <h1>Chapter One — Our First Year</h1>
+                <p class="hero-sub">Every milestone, midnight promise, and quiet page leading up to one year.</p>
+            </div>
+
+            <div class="milestone-pill">
+                <div class="milestone-lbl" id="countdown-label">First Year Milestone</div>
+                <div class="milestone-val" id="countdown-value">20 Dec 2026</div>
+            </div>
+        </section>
+
+        <section id="chapters-grid" class="chapters-grid"></section>
+    </main>
+
+    <footer class="mini-footer">
+        Chapter One · Private Archive
+    </footer>
+
+    <script>
+        /* =====================================================================
+           ADD NEW 1ST-YEAR PAGES HERE — THE GRID UPDATES AUTOMATICALLY
+           Just copy one { ... } block, update title/desc/href/date/tag, and save.
+           ===================================================================== */
+        const CHAPTERS = [
+            {
+                num: "01",
+                date: "11:11:11:11",
+                tag: "Sanctuary",
+                title: "11:11:11:11",
+                desc: "Our midnight sanctuary, dates log, and quiet assurances.",
+                href: "1111_special.html"
+            },
+            {
+                num: "02",
+                date: "12 · 12 · 26",
+                tag: "Recitation",
+                title: "12 / 12 / 26",
+                desc: "Tanvi's shayari & spoken recitation — eight days before one year.",
+                href: "121226.html"
+            }
+        ];
+
+        const grid = document.getElementById('chapters-grid');
+        grid.innerHTML = CHAPTERS.map((ch, idx) => `
+            <a href="${ch.href}" class="chapter-card" style="animation-delay: ${idx * 75}ms;">
+                <div>
+                    <div class="card-top">
+                        <span class="card-num">ENTRY ${ch.num}</span>
+                        <span class="card-tag">${ch.tag}</span>
+                    </div>
+                    <h2 class="card-title">${ch.title}</h2>
+                    <p class="card-desc">${ch.desc}</p>
+                </div>
+                <div class="card-foot">
+                    <span>${ch.date}</span>
+                    <span class="card-arrow">Open →</span>
+                </div>
+            </a>
+        `).join('');
+
+        // Live subtle countdown to 20 Dec 2026 (switches automatically once reached)
+        function updateCountdown() {
+            const target = new Date("2026-12-20T01:11:00+05:30").getTime();
+            const now = Date.now();
+            const diff = target - now;
+            const lbl = document.getElementById('countdown-label');
+            const val = document.getElementById('countdown-value');
+
+            if (diff <= 0) {
+                lbl.textContent = "Milestone Reached";
+                val.textContent = "1 Year Together";
+                return;
+            }
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hrs = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const mins = Math.floor((diff / (1000 * 60)) % 60);
+            lbl.textContent = "Countdown · 20 Dec";
+            val.textContent = `${days}d ${hrs}h ${mins}m left`;
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 30000);
+    </script>
+</body>
+</html>
