@@ -9,7 +9,7 @@
     <meta name="theme-color" content="#0d0a08">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -43,8 +43,7 @@
         .top-bar {
             width: 100%;
             border-bottom: 1px solid var(--border);
-            background: rgba(12, 9, 7, 0.88);
-            backdrop-filter: blur(10px);
+            background: rgba(12, 9, 7, 0.9);
             position: sticky;
             top: 0;
             z-index: 50;
@@ -52,11 +51,11 @@
         .top-bar-inner {
             max-width: 980px;
             margin: 0 auto;
-            padding: 14px 24px;
+            padding: 13px 24px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 16px;
+            gap: 14px;
         }
         .back-link {
             color: var(--text-dim);
@@ -65,12 +64,39 @@
             transition: color 0.2s ease;
         }
         .back-link:hover { color: var(--gold-soft); }
+
+        .top-right-group {
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+        }
         .top-meta {
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.72rem;
             color: var(--gold);
-            letter-spacing: 0.1em;
+            letter-spacing: 0.08em;
             text-transform: uppercase;
+        }
+        .lock-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-dim);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.71rem;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            padding: 6px 12px;
+            border-radius: 7px;
+            cursor: pointer;
+            transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+        }
+        .lock-btn:hover {
+            border-color: var(--border-hover);
+            color: var(--gold-soft);
+            background: var(--gold-tint);
         }
 
         .hub-wrap {
@@ -141,7 +167,7 @@
 
         .chapters-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
             gap: 18px;
         }
 
@@ -200,11 +226,11 @@
             border-radius: 999px;
         }
         .card-title {
-            font-family: 'Cormorant Garamond', Georgia, serif;
-            font-size: 1.7rem;
+            font-family: 'Cormorant Garamond', 'Tiro Devanagari Hindi', Georgia, serif;
+            font-size: 1.68rem;
             font-weight: 600;
             color: var(--text);
-            line-height: 1.2;
+            line-height: 1.25;
             margin-bottom: 8px;
         }
         .card-desc {
@@ -241,6 +267,8 @@
         }
 
         @media (max-width: 640px) {
+            .top-bar-inner { padding: 12px 16px; }
+            .top-meta { display: none; }
             .hub-wrap { padding: 34px 16px 52px 16px; }
             .milestone-pill { width: 100%; text-align: left; }
             .chapter-card { padding: 22px 18px; }
@@ -253,7 +281,14 @@
     <header class="top-bar">
         <div class="top-bar-inner">
             <a href="../family.html" class="back-link">← Back to Private Archive</a>
-            <span class="top-meta">Dec 20, 2025 — Dec 20, 2026</span>
+
+            <div class="top-right-group">
+                <span class="top-meta">Dec 20, 2025 — Dec 20, 2026</span>
+                <button type="button" class="lock-btn" onclick="window.lockPrivateArchive()" title="Lock private archive and return to public site">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                    <span>Lock Everything</span>
+                </button>
+            </div>
         </div>
     </header>
 
@@ -281,7 +316,6 @@
     <script>
         /* =====================================================================
            ADD NEW 1ST-YEAR PAGES HERE — THE GRID UPDATES AUTOMATICALLY
-           Just copy one { ... } block, update title/desc/href/date/tag, and save.
            ===================================================================== */
         const CHAPTERS = [
             {
@@ -296,9 +330,17 @@
                 num: "02",
                 date: "12 · 12 · 26",
                 tag: "Recitation",
-                title: "12 / 12 / 26",
+                title: "12 / 12 / 26 — आलम और सितम",
                 desc: "Tanvi's shayari & spoken recitation — eight days before one year.",
                 href: "121226.html"
+            },
+            {
+                num: "03",
+                date: "13 · 12 · 26",
+                tag: "Poetry",
+                title: "13 / 12 / 26 — आईने",
+                desc: "A quiet mirror keepsake — seven days before one year.",
+                href: "131226.html"
             }
         ];
 
@@ -320,7 +362,7 @@
             </a>
         `).join('');
 
-        // Live subtle countdown to 20 Dec 2026 (switches automatically once reached)
+        // Live countdown to 20 Dec 2026
         function updateCountdown() {
             const target = new Date("2026-12-20T01:11:00+05:30").getTime();
             const now = Date.now();
@@ -341,6 +383,19 @@
         }
         updateCountdown();
         setInterval(updateCountdown, 30000);
+
+        // Lock private archive cleanly and replace history entry back to public home
+        window.lockPrivateArchive = function() {
+            try { sessionStorage.clear(); } catch (e) {}
+            try {
+                Object.keys(localStorage).forEach((k) => {
+                    if (/lock|unlock|vault|archive|secret|family|pass|pin|auth/i.test(k)) {
+                        localStorage.removeItem(k);
+                    }
+                });
+            } catch (e) {}
+            window.location.replace('../index.html');
+        };
     </script>
 </body>
 </html>

@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>आईने · 13 · 12 · 26 — Tanvi</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/jpeg" href="../yash.jpg">
+    <meta name="theme-color" content="#0c0907">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #0b0907;
+            --surface: #14100d;
+            --surface-glass: #120e0c;
+            --border: rgba(212, 175, 55, 0.18);
+            --border-strong: rgba(212, 175, 55, 0.44);
+            --silver-hairline: rgba(245, 239, 230, 0.1);
+            --gold: #d4af37;
+            --gold-soft: #ebd089;
+            --gold-tint: rgba(212, 175, 55, 0.08);
+            --text: #f5efe6;
+            --text-dim: #aca092;
+            --text-faint: #73685c;
+            --mx: 50%;
+            --my: 24%;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            background-image:
+                radial-gradient(ellipse 70% 42% at 50% -8%, rgba(212, 175, 55, 0.11), transparent),
+                radial-gradient(ellipse 48% 36% at 50% 105%, rgba(168, 130, 74, 0.09), transparent);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Quiet Top Bar */
+        .top-bar {
+            width: 100%;
+            border-bottom: 1px solid var(--border);
+            background: rgba(11, 9, 7, 0.9);
+            position: sticky;
+            top: 0;
+            z-index: 60;
+        }
+        .top-bar-inner {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 13px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+        }
+        .back-link {
+            color: var(--text-dim);
+            text-decoration: none;
+            font-size: 0.84rem;
+            transition: color 0.2s ease;
+        }
+        .back-link:hover { color: var(--gold-soft); }
+
+        .top-actions {
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .date-stamp {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--gold);
+            letter-spacing: 0.12em;
+        }
+        .lock-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-dim);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            padding: 6px 11px;
+            border-radius: 7px;
+            cursor: pointer;
+            transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+        }
+        .lock-btn:hover {
+            border-color: var(--border-strong);
+            color: var(--gold-soft);
+            background: var(--gold-tint);
+        }
+
+        /* Center Stage */
+        .mirror-stage {
+            flex: 1 0 auto;
+            width: 100%;
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 40px 20px 64px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .mode-bar {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 4px;
+            margin-bottom: 28px;
+        }
+        .mode-pill {
+            background: transparent;
+            border: none;
+            color: var(--text-dim);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.71rem;
+            letter-spacing: 0.04em;
+            padding: 7px 15px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+        .mode-pill:hover { color: var(--text); }
+        .mode-pill.active {
+            background: var(--gold-tint);
+            color: var(--gold-soft);
+            box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.35);
+        }
+
+        /* Arched Mirror Frame */
+        .mirror-outer {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            padding: 12px;
+            border-radius: 300px 300px 22px 22px;
+            border: 1px solid var(--border-strong);
+            background: linear-gradient(180deg, rgba(212, 175, 55, 0.09) 0%, rgba(20, 16, 13, 0.75) 28%, rgba(12, 9, 7, 0.96) 100%);
+            box-shadow:
+                0 34px 90px rgba(0, 0, 0, 0.75),
+                inset 0 1px 0 rgba(235, 208, 137, 0.22);
+        }
+
+        .mirror-glass {
+            position: relative;
+            overflow: hidden;
+            border-radius: 288px 288px 14px 14px;
+            border: 1px solid var(--silver-hairline);
+            background:
+                radial-gradient(circle 340px at var(--mx) var(--my), rgba(235, 208, 137, 0.1), rgba(245, 239, 230, 0.025) 45%, transparent 72%),
+                linear-gradient(160deg, #17120f 0%, #100c09 48%, #0c0907 100%);
+            padding: 74px 44px 46px 44px;
+            text-align: center;
+        }
+
+        /* Subtle diagonal glass highlight */
+        .mirror-glass::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                122deg,
+                transparent 24%,
+                rgba(245, 239, 230, 0.03) 44%,
+                rgba(235, 208, 137, 0.045) 49%,
+                transparent 56%
+            );
+            pointer-events: none;
+        }
+
+        .mirror-crown {
+            position: relative;
+            z-index: 2;
+            margin-bottom: 34px;
+        }
+        .mirror-eyebrow {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--gold);
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+        .mirror-title {
+            font-family: 'Tiro Devanagari Hindi', Georgia, serif;
+            font-size: clamp(2.35rem, 5.5vw, 3.2rem);
+            font-weight: 400;
+            color: var(--text);
+            line-height: 1.25;
+            letter-spacing: 0.02em;
+            margin-bottom: 8px;
+        }
+        .mirror-subtitle {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-style: italic;
+            font-size: 1.08rem;
+            color: var(--text-dim);
+        }
+
+        .hairline-ornament {
+            position: relative;
+            z-index: 2;
+            width: 68px;
+            height: 1px;
+            margin: 0 auto 34px auto;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        /* Verses inside the Mirror */
+        .poem-body {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        .verse {
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: opacity 0.45s ease,
+                        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                        background-color 0.3s ease,
+                        border-color 0.3s ease;
+        }
+        .verse:hover {
+            background: rgba(212, 175, 55, 0.035);
+            border-color: rgba(212, 175, 55, 0.14);
+        }
+        .verse p {
+            font-family: 'Tiro Devanagari Hindi', Georgia, serif;
+            font-size: clamp(1.2rem, 2.3vw, 1.44rem);
+            line-height: 2.05;
+            color: var(--text);
+        }
+        .refrain {
+            color: var(--gold-soft);
+        }
+
+        /* Step-through Focus Mode */
+        .mirror-glass.step-mode .verse {
+            opacity: 0.18;
+            transform: scale(0.985);
+        }
+        .mirror-glass.step-mode .verse.is-focused {
+            opacity: 1;
+            transform: scale(1);
+            background: rgba(212, 175, 55, 0.055);
+            border-color: rgba(212, 175, 55, 0.24);
+        }
+
+        /* Stepper Controls (Visible only in Step-Through Mode) */
+        .step-controls {
+            display: none;
+            position: relative;
+            z-index: 2;
+            margin-top: 26px;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+        }
+        .mirror-glass.step-mode .step-controls {
+            display: flex;
+        }
+        .step-btn {
+            background: rgba(20, 16, 13, 0.9);
+            border: 1px solid var(--border);
+            color: var(--text-dim);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.74rem;
+            padding: 7px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: border-color 0.2s ease, color 0.2s ease;
+        }
+        .step-btn:hover:not(:disabled) {
+            border-color: var(--border-strong);
+            color: var(--gold-soft);
+        }
+        .step-btn:disabled {
+            opacity: 0.35;
+            cursor: default;
+        }
+        .step-counter {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--gold);
+            min-width: 46px;
+        }
+
+        /* Mirrored Reflection Echo of the Final Lines */
+        .reflection-divider {
+            position: relative;
+            z-index: 2;
+            height: 1px;
+            width: 100%;
+            margin: 34px 0 14px 0;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.34), transparent);
+        }
+        .mirror-echo {
+            position: relative;
+            z-index: 2;
+            user-select: none;
+            pointer-events: none;
+            font-family: 'Tiro Devanagari Hindi', Georgia, serif;
+            font-size: clamp(1.06rem, 2vw, 1.24rem);
+            line-height: 1.9;
+            color: rgba(235, 208, 137, 0.38);
+            transform: scaleY(-1);
+            -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.55) 0%, transparent 88%);
+            mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.55) 0%, transparent 88%);
+            transition: opacity 0.45s ease;
+        }
+        .mirror-glass.step-mode:not(.at-end) .mirror-echo {
+            opacity: 0.22;
+        }
+        .mirror-glass.step-mode.at-end .mirror-echo {
+            opacity: 1;
+        }
+
+        /* Quiet Signature */
+        .poem-signature {
+            position: relative;
+            z-index: 2;
+            margin-top: 26px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+        .sig-author {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-style: italic;
+            font-size: 1.32rem;
+            color: var(--gold-soft);
+        }
+        .sig-date {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--text-faint);
+            letter-spacing: 0.08em;
+        }
+
+        .mini-footer {
+            border-top: 1px solid var(--border);
+            padding: 18px 24px;
+            text-align: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--text-faint);
+        }
+        .mini-footer a {
+            color: var(--text-dim);
+            text-decoration: none;
+        }
+        .mini-footer a:hover { color: var(--gold-soft); }
+
+        @media (max-width: 640px) {
+            .top-bar-inner { padding: 12px 16px; }
+            .date-stamp { display: none; }
+            .mirror-stage { padding: 26px 14px 48px 14px; }
+            .mirror-outer { border-radius: 210px 210px 18px 18px; padding: 9px; }
+            .mirror-glass { border-radius: 202px 202px 12px 12px; padding: 54px 20px 34px 20px; }
+            .poem-body { gap: 16px; }
+            .verse { padding: 10px 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="top-bar">
+        <div class="top-bar-inner">
+            <a href="anniversary_1st.html" class="back-link">← Chapter One</a>
+
+            <div class="top-actions">
+                <span class="date-stamp">13 · 12 · 26</span>
+                <button type="button" class="lock-btn" onclick="window.lockPrivateArchive()" title="Lock private archive and return to public site">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                    <span>Lock</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="mirror-stage">
+        <div class="mode-bar" role="tablist" aria-label="Reading mode">
+            <button type="button" id="btn-full" class="mode-pill active" onclick="window.setReadingMode('full')">Full Poem</button>
+            <button type="button" id="btn-step" class="mode-pill" onclick="window.setReadingMode('step')">Look Closer · आईने में झाँकें</button>
+        </div>
+
+        <div class="mirror-outer">
+            <article id="mirror-glass" class="mirror-glass">
+                <header class="mirror-crown">
+                    <div class="mirror-eyebrow">Seven Days Before One Year</div>
+                    <h1 class="mirror-title">आईने</h1>
+                    <p class="mirror-subtitle">Written by Tanvi — December 13, 2026</p>
+                </header>
+
+                <div class="hairline-ornament"></div>
+
+                <div class="poem-body">
+                    <section class="verse is-focused" data-step="0" onclick="window.focusVerse(0)">
+                        <p>
+                            हम घर के आईने देखते हैं,<br>
+                            <span class="refrain">तो तुम नज़र आते हो।</span>
+                        </p>
+                    </section>
+
+                    <section class="verse" data-step="1" onclick="window.focusVerse(1)">
+                        <p>
+                            प्यार के मायने ढूँढते हैं,<br>
+                            <span class="refrain">तो तुम नज़र आते हो।</span>
+                        </p>
+                    </section>
+
+                    <section class="verse" data-step="2" onclick="window.focusVerse(2)">
+                        <p>
+                            <span class="refrain">तुम नज़र आते हो,</span><br>
+                            खुशी के हर लम्हे में,<br>
+                            दुःख के हर सितम में,<br>
+                            <span class="refrain">तुम नज़र आते हो।</span>
+                        </p>
+                    </section>
+
+                    <section class="verse" data-step="3" onclick="window.focusVerse(3)">
+                        <p>
+                            तो यूँ आते हो,<br>
+                            कि हम हमें देखते हैं,<br>
+                            <span class="refrain">पर तुम नज़र आते हो।</span>
+                        </p>
+                    </section>
+                </div>
+
+                <div class="step-controls">
+                    <button type="button" id="prev-verse" class="step-btn" onclick="window.moveVerse(-1)">← Prev</button>
+                    <span id="step-counter" class="step-counter">1 / 4</span>
+                    <button type="button" id="next-verse" class="step-btn" onclick="window.moveVerse(1)">Next →</button>
+                </div>
+
+                <div class="reflection-divider"></div>
+
+                <div class="mirror-echo" aria-hidden="true">
+                    कि हम हमें देखते हैं,<br>
+                    पर तुम नज़र आते हो।
+                </div>
+
+                <footer class="poem-signature">
+                    <span class="sig-author">— Tanvi</span>
+                    <span class="sig-date">13 December 2026 · 7 days to 1 year</span>
+                </footer>
+            </article>
+        </div>
+    </main>
+
+    <footer class="mini-footer">
+        <a href="anniversary_1st.html">Chapter One</a> &nbsp;·&nbsp; <a href="../family.html">Private Archive</a>
+    </footer>
+
+    <script>
+        const mirrorGlass = document.getElementById('mirror-glass');
+        const verses = Array.from(document.querySelectorAll('.verse'));
+        const prevBtn = document.getElementById('prev-verse');
+        const nextBtn = document.getElementById('next-verse');
+        const counterEl = document.getElementById('step-counter');
+
+        let isStepMode = false;
+        let currentStep = 0;
+
+        // Subtle live reflection sheen across the mirror surface
+        function updateSheen(clientX, clientY) {
+            const rect = mirrorGlass.getBoundingClientRect();
+            const x = ((clientX - rect.left) / rect.width) * 100;
+            const y = ((clientY - rect.top) / rect.height) * 100;
+            mirrorGlass.style.setProperty('--mx', `${Math.max(0, Math.min(100, x)).toFixed(1)}%`);
+            mirrorGlass.style.setProperty('--my', `${Math.max(0, Math.min(100, y)).toFixed(1)}%`);
+        }
+
+        mirrorGlass.addEventListener('pointermove', (e) => updateSheen(e.clientX, e.clientY));
+
+        function renderStepUI() {
+            verses.forEach((v, idx) => v.classList.toggle('is-focused', idx === currentStep));
+            mirrorGlass.classList.toggle('at-end', currentStep === verses.length - 1);
+            counterEl.textContent = `${currentStep + 1} / ${verses.length}`;
+            prevBtn.disabled = currentStep === 0;
+            nextBtn.disabled = currentStep === verses.length - 1;
+        }
+
+        window.setReadingMode = function(mode) {
+            isStepMode = mode === 'step';
+            mirrorGlass.classList.toggle('step-mode', isStepMode);
+            document.getElementById('btn-full').classList.toggle('active', !isStepMode);
+            document.getElementById('btn-step').classList.toggle('active', isStepMode);
+            if (isStepMode) {
+                currentStep = 0;
+                renderStepUI();
+            }
+        };
+
+        window.focusVerse = function(idx) {
+            if (!isStepMode) return;
+            currentStep = Math.max(0, Math.min(verses.length - 1, idx));
+            renderStepUI();
+        };
+
+        window.moveVerse = function(delta) {
+            window.focusVerse(currentStep + delta);
+        };
+
+        document.addEventListener('keydown', (e) => {
+            if (!isStepMode) return;
+            if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+                e.preventDefault();
+                window.moveVerse(1);
+            } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+                e.preventDefault();
+                window.moveVerse(-1);
+            }
+        });
+
+        window.lockPrivateArchive = function() {
+            try { sessionStorage.clear(); } catch (e) {}
+            try {
+                Object.keys(localStorage).forEach((k) => {
+                    if (/lock|unlock|vault|archive|secret|family|pass|pin|auth/i.test(k)) {
+                        localStorage.removeItem(k);
+                    }
+                });
+            } catch (e) {}
+            window.location.replace('../index.html');
+        };
+    </script>
+</body>
+</html>
