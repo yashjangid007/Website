@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Chapter One — Our First Year</title>
     <meta name="robots" content="noindex, nofollow">
     <link rel="icon" type="image/jpeg" href="../yash.jpg">
@@ -25,6 +25,7 @@
             --text-dim: #aba092;
             --text-faint: #73685c;
         }
+        html { -webkit-text-size-adjust: 100%; }
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             background-color: var(--bg);
@@ -33,14 +34,17 @@
                 radial-gradient(ellipse 50% 35% at 15% 100%, rgba(120, 74, 38, 0.1), transparent);
             color: var(--text);
             min-height: 100vh;
+            min-height: 100dvh;
             display: flex;
             flex-direction: column;
             -webkit-font-smoothing: antialiased;
         }
+        a, button { touch-action: manipulation; }
 
         .top-bar {
             width: 100%; border-bottom: 1px solid var(--border);
-            background: rgba(12, 9, 7, 0.9); position: sticky; top: 0; z-index: 50;
+            background: rgba(12, 9, 7, 0.92); backdrop-filter: blur(8px);
+            position: sticky; top: 0; z-index: 50;
         }
         .top-bar-inner {
             max-width: 980px; margin: 0 auto; padding: 13px 24px;
@@ -58,7 +62,7 @@
             display: inline-flex; align-items: center; gap: 6px;
             background: transparent; border: 1px solid var(--border); color: var(--text-dim);
             font-family: 'JetBrains Mono', monospace; font-size: 0.71rem; letter-spacing: 0.04em;
-            text-transform: uppercase; padding: 6px 12px; border-radius: 7px; cursor: pointer;
+            text-transform: uppercase; padding: 7px 12px; border-radius: 7px; cursor: pointer;
             transition: border-color 0.2s, color 0.2s, background-color 0.2s;
         }
         .lock-btn:hover { border-color: var(--border-hover); color: var(--gold-soft); background: var(--gold-tint); }
@@ -76,7 +80,7 @@
             color: var(--gold); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 10px;
         }
         .hero-head h1 {
-            font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(2.3rem, 5vw, 3.4rem);
+            font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(2.25rem, 5vw, 3.4rem);
             font-weight: 500; line-height: 1.08; letter-spacing: -0.015em; color: var(--text); margin-bottom: 10px;
         }
         .hero-sub {
@@ -94,7 +98,7 @@
         }
         .milestone-val { font-family: 'JetBrains Mono', monospace; font-size: 0.92rem; color: var(--gold-soft); font-weight: 500; }
 
-        .chapters-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; }
+        .chapters-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
         .chapter-card {
             display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
             text-decoration: none; background: var(--surface); border: 1px solid var(--border);
@@ -102,12 +106,22 @@
             opacity: 0; transform: translateY(10px);
             animation: cardRise 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
             transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.24s, border-color 0.24s, box-shadow 0.24s;
+            -webkit-tap-highlight-color: transparent;
         }
         .chapter-card:hover {
             transform: translateY(-4px); background: var(--surface-hover);
             border-color: var(--border-hover); border-left-color: var(--gold-soft);
             box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
         }
+        .chapter-card.is-pending {
+            border-style: dashed;
+            border-left-style: solid;
+            border-left-color: rgba(212, 175, 55, 0.38);
+            background: rgba(21, 16, 13, 0.56);
+        }
+        .chapter-card.is-pending .card-title { color: rgba(245, 239, 230, 0.78); }
+        .chapter-card.is-pending .card-tag { background: transparent; border-style: dashed; color: var(--text-faint); }
+
         @keyframes cardRise { to { opacity: 1; transform: translateY(0); } }
 
         .card-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
@@ -118,7 +132,7 @@
         }
         .card-title {
             font-family: 'Cormorant Garamond', 'Tiro Devanagari Hindi', Georgia, serif;
-            font-size: 1.68rem; font-weight: 600; color: var(--text); line-height: 1.25; margin-bottom: 8px;
+            font-size: 1.66rem; font-weight: 600; color: var(--text); line-height: 1.25; margin-bottom: 8px;
         }
         .card-desc { font-size: 0.9rem; color: var(--text-dim); line-height: 1.6; }
 
@@ -130,57 +144,43 @@
         .card-arrow { color: var(--gold); transition: transform 0.2s; }
         .chapter-card:hover .card-arrow { transform: translateX(4px); }
 
-        /* Footer with Discreet Bottom-Right "Quiet / Sad Corner" Link (Mobile-Accessible 44px Hit Target) */
         .mini-footer {
             border-top: 1px solid var(--border);
-            padding: 12px 24px;
+            padding: 12px 24px calc(12px + env(safe-area-inset-bottom, 0px));
             font-family: 'JetBrains Mono', monospace;
             font-size: 0.72rem;
             color: var(--text-faint);
         }
         .mini-footer-inner {
-            max-width: 980px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 1fr auto 1fr;
-            align-items: center;
+            max-width: 980px; margin: 0 auto;
+            display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
         }
         .footer-center { grid-column: 2; text-align: center; }
         .sad-corner-link {
-            grid-column: 3;
-            justify-self: end;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 5px;
-            min-width: 44px;
-            min-height: 44px;
-            padding: 0 10px;
-            border-radius: 999px;
-            text-decoration: none;
-            color: rgba(140, 154, 174, 0.34);
-            border: 1px solid transparent;
-            font-size: 0.64rem;
-            letter-spacing: 0.08em;
+            grid-column: 3; justify-self: end;
+            display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+            min-width: 44px; min-height: 44px; padding: 0 10px; border-radius: 999px;
+            text-decoration: none; color: rgba(140, 154, 174, 0.34);
+            border: 1px solid transparent; font-size: 0.64rem; letter-spacing: 0.08em;
             transition: color 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
             -webkit-tap-highlight-color: transparent;
         }
-        .sad-corner-link:hover,
-        .sad-corner-link:focus-visible {
-            color: #b8c7dc;
-            border-color: rgba(154, 172, 196, 0.26);
-            background: rgba(154, 172, 196, 0.07);
-            outline: none;
+        .sad-corner-link:hover, .sad-corner-link:focus-visible {
+            color: #b8c7dc; border-color: rgba(154, 172, 196, 0.26);
+            background: rgba(154, 172, 196, 0.07); outline: none;
         }
 
         @media (max-width: 640px) {
             .top-bar-inner { padding: 12px 16px; }
             .top-meta { display: none; }
-            .hub-wrap { padding: 34px 16px 52px; }
+            .lock-btn span { display: none; }
+            .hub-wrap { padding: 32px 16px 52px; }
+            .hero-head { margin-bottom: 28px; padding-bottom: 22px; }
             .milestone-pill { width: 100%; text-align: left; }
+            .chapters-grid { grid-template-columns: 1fr; gap: 14px; }
             .chapter-card { padding: 22px 18px; }
             .chapter-card:hover { transform: none; }
-            .mini-footer { padding: 10px 14px; }
+            .mini-footer { padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px)); }
         }
     </style>
 </head>
@@ -188,11 +188,11 @@
 
     <header class="top-bar">
         <div class="top-bar-inner">
-            <a href="../family.html" class="back-link">← Back to Private Archive</a>
+            <a href="../family.html" class="back-link">← Private Archive</a>
             <div class="top-right-group">
                 <span class="top-meta">Dec 20, 2025 — Dec 20, 2026</span>
-                <button type="button" class="lock-btn" onclick="window.lockPrivateArchive()" title="Lock private archive and return to public site">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                <button type="button" class="lock-btn" onclick="window.lockPrivateArchive()" title="Lock private archive and return to public site" aria-label="Lock everything">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
                     <span>Lock Everything</span>
                 </button>
             </div>
@@ -219,7 +219,6 @@
     <footer class="mini-footer">
         <div class="mini-footer-inner">
             <span class="footer-center">Chapter One · Private Archive</span>
-            <!-- Quiet / Sad Corner (tucked discreetly in bottom-right, 44px mobile tap target) -->
             <a href="121226.html" class="sad-corner-link" title="Quiet corner" aria-label="Open quiet corner (12/12/26)">
                 <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.7l5.7 6.8a8 8 0 1 1-11.4 0L12 2.7z"></path></svg>
                 <span>12·12</span>
@@ -228,9 +227,6 @@
     </footer>
 
     <script>
-        /* =====================================================================
-           ADD NEW 1ST-YEAR PAGES HERE — THE GRID UPDATES AUTOMATICALLY
-           ===================================================================== */
         const CHAPTERS = [
             {
                 num: "01",
@@ -263,12 +259,37 @@
                 title: "15 / 12 / 26 — Endless Fields",
                 desc: "Velvet grass, a small blue butterfly, the North Star, and finally breathing easy.",
                 href: "151226.html"
+            },
+            {
+                num: "05",
+                date: "16 · 12 · 26",
+                tag: "Abhi Baaki",
+                title: "16 / 12 / 26 — Reserved",
+                desc: "Yeh panna abhi poora tayyar nahi hua hai — four days before one year.",
+                href: "161226.html",
+                pending: true
+            },
+            {
+                num: "06",
+                date: "17 · 12 · 26",
+                tag: "Keepsake",
+                title: "17 / 12 / 26 — कश्ती और घर",
+                desc: "From wild storms and wandering waves to finally finding a calm shore and home.",
+                href: "171226.html"
+            },
+            {
+                num: "07",
+                date: "18 · 12 · 26",
+                tag: "Notice",
+                title: "18 / 12 / 26 — Love Palace Notice",
+                desc: "An official royal summons from The Girlfriend — our 1st year anniversary date.",
+                href: "181226.html"
             }
         ];
 
         const grid = document.getElementById('chapters-grid');
         grid.innerHTML = CHAPTERS.map((ch, idx) => `
-            <a href="${ch.href}" class="chapter-card" style="animation-delay: ${idx * 75}ms;">
+            <a href="${ch.href}" class="chapter-card${ch.pending ? ' is-pending' : ''}" style="animation-delay: ${idx * 65}ms;">
                 <div>
                     <div class="card-top">
                         <span class="card-num">ENTRY ${ch.num}</span>
@@ -279,7 +300,7 @@
                 </div>
                 <div class="card-foot">
                     <span>${ch.date}</span>
-                    <span class="card-arrow">Open →</span>
+                    <span class="card-arrow">${ch.pending ? 'Preview →' : 'Open →'}</span>
                 </div>
             </a>
         `).join('');

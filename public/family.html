@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0a1218">
     <title>My Real Family | Yash Jangid</title>
     <link rel="icon" type="image/jpeg" href="yash.jpg">
     <link rel="manifest" href="manifest.json">
@@ -21,8 +22,10 @@
         .graphic-card video { width: 100%; height: 250px; object-fit: cover; border-bottom: 2px solid var(--accent-gold); cursor: zoom-in; display: block; }
         .video-indicator { position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,0.75); color: var(--accent-gold); border: 1px solid var(--accent-gold); padding: 4px 10px; border-radius: 5px; font-size: 0.8rem; pointer-events: none; font-weight: 600; }
 
+        html { -webkit-text-size-adjust: 100%; }
+        a, button, input, textarea { touch-action: manipulation; }
         #family-heading-trigger {
-            font-size: 3rem;
+            font-size: clamp(2rem, 8vw, 3rem);
             margin-bottom: 10px;
             display: inline-block;
             cursor: default !important;
@@ -154,11 +157,18 @@
         .hub-input:focus { border-color: var(--accent-gold); }
 
         @media (max-width: 768px) {
-            #toast-container { bottom: 84px; right: 12px; left: 12px; }
+            #toast-container { bottom: calc(84px + env(safe-area-inset-bottom, 0px)); right: 12px; left: 12px; }
             .toast { min-width: 0; width: 100%; }
-            .hub-box { padding: 18px 15px; max-height: 84vh; }
+            .hub-box { padding: 18px 15px calc(20px + env(safe-area-inset-bottom, 0px)); max-height: 86dvh; }
             .hub-card { padding: 13px 14px; }
+            .hub-card:hover { transform: none; }
             .hub-actions-row button { min-width: 100% !important; }
+            .hub-input { font-size: 16px; }
+            #sp-pin-input { font-size: 1.25rem; letter-spacing: 8px; }
+            #family-passcode { font-size: 1.35rem !important; letter-spacing: 8px !important; }
+            .graphic-card video { height: 220px; }
+            .filter-btn { padding: 9px 18px; min-height: 38px; }
+            .lightbox-close { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
         }
     </style>
 </head>

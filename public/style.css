@@ -28,7 +28,7 @@
 }
 ::-webkit-scrollbar-thumb:hover { background: #f3c623; }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 
 body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -37,6 +37,7 @@ body {
     color: var(--text-main);
     line-height: 1.62;
     min-height: 100vh;
+    min-height: 100dvh;
     overflow-x: hidden;
     position: relative;
     display: flex;
@@ -44,12 +45,16 @@ body {
     animation: fadeIn 0.5s ease-out;
 }
 
+a, button, input, select, textarea {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
 #bg-canvas-particles {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
+    inset: 0;
+    width: 100%;
+    height: 100%;
     pointer-events: none;
     z-index: -1;
 }
@@ -392,7 +397,10 @@ h1, h2, h3, h4, h5, h6 {
     .nav-links { display: none !important; }
     .mobile-nav-actions { display: flex; }
     .navbar { padding: 11px 16px; }
-    body { padding-bottom: calc(74px + env(safe-area-inset-bottom)); }
+    body {
+        background-attachment: scroll;
+        padding-bottom: calc(74px + env(safe-area-inset-bottom));
+    }
 
     .mob-bottom-dock {
         display: grid;
@@ -1100,6 +1108,21 @@ button.secondary-btn:hover {
     }
     .vault-thumb { width: 72px; height: 72px; }
     .vault-thumb:hover { transform: none; }
+    input[type="text"], input[type="email"], input[type="password"], input[type="number"], input[type="datetime-local"], select, textarea {
+        font-size: 16px !important;
+    }
+    .lightbox { width: 100%; height: 100dvh; }
+    .lightbox-close {
+        top: 10px;
+        right: 12px;
+        min-width: 44px;
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .cmd-overlay { padding: 12px; padding-top: 6vh; }
+    .cmd-results { max-height: 58dvh; }
     .cmd-footer { display: none; }
     .site-footer-inner { flex-direction: column; text-align: center; }
     .footer-links { justify-content: center; }

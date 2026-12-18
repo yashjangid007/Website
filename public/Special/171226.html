@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>कश्ती और घर · 17 · 12 · 26 — Tanvi</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/jpeg" href="../yash.jpg">
+    <meta name="theme-color" content="#080d18">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg: #080d18;
+            --gold: #e6ba5c;
+            --gold-soft: #ffe4a1;
+            --rose-glow: #f7c4cf;
+            --sea-mist: #aecae4;
+            --hairline: rgba(174, 202, 228, 0.22);
+            --gold-line: rgba(255, 224, 152, 0.44);
+            --text: #fff9f2;
+            --text-dim: #d6c8c0;
+            --text-faint: #9c8f8a;
+            --scene-accent: #aecae4;
+        }
+        html {
+            scroll-behavior: smooth;
+            background: var(--bg);
+            -webkit-text-size-adjust: 100%;
+        }
+        html.is-drifting { scroll-behavior: auto !important; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+        button, a { touch-action: manipulation; }
+
+        /* Hidden 3-Track YouTube Crossfade Host */
+        .yt-mixer-host {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 3px;
+            height: 1px;
+            opacity: 0.001;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+            display: flex;
+        }
+        .yt-mixer-host > div { width: 1px; height: 1px; }
+
+        #sea-canvas, .vignette { position: fixed; inset: 0; pointer-events: none; }
+        #sea-canvas { width: 100%; height: 100%; z-index: 0; }
+        .vignette {
+            z-index: 1;
+            background: radial-gradient(ellipse 90% 80% at 50% 45%, transparent 44%, rgba(12, 8, 14, 0.44) 100%);
+        }
+
+        .scroll-rail { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 70; background: rgba(255, 255, 255, 0.08); }
+        .scroll-fill {
+            height: 100%; width: 0%;
+            background: linear-gradient(90deg, #8bb6de, #f7b8c6, #ffe39c);
+            transition: width 0.12s linear;
+        }
+
+        /* Floating Top Bar (Responsive 2-Row Grid on Mobile) */
+        .top-bar {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 60;
+            background: linear-gradient(180deg, rgba(10, 11, 20, 0.86) 0%, rgba(10, 11, 20, 0.38) 76%, transparent 100%);
+            padding: 15px 28px;
+            display: flex; align-items: center; justify-content: space-between; gap: 14px;
+        }
+        .back-link { color: var(--text-dim); text-decoration: none; font-size: 0.83rem; letter-spacing: 0.02em; transition: color 0.2s; white-space: nowrap; }
+        .back-link:hover { color: var(--gold-soft); }
+
+        .top-center {
+            display: inline-flex; align-items: center; gap: 10px;
+            font-family: 'JetBrains Mono', monospace; font-size: 0.69rem; letter-spacing: 0.12em;
+            text-transform: uppercase; color: var(--text-dim);
+            background: rgba(14, 13, 22, 0.72); backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.16); padding: 5px 14px; border-radius: 999px; white-space: nowrap;
+        }
+        .pulse-dot {
+            width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0;
+            background: var(--scene-accent); box-shadow: 0 0 10px var(--scene-accent);
+            transition: background-color 0.6s, box-shadow 0.6s;
+        }
+        .tally-readout { color: var(--scene-accent); transition: color 0.6s; }
+
+        .top-controls { display: inline-flex; align-items: center; gap: 8px; }
+        .ctrl-btn {
+            display: inline-flex; align-items: center; gap: 6px;
+            background: rgba(14, 13, 22, 0.72); border: 1px solid rgba(255, 255, 255, 0.16); color: var(--text-dim);
+            font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; letter-spacing: 0.05em;
+            text-transform: uppercase; padding: 6px 11px; border-radius: 7px; cursor: pointer;
+            min-height: 32px;
+            transition: border-color 0.22s, color 0.22s, background-color 0.22s;
+        }
+        .ctrl-btn:hover, .ctrl-btn.active {
+            border-color: var(--gold-line); color: var(--gold-soft); background: rgba(230, 186, 92, 0.16);
+        }
+
+        /* Subtle Equalizer Bars Inside Top Sound Button */
+        .eq-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 10px; }
+        .eq-bars i { display: block; width: 2px; height: 3px; background: currentColor; border-radius: 1px; opacity: 0.45; }
+        .ctrl-btn.is-playing .eq-bars i { opacity: 1; animation: eqPulse 0.95s ease-in-out infinite alternate; }
+        .ctrl-btn.is-playing .eq-bars i:nth-child(2) { animation-delay: 0.22s; }
+        .ctrl-btn.is-playing .eq-bars i:nth-child(3) { animation-delay: 0.44s; }
+        @keyframes eqPulse { 0% { height: 3px; } 100% { height: 10px; } }
+
+        /* Floating Auto-Drift Pause Pill */
+        .drift-pill {
+            position: fixed; right: 22px; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 65;
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(20, 14, 18, 0.88); backdrop-filter: blur(12px);
+            border: 1px solid var(--gold-line); border-radius: 999px;
+            padding: 9px 15px; color: var(--gold-soft);
+            font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; letter-spacing: 0.08em;
+            text-transform: uppercase; cursor: pointer;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.52);
+            opacity: 0; transform: translateY(10px); pointer-events: none;
+            transition: opacity 0.3s ease, transform 0.3s ease, background-color 0.2s ease;
+        }
+        .drift-pill.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+        .drift-dot {
+            width: 6px; height: 6px; border-radius: 50%; background: var(--gold-soft);
+            animation: driftBlink 1.5s ease-in-out infinite;
+        }
+        @keyframes driftBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+        /* Right-Edge Spine */
+        .voyage-spine {
+            position: fixed; right: 24px; top: 50%; transform: translateY(-50%); z-index: 50;
+            display: flex; flex-direction: column; align-items: center; gap: 13px;
+        }
+        .voyage-spine::before {
+            content: ""; position: absolute; top: 8px; bottom: 8px; width: 1px; z-index: -1;
+            background: linear-gradient(180deg, transparent, rgba(174, 202, 228, 0.28) 20%, rgba(255, 228, 161, 0.45) 80%, transparent);
+        }
+        .spine-node {
+            position: relative; width: 24px; height: 24px; background: transparent; border: none;
+            cursor: pointer; display: flex; align-items: center; justify-content: center;
+        }
+        .spine-pip {
+            width: 6px; height: 6px; border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3); border: 1px solid rgba(255, 255, 255, 0.48);
+            transition: transform 0.35s, background-color 0.35s, box-shadow 0.35s, border-color 0.35s;
+        }
+        .spine-node.passed .spine-pip { background: rgba(255, 224, 152, 0.72); border-color: var(--gold-soft); }
+        .spine-node.active .spine-pip {
+            transform: scale(1.65); background: var(--scene-accent); border-color: #fff;
+            box-shadow: 0 0 12px var(--scene-accent);
+        }
+        .spine-tooltip {
+            position: absolute; right: 28px; white-space: nowrap; pointer-events: none;
+            font-family: 'JetBrains Mono', monospace; font-size: 0.64rem; letter-spacing: 0.08em;
+            text-transform: uppercase; color: var(--gold-soft); opacity: 0; transform: translateX(6px);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+            transition: opacity 0.22s, transform 0.22s;
+        }
+        .spine-node:hover .spine-tooltip, .spine-node.active .spine-tooltip { opacity: 0.95; transform: translateX(0); }
+
+        /* Editorial Movements */
+        .voyage { position: relative; z-index: 2; }
+        .movement {
+            position: relative; min-height: 92vh; min-height: 92dvh; width: 100%; max-width: 860px; margin: 0 auto;
+            padding: 112px 30px 104px; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center;
+        }
+        .movement-inner {
+            position: relative; z-index: 2; width: 100%; max-width: 720px;
+            opacity: 0; transform: translateY(26px);
+            transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .movement.in-view .movement-inner { opacity: 1; transform: translateY(0); }
+
+        /* Hero */
+        .hero-movement { min-height: 100vh; min-height: 100dvh; padding-top: 86px; }
+        .hero-kicker {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; letter-spacing: 0.2em;
+            text-transform: uppercase; color: var(--sea-mist); margin-bottom: 20px;
+        }
+        .hero-title {
+            font-family: 'Tiro Devanagari Hindi', Georgia, serif; font-size: clamp(3.1rem, 8.2vw, 5.6rem);
+            font-weight: 400; line-height: 1.12; color: var(--text); margin-bottom: 14px;
+            text-shadow: 0 12px 46px rgba(0, 0, 0, 0.65);
+        }
+        .hero-subtitle {
+            font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic;
+            font-size: clamp(1.22rem, 2.5vw, 1.58rem); color: var(--text-dim); margin-bottom: 26px;
+        }
+        .script-pills {
+            display: inline-flex; align-items: center; gap: 4px; margin-bottom: 28px;
+            background: rgba(10, 15, 24, 0.72); border: 1px solid var(--hairline);
+            border-radius: 999px; padding: 4px;
+        }
+        .script-pill {
+            background: transparent; border: none; color: var(--text-dim);
+            font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; letter-spacing: 0.05em;
+            padding: 8px 16px; border-radius: 999px; cursor: pointer; transition: all 0.2s;
+        }
+        .script-pill:hover { color: var(--text); }
+        .script-pill.active {
+            background: rgba(230, 186, 92, 0.18); color: var(--gold-soft);
+            box-shadow: inset 0 0 0 1px rgba(255, 228, 161, 0.4);
+        }
+        .hero-rule { width: 1px; height: 44px; margin: 0 auto 24px; background: linear-gradient(180deg, var(--sea-mist), transparent); }
+        .hero-cta-row { display: inline-flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px; }
+        .begin-btn {
+            background: rgba(174, 202, 228, 0.12); border: 1px solid rgba(174, 202, 228, 0.45);
+            color: var(--text); font-family: 'JetBrains Mono', monospace; font-size: 0.73rem;
+            letter-spacing: 0.14em; text-transform: uppercase; padding: 13px 26px; border-radius: 999px;
+            cursor: pointer; transition: all 0.26s ease;
+        }
+        .begin-btn:hover { background: rgba(230, 186, 92, 0.2); border-color: var(--gold-soft); color: var(--gold-soft); transform: translateY(-2px); }
+        .drift-hero-btn {
+            display: inline-flex; align-items: center; gap: 7px;
+            background: rgba(10, 15, 24, 0.72); border: 1px solid var(--hairline);
+            color: var(--text-dim); font-family: 'JetBrains Mono', monospace; font-size: 0.71rem;
+            letter-spacing: 0.1em; text-transform: uppercase; padding: 13px 22px; border-radius: 999px;
+            cursor: pointer; transition: all 0.26s ease;
+        }
+        .drift-hero-btn:hover, .drift-hero-btn.active {
+            border-color: var(--gold-line); color: var(--gold-soft);
+            background: rgba(230, 186, 92, 0.16); transform: translateY(-2px);
+        }
+        .hero-footnote {
+            margin-top: 18px; font-family: 'JetBrains Mono', monospace; font-size: 0.67rem;
+            letter-spacing: 0.12em; color: var(--text-faint);
+        }
+
+        /* Editorial Plates */
+        .act-meta {
+            display: inline-flex; align-items: center; gap: 12px; margin-bottom: 24px;
+            font-family: 'JetBrains Mono', monospace; font-size: 0.69rem; letter-spacing: 0.16em;
+            text-transform: uppercase; color: var(--act-color, var(--sea-mist));
+            text-shadow: 0 2px 12px rgba(10, 6, 8, 0.7);
+        }
+        .act-meta::before, .act-meta::after {
+            content: ""; width: 28px; height: 1px;
+            background: linear-gradient(90deg, transparent, var(--act-color, var(--sea-mist)));
+        }
+        .act-meta::after { background: linear-gradient(90deg, var(--act-color, var(--sea-mist)), transparent); }
+
+        .couplet-plate {
+            position: relative; padding: 40px 34px; border-radius: 18px;
+            background: linear-gradient(170deg, rgba(14, 22, 36, 0.56) 0%, rgba(10, 15, 26, 0.42) 100%);
+            border: 1px solid rgba(174, 202, 228, 0.18); backdrop-filter: blur(7px);
+            box-shadow: 0 26px 68px rgba(4, 6, 14, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+        }
+        .couplet-plate.is-warm {
+            border-color: rgba(255, 212, 168, 0.3);
+            background: linear-gradient(170deg, rgba(44, 24, 34, 0.52) 0%, rgba(24, 14, 22, 0.42) 100%);
+        }
+
+        .verse-roman {
+            font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400;
+            font-size: clamp(1.62rem, 3.5vw, 2.48rem); line-height: 1.56; color: var(--text);
+            text-shadow: 0 4px 22px rgba(10, 6, 12, 0.68);
+        }
+        .verse-roman .turn-line { display: block; margin-top: 10px; color: var(--act-color, var(--gold-soft)); font-style: italic; }
+        .verse-roman em { color: var(--act-color, var(--gold-soft)); font-style: italic; }
+
+        .verse-dev {
+            display: none; font-family: 'Tiro Devanagari Hindi', Georgia, serif;
+            font-size: clamp(1.38rem, 2.9vw, 2rem); line-height: 2.02; color: var(--text);
+            text-shadow: 0 4px 22px rgba(10, 6, 12, 0.68);
+        }
+        .verse-dev .turn-line { display: block; margin-top: 8px; color: var(--act-color, var(--gold-soft)); }
+        .verse-dev .accent-phrase { color: var(--act-color, var(--gold-soft)); }
+
+        body.script-dev .verse-roman { display: none; }
+        body.script-dev .verse-dev { display: block; }
+
+        /* The Breath Pause: "Aur Phir?" */
+        .turn-movement { min-height: 82vh; min-height: 82dvh; }
+        .aur-phir-roman {
+            font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 500;
+            font-size: clamp(3rem, 7.2vw, 5rem); color: #fff0c4;
+            text-shadow: 0 0 44px rgba(255, 206, 134, 0.58), 0 8px 28px rgba(32, 12, 18, 0.72);
+            letter-spacing: 0.01em;
+        }
+        .aur-phir-dev {
+            display: none; font-family: 'Tiro Devanagari Hindi', Georgia, serif;
+            font-size: clamp(2.6rem, 6.4vw, 4.3rem); color: #fff0c4;
+            text-shadow: 0 0 44px rgba(255, 206, 134, 0.58), 0 8px 28px rgba(32, 12, 18, 0.72);
+        }
+        body.script-dev .aur-phir-roman { display: none; }
+        body.script-dev .aur-phir-dev { display: block; }
+        .breath-sub {
+            margin-top: 18px; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem;
+            letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255, 232, 198, 0.86);
+            text-shadow: 0 2px 12px rgba(24, 10, 14, 0.8);
+        }
+
+        /* BRIGHT, RADIANT, HEARTWARMING HARBOR FINALE */
+        .finale-movement { min-height: 118vh; min-height: 118dvh; justify-content: flex-start; padding-top: 13vh; padding-bottom: 22vh; }
+        .finale-verse-roman {
+            font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400;
+            font-size: clamp(1.62rem, 3.6vw, 2.52rem); line-height: 1.64; color: #fffaf3;
+            text-shadow: 0 3px 22px rgba(28, 12, 16, 0.82), 0 1px 6px rgba(20, 8, 12, 0.7);
+        }
+        .finale-verse-roman .kw-caps {
+            font-weight: 600; letter-spacing: 0.07em; color: #ffe4a1;
+            text-shadow: 0 0 22px rgba(255, 208, 122, 0.45), 0 2px 14px rgba(26, 10, 12, 0.85);
+        }
+        .finale-verse-roman .ghar-line {
+            display: block; margin-top: 16px; font-style: italic; font-weight: 500;
+            font-size: clamp(2rem, 4.6vw, 3.15rem); color: #fff1c2;
+            text-shadow: 0 0 36px rgba(255, 202, 114, 0.56), 0 4px 22px rgba(30, 10, 14, 0.85);
+        }
+        .finale-verse-roman .ghar-line .kw-caps {
+            font-style: normal; color: #ffffff;
+            border-bottom: 1.5px solid rgba(255, 232, 174, 0.65); padding-bottom: 2px;
+        }
+
+        .finale-verse-dev {
+            display: none; font-family: 'Tiro Devanagari Hindi', Georgia, serif;
+            font-size: clamp(1.42rem, 3vw, 2.08rem); line-height: 2.04; color: #fffaf3;
+            text-shadow: 0 3px 22px rgba(28, 12, 16, 0.82);
+        }
+        .finale-verse-dev .kw-caps { color: #ffe4a1; }
+        .finale-verse-dev .ghar-line {
+            display: block; margin-top: 12px; font-size: clamp(1.75rem, 3.9vw, 2.55rem);
+            color: #fff1c2; text-shadow: 0 0 36px rgba(255, 202, 114, 0.56), 0 4px 22px rgba(30, 10, 14, 0.85);
+        }
+        body.script-dev .finale-verse-roman { display: none; }
+        body.script-dev .finale-verse-dev { display: block; }
+
+        /* INTERACTIVE SKY LANTERN RELEASE */
+        .lantern-stage {
+            margin: 34px auto 0; display: flex; flex-direction: column; align-items: center; gap: 12px;
+        }
+        .lantern-btn {
+            display: inline-flex; align-items: center; gap: 10px;
+            background: linear-gradient(135deg, rgba(255, 214, 142, 0.24), rgba(244, 162, 178, 0.24));
+            border: 1px solid rgba(255, 232, 180, 0.68); color: #fff8eb;
+            font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; letter-spacing: 0.12em;
+            text-transform: uppercase; padding: 13px 24px; border-radius: 999px; cursor: pointer;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 10px 34px rgba(42, 16, 18, 0.42), 0 0 26px rgba(255, 204, 128, 0.24);
+            transition: transform 0.26s ease, box-shadow 0.26s ease, background 0.26s ease;
+        }
+        .lantern-btn:hover {
+            transform: translateY(-2px) scale(1.02);
+            background: linear-gradient(135deg, rgba(255, 218, 152, 0.36), rgba(247, 174, 190, 0.34));
+            box-shadow: 0 14px 40px rgba(42, 16, 18, 0.5), 0 0 36px rgba(255, 214, 142, 0.4);
+        }
+        .lantern-btn:active { transform: scale(0.97); }
+        .lantern-flame {
+            width: 8px; height: 8px; border-radius: 50%; background: #fff2c6;
+            box-shadow: 0 0 12px #ffcb74, 0 0 22px #ff9d5c;
+            animation: flamePulse 1.8s ease-in-out infinite;
+        }
+        @keyframes flamePulse { 0%, 100% { transform: scale(0.92); opacity: 0.85; } 50% { transform: scale(1.25); opacity: 1; } }
+
+        .lantern-whisper {
+            min-height: 28px; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic;
+            font-size: clamp(1.14rem, 2.3vw, 1.38rem); color: #fff3da;
+            text-shadow: 0 2px 16px rgba(28, 10, 14, 0.85);
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+
+        /* Mirrored Pairs Strip */
+        .mirror-strip {
+            margin: 30px auto 0; max-width: 580px;
+            display: flex; flex-direction: column; align-items: center; gap: 12px;
+        }
+        .mirror-tabs { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+        .mirror-tab {
+            background: rgba(24, 14, 22, 0.62); backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 228, 168, 0.32); color: #efe2d8;
+            font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; letter-spacing: 0.1em;
+            text-transform: uppercase; padding: 8px 13px; border-radius: 999px; cursor: pointer;
+            transition: all 0.24s ease;
+        }
+        .mirror-tab:hover, .mirror-tab.active {
+            border-color: var(--gold-soft); color: #fff6dc; background: rgba(235, 174, 104, 0.26);
+        }
+        .mirror-readout {
+            width: 100%; padding: 18px 20px; border-radius: 16px;
+            background: rgba(24, 14, 20, 0.62); backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 224, 164, 0.28);
+            box-shadow: 0 18px 46px rgba(24, 10, 14, 0.38);
+            display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px;
+        }
+        .mr-before {
+            font-family: 'Cormorant Garamond', 'Tiro Devanagari Hindi', Georgia, serif;
+            font-style: italic; font-size: 1.08rem; color: #f6ced8; text-align: right; line-height: 1.4;
+        }
+        .mr-arrow { color: var(--gold-soft); font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; }
+        .mr-after {
+            font-family: 'Cormorant Garamond', 'Tiro Devanagari Hindi', Georgia, serif;
+            font-size: 1.14rem; color: #fff0c6; text-align: left; line-height: 1.4; font-weight: 500;
+        }
+
+        /* Warm Harbor Reply Card */
+        .harbor-note-wrap {
+            margin: 26px auto 0; max-width: 580px;
+            padding: 24px 26px; border-radius: 18px;
+            background: linear-gradient(160deg, rgba(36, 20, 28, 0.68), rgba(22, 13, 20, 0.66));
+            border: 1px solid rgba(255, 218, 166, 0.34);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 22px 54px rgba(22, 8, 14, 0.42);
+            text-align: center;
+        }
+        .harbor-note-kicker {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.64rem; letter-spacing: 0.16em;
+            text-transform: uppercase; color: var(--gold-soft); margin-bottom: 10px;
+        }
+        .harbor-note-text {
+            font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic;
+            font-size: clamp(1.16rem, 2.3vw, 1.34rem); line-height: 1.66; color: #fff6ee;
+            margin-bottom: 10px;
+        }
+        .harbor-note-text strong { color: #ffe4a1; font-weight: 500; }
+        .harbor-note-sign {
+            font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic;
+            font-size: 1.32rem; color: #f7c4cf;
+        }
+
+        .sig-row {
+            margin: 30px auto 0; max-width: 520px;
+            padding-top: 18px; border-top: 1px solid rgba(255, 228, 174, 0.28);
+            display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 10px;
+        }
+        .sig-name { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 1.54rem; color: #fff0c6; text-shadow: 0 2px 14px rgba(24, 10, 12, 0.85); }
+        .sig-date { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255, 238, 224, 0.84); text-shadow: 0 2px 10px rgba(24, 10, 12, 0.8); }
+
+        .final-nav {
+            margin-top: 22px; display: inline-flex; align-items: center; gap: 22px; flex-wrap: wrap; justify-content: center;
+            font-family: 'JetBrains Mono', monospace; font-size: 0.72rem;
+        }
+        .final-nav a {
+            color: #fff3e6; text-decoration: none; border-bottom: 1px solid rgba(255, 228, 174, 0.45);
+            padding-bottom: 2px; transition: color 0.2s, border-color 0.2s; text-shadow: 0 2px 12px rgba(24, 10, 12, 0.9);
+        }
+        .final-nav a:hover { color: var(--gold-soft); border-color: var(--gold-soft); }
+
+        @media (max-width: 860px) {
+            .voyage-spine { display: none; }
+            .top-bar {
+                display: grid; grid-template-columns: 1fr auto;
+                align-items: center; row-gap: 8px; padding: 12px 14px 14px;
+            }
+            .top-center { grid-column: 1 / -1; justify-self: center; font-size: 0.63rem; padding: 4px 12px; gap: 8px; }
+        }
+        @media (max-width: 640px) {
+            .movement { min-height: 85vh; min-height: 85dvh; padding: 118px 16px 82px; }
+            .finale-movement { padding-top: 14vh; padding-bottom: 18vh; }
+            .couplet-plate { padding: 28px 18px; }
+            .mirror-readout { grid-template-columns: 1fr; text-align: center; gap: 6px; padding: 16px 14px; }
+            .mr-before, .mr-after { text-align: center; }
+            .mr-arrow { transform: rotate(90deg); justify-self: center; }
+            .harbor-note-wrap { padding: 20px 16px; }
+            .drift-pill { right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); padding: 8px 12px; font-size: 0.63rem; }
+            .ctrl-btn { padding: 6px 9px; }
+            .ctrl-btn span.hide-sm { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="scroll-rail" aria-hidden="true"><div id="scroll-fill" class="scroll-fill"></div></div>
+    <canvas id="sea-canvas" aria-hidden="true"></canvas>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <!-- 3-Track Seamless YouTube Crossfade Host (Storm -> Krishna Flute -> Sunrise) -->
+    <div class="yt-mixer-host" aria-hidden="true">
+        <div id="yt-track-0"></div>
+        <div id="yt-track-1"></div>
+        <div id="yt-track-2"></div>
+    </div>
+
+    <header class="top-bar">
+        <a href="anniversary_1st.html" class="back-link">← Chapter One</a>
+        <div class="top-center" aria-live="polite">
+            <span class="pulse-dot"></span>
+            <span id="top-scene-name">SHURUAT</span>
+            <span>·</span>
+            <span id="top-tally" class="tally-readout">17 · 12 · 26</span>
+        </div>
+        <div class="top-controls">
+            <button type="button" id="audio-toggle-btn" class="ctrl-btn" onclick="window.toggleAudioMute()" title="Toggle seamless background soundscape">
+                <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span id="audio-label" class="hide-sm">Sound</span>
+            </button>
+            <button type="button" id="script-toggle" class="ctrl-btn" onclick="window.toggleScript()" title="Switch Roman / Devanagari">
+                <span id="script-toggle-label">देवनागरी</span>
+            </button>
+            <button type="button" class="ctrl-btn" onclick="window.lockPrivateArchive()" title="Lock private archive and return to public site">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                <span class="hide-sm">Lock</span>
+            </button>
+        </div>
+    </header>
+
+    <button type="button" id="drift-float-pill" class="drift-pill" onclick="window.stopAutoDrift()" aria-label="Pause Aaram Se Auto-Drift">
+        <span class="drift-dot" aria-hidden="true"></span>
+        <span>Aaram Se · Pause</span>
+    </button>
+
+    <nav class="voyage-spine" aria-label="Poem chapters">
+        <button type="button" class="spine-node active" onclick="window.jumpTo('sec-hero')"><span class="spine-tooltip">Shuruat</span><span class="spine-pip"></span></button>
+        <button type="button" class="spine-node" onclick="window.jumpTo('sec-toofan')"><span class="spine-tooltip">Toofan</span><span class="spine-pip"></span></button>
+        <button type="button" class="spine-node" onclick="window.jumpTo('sec-lehrein')"><span class="spine-tooltip">Lehrein</span><span class="spine-pip"></span></button>
+        <button type="button" class="spine-node" onclick="window.jumpTo('sec-musafir')"><span class="spine-tooltip">Musafir</span><span class="spine-pip"></span></button>
+        <button type="button" class="spine-node" onclick="window.jumpTo('sec-naadangi')"><span class="spine-tooltip">Naadangi</span><span class="spine-pip"></span></button>
+        <button type="button" class="spine-node" onclick="window.jumpTo('sec-deewangi')"><span class="spine-tooltip">Deewangi</span><span class="spine-pip"></span></button>
+        <button type="button" class="spine-node" onclick="window.jumpTo('sec-turn')"><span class="spine-tooltip">Aur Phir?</span><span class="spine-pip"></span></button>
+        <button type="button" class="spine-node" onclick="window.jumpTo('sec-ghar')"><span class="spine-tooltip">Kashti &amp; Ghar</span><span class="spine-pip"></span></button>
+    </nav>
+
+    <main class="voyage">
+        <!-- 0. HERO -->
+        <section id="sec-hero" class="movement hero-movement in-view" data-accent="#aecae4" data-name="SHURUAT" data-tally="17 · 12 · 26">
+            <div class="movement-inner">
+                <div class="hero-kicker">Ek Saal Se 3 Din Pehle · 17 December 2026</div>
+                <h1 class="hero-title">कश्ती और घर</h1>
+                <p class="hero-subtitle">Toofano se ghar tak — jahan lehrein tham kar sukoon ban jaati hain</p>
+
+                <div class="script-pills" role="tablist" aria-label="Script view">
+                    <button type="button" id="pill-roman" class="script-pill active" onclick="window.setScript('roman')">As She Wrote</button>
+                    <button type="button" id="pill-dev" class="script-pill" onclick="window.setScript('dev')">देवनागरी</button>
+                </div>
+
+                <div class="hero-rule"></div>
+                <div class="hero-cta-row">
+                    <button type="button" class="begin-btn" onclick="window.beginJourney()">Shuru Karein ↓</button>
+                    <button type="button" id="drift-hero-btn" class="drift-hero-btn" onclick="window.toggleAutoDrift()">
+                        <span>✦</span>
+                        <span id="drift-hero-label">Aaram Se · Auto-Drift</span>
+                    </button>
+                </div>
+                <div class="hero-footnote">Aaram Se</div>
+            </div>
+        </section>
+
+        <!-- 1. TOOFAN -->
+        <section id="sec-toofan" class="movement" style="--act-color: #a8d0f2;" data-accent="#a8d0f2" data-name="TOOFAN" data-tally="PEHLE">
+            <div class="movement-inner">
+                <div class="couplet-plate">
+                    <div class="act-meta">I · Toofan</div>
+                    <p class="verse-roman">
+                        Toofano se khelne ka shauk tha hame,
+                        <span class="turn-line">Doobne ka khauf, tumne sikha diya.</span>
+                    </p>
+                    <p class="verse-dev">
+                        तूफ़ानों से खेलने का शौक़ था हमें,
+                        <span class="turn-line">डूबने का ख़ौफ़, तुमने सिखा दिया।</span>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. LEHREIN & KINARA -->
+        <section id="sec-lehrein" class="movement" style="--act-color: #c2dcf2;" data-accent="#c2dcf2" data-name="LEHREIN" data-tally="KINARO KI CHAH">
+            <div class="movement-inner">
+                <div class="couplet-plate">
+                    <div class="act-meta">II · Lehrein &amp; Kinara</div>
+                    <p class="verse-roman">
+                        Lehro se ladna fitrat thi hamari,
+                        <span class="turn-line">Kinaro ki chah, tumne jaga di.</span>
+                    </p>
+                    <p class="verse-dev">
+                        लहरों से लड़ना फ़ितरत थी हमारी,
+                        <span class="turn-line">किनारों की चाह, तुमने जगा दी।</span>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. MUSAFIR -->
+        <section id="sec-musafir" class="movement" style="--act-color: #f8d49c;" data-accent="#f8d49c" data-name="MUSAFIR" data-tally="GHAR KA RAASTA">
+            <div class="movement-inner">
+                <div class="couplet-plate is-warm">
+                    <div class="act-meta">III · Musafir</div>
+                    <p class="verse-roman">
+                        Hausla tha kyunki musafir awaara tha,
+                        <span class="turn-line">Ghar ka raasta use, tumne dikha diya.</span>
+                    </p>
+                    <p class="verse-dev">
+                        हौसला था क्योंकि मुसाफ़िर आवारा था,
+                        <span class="turn-line">घर का रास्ता उसे, तुमने दिखा दिया।</span>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. NAADANGI -->
+        <section id="sec-naadangi" class="movement" style="--act-color: #f4c6d4;" data-accent="#f4c6d4" data-name="NAADANGI" data-tally="AWAARA DIL">
+            <div class="movement-inner">
+                <div class="couplet-plate is-warm">
+                    <div class="act-meta">IV · Naadangi</div>
+                    <p class="verse-roman">
+                        Tha hamara dil alhad, bawra, thoda awaara,<br>
+                        Aur pasand tha hame ye <em>Naadangi</em>.
+                    </p>
+                    <p class="verse-dev">
+                        था हमारा दिल अल्हड़, बावरा, थोड़ा आवारा,<br>
+                        और पसंद था हमें ये <span class="accent-phrase">नादानगी</span>।
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. DEEWANGI -->
+        <section id="sec-deewangi" class="movement" style="--act-color: #ffd8b4;" data-accent="#ffd8b4" data-name="DEEWANGI" data-tally="HAWAON SE LAGAN">
+            <div class="movement-inner">
+                <div class="couplet-plate is-warm">
+                    <div class="act-meta">V · Deewangi</div>
+                    <p class="verse-roman">
+                        Jite the mast-magan, hawaon se thi lagan,<br>
+                        Aur pasand thi hame ye <em>Deewangi</em>.
+                    </p>
+                    <p class="verse-dev">
+                        जीते थे मस्त-मगन, हवाओं से थी लगन,<br>
+                        और पसंद थी हमें ये <span class="accent-phrase">दीवानगी</span>।
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. THE TURN: "Aur Phir?" -->
+        <section id="sec-turn" class="movement turn-movement" data-accent="#ffe4a1" data-name="AUR PHIR?" data-tally="THE GOLDEN DAWN">
+            <div class="movement-inner">
+                <p class="aur-phir-roman">Aur Phir?</p>
+                <p class="aur-phir-dev">और फिर?</p>
+                <div class="breath-sub">Toofan tham gaya · Ujala chha gaya</div>
+            </div>
+        </section>
+
+        <!-- 7. RADIANT GOLDEN HARBOR FINALE -->
+        <section id="sec-ghar" class="movement finale-movement" style="--act-color: #ffe4a1;" data-accent="#ffe4a1" data-name="GHAR" data-tally="QARAR · ASRA · GHAR">
+            <div class="movement-inner">
+                <div class="act-meta">Aur Phir · Tum</div>
+
+                <p class="finale-verse-roman">
+                    Phir tum toofano ki <span class="kw-caps">KASHTI</span> ban gaye,<br>
+                    Bechain lehron ka <span class="kw-caps">QARAR</span> ban gaye,<br>
+                    Musafir ka <span class="kw-caps">ASRA</span> ban gaye,
+                    <span class="ghar-line">Jaan, phir tum hamara <span class="kw-caps">GHAR</span> ban gaye.</span>
+                </p>
+                <p class="finale-verse-dev">
+                    फिर तुम तूफ़ानों की <span class="kw-caps">कश्ती</span> बन गए,<br>
+                    बेचैन लहरों का <span class="kw-caps">क़रार</span> बन गए,<br>
+                    मुसाफ़िर का <span class="kw-caps">आसरा</span> बन गए,
+                    <span class="ghar-line">जान, फिर तुम हमारा <span class="kw-caps">घर</span> बन गए।</span>
+                </p>
+
+                <!-- Interactive Sky Lantern Release -->
+                <div class="lantern-stage">
+                    <button type="button" class="lantern-btn" onclick="window.releaseLantern()">
+                        <span class="lantern-flame" aria-hidden="true"></span>
+                        <span>Light a Lantern for Us</span>
+                    </button>
+                    <div id="lantern-whisper" class="lantern-whisper">Tap to send a warm lantern floating across our shore</div>
+                </div>
+
+                <!-- Mirrored Pairs Strip -->
+                <div class="mirror-strip">
+                    <div class="mirror-tabs" role="tablist" aria-label="Before and after pairs">
+                        <button type="button" class="mirror-tab active" data-pair="0" onclick="window.selectPair(0)">Toofan → Kashti</button>
+                        <button type="button" class="mirror-tab" data-pair="1" onclick="window.selectPair(1)">Lehrein → Qarar</button>
+                        <button type="button" class="mirror-tab" data-pair="2" onclick="window.selectPair(2)">Musafir → Ghar</button>
+                    </div>
+                    <div class="mirror-readout" aria-live="polite">
+                        <div id="mr-before" class="mr-before">Toofano se khelne ka shauk tha hame</div>
+                        <div class="mr-arrow">→</div>
+                        <div id="mr-after" class="mr-after">Phir tum toofano ki KASHTI ban gaye</div>
+                    </div>
+                </div>
+
+                <!-- Melting Harbor Reply Note -->
+                <div class="harbor-note-wrap">
+                    <div class="harbor-note-kicker">From Your Kashti, Always</div>
+                    <p class="harbor-note-text">
+                        Agar main tumhara <strong>ghar</strong> hoon, Siya, toh tum woh roshni ho jo is ghar ko zinda rakhti hai. Chahe kitne bhi toofan aayein, mera haath hamesha tumhara kinara rahega — <strong>hamesha.</strong>
+                    </p>
+                    <div class="harbor-note-sign">— Yash</div>
+                </div>
+
+                <div class="sig-row">
+                    <span class="sig-name">— Tanvi</span>
+                    <span class="sig-date">17 December 2026 · Ek Saal Se 3 Din Pehle</span>
+                </div>
+
+                <div class="final-nav">
+                    <a href="anniversary_1st.html">← Chapter One</a>
+                    <a href="#sec-hero" onclick="event.preventDefault(); window.jumpTo('sec-hero')">Replay ↑</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        /* =====================================================================
+           0. 3-TRACK SEAMLESS EQUAL-POWER CROSSFADE AUDIO ENGINE
+           Track 0 (Start):  gVKEM4K8J8A — Heavy Thunderstorm & Rain
+           Track 1 (Middle): 08Y_6XOOvPg — Krishna Flute Meditation
+           Track 2 (Finale): QTpFoOkyLJw — Sunrise Piano, Violin, Flute & Birds
+           ===================================================================== */
+        const MIXER_TRACKS = [
+            { id: 'gVKEM4K8J8A', start: 8,  maxVol: 24, name: 'Storm',   el: 'yt-track-0', player: null, ready: false, curVol: 0, zeroTicks: 0 },
+            { id: '08Y_6XOOvPg', start: 4,  maxVol: 32, name: 'Flute',   el: 'yt-track-1', player: null, ready: false, curVol: 0, zeroTicks: 0 },
+            { id: 'QTpFoOkyLJw', start: 4,  maxVol: 34, name: 'Sunrise', el: 'yt-track-2', player: null, ready: false, curVol: 0, zeroTicks: 0 }
+        ];
+
+        let audioUnlocked = false;
+        let audioMuted = false;
+
+        function updateAudioButtonUI() {
+            const btn = document.getElementById('audio-toggle-btn');
+            const lbl = document.getElementById('audio-label');
+            if (!btn || !lbl) return;
+            const active = audioUnlocked && !audioMuted;
+            btn.classList.toggle('active', active);
+            btn.classList.toggle('is-playing', active);
+
+            if (!audioUnlocked) {
+                lbl.textContent = 'Sound';
+            } else if (audioMuted) {
+                lbl.textContent = 'Muted';
+            } else {
+                // Show dominant track mood subtly
+                let dom = MIXER_TRACKS[0];
+                MIXER_TRACKS.forEach((t) => { if (t.curVol > dom.curVol) dom = t; });
+                lbl.textContent = dom.name;
+            }
+        }
+
+        function computeTrackTargets(p) {
+            // Smooth equal-power cosine crossfade zones:
+            // Storm (0.00 -> 0.44) -> Flute (0.28 -> 0.78) -> Sunrise (0.60 -> 1.00)
+            const f01 = smoothstep(0.28, 0.48, p);
+            const f12 = smoothstep(0.58, 0.78, p);
+            const w0 = Math.cos(f01 * Math.PI * 0.5);
+            const w1 = Math.sin(f01 * Math.PI * 0.5) * Math.cos(f12 * Math.PI * 0.5);
+            const w2 = Math.sin(f12 * Math.PI * 0.5);
+            return [w0, w1, w2];
+        }
+
+        function unlockSeamlessAudio() {
+            if (audioMuted) return;
+            audioUnlocked = true;
+            const weights = computeTrackTargets(scrollP);
+            MIXER_TRACKS.forEach((t, idx) => {
+                if (!t.ready || !t.player) return;
+                try {
+                    const target = weights[idx] * t.maxVol;
+                    t.player.unMute();
+                    t.player.setVolume(Math.round(t.curVol));
+                    if (target > 0.6) {
+                        const st = t.player.getPlayerState();
+                        if (st !== YT.PlayerState.PLAYING && st !== YT.PlayerState.BUFFERING) {
+                            t.player.playVideo();
+                        }
+                    }
+                } catch (e) {}
+            });
+            updateAudioButtonUI();
+        }
+
+        function handleFirstGesture() {
+            if (!audioUnlocked && !audioMuted) {
+                const anyReady = MIXER_TRACKS.some((t) => t.ready);
+                if (anyReady) {
+                    unlockSeamlessAudio();
+                    window.removeEventListener('pointerdown', handleFirstGesture);
+                    window.removeEventListener('keydown', handleFirstGesture);
+                }
+            }
+        }
+        window.addEventListener('pointerdown', handleFirstGesture, { passive: true });
+        window.addEventListener('keydown', handleFirstGesture, { passive: true });
+
+        window.toggleAudioMute = function() {
+            if (!audioUnlocked) {
+                audioMuted = false;
+                unlockSeamlessAudio();
+                return;
+            }
+            audioMuted = !audioMuted;
+            if (audioMuted) {
+                MIXER_TRACKS.forEach((t) => {
+                    if (t.ready && t.player) {
+                        try { t.player.setVolume(0); } catch (e) {}
+                    }
+                });
+            } else {
+                unlockSeamlessAudio();
+            }
+            updateAudioButtonUI();
+        };
+
+        // Smooth 60ms Crossfade Loop — Prevents Any Abrupt Cut Between Tracks
+        setInterval(() => {
+            if (!audioUnlocked || document.hidden) return;
+            const weights = computeTrackTargets(scrollP);
+
+            MIXER_TRACKS.forEach((t, idx) => {
+                if (!t.ready || !t.player) return;
+                const desired = audioMuted ? 0 : weights[idx] * t.maxVol;
+                // Smooth exponential ramp (~1.6s seamless glide even on fast jumps)
+                t.curVol += (desired - t.curVol) * 0.10;
+                if (Math.abs(desired - t.curVol) < 0.15) t.curVol = desired;
+
+                try {
+                    const state = t.player.getPlayerState();
+                    if (t.curVol > 0.45) {
+                        t.zeroTicks = 0;
+                        if (t.player.isMuted()) t.player.unMute();
+                        t.player.setVolume(Math.round(t.curVol));
+                        if (state !== YT.PlayerState.PLAYING && state !== YT.PlayerState.BUFFERING) {
+                            t.player.playVideo();
+                        }
+                    } else {
+                        t.player.setVolume(0);
+                        t.zeroTicks++;
+                        // After 2.5s of silence, gently pause inactive stream to save phone battery
+                        if (t.zeroTicks === 42 && state === YT.PlayerState.PLAYING) {
+                            t.player.pauseVideo();
+                        }
+                    }
+                } catch (e) {}
+            });
+            updateAudioButtonUI();
+        }, 60);
+
+        window.onYouTubeIframeAPIReady = function() {
+            const originObj = location.protocol.startsWith('http') ? { origin: location.origin } : {};
+            MIXER_TRACKS.forEach((t) => {
+                t.player = new YT.Player(t.el, {
+                    height: '1',
+                    width: '1',
+                    videoId: t.id,
+                    playerVars: {
+                        autoplay: 0,
+                        start: t.start,
+                        controls: 0,
+                        disablekb: 1,
+                        fs: 0,
+                        modestbranding: 1,
+                        playsinline: 1,
+                        rel: 0,
+                        ...originObj
+                    },
+                    events: {
+                        onReady(e) {
+                            t.ready = true;
+                            try { e.target.setVolume(0); } catch (err) {}
+                            if (audioUnlocked && !audioMuted) unlockSeamlessAudio();
+                        },
+                        onStateChange(e) {
+                            if (e.data === YT.PlayerState.ENDED) {
+                                e.target.seekTo(t.start, true);
+                                e.target.playVideo();
+                            }
+                        }
+                    }
+                });
+            });
+        };
+
+        (function loadYTApi() {
+            const s = document.createElement('script');
+            s.src = 'https://www.youtube.com/iframe_api';
+            s.async = true;
+            document.head.appendChild(s);
+        })();
+
+        /* =====================================================================
+           1. SCRIPT TOGGLE, MIRROR PAIRS & LANTERN WHISPERS
+           ===================================================================== */
+        let isDevScript = false;
+        let activePair = 0;
+        let whisperIdx = 0;
+
+        const PAIRS = [
+            {
+                beforeR: "Toofano se khelne ka shauk tha hame",
+                afterR:  "Phir tum toofano ki KASHTI ban gaye",
+                beforeD: "तूफ़ानों से खेलने का शौक़ था हमें",
+                afterD:  "फिर तुम तूफ़ानों की कश्ती बन गए"
+            },
+            {
+                beforeR: "Lehro se ladna fitrat thi hamari",
+                afterR:  "Bechain lehron ka QARAR ban gaye",
+                beforeD: "लहरों से लड़ना फ़ितरत थी हमारी",
+                afterD:  "बेचैन लहरों का क़रार बन गए"
+            },
+            {
+                beforeR: "Musafir awaara tha… ghar ka raasta dikha diya",
+                afterR:  "Musafir ka ASRA… hamara GHAR ban gaye",
+                beforeD: "मुसाफ़िर आवारा था… घर का रास्ता दिखा दिया",
+                afterD:  "मुसाफ़िर का आसरा… हमारा घर बन गए"
+            }
+        ];
+
+        const LANTERN_WHISPERS = [
+            "“Har toofan ke baad, tum hi mera sabse pyaara sukoon ho, Siya.”",
+            "“Tumhara haath pakad kar hi toh saare raaste ghar jaise lagte hain.”",
+            "“Duniya kitni bhi shor kare, tumhare paas aate hi sab shant ho jaata hai.”",
+            "“Mera sabse khoobsurat kinara, mera sabse pyaara ghar — sirf tum, Tanvi.”",
+            "“Ek saal poora hone wala hai… aur abhi toh poori zindagi saath chalni hai.”"
+        ];
+
+        function renderPair() {
+            const p = PAIRS[activePair];
+            document.getElementById('mr-before').textContent = isDevScript ? p.beforeD : p.beforeR;
+            document.getElementById('mr-after').textContent = isDevScript ? p.afterD : p.afterR;
+            document.querySelectorAll('.mirror-tab').forEach((btn, i) => btn.classList.toggle('active', i === activePair));
+        }
+
+        window.selectPair = function(idx) {
+            activePair = idx;
+            renderPair();
+            spawnWaterRipple(W * 0.5, H * 0.84, 175);
+        };
+
+        window.setScript = function(mode) {
+            isDevScript = mode === 'dev';
+            document.body.classList.toggle('script-dev', isDevScript);
+            document.getElementById('script-toggle-label').textContent = isDevScript ? 'Roman' : 'देवनागरी';
+            document.getElementById('script-toggle').classList.toggle('active', isDevScript);
+            document.getElementById('pill-roman').classList.toggle('active', !isDevScript);
+            document.getElementById('pill-dev').classList.toggle('active', isDevScript);
+            renderPair();
+        };
+        window.toggleScript = () => window.setScript(isDevScript ? 'roman' : 'dev');
+
+        /* =====================================================================
+           2. "AARAM SE" AUTO-DRIFT
+           ===================================================================== */
+        const sections = Array.from(document.querySelectorAll('.movement'));
+        let drifting = false, driftY = 0, lastDriftTs = 0, driftRaf = null;
+
+        function setDriftUI(active) {
+            document.documentElement.classList.toggle('is-drifting', active);
+            document.getElementById('drift-hero-btn')?.classList.toggle('active', active);
+            const lbl = document.getElementById('drift-hero-label');
+            if (lbl) lbl.textContent = active ? 'Drifting · Pause' : 'Aaram Se · Auto-Drift';
+            document.getElementById('drift-float-pill')?.classList.toggle('visible', active);
+        }
+
+        function stopAutoDrift() {
+            if (!drifting) return;
+            drifting = false;
+            if (driftRaf) { cancelAnimationFrame(driftRaf); driftRaf = null; }
+            setDriftUI(false);
+        }
+
+        function driftTick(ts) {
+            if (!drifting) return;
+            const dt = Math.min(0.05, Math.max(0, (ts - lastDriftTs) / 1000));
+            lastDriftTs = ts;
+            const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+            if (driftY >= maxScroll - 2) { stopAutoDrift(); return; }
+
+            const viewMid = driftY + window.innerHeight * 0.5;
+            let minDist = Infinity;
+            for (const sec of sections) {
+                const d = Math.abs(viewMid - (sec.offsetTop + sec.offsetHeight * 0.5));
+                if (d < minDist) minDist = d;
+            }
+            const proximity = Math.max(0, 1 - minDist / (window.innerHeight * 0.34));
+            driftY = Math.min(maxScroll, driftY + (52 - proximity * 30) * dt);
+            window.scrollTo({ top: driftY, behavior: 'instant' });
+            driftRaf = requestAnimationFrame(driftTick);
+        }
+
+        function startAutoDrift() {
+            unlockSeamlessAudio();
+            const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+            if (window.scrollY >= maxScroll - 20) window.scrollTo({ top: 0, behavior: 'instant' });
+            drifting = true; driftY = window.scrollY; lastDriftTs = performance.now();
+            setDriftUI(true); driftRaf = requestAnimationFrame(driftTick);
+        }
+
+        window.toggleAutoDrift = () => (drifting ? stopAutoDrift() : startAutoDrift());
+        window.stopAutoDrift = stopAutoDrift;
+
+        function onManualInterrupt(e) {
+            if (!drifting) return;
+            if (e.target && e.target.closest && e.target.closest('#drift-hero-btn, #drift-float-pill, #script-toggle, #audio-toggle-btn')) return;
+            stopAutoDrift();
+        }
+        window.addEventListener('wheel', stopAutoDrift, { passive: true });
+        window.addEventListener('touchstart', onManualInterrupt, { passive: true });
+        window.addEventListener('touchmove', onManualInterrupt, { passive: true });
+        window.addEventListener('keydown', (e) => {
+            if (drifting && ['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Space', ' '].includes(e.key)) stopAutoDrift();
+        });
+
+        window.beginJourney = () => {
+            stopAutoDrift();
+            unlockSeamlessAudio();
+            document.getElementById('sec-toofan').scrollIntoView({ behavior: 'smooth' });
+        };
+        window.jumpTo = (id) => {
+            stopAutoDrift();
+            document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+        };
+
+        /* =====================================================================
+           3. LIVE STORM -> BRIGHT GOLDEN-ROSE SUNRISE HARBOR & FLOATING LANTERNS
+           ===================================================================== */
+        const canvas = document.getElementById('sea-canvas');
+        const ctx = canvas.getContext('2d');
+        const scrollFill = document.getElementById('scroll-fill');
+        const topSceneName = document.getElementById('top-scene-name');
+        const topTally = document.getElementById('top-tally');
+        const spineNodes = Array.from(document.querySelectorAll('.spine-node'));
+
+        let W = 0, H = 0, DPR = 1, scrollP = 0, time = 0;
+        let rain = [], winds = [], stars = [], ripples = [], lanterns = [], goldenMotes = [];
+
+        function lerp(a, b, t) { return a + (b - a) * t; }
+        function smoothstep(e0, e1, x) {
+            const t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0)));
+            return t * t * (3 - 2 * t);
+        }
+        function mixRGB(c1, c2, t) {
+            const k = Math.max(0, Math.min(1, t));
+            return `rgb(${Math.round(lerp(c1[0], c2[0], k))},${Math.round(lerp(c1[1], c2[1], k))},${Math.round(lerp(c1[2], c2[2], k))})`;
+        }
+
+        function spawnWaterRipple(x, y, maxR = 155) {
+            ripples.push({ x, y, r: 4, maxR, alpha: 0.52 });
+            if (ripples.length > 16) ripples.shift();
+        }
+
+        function createLantern(customX, customY, isUser = false) {
+            return {
+                x: customX !== undefined ? customX : W * (0.08 + Math.random() * 0.84),
+                y: customY !== undefined ? customY : H * (0.76 + Math.random() * 0.22),
+                vy: -(isUser ? (0.58 + Math.random() * 0.28) : (0.24 + Math.random() * 0.3)),
+                driftAmp: 0.25 + Math.random() * 0.45,
+                phase: Math.random() * Math.PI * 2,
+                size: isUser ? (13 + Math.random() * 4) : (6.5 + Math.random() * 6.5),
+                isUser
+            };
+        }
+
+        window.releaseLantern = function() {
+            lanterns.push(createLantern(W * (0.36 + Math.random() * 0.28), H * 0.78, true));
+            lanterns.push(createLantern(W * (0.22 + Math.random() * 0.56), H * 0.84, true));
+            if (lanterns.length > 34) lanterns.splice(0, 2);
+            spawnWaterRipple(W * 0.5, H * 0.82, 190);
+
+            const el = document.getElementById('lantern-whisper');
+            if (el) {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(4px)';
+                setTimeout(() => {
+                    el.textContent = LANTERN_WHISPERS[whisperIdx % LANTERN_WHISPERS.length];
+                    whisperIdx++;
+                    el.style.opacity = '1';
+                    el.style.transform = 'translateY(0)';
+                }, 180);
+            }
+        };
+
+        function resize() {
+            DPR = Math.min(window.devicePixelRatio || 1, 2);
+            W = window.innerWidth; H = window.innerHeight;
+            canvas.width = Math.floor(W * DPR); canvas.height = Math.floor(H * DPR);
+            ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+            rain = Array.from({ length: Math.min(68, Math.floor(W / 20)) }, () => ({
+                x: Math.random() * W, y: Math.random() * H,
+                len: 14 + Math.random() * 20, vy: 5.5 + Math.random() * 4,
+                alpha: 0.06 + Math.random() * 0.1
+            }));
+            winds = Array.from({ length: 16 }, () => ({
+                x: Math.random() * W, y: H * (0.14 + Math.random() * 0.48),
+                len: 60 + Math.random() * 110, spd: 1.4 + Math.random() * 1.4, phase: Math.random() * Math.PI * 2
+            }));
+            stars = Array.from({ length: Math.min(80, Math.floor((W * H) / 15000)) }, () => ({
+                x: Math.random() * W, y: Math.random() * H * 0.46,
+                r: 0.45 + Math.random() * 1.2, phase: Math.random() * Math.PI * 2
+            }));
+            lanterns = Array.from({ length: 16 }, () => ({
+                ...createLantern(),
+                y: H * (0.12 + Math.random() * 0.68)
+            }));
+            goldenMotes = Array.from({ length: 42 }, () => ({
+                x: Math.random() * W, y: Math.random() * H,
+                vy: -(0.18 + Math.random() * 0.35), r: 0.8 + Math.random() * 1.7,
+                phase: Math.random() * Math.PI * 2
+            }));
+        }
+
+        window.addEventListener('pointerdown', (e) => {
+            if (e.target && e.target.closest && e.target.closest('button, a')) return;
+            if (scrollP > 0.68 && e.clientY < H * 0.72) {
+                lanterns.push(createLantern(e.clientX, e.clientY, true));
+                if (lanterns.length > 34) lanterns.shift();
+            } else {
+                spawnWaterRipple(e.clientX, Math.max(H * 0.72, e.clientY), 160);
+            }
+        }, { passive: true });
+
+        function updateScroll() {
+            const maxS = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+            scrollP = Math.max(0, Math.min(1, window.scrollY / maxS));
+            scrollFill.style.width = `${(scrollP * 100).toFixed(1)}%`;
+        }
+        window.addEventListener('scroll', updateScroll, { passive: true });
+
+        function getWaveY(layerIdx, x, t, stormAmt) {
+            const horizonY = H * lerp(0.68, 0.74, 1 - stormAmt);
+            const base = horizonY + layerIdx * lerp(26, 38, stormAmt);
+            const amp = (14 + layerIdx * 7) * (0.12 + 0.88 * stormAmt);
+            const freq = 0.0048 - layerIdx * 0.00045;
+            const speed = (0.45 + layerIdx * 0.14) * (0.35 + 0.95 * stormAmt);
+            return base
+                + Math.sin(x * freq + t * speed + layerIdx * 1.5) * amp
+                + Math.cos(x * freq * 1.7 - t * speed * 0.6 + layerIdx) * (amp * 0.35);
+        }
+
+        function drawSkyAndSunrise(stormAmt, calmAmt) {
+            const p1 = smoothstep(0.0, 0.54, scrollP);
+            const p2 = smoothstep(0.50, 0.90, scrollP);
+
+            const topStorm = [8, 14, 28],   topDusk = [34, 24, 52],   topDawn = [62, 34, 64];
+            const midStorm = [16, 28, 48],  midDusk = [78, 44, 68],   midDawn = [168, 86, 98];
+            const lowStorm = [24, 42, 66],  lowDusk = [138, 78, 84],  lowDawn = [242, 174, 114];
+
+            const topCol = scrollP < 0.52 ? mixRGB(topStorm, topDusk, p1) : mixRGB(topDusk, topDawn, p2);
+            const midCol = scrollP < 0.52 ? mixRGB(midStorm, midDusk, p1) : mixRGB(midDusk, midDawn, p2);
+            const lowCol = scrollP < 0.52 ? mixRGB(lowStorm, lowDusk, p1) : mixRGB(lowDusk, lowDawn, p2);
+
+            const grad = ctx.createLinearGradient(0, 0, 0, H);
+            grad.addColorStop(0, topCol); grad.addColorStop(0.52, midCol);
+            grad.addColorStop(0.82, lowCol); grad.addColorStop(1, lowCol);
+            ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+
+            const starVis = smoothstep(0.32, 0.72, scrollP) * (1 - 0.35 * p2);
+            if (starVis > 0.01) {
+                for (const s of stars) {
+                    const tw = 0.3 + 0.7 * ((Math.sin(time * 1.4 + s.phase) + 1) / 2);
+                    ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(255, 244, 218, ${(tw * 0.72 * starVis).toFixed(3)})`; ctx.fill();
+                }
+            }
+
+            const sunVis = smoothstep(0.22, 0.48, scrollP) * 0.25 + smoothstep(0.56, 0.92, scrollP) * 0.75;
+            if (sunVis > 0.01) {
+                const horizonY = H * lerp(0.68, 0.74, 1 - stormAmt);
+                const bx = W * 0.5, by = horizonY - lerp(-12, 18, calmAmt);
+                const pulse = 1 + Math.sin(time * 1.4) * 0.04;
+
+                const bloomR = Math.max(W * 0.76, 520) * pulse;
+                const bloom = ctx.createRadialGradient(bx, by, 8, bx, by, bloomR);
+                bloom.addColorStop(0, `rgba(255, 244, 206, ${(0.72 * sunVis).toFixed(3)})`);
+                bloom.addColorStop(0.18, `rgba(255, 204, 134, ${(0.48 * sunVis).toFixed(3)})`);
+                bloom.addColorStop(0.45, `rgba(244, 146, 148, ${(0.24 * sunVis).toFixed(3)})`);
+                bloom.addColorStop(1, 'rgba(244, 146, 148, 0)');
+                ctx.fillStyle = bloom; ctx.fillRect(0, 0, W, H);
+
+                if (calmAmt > 0.15) {
+                    const discR = Math.min(W, H) * 0.095 * (0.7 + 0.3 * calmAmt);
+                    const dg = ctx.createRadialGradient(bx, by, 2, bx, by, discR);
+                    dg.addColorStop(0, `rgba(255, 252, 236, ${(0.92 * calmAmt).toFixed(3)})`);
+                    dg.addColorStop(0.6, `rgba(255, 224, 158, ${(0.68 * calmAmt).toFixed(3)})`);
+                    dg.addColorStop(1, 'rgba(255, 194, 128, 0)');
+                    ctx.fillStyle = dg; ctx.beginPath(); ctx.arc(bx, by, discR, 0, Math.PI * 2); ctx.fill();
+                }
+            }
+        }
+
+        function drawStormAndLanterns() {
+            const rainVis = 1 - smoothstep(0.28, 0.50, scrollP);
+            if (rainVis > 0.01) {
+                ctx.lineWidth = 0.85;
+                for (const d of rain) {
+                    d.y += d.vy; d.x -= 1.25;
+                    if (d.y > H + 20 || d.x < -20) { d.y = -20; d.x = Math.random() * (W + 80); }
+                    ctx.strokeStyle = `rgba(190, 214, 238, ${(d.alpha * rainVis).toFixed(3)})`;
+                    ctx.beginPath(); ctx.moveTo(d.x, d.y); ctx.lineTo(d.x - 4, d.y + d.len); ctx.stroke();
+                }
+            }
+
+            const windVis = smoothstep(0.36, 0.50, scrollP) * (1 - smoothstep(0.68, 0.82, scrollP));
+            if (windVis > 0.01) {
+                ctx.lineWidth = 1.05;
+                for (const w of winds) {
+                    w.x += w.spd;
+                    if (w.x - w.len > W) { w.x = -w.len; w.y = H * (0.14 + Math.random() * 0.46); }
+                    const y = w.y + Math.sin(time * 1.4 + w.phase) * 9;
+                    ctx.strokeStyle = `rgba(255, 224, 214, ${(0.14 * windVis).toFixed(3)})`;
+                    ctx.beginPath(); ctx.moveTo(w.x, y); ctx.quadraticCurveTo(w.x + w.len * 0.5, y - 10, w.x + w.len, y + 3); ctx.stroke();
+                }
+            }
+
+            const lanternVis = smoothstep(0.58, 0.84, scrollP);
+            if (lanternVis > 0.01) {
+                for (const m of goldenMotes) {
+                    m.y += m.vy;
+                    if (m.y < -10) { m.y = H * 0.78; m.x = Math.random() * W; }
+                    const tw = 0.35 + 0.65 * ((Math.sin(time * 2.2 + m.phase) + 1) / 2);
+                    ctx.beginPath(); ctx.arc(m.x + Math.sin(time + m.phase) * 6, m.y, m.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(255, 236, 178, ${(tw * 0.55 * lanternVis).toFixed(3)})`; ctx.fill();
+                }
+
+                for (let i = lanterns.length - 1; i >= 0; i--) {
+                    const l = lanterns[i];
+                    l.y += l.vy;
+                    l.x += Math.sin(time * 0.9 + l.phase) * l.driftAmp;
+                    if (l.y < -40) {
+                        if (l.isUser) { lanterns.splice(i, 1); continue; }
+                        l.y = H * 0.76 + Math.random() * 30;
+                        l.x = W * (0.08 + Math.random() * 0.84);
+                    }
+                    const s = l.size;
+                    const flicker = 0.88 + 0.12 * Math.sin(time * 5 + l.phase);
+                    const vis = l.isUser ? Math.max(0.85, lanternVis) : lanternVis * 0.86;
+
+                    const lg = ctx.createRadialGradient(l.x, l.y, 1, l.x, l.y, s * 3.2);
+                    lg.addColorStop(0, `rgba(255, 230, 152, ${(0.55 * flicker * vis).toFixed(3)})`);
+                    lg.addColorStop(0.45, `rgba(255, 168, 96, ${(0.22 * flicker * vis).toFixed(3)})`);
+                    lg.addColorStop(1, 'rgba(255, 168, 96, 0)');
+                    ctx.fillStyle = lg; ctx.beginPath(); ctx.arc(l.x, l.y, s * 3.2, 0, Math.PI * 2); ctx.fill();
+
+                    ctx.save(); ctx.translate(l.x, l.y); ctx.rotate(Math.sin(time * 0.8 + l.phase) * 0.06);
+                    const bodyG = ctx.createLinearGradient(0, -s, 0, s);
+                    bodyG.addColorStop(0, `rgba(255, 178, 108, ${(0.88 * vis).toFixed(3)})`);
+                    bodyG.addColorStop(0.65, `rgba(255, 218, 138, ${(0.95 * vis).toFixed(3)})`);
+                    bodyG.addColorStop(1, `rgba(255, 250, 224, ${(0.98 * vis).toFixed(3)})`);
+                    ctx.fillStyle = bodyG;
+                    ctx.beginPath();
+                    ctx.moveTo(-s * 0.48, -s * 0.75);
+                    ctx.quadraticCurveTo(0, -s * 1.05, s * 0.48, -s * 0.75);
+                    ctx.lineTo(s * 0.34, s * 0.65); ctx.lineTo(-s * 0.34, s * 0.65);
+                    ctx.closePath(); ctx.fill(); ctx.restore();
+                }
+            }
+        }
+
+        function drawOceanAndKashti(stormAmt, calmAmt) {
+            const stormLayers = [[15, 27, 46], [12, 22, 38], [9, 17, 30], [6, 11, 22]];
+            const warmLayers  = [[88, 50, 62], [64, 36, 48], [44, 25, 36], [28, 16, 24]];
+
+            for (let i = 0; i < 4; i++) {
+                ctx.beginPath(); ctx.moveTo(-20, H + 40);
+                for (let x = -20; x <= W + 20; x += 24) ctx.lineTo(x, getWaveY(i, x, time, stormAmt));
+                ctx.lineTo(W + 20, H + 40); ctx.closePath();
+                ctx.fillStyle = mixRGB(stormLayers[i], warmLayers[i], calmAmt); ctx.fill();
+
+                ctx.strokeStyle = calmAmt > 0.35
+                    ? `rgba(255, 224, 162, ${(0.18 + 0.16 * calmAmt - i * 0.03).toFixed(3)})`
+                    : `rgba(182, 208, 232, ${(0.09 + 0.04 * (3 - i)).toFixed(3)})`;
+                ctx.lineWidth = i === 0 ? 1.3 : 0.9;
+                ctx.beginPath();
+                for (let x = -20; x <= W + 20; x += 24) {
+                    const y = getWaveY(i, x, time, stormAmt);
+                    x === -20 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+                }
+                ctx.stroke();
+
+                if (i === 1 && calmAmt > 0.18) {
+                    const ryTop = getWaveY(0, W * 0.5, time, stormAmt) + 4;
+                    for (let k = 0; k < 18; k++) {
+                        const y = ryTop + k * ((H - ryTop) / 18);
+                        const halfW = (28 + k * 10) * (0.72 + 0.28 * Math.sin(time * 1.9 + k));
+                        const alpha = (1 - k / 18) * 0.44 * calmAmt;
+                        ctx.strokeStyle = k % 2 === 0
+                            ? `rgba(255, 232, 162, ${alpha.toFixed(3)})`
+                            : `rgba(255, 198, 174, ${(alpha * 0.8).toFixed(3)})`;
+                        ctx.lineWidth = 2.1;
+                        ctx.beginPath();
+                        ctx.moveTo(W * 0.5 - halfW + Math.sin(time * 1.4 + k) * 5, y);
+                        ctx.lineTo(W * 0.5 + halfW + Math.cos(time * 1.4 + k) * 5, y);
+                        ctx.stroke();
+                    }
+                }
+
+                if (i === 2) {
+                    const bx = W * lerp(0.22, 0.50, smoothstep(0.08, 0.92, scrollP));
+                    const by = getWaveY(2, bx, time, stormAmt);
+                    const slope = Math.atan2(
+                        getWaveY(2, bx + 14, time, stormAmt) - getWaveY(2, bx - 14, time, stormAmt), 28
+                    );
+
+                    ctx.save(); ctx.translate(bx, by + 2); ctx.rotate(slope * (0.24 + 0.76 * stormAmt));
+                    const lg = ctx.createRadialGradient(14, -8, 1, 14, -8, 54);
+                    lg.addColorStop(0, `rgba(255, 236, 176, ${(0.52 + 0.32 * calmAmt).toFixed(3)})`);
+                    lg.addColorStop(0.5, `rgba(244, 176, 98, ${(0.18 + 0.14 * calmAmt).toFixed(3)})`);
+                    lg.addColorStop(1, 'rgba(244, 176, 98, 0)');
+                    ctx.fillStyle = lg; ctx.beginPath(); ctx.arc(14, -8, 54, 0, Math.PI * 2); ctx.fill();
+
+                    ctx.fillStyle = '#2d1c16'; ctx.strokeStyle = 'rgba(255, 228, 164, 0.62)'; ctx.lineWidth = 1.1;
+                    ctx.beginPath();
+                    ctx.moveTo(-24, -4); ctx.quadraticCurveTo(0, 12, 26, -6);
+                    ctx.lineTo(16, 6); ctx.quadraticCurveTo(0, 10, -17, 6);
+                    ctx.closePath(); ctx.fill(); ctx.stroke();
+
+                    ctx.strokeStyle = 'rgba(255, 224, 172, 0.72)'; ctx.lineWidth = 1.1;
+                    ctx.beginPath(); ctx.moveTo(15, -3); ctx.lineTo(15, -11); ctx.stroke();
+                    ctx.beginPath(); ctx.arc(15, -11, 2.5, 0, Math.PI * 2);
+                    ctx.fillStyle = '#fff5d2'; ctx.fill(); ctx.restore();
+                }
+            }
+
+            for (let i = ripples.length - 1; i >= 0; i--) {
+                const rp = ripples[i]; rp.r += 0.95; rp.alpha *= 0.985;
+                if (rp.r > rp.maxR || rp.alpha < 0.01) { ripples.splice(i, 1); continue; }
+                ctx.beginPath(); ctx.ellipse(rp.x, rp.y, rp.r, rp.r * 0.28, 0, 0, Math.PI * 2);
+                ctx.strokeStyle = `rgba(255, 232, 174, ${(rp.alpha * 0.72).toFixed(3)})`;
+                ctx.lineWidth = 1.1; ctx.stroke();
+            }
+        }
+
+        function animate() {
+            if (!document.hidden) {
+                time += 0.016;
+                const calmAmt = smoothstep(0.50, 0.90, scrollP);
+                const stormAmt = 1 - calmAmt;
+                drawSkyAndSunrise(stormAmt, calmAmt);
+                drawStormAndLanterns();
+                drawOceanAndKashti(stormAmt, calmAmt);
+            }
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', resize);
+        resize();
+        updateScroll();
+        animate();
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                const sec = entry.target;
+                sec.classList.add('in-view');
+                const idx = sections.indexOf(sec);
+                document.documentElement.style.setProperty('--scene-accent', sec.dataset.accent || '#aecae4');
+                topSceneName.textContent = sec.dataset.name || '';
+                topTally.textContent = sec.dataset.tally || '';
+                spineNodes.forEach((n, i) => {
+                    n.classList.toggle('active', i === idx);
+                    n.classList.toggle('passed', i < idx);
+                });
+            });
+        }, { rootMargin: '-34% 0px -34% 0px', threshold: 0 });
+        sections.forEach((s) => observer.observe(s));
+
+        window.lockPrivateArchive = function() {
+            stopAutoDrift();
+            MIXER_TRACKS.forEach((t) => { try { if (t.player && t.player.stopVideo) t.player.stopVideo(); } catch (e) {} });
+            try { sessionStorage.clear(); } catch (e) {}
+            try {
+                Object.keys(localStorage).forEach((k) => {
+                    if (/lock|unlock|vault|archive|secret|family|pass|pin|auth/i.test(k)) localStorage.removeItem(k);
+                });
+            } catch (e) {}
+            window.location.replace('../index.html');
+        };
+    </script>
+</body>
+</html>

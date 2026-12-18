@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Endless Fields · 15 · 12 · 26 — Tanvi</title>
     <meta name="robots" content="noindex, nofollow">
     <link rel="icon" type="image/jpeg" href="../yash.jpg">
@@ -23,14 +23,21 @@
             --text-faint: #8e7e8a;
             --accent: #f2b4c2;
         }
-        html { scroll-behavior: smooth; background: var(--bg); }
+        html {
+            scroll-behavior: smooth;
+            background: var(--bg);
+            -webkit-text-size-adjust: 100%;
+        }
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             background: var(--bg);
             color: var(--text);
+            min-height: 100vh;
+            min-height: 100dvh;
             overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
         }
+        a, button { touch-action: manipulation; }
 
         /* Completely Invisible Background Audio Host (No UI / No Controls) */
         #yt-sparrow-host {
@@ -131,6 +138,7 @@
             background: rgba(12, 11, 20, 0.74); border: 1px solid rgba(255, 255, 255, 0.14); color: var(--text-dim);
             font-family: 'JetBrains Mono', monospace; font-size: 0.69rem; letter-spacing: 0.05em;
             text-transform: uppercase; padding: 6px 11px; border-radius: 7px; cursor: pointer;
+            min-height: 32px;
             transition: border-color 0.22s, color 0.22s, background-color 0.22s;
         }
         .lock-btn:hover { border-color: rgba(242, 180, 194, 0.52); color: var(--text); background: rgba(242, 180, 194, 0.12); }
@@ -138,7 +146,7 @@
         /* Editorial Flow */
         .letter-flow { position: relative; z-index: 10; pointer-events: none; }
         .chapter {
-            min-height: 92vh; width: 100%; max-width: 780px; margin: 0 auto;
+            min-height: 92vh; min-height: 92dvh; width: 100%; max-width: 780px; margin: 0 auto;
             padding: 112px 26px 96px; display: flex; flex-direction: column;
             justify-content: center; align-items: center; text-align: center;
         }
@@ -150,7 +158,7 @@
         .chapter-inner a, .chapter-inner button { pointer-events: auto; }
 
         /* Hero */
-        .hero-chapter { min-height: 100vh; }
+        .hero-chapter { min-height: 100vh; min-height: 100dvh; }
         .kicker {
             font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; letter-spacing: 0.2em;
             text-transform: uppercase; color: var(--blush); margin-bottom: 18px;
@@ -208,7 +216,7 @@
         .blessing-lines .hl-gold  { color: #f3dc98; font-style: italic; }
 
         /* The Exhale Moment */
-        .exhale-chapter { min-height: 98vh; }
+        .exhale-chapter { min-height: 98vh; min-height: 98dvh; }
         .breath-stage { position: relative; padding: 54px 28px; display: flex; flex-direction: column; align-items: center; }
         .breath-halo {
             position: absolute; top: 50%; left: 50%; width: 260px; height: 260px;
@@ -241,7 +249,12 @@
         .breath-btn:hover { background: rgba(228, 234, 244, 0.16); border-color: #ffffff; }
 
         /* OPEN-SKY MOON FINALE */
-        .moon-finale { min-height: 108vh; justify-content: flex-start; padding-top: 23vh; padding-bottom: 26vh; }
+        .moon-finale {
+            min-height: 108vh; min-height: 108dvh;
+            justify-content: flex-start;
+            padding-top: 23vh;
+            padding-bottom: calc(26vh + env(safe-area-inset-bottom, 0px));
+        }
         .vow-open { padding: 12px 10px 6px; }
         .vow-ornament {
             width: 92px; height: 1px; margin: 0 auto 30px;
@@ -354,7 +367,7 @@
             position: fixed; inset: 0; z-index: 95;
             background: rgba(6, 5, 12, 0.82); backdrop-filter: blur(11px);
             display: flex; align-items: flex-start; justify-content: center;
-            padding: 28px 18px; overflow-y: auto;
+            padding: 28px 18px calc(28px + env(safe-area-inset-bottom, 0px)); overflow-y: auto;
             opacity: 0; pointer-events: none; transition: opacity 0.65s ease;
         }
         .reply-backdrop.open { opacity: 1; pointer-events: auto; }
@@ -362,7 +375,6 @@
         .reply-sanctuary {
             position: relative; width: 100%; max-width: 700px; margin: auto;
             border-radius: 24px; overflow: hidden;
-            /* Warm Grass Blushing-Sunset Glow Present By Default */
             background:
                 radial-gradient(ellipse 96% 52% at 50% 102%, rgba(242, 164, 178, 0.28) 0%, rgba(235, 198, 126, 0.16) 44%, transparent 78%),
                 radial-gradient(ellipse 82% 44% at 50% 0%, rgba(242, 180, 194, 0.16) 0%, rgba(235, 208, 137, 0.08) 46%, transparent 74%),
@@ -379,17 +391,11 @@
         }
         .reply-backdrop.open .reply-sanctuary { transform: translateY(0) scale(1); }
 
-        /* Live Popup Canvas: Warm Swaying Grass + Free-Flying Blue Butterfly + Song Sparrow */
         #reply-ambient-canvas {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 2;
+            position: absolute; inset: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 2;
         }
 
-        /* Interactive Exhale Ring Inside the Reply Card */
         .reply-exhale-ring {
             position: absolute; top: 50%; left: 50%; width: 120px; height: 120px; border-radius: 50%;
             border: 1.5px solid rgba(242, 198, 210, 0.56);
@@ -403,7 +409,6 @@
             100% { transform: translate(-50%, -50%) scale(6.2); opacity: 0; }
         }
 
-        /* Letter Presentation */
         .reply-content { position: relative; z-index: 4; }
         .reply-kicker {
             font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; letter-spacing: 0.18em;
@@ -428,11 +433,8 @@
         .reply-body {
             font-family: 'Cormorant Garamond', Georgia, serif;
             font-size: clamp(1.18rem, 2.25vw, 1.36rem);
-            line-height: 1.76;
-            color: #f4eee6;
-            text-align: left;
-            max-width: 580px;
-            margin: 0 auto 26px;
+            line-height: 1.76; color: #f4eee6; text-align: left;
+            max-width: 580px; margin: 0 auto 26px;
             text-shadow: 0 2px 14px rgba(8, 6, 14, 0.85);
         }
         .reply-body p + p { margin-top: 18px; }
@@ -444,23 +446,14 @@
             border-bottom: 1px solid rgba(235, 208, 137, 0.42); padding-bottom: 1px;
         }
 
-        /* Featured Closing Vow Block Inside Reply */
         .reply-closing-vow {
-            max-width: 560px;
-            margin: 26px auto 24px;
-            padding: 20px 22px;
+            max-width: 560px; margin: 26px auto 24px; padding: 20px 22px;
             border-top: 1px solid rgba(242, 180, 194, 0.24);
             border-bottom: 1px solid rgba(235, 208, 137, 0.24);
-            background: rgba(16, 12, 24, 0.34);
-            border-radius: 12px;
-            font-family: 'Cormorant Garamond', Georgia, serif;
-            font-style: italic;
-            font-weight: 500;
-            font-size: clamp(1.28rem, 2.6vw, 1.56rem);
-            line-height: 1.54;
-            color: var(--gold);
-            text-align: center;
-            text-shadow: 0 2px 20px rgba(0, 0, 0, 0.78);
+            background: rgba(16, 12, 24, 0.34); border-radius: 12px;
+            font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 500;
+            font-size: clamp(1.28rem, 2.6vw, 1.56rem); line-height: 1.54; color: var(--gold);
+            text-align: center; text-shadow: 0 2px 20px rgba(0, 0, 0, 0.78);
         }
 
         .reply-signoff {
@@ -468,44 +461,25 @@
             display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px;
         }
         .reply-signer-block { text-align: left; line-height: 1.28; }
-        .reply-regards {
-            display: block; font-family: 'Cormorant Garamond', Georgia, serif;
-            font-style: italic; font-size: 1.04rem; color: var(--text-dim);
-        }
-        .reply-signer {
-            display: block; font-family: 'Cormorant Garamond', Georgia, serif;
-            font-style: italic; font-size: 1.62rem; font-weight: 500; color: var(--gold);
-        }
-        .reply-date {
-            font-family: 'JetBrains Mono', monospace; font-size: 0.67rem; letter-spacing: 0.1em;
-            text-transform: uppercase; color: rgba(207, 193, 198, 0.72);
-        }
+        .reply-regards { display: block; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 1.04rem; color: var(--text-dim); }
+        .reply-signer  { display: block; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 1.62rem; font-weight: 500; color: var(--gold); }
+        .reply-date    { font-family: 'JetBrains Mono', monospace; font-size: 0.67rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(207, 193, 198, 0.72); }
 
-        /* Minimal Single Exhale Button Only */
         .keepsake-dock {
-            padding-top: 18px;
-            border-top: 1px dashed rgba(242, 180, 194, 0.22);
+            padding-top: 18px; border-top: 1px dashed rgba(242, 180, 194, 0.22);
             display: flex; flex-direction: column; align-items: center; gap: 10px;
         }
         .exhale-only-btn {
             display: inline-flex; align-items: center; gap: 8px;
-            background: rgba(242, 180, 194, 0.08);
-            border: 1px solid rgba(242, 180, 194, 0.36);
-            color: #faf4ef;
-            font-family: 'JetBrains Mono', monospace; font-size: 0.68rem;
-            letter-spacing: 0.14em; text-transform: uppercase;
-            padding: 9px 22px; border-radius: 999px; cursor: pointer;
-            transition: all 0.26s ease;
+            background: rgba(242, 180, 194, 0.08); border: 1px solid rgba(242, 180, 194, 0.36);
+            color: #faf4ef; font-family: 'JetBrains Mono', monospace; font-size: 0.68rem;
+            letter-spacing: 0.14em; text-transform: uppercase; padding: 10px 22px; border-radius: 999px;
+            cursor: pointer; transition: all 0.26s ease;
         }
-        .exhale-only-btn:hover {
-            border-color: var(--gold); color: var(--gold);
-            background: rgba(235, 208, 137, 0.12); transform: translateY(-1px);
-        }
+        .exhale-only-btn:hover { border-color: var(--gold); color: var(--gold); background: rgba(235, 208, 137, 0.12); transform: translateY(-1px); }
         .exhale-whisper {
-            min-height: 18px;
-            font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic;
-            font-size: 0.98rem; color: rgba(242, 214, 222, 0.78);
-            opacity: 0; transition: opacity 0.45s ease;
+            min-height: 18px; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic;
+            font-size: 0.98rem; color: rgba(242, 214, 222, 0.78); opacity: 0; transition: opacity 0.45s ease;
         }
         .exhale-whisper.show { opacity: 1; }
 
@@ -517,16 +491,20 @@
             .sky-pill { grid-column: 1 / -1; justify-self: center; font-size: 0.64rem; padding: 4px 12px; }
         }
         @media (max-width: 680px) {
-            .const-hotspot { width: 88px; height: 88px; }
-            .const-label { font-size: 0.56rem; padding: 2px 7px; }
-            .chapter { min-height: 86vh; padding: 118px 16px 76px; }
-            .moon-finale { min-height: 104vh; padding-top: 25vh; padding-bottom: 24vh; }
+            .const-hotspot { width: 84px; height: 84px; }
+            .const-label { font-size: 0.54rem; padding: 2px 7px; }
+            .chapter { min-height: 86vh; min-height: 86dvh; padding: 118px 16px 76px; }
+            .moon-finale {
+                min-height: 104vh; min-height: 104dvh;
+                padding-top: 25vh;
+                padding-bottom: calc(24vh + env(safe-area-inset-bottom, 0px));
+            }
             .blessing-card { padding: 32px 20px 28px; }
             .breath-halo { width: 210px; height: 210px; }
             .breath-halo.outer { width: 280px; height: 280px; }
             .lock-btn span { display: none; }
             .const-modal { padding: 28px 22px 24px; }
-            .reply-backdrop { padding: 14px 12px; }
+            .reply-backdrop { padding: 14px 12px calc(18px + env(safe-area-inset-bottom, 0px)); }
             .reply-sanctuary { padding: 34px 20px 54px; }
             .reply-body { font-size: 1.15rem; line-height: 1.7; }
             .reply-closing-vow { padding: 16px 14px; }
@@ -796,23 +774,13 @@
 
         window.onYouTubeIframeAPIReady = function() {
             const vars = {
-                autoplay: 1,
-                loop: 1,
-                playlist: YT_SPARROW_ID,
-                controls: 0,
-                disablekb: 1,
-                fs: 0,
-                modestbranding: 1,
-                playsinline: 1,
-                rel: 0
+                autoplay: 1, loop: 1, playlist: YT_SPARROW_ID,
+                controls: 0, disablekb: 1, fs: 0, modestbranding: 1, playsinline: 1, rel: 0
             };
             if (location.protocol.startsWith('http')) vars.origin = location.origin;
 
             bgPlayer = new YT.Player('yt-sparrow-player', {
-                height: '1',
-                width: '1',
-                videoId: YT_SPARROW_ID,
-                playerVars: vars,
+                height: '1', width: '1', videoId: YT_SPARROW_ID, playerVars: vars,
                 events: {
                     onReady(e) {
                         bgReady = true;
@@ -864,7 +832,7 @@
                 kicker: 'NORTHERN CROSS · ETERNAL LOYALTY',
                 color: '#f7c7d2',
                 posDesktop: { x: 0.14, y: 0.30 },
-                posMobile:  { x: 0.17, y: 0.24 },
+                posMobile:  { x: 0.16, y: 0.16 },
                 scale: 44,
                 pts: [[0, -0.95], [0, -0.05], [0, 0.98], [-0.95, -0.18], [0.95, 0.12]],
                 edges: [[0, 1], [1, 2], [3, 1], [1, 4]],
@@ -877,7 +845,7 @@
                 kicker: 'VEGA · UNBROKEN MELODY',
                 color: '#9ad2ff',
                 posDesktop: { x: 0.86, y: 0.29 },
-                posMobile:  { x: 0.83, y: 0.24 },
+                posMobile:  { x: 0.84, y: 0.16 },
                 scale: 42,
                 pts: [[-0.55, -0.82], [-0.12, -0.22], [0.55, -0.12], [0.22, 0.72], [-0.46, 0.56]],
                 edges: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 1]],
@@ -890,7 +858,7 @@
                 kicker: 'ALPHECCA · CHOSEN & CHERISHED',
                 color: '#ebd089',
                 posDesktop: { x: 0.14, y: 0.60 },
-                posMobile:  { x: 0.18, y: 0.67 },
+                posMobile:  { x: 0.17, y: 0.84 },
                 scale: 46,
                 pts: [[-0.96, -0.42], [-0.72, 0.14], [-0.36, 0.48], [0.04, 0.58], [0.46, 0.42], [0.78, 0.04], [0.95, -0.45]],
                 edges: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6]],
@@ -903,7 +871,7 @@
                 kicker: 'CIRCUMPOLAR · NEVER LEAVES THE SKY',
                 color: '#d8e4ff',
                 posDesktop: { x: 0.86, y: 0.60 },
-                posMobile:  { x: 0.82, y: 0.67 },
+                posMobile:  { x: 0.83, y: 0.84 },
                 scale: 44,
                 pts: [[-0.95, -0.22], [-0.46, 0.46], [0.0, -0.12], [0.48, 0.44], [0.95, -0.34]],
                 edges: [[0, 1], [1, 2], [2, 3], [3, 4]],
@@ -927,7 +895,7 @@
         }
         function getConstCenter(c) {
             const pos = W < 760 ? c.posMobile : c.posDesktop;
-            return { x: pos.x * W, y: pos.y * H, s: W < 760 ? c.scale * 0.72 : c.scale };
+            return { x: pos.x * W, y: pos.y * H, s: W < 760 ? c.scale * 0.68 : c.scale };
         }
 
         function buildConstellationUI() {
@@ -1043,8 +1011,7 @@
         const rButterfly = { x: 140, y: 120, tx: 260, ty: 160, vx: 0, vy: 0, wing: 0 };
         const rSparrow = {
             x: 80, y: 300, tx: 80, ty: 300,
-            state: 'perched', // 'perched' or 'flying'
-            stateTimer: 180, facing: 1, wing: 0, hop: 0, chirpTimer: 90
+            state: 'perched', stateTimer: 180, facing: 1, wing: 0, hop: 0, chirpTimer: 90
         };
 
         function resizeReplyCanvas() {
@@ -1060,27 +1027,19 @@
             const count = Math.min(82, Math.floor(rW / 8.5));
             rBlades = Array.from({ length: count }, (_, i) => ({
                 x: (i / Math.max(1, count - 1)) * rW + (Math.random() - 0.5) * 10,
-                h: 22 + Math.random() * 34,
-                lean: (Math.random() - 0.5) * 10,
-                phase: Math.random() * Math.PI * 2,
-                w: 1.05 + Math.random() * 1.15
+                h: 22 + Math.random() * 34, lean: (Math.random() - 0.5) * 10,
+                phase: Math.random() * Math.PI * 2, w: 1.05 + Math.random() * 1.15
             }));
 
             rMotes = Array.from({ length: 28 }, () => ({
-                x: Math.random() * rW,
-                y: Math.random() * rH,
-                vy: -(0.14 + Math.random() * 0.28),
-                vx: (Math.random() - 0.5) * 0.16,
-                r: 0.7 + Math.random() * 1.35,
-                phase: Math.random() * Math.PI * 2,
-                blush: Math.random() > 0.5
+                x: Math.random() * rW, y: Math.random() * rH,
+                vy: -(0.14 + Math.random() * 0.28), vx: (Math.random() - 0.5) * 0.16,
+                r: 0.7 + Math.random() * 1.35, phase: Math.random() * Math.PI * 2, blush: Math.random() > 0.5
             }));
 
             if (rSparrow.y > rH - 18 || rSparrow.y < 20) {
-                rSparrow.x = rW * 0.16;
-                rSparrow.y = rH - 30;
-                rSparrow.tx = rSparrow.x;
-                rSparrow.ty = rSparrow.y;
+                rSparrow.x = rW * 0.16; rSparrow.y = rH - 30;
+                rSparrow.tx = rSparrow.x; rSparrow.ty = rSparrow.y;
             }
         }
 
@@ -1088,16 +1047,12 @@
             new ResizeObserver(() => { if (rOpen) resizeReplyCanvas(); }).observe(replyCard);
         }
 
-        // Tapping anywhere inside the popup guides the blue butterfly (and gently prompts the sparrow if nearby)
         replyCard.addEventListener('pointerdown', (e) => {
             if (e.target && e.target.closest && e.target.closest('button')) return;
             const rect = replyCard.getBoundingClientRect();
-            const px = e.clientX - rect.left;
-            const py = e.clientY - rect.top;
+            const px = e.clientX - rect.left, py = e.clientY - rect.top;
             rButterfly.tx = Math.max(24, Math.min(rW - 24, px));
             rButterfly.ty = Math.max(24, Math.min(rH - 44, py));
-
-            // If tapped near the sparrow, it flutters happily to the opposite edge
             if (Math.hypot(px - rSparrow.x, py - rSparrow.y) < 75 && rSparrow.state === 'perched') {
                 launchSparrowFlight();
             }
@@ -1109,28 +1064,22 @@
             rSparrow.tx = goRight ? rW * (0.78 + Math.random() * 0.12) : rW * (0.10 + Math.random() * 0.12);
             rSparrow.ty = rH - (26 + Math.random() * 12);
             rSparrow.facing = goRight ? 1 : -1;
-            rSparrow.arcPeak = Math.max(48, rH - (110 + Math.random() * 90));
-            rSparrow.startX = rSparrow.x;
-            rSparrow.startY = rSparrow.y;
-            rSparrow.flightP = 0;
+            rSparrow.startX = rSparrow.x; rSparrow.startY = rSparrow.y; rSparrow.flightP = 0;
         }
 
         function spawnSparrowNote(x, y) {
             rNotes.push({
-                x: x + rSparrow.facing * 10,
-                y: y - 10,
+                x: x + rSparrow.facing * 10, y: y - 10,
                 vx: (Math.random() - 0.5) * 0.35 + rSparrow.facing * 0.2,
                 vy: -(0.45 + Math.random() * 0.35),
-                glyph: Math.random() > 0.45 ? '♪' : '♫',
-                life: 1
+                glyph: Math.random() > 0.45 ? '♪' : '♫', life: 1
             });
             if (rNotes.length > 10) rNotes.shift();
         }
 
         function drawReplySparrow() {
             if (rSparrow.state === 'perched') {
-                rSparrow.stateTimer--;
-                rSparrow.chirpTimer--;
+                rSparrow.stateTimer--; rSparrow.chirpTimer--;
                 rSparrow.y = rH - 28 + Math.sin(rTime * 2.2) * 1.4;
                 if (rSparrow.chirpTimer <= 0) {
                     spawnSparrowNote(rSparrow.x, rSparrow.y);
@@ -1143,132 +1092,80 @@
                     rSparrow.stateTimer = 260 + Math.random() * 220;
                 }
             } else {
-                rSparrow.flightP += 0.011;
-                rSparrow.wing += 0.42;
+                rSparrow.flightP += 0.011; rSparrow.wing += 0.42;
                 const t = Math.min(1, rSparrow.flightP);
                 const ease = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
                 rSparrow.x = lerp(rSparrow.startX, rSparrow.tx, ease);
-                const linearY = lerp(rSparrow.startY, rSparrow.ty, ease);
-                const lift = Math.sin(t * Math.PI) * (rH * 0.14);
-                rSparrow.y = linearY - lift;
-
+                rSparrow.y = lerp(rSparrow.startY, rSparrow.ty, ease) - Math.sin(t * Math.PI) * (rH * 0.14);
                 if (t >= 1) {
-                    rSparrow.state = 'perched';
-                    rSparrow.x = rSparrow.tx;
-                    rSparrow.y = rH - 28;
+                    rSparrow.state = 'perched'; rSparrow.x = rSparrow.tx; rSparrow.y = rH - 28;
                     spawnSparrowNote(rSparrow.x, rSparrow.y);
                 }
             }
 
-            // Draw graceful, warm-toned little Song Sparrow
             rCtx.save();
             rCtx.translate(rSparrow.x, rSparrow.y - Math.sin(rSparrow.hop * Math.PI) * 5);
-            rCtx.scale(rSparrow.facing, 1);
-            rCtx.globalAlpha = 0.86;
+            rCtx.scale(rSparrow.facing, 1); rCtx.globalAlpha = 0.86;
 
-            // Soft warm candlelight halo around the sparrow
             const sg = rCtx.createRadialGradient(0, 0, 1, 0, 0, 20);
-            sg.addColorStop(0, 'rgba(243, 212, 160, 0.22)');
-            sg.addColorStop(1, 'rgba(243, 212, 160, 0)');
-            rCtx.fillStyle = sg;
-            rCtx.beginPath(); rCtx.arc(0, 0, 20, 0, Math.PI * 2); rCtx.fill();
+            sg.addColorStop(0, 'rgba(243, 212, 160, 0.22)'); sg.addColorStop(1, 'rgba(243, 212, 160, 0)');
+            rCtx.fillStyle = sg; rCtx.beginPath(); rCtx.arc(0, 0, 20, 0, Math.PI * 2); rCtx.fill();
 
-            // Tail feathers
             rCtx.fillStyle = '#8b6548';
-            rCtx.beginPath();
-            rCtx.moveTo(-6, 1);
-            rCtx.lineTo(-16, -3);
-            rCtx.lineTo(-15, 2.5);
-            rCtx.closePath();
-            rCtx.fill();
+            rCtx.beginPath(); rCtx.moveTo(-6, 1); rCtx.lineTo(-16, -3); rCtx.lineTo(-15, 2.5); rCtx.closePath(); rCtx.fill();
 
-            // Plump cream & warm chestnut body
             rCtx.fillStyle = '#d9bfa3';
             rCtx.beginPath(); rCtx.ellipse(0, 1, 8.2, 5.4, -0.1, 0, Math.PI * 2); rCtx.fill();
 
-            // Warm brown back & wing
             rCtx.fillStyle = '#9a6e4c';
             if (rSparrow.state === 'flying') {
                 const wf = Math.sin(rSparrow.wing);
-                rCtx.beginPath();
-                rCtx.moveTo(-2, -1);
-                rCtx.quadraticCurveTo(-5, -13 * wf, -11, -10 * wf);
-                rCtx.quadraticCurveTo(-4, -2, 3, -1);
-                rCtx.fill();
+                rCtx.beginPath(); rCtx.moveTo(-2, -1); rCtx.quadraticCurveTo(-5, -13 * wf, -11, -10 * wf); rCtx.quadraticCurveTo(-4, -2, 3, -1); rCtx.fill();
             } else {
                 rCtx.beginPath(); rCtx.ellipse(-1.5, -0.4, 6.2, 3.2, -0.18, 0, Math.PI * 2); rCtx.fill();
             }
 
-            // Head
-            rCtx.fillStyle = '#a87954';
-            rCtx.beginPath(); rCtx.arc(6.6, -4.4, 4.3, 0, Math.PI * 2); rCtx.fill();
+            rCtx.fillStyle = '#a87954'; rCtx.beginPath(); rCtx.arc(6.6, -4.4, 4.3, 0, Math.PI * 2); rCtx.fill();
+            rCtx.fillStyle = '#ecdac6'; rCtx.beginPath(); rCtx.arc(7.4, -3.7, 2.2, 0, Math.PI * 2); rCtx.fill();
+            rCtx.fillStyle = '#140f18'; rCtx.beginPath(); rCtx.arc(8.1, -4.8, 0.9, 0, Math.PI * 2); rCtx.fill();
 
-            // Soft cream cheek stripe & dark eye
-            rCtx.fillStyle = '#ecdac6';
-            rCtx.beginPath(); rCtx.arc(7.4, -3.7, 2.2, 0, Math.PI * 2); rCtx.fill();
-            rCtx.fillStyle = '#140f18';
-            rCtx.beginPath(); rCtx.arc(8.1, -4.8, 0.9, 0, Math.PI * 2); rCtx.fill();
-
-            // Delicate beak (opens slightly when chirping)
             rCtx.fillStyle = '#e8c47a';
             const openBeak = rSparrow.hop > 0.2 ? 1.5 : 0;
-            rCtx.beginPath();
-            rCtx.moveTo(10.5, -4.8);
-            rCtx.lineTo(14.5, -4.4 - openBeak);
-            rCtx.lineTo(10.5, -3.3);
-            rCtx.closePath();
-            rCtx.fill();
+            rCtx.beginPath(); rCtx.moveTo(10.5, -4.8); rCtx.lineTo(14.5, -4.4 - openBeak); rCtx.lineTo(10.5, -3.3); rCtx.closePath(); rCtx.fill();
 
-            // Little legs when perched
             if (rSparrow.state === 'perched') {
-                rCtx.strokeStyle = 'rgba(214, 178, 134, 0.72)';
-                rCtx.lineWidth = 1;
-                rCtx.beginPath();
-                rCtx.moveTo(-1, 6); rCtx.lineTo(-2, 11);
-                rCtx.moveTo(2, 6);  rCtx.lineTo(3, 11);
-                rCtx.stroke();
+                rCtx.strokeStyle = 'rgba(214, 178, 134, 0.72)'; rCtx.lineWidth = 1;
+                rCtx.beginPath(); rCtx.moveTo(-1, 6); rCtx.lineTo(-2, 11); rCtx.moveTo(2, 6); rCtx.lineTo(3, 11); rCtx.stroke();
             }
             rCtx.restore();
 
-            // Floating soft musical sparrow notes
             for (let i = rNotes.length - 1; i >= 0; i--) {
                 const n = rNotes[i];
-                n.x += n.vx + Math.sin(rTime * 2 + i) * 0.12;
-                n.y += n.vy;
-                n.life -= 0.0085;
+                n.x += n.vx + Math.sin(rTime * 2 + i) * 0.12; n.y += n.vy; n.life -= 0.0085;
                 if (n.life <= 0) { rNotes.splice(i, 1); continue; }
-                rCtx.save();
-                rCtx.font = '13px Georgia, serif';
+                rCtx.save(); rCtx.font = '13px Georgia, serif';
                 rCtx.fillStyle = `rgba(243, 220, 152, ${(n.life * 0.72).toFixed(3)})`;
-                rCtx.fillText(n.glyph, n.x, n.y);
-                rCtx.restore();
+                rCtx.fillText(n.glyph, n.x, n.y); rCtx.restore();
             }
         }
 
         function drawReplyButterfly() {
             if (Math.random() < 0.012) {
-                // Prefer drifting gracefully around edges & upper/lower open spaces
                 rButterfly.tx = rW * (0.08 + Math.random() * 0.84);
                 rButterfly.ty = rH * (0.07 + Math.random() * 0.78);
             }
             const dx = rButterfly.tx - rButterfly.x, dy = rButterfly.ty - rButterfly.y;
             rButterfly.vx = rButterfly.vx * 0.94 + dx * 0.0018;
             rButterfly.vy = rButterfly.vy * 0.94 + dy * 0.0018 + Math.sin(rTime * 3.4) * 0.08;
-            rButterfly.x += rButterfly.vx;
-            rButterfly.y += rButterfly.vy;
-            rButterfly.wing += 0.25;
+            rButterfly.x += rButterfly.vx; rButterfly.y += rButterfly.vy; rButterfly.wing += 0.25;
 
             const flap = 0.28 + Math.abs(Math.sin(rButterfly.wing)) * 0.72;
-            rCtx.save();
-            rCtx.translate(rButterfly.x, rButterfly.y);
-            rCtx.rotate(Math.atan2(rButterfly.vy, rButterfly.vx) * 0.26);
-            rCtx.globalAlpha = 0.82;
+            rCtx.save(); rCtx.translate(rButterfly.x, rButterfly.y);
+            rCtx.rotate(Math.atan2(rButterfly.vy, rButterfly.vx) * 0.26); rCtx.globalAlpha = 0.82;
 
             const bg = rCtx.createRadialGradient(0, 0, 1, 0, 0, 24);
-            bg.addColorStop(0, 'rgba(130, 206, 255, 0.42)');
-            bg.addColorStop(1, 'rgba(130, 206, 255, 0)');
-            rCtx.fillStyle = bg;
-            rCtx.beginPath(); rCtx.arc(0, 0, 24, 0, Math.PI * 2); rCtx.fill();
+            bg.addColorStop(0, 'rgba(130, 206, 255, 0.42)'); bg.addColorStop(1, 'rgba(130, 206, 255, 0)');
+            rCtx.fillStyle = bg; rCtx.beginPath(); rCtx.arc(0, 0, 24, 0, Math.PI * 2); rCtx.fill();
 
             rCtx.fillStyle = '#7ec8ff';
             rCtx.beginPath(); rCtx.ellipse(-5.2 * flap, -4.2, 7.2 * flap, 5.2, -0.35, 0, Math.PI * 2); rCtx.fill();
@@ -1277,8 +1174,7 @@
             rCtx.beginPath(); rCtx.ellipse(-4 * flap, 3.4, 5 * flap, 3.8, 0.3, 0, Math.PI * 2); rCtx.fill();
             rCtx.beginPath(); rCtx.ellipse(4 * flap, 3.4, 5 * flap, 3.8, -0.3, 0, Math.PI * 2); rCtx.fill();
 
-            rCtx.fillStyle = '#182236';
-            rCtx.beginPath(); rCtx.ellipse(0, 0, 1.3, 5.6, 0, 0, Math.PI * 2); rCtx.fill();
+            rCtx.fillStyle = '#182236'; rCtx.beginPath(); rCtx.ellipse(0, 0, 1.3, 5.6, 0, 0, Math.PI * 2); rCtx.fill();
             rCtx.restore();
         }
 
@@ -1288,7 +1184,6 @@
                 rTime += 0.016;
                 rCtx.clearRect(0, 0, rW, rH);
 
-                // Warm sunlight dust motes rising gently across the sanctuary
                 for (const m of rMotes) {
                     m.y += m.vy; m.x += m.vx + Math.sin(rTime + m.phase) * 0.1;
                     if (m.y < -8) { m.y = rH + 8; m.x = Math.random() * rW; }
@@ -1300,21 +1195,14 @@
                     rCtx.fill();
                 }
 
-                // Permanent Warm Velvet Grass Silhouette Along Bottom Edge of Popup
                 rCtx.fillStyle = 'rgba(15, 16, 16, 0.72)';
-                rCtx.beginPath();
-                rCtx.moveTo(0, rH);
-                rCtx.quadraticCurveTo(rW * 0.5, rH - 22, rW, rH - 10);
-                rCtx.lineTo(rW, rH + 10);
-                rCtx.closePath();
-                rCtx.fill();
+                rCtx.beginPath(); rCtx.moveTo(0, rH); rCtx.quadraticCurveTo(rW * 0.5, rH - 22, rW, rH - 10);
+                rCtx.lineTo(rW, rH + 10); rCtx.closePath(); rCtx.fill();
 
                 for (const b of rBlades) {
                     const sway = Math.sin(rTime * 1.2 + b.phase + b.x * 0.01) * 7.5;
-                    rCtx.strokeStyle = 'rgba(62, 82, 66, 0.52)';
-                    rCtx.lineWidth = b.w;
-                    rCtx.beginPath();
-                    rCtx.moveTo(b.x, rH + 2);
+                    rCtx.strokeStyle = 'rgba(62, 82, 66, 0.52)'; rCtx.lineWidth = b.w;
+                    rCtx.beginPath(); rCtx.moveTo(b.x, rH + 2);
                     rCtx.quadraticCurveTo(b.x + (b.lean + sway) * 0.45, rH - b.h * 0.55, b.x + b.lean + sway, rH - b.h);
                     rCtx.stroke();
                 }

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Yash Jangid — Data Science, Python &amp; Web Systems</title>
     <meta name="description" content="Portfolio of Yash Jangid — Class 12 student in Jaipur building Python data tools, Arduino telemetry setups, and web software.">
     <meta property="og:title" content="Yash Jangid — Data Science, Python & Web Systems">
@@ -232,18 +232,30 @@
         .contact-form input, .contact-form textarea { width: 100%; }
         .contact-form textarea { resize: vertical; min-height: 112px; }
 
+        html { -webkit-text-size-adjust: 100%; }
+        a, button, input, textarea { touch-action: manipulation; }
+
         @media (max-width: 880px) {
             .hero-split {
                 grid-template-columns: 1fr;
                 gap: 28px;
-                padding-top: 4px;
+                padding: 6px 0 36px 0;
+                margin-bottom: 36px;
             }
             .hero-photo-card {
-                max-width: 240px;
-                margin-left: 0;
+                max-width: 260px;
+                margin: 0 auto;
             }
-            .work-grid { grid-template-columns: 1fr; }
+            .work-grid { grid-template-columns: 1fr; margin-bottom: 36px; }
             .bottom-split { grid-template-columns: 1fr; }
+            .contact-form input, .contact-form textarea { font-size: 16px; }
+        }
+        @media (max-width: 600px) {
+            .content-section { padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px)); }
+            .hero-links { gap: 10px 16px; }
+            .hero-cta-btn { padding: 11px 18px; }
+            .work-card { padding: 20px; }
+            .work-card:hover, .hero-photo-card:hover { transform: none; }
         }
     </style>
 </head>

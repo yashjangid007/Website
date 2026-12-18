@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>सात जनम · 14 · 12 · 26 — Tanvi</title>
     <meta name="robots" content="noindex, nofollow">
     <link rel="icon" type="image/jpeg" href="../yash.jpg">
@@ -23,15 +23,22 @@
             --text-faint: #73675b;
             --scene-accent: #efd691;
         }
-        html { scroll-behavior: smooth; background: var(--bg); }
+        html {
+            scroll-behavior: smooth;
+            background: var(--bg);
+            -webkit-text-size-adjust: 100%;
+        }
         html.is-drifting { scroll-behavior: auto !important; }
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             background: var(--bg);
             color: var(--text);
+            min-height: 100vh;
+            min-height: 100dvh;
             overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
         }
+        a, button, input { touch-action: manipulation; }
 
         /* Hidden YouTube Audio Host */
         #yt-audio-host {
@@ -83,6 +90,7 @@
             background: rgba(14, 11, 9, 0.74); border: 1px solid var(--hairline); color: var(--text-dim);
             font-family: 'JetBrains Mono', monospace; font-size: 0.69rem; letter-spacing: 0.05em;
             text-transform: uppercase; padding: 6px 11px; border-radius: 7px; cursor: pointer;
+            min-height: 32px;
             transition: border-color 0.22s, color 0.22s, background-color 0.22s;
         }
         .ctrl-btn:hover, .ctrl-btn.active {
@@ -91,7 +99,7 @@
 
         /* Floating Bottom-Left Ambient Sitar Pill */
         .music-dock {
-            position: fixed; left: 22px; bottom: 20px; z-index: 65;
+            position: fixed; left: 22px; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 65;
             display: inline-flex; align-items: center; gap: 10px;
             background: rgba(14, 10, 8, 0.86); backdrop-filter: blur(12px);
             border: 1px solid var(--hairline); border-radius: 999px;
@@ -124,7 +132,7 @@
 
         /* Floating Bottom-Right Auto-Drift Active Pill */
         .drift-pill {
-            position: fixed; right: 22px; bottom: 20px; z-index: 65;
+            position: fixed; right: 22px; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 65;
             display: inline-flex; align-items: center; gap: 8px;
             background: rgba(14, 10, 8, 0.88); backdrop-filter: blur(12px);
             border: 1px solid var(--hairline-strong); border-radius: 999px;
@@ -177,7 +185,7 @@
         /* Full-Viewport Movements */
         .monograph { position: relative; z-index: 2; }
         .movement {
-            position: relative; min-height: 92vh; width: 100%; max-width: 900px; margin: 0 auto;
+            position: relative; min-height: 92vh; min-height: 92dvh; width: 100%; max-width: 900px; margin: 0 auto;
             padding: 112px 34px 92px; display: flex; flex-direction: column;
             justify-content: center; align-items: center; text-align: center;
         }
@@ -212,7 +220,7 @@
         .atelier-frame::after  { bottom: -1px; right: -1px; border-bottom: 1.5px solid; border-right: 1.5px solid; border-bottom-right-radius: 18px; }
 
         /* Opening Hero */
-        .hero-movement { min-height: 100vh; padding-top: 86px; }
+        .hero-movement { min-height: 100vh; min-height: 100dvh; padding-top: 86px; }
         .hero-kicker {
             font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; letter-spacing: 0.2em;
             text-transform: uppercase; color: var(--gold); margin-bottom: 20px;
@@ -234,7 +242,7 @@
         .script-pill {
             background: transparent; border: none; color: var(--text-dim);
             font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; letter-spacing: 0.05em;
-            padding: 7px 15px; border-radius: 999px; cursor: pointer; transition: all 0.2s;
+            padding: 8px 16px; border-radius: 999px; cursor: pointer; transition: all 0.2s;
         }
         .script-pill:hover { color: var(--text); }
         .script-pill.active {
@@ -325,7 +333,7 @@
         .turn-equation span { color: var(--gold-soft); }
 
         /* FINALE: Celestial Astrolabe + Engraved Ledger */
-        .finale-movement { min-height: 100vh; padding-top: 96px; padding-bottom: 112px; }
+        .finale-movement { min-height: 100vh; min-height: 100dvh; padding-top: 96px; padding-bottom: 112px; }
         .finale-heading {
             font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic;
             font-size: clamp(1.15rem, 2.3vw, 1.45rem); color: var(--text-dim); margin-bottom: 24px;
@@ -438,12 +446,8 @@
             z-index: 4;
             transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
         }
-        /* Narrower compact cylinder when rolled closed; expands smoothly when unrolled */
-        .scroll-keepsake:not(.is-open) .scroll-roller {
-            width: 220px;
-        }
+        .scroll-keepsake:not(.is-open) .scroll-roller { width: 220px; }
 
-        /* Ornamental Turned End-Caps (Finials) */
         .scroll-roller::before,
         .scroll-roller::after {
             content: "";
@@ -469,7 +473,6 @@
         .scroll-roller::before { left: -6px; }
         .scroll-roller::after  { right: -6px; }
 
-        /* Slim Dark Silk Ribbon Band & Wax Seal Clasp */
         .seal-clasp-stage {
             position: relative;
             z-index: 6;
@@ -485,7 +488,6 @@
             margin-bottom: -2px;
         }
 
-        /* Delicate Crimson-Gold Silk Ribbon Tails Behind the Wax Seal */
         .seal-ribbon {
             position: absolute;
             width: 118px;
@@ -553,28 +555,13 @@
             0%, 100% { transform: scale(0.96); opacity: 0.55; }
             50%      { transform: scale(1.08); opacity: 0.9; }
         }
-        .wax-seal-btn:hover {
-            transform: scale(1.07) rotate(-3deg);
-            filter: brightness(1.09);
-        }
-        .wax-seal-btn:active {
-            transform: scale(0.96);
-        }
-        .scroll-keepsake.is-open .wax-seal-btn {
-            transform: scale(0.86) translateY(-2px);
-        }
-        .scroll-keepsake.is-open .wax-seal-btn:hover {
-            transform: scale(0.93) translateY(-2px);
-        }
-        .scroll-keepsake.is-open .wax-seal-btn::before {
-            animation: none;
-            opacity: 0.45;
-        }
+        .wax-seal-btn:hover { transform: scale(1.07) rotate(-3deg); filter: brightness(1.09); }
+        .wax-seal-btn:active { transform: scale(0.96); }
+        .scroll-keepsake.is-open .wax-seal-btn { transform: scale(0.86) translateY(-2px); }
+        .scroll-keepsake.is-open .wax-seal-btn:hover { transform: scale(0.93) translateY(-2px); }
+        .scroll-keepsake.is-open .wax-seal-btn::before { animation: none; opacity: 0.45; }
         .wax-seal-svg {
-            width: 100%;
-            height: 100%;
-            display: block;
-            overflow: visible;
+            width: 100%; height: 100%; display: block; overflow: visible;
             filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.78));
         }
 
@@ -585,17 +572,10 @@
             grid-template-rows: 0fr;
             transition: grid-template-rows 0.72s cubic-bezier(0.22, 1, 0.36, 1), width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
         }
-        .scroll-keepsake:not(.is-open) .scroll-body-collapse {
-            width: 186px;
-        }
-        .scroll-keepsake.is-open .scroll-body-collapse {
-            grid-template-rows: 1fr;
-        }
-        .scroll-body-inner {
-            overflow: hidden;
-        }
+        .scroll-keepsake:not(.is-open) .scroll-body-collapse { width: 186px; }
+        .scroll-keepsake.is-open .scroll-body-collapse { grid-template-rows: 1fr; }
+        .scroll-body-inner { overflow: hidden; }
 
-        /* Candlelit Antique Dark-Parchment Manuscript Sheet */
         .scroll-parchment {
             position: relative;
             background:
@@ -609,109 +589,53 @@
             transform: translateY(-10px);
             transition: opacity 0.55s ease 0.14s, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.08s;
         }
-        .scroll-keepsake.is-open .scroll-parchment {
-            opacity: 1;
-            transform: translateY(0);
-        }
+        .scroll-keepsake.is-open .scroll-parchment { opacity: 1; transform: translateY(0); }
 
-        /* Cast shadows from the top & bottom rolled cylinders */
         .scroll-parchment::before,
         .scroll-parchment::after {
-            content: "";
-            position: absolute;
-            left: 0;
-            right: 0;
-            height: 22px;
-            pointer-events: none;
-            z-index: 2;
+            content: ""; position: absolute; left: 0; right: 0; height: 22px; pointer-events: none; z-index: 2;
         }
-        .scroll-parchment::before {
-            top: 0;
-            background: linear-gradient(180deg, rgba(5, 3, 2, 0.85), transparent);
-        }
-        .scroll-parchment::after {
-            bottom: 0;
-            background: linear-gradient(0deg, rgba(5, 3, 2, 0.85), transparent);
-        }
+        .scroll-parchment::before { top: 0; background: linear-gradient(180deg, rgba(5, 3, 2, 0.85), transparent); }
+        .scroll-parchment::after  { bottom: 0; background: linear-gradient(0deg, rgba(5, 3, 2, 0.85), transparent); }
 
-        /* Inner Double-Hairline Manuscript Border */
         .scroll-frame {
-            position: relative;
-            z-index: 3;
+            position: relative; z-index: 3;
             border: 1px solid rgba(212, 175, 55, 0.24);
             padding: 28px 26px 24px;
             background: rgba(14, 10, 7, 0.32);
         }
         .scroll-frame::before {
-            content: "";
-            position: absolute;
-            inset: 5px;
-            border: 1px solid rgba(212, 175, 55, 0.12);
-            pointer-events: none;
+            content: ""; position: absolute; inset: 5px;
+            border: 1px solid rgba(212, 175, 55, 0.12); pointer-events: none;
         }
 
         .scroll-ornament {
-            width: 72px;
-            height: 1px;
-            margin: 0 auto 20px;
+            width: 72px; height: 1px; margin: 0 auto 20px;
             background: linear-gradient(90deg, transparent, var(--gold), transparent);
             position: relative;
         }
         .scroll-ornament::after {
-            content: "✦";
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -52%);
-            font-size: 0.62rem;
-            color: var(--gold-soft);
-            background: #1a120c;
-            padding: 0 7px;
+            content: "✦"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -52%);
+            font-size: 0.62rem; color: var(--gold-soft); background: #1a120c; padding: 0 7px;
         }
 
         .scroll-message {
-            position: relative;
-            z-index: 2;
-            font-family: 'Cormorant Garamond', Georgia, serif;
-            font-style: italic;
-            font-weight: 400;
-            font-size: clamp(1.18rem, 2.3vw, 1.38rem);
-            line-height: 1.72;
-            color: var(--text);
+            position: relative; z-index: 2;
+            font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 400;
+            font-size: clamp(1.18rem, 2.3vw, 1.38rem); line-height: 1.72; color: var(--text);
             text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
         }
-        .scroll-message p + p {
-            margin-top: 14px;
-        }
-        .scroll-message .warm-line {
-            color: var(--gold-soft);
-        }
+        .scroll-message p + p { margin-top: 14px; }
+        .scroll-message .warm-line { color: var(--gold-soft); }
 
         .scroll-signoff {
-            margin-top: 22px;
-            padding-top: 16px;
-            border-top: 1px solid rgba(212, 175, 55, 0.16);
-            text-align: right;
-            font-family: 'Cormorant Garamond', Georgia, serif;
-            font-style: italic;
-            line-height: 1.38;
+            margin-top: 22px; padding-top: 16px; border-top: 1px solid rgba(212, 175, 55, 0.16);
+            text-align: right; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; line-height: 1.38;
         }
-        .scroll-signoff .regards {
-            display: block;
-            font-size: 1rem;
-            color: var(--text-dim);
-        }
-        .scroll-signoff .signer {
-            display: block;
-            font-size: 1.48rem;
-            color: var(--gold-soft);
-            font-weight: 500;
-        }
+        .scroll-signoff .regards { display: block; font-size: 1rem; color: var(--text-dim); }
+        .scroll-signoff .signer  { display: block; font-size: 1.48rem; color: var(--gold-soft); font-weight: 500; }
 
-        /* Closed-state sliver between top & bottom rollers so it looks physically rolled */
-        .scroll-keepsake:not(.is-open) .bottom-roller {
-            margin-top: 4px;
-        }
+        .scroll-keepsake:not(.is-open) .bottom-roller { margin-top: 4px; }
 
         .final-nav {
             margin-top: 26px; display: inline-flex; align-items: center; gap: 20px; flex-wrap: wrap; justify-content: center;
@@ -738,9 +662,9 @@
             }
         }
         @media (max-width: 660px) {
-            .movement { min-height: 85vh; padding: 118px 16px 76px; }
+            .movement { min-height: 85vh; min-height: 85dvh; padding: 118px 16px 76px; }
             .hero-movement { padding-top: 110px; }
-            .finale-movement { padding-top: 112px; padding-bottom: 112px; }
+            .finale-movement { padding-top: 112px; padding-bottom: 136px; }
             .atelier-frame { padding: 30px 20px 26px; }
             .astrolabe-center { width: 62%; }
             .tally-grid { grid-template-columns: repeat(2, 1fr); }
@@ -751,8 +675,8 @@
             .scroll-frame { padding: 20px 15px 18px; }
             .scroll-roller::before { left: -3px; width: 13px; height: 19px; }
             .scroll-roller::after  { right: -3px; width: 13px; height: 19px; }
-            .music-dock { left: 12px; bottom: 12px; padding: 6px 12px 6px 8px; }
-            .drift-pill { right: 12px; bottom: 12px; padding: 8px 12px; font-size: 0.63rem; }
+            .music-dock { left: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); padding: 6px 12px 6px 8px; }
+            .drift-pill { right: 12px; bottom: calc(64px + env(safe-area-inset-bottom, 0px)); padding: 8px 12px; font-size: 0.63rem; }
             .vol-slider { width: 44px; }
             .ctrl-btn span.hide-sm { display: none; }
         }
@@ -1018,10 +942,8 @@
                     <!-- WAX-SEALED UNROLLING SCROLL (UNLABELED WAX SEAL) -->
                     <div id="scroll-keepsake" class="scroll-keepsake">
                         <div class="scroll-assembly">
-                            <!-- Top Gilded Scroll Roller -->
                             <div class="scroll-roller top-roller" aria-hidden="true"></div>
 
-                            <!-- Unlabeled Organic Crimson Wax Seal Clasp -->
                             <div class="seal-clasp-stage">
                                 <span class="seal-ribbon" aria-hidden="true"></span>
                                 <button type="button" id="wax-seal-btn" class="wax-seal-btn" onclick="window.toggleScrollNote()" aria-expanded="false" aria-label="Unroll sealed scroll">
@@ -1045,32 +967,22 @@
                                             </linearGradient>
                                         </defs>
 
-                                        <!-- Organic Hand-Poured Wax Silhouette -->
                                         <path d="M51,6 C61,5 70,8 78,14 C86,20 93,29 94,40 C96,51 92,62 87,72 C82,81 73,89 62,92 C51,96 38,94 28,89 C18,83 10,73 7,61 C4,50 7,37 13,27 C19,17 28,10 39,7 C43,6 47,6 51,6 Z"
                                               fill="url(#waxBodyGrad)" stroke="url(#waxRimLight)" stroke-width="1.3"/>
-
-                                        <!-- Soft Melted Outer Lip Contour -->
                                         <path d="M50,12 C69,12 85,26 87,46 C89,67 74,85 52,87 C31,89 14,74 13,53 C12,31 28,12 50,12 Z"
                                               fill="none" stroke="rgba(255, 214, 178, 0.14)" stroke-width="1.4"/>
-
-                                        <!-- Recessed Stamped Inner Impression -->
                                         <circle cx="50" cy="50" r="30.5" fill="url(#waxWellGrad)" stroke="rgba(24, 2, 4, 0.58)" stroke-width="2"/>
                                         <circle cx="50" cy="50" r="28.8" fill="none" stroke="rgba(235, 178, 128, 0.2)" stroke-width="0.9"/>
                                         <circle cx="50" cy="50" r="24" fill="none" stroke="rgba(212, 175, 55, 0.24)" stroke-width="0.7" stroke-dasharray="2 3.2"/>
-
-                                        <!-- Delicate Debossed Celestial Star Motif (No Text) -->
                                         <path d="M50,33 L52.6,46.4 L66,50 L52.6,53.6 L50,67 L47.4,53.6 L34,50 L47.4,46.4 Z"
                                               fill="rgba(239, 214, 145, 0.26)" stroke="rgba(34, 4, 6, 0.45)" stroke-width="0.7"/>
                                         <path d="M50,41 L51.4,48.6 L59,50 L51.4,51.4 L50,59 L48.6,51.4 L41,50 L48.6,48.6 Z"
                                               fill="rgba(239, 214, 145, 0.36)"/>
-
-                                        <!-- Subtle Specular Candlelight Gloss on Upper-Left Ridge -->
                                         <path d="M23,31 C27,22 36,16 46,14.5" fill="none" stroke="rgba(255, 232, 206, 0.32)" stroke-width="2.1" stroke-linecap="round"/>
                                     </svg>
                                 </button>
                             </div>
 
-                            <!-- Unrolling Parchment Body -->
                             <div class="scroll-body-collapse">
                                 <div class="scroll-body-inner">
                                     <div class="scroll-parchment">
@@ -1090,7 +1002,6 @@
                                 </div>
                             </div>
 
-                            <!-- Bottom Gilded Scroll Roller -->
                             <div class="scroll-roller bottom-roller" aria-hidden="true"></div>
                         </div>
                     </div>

@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>LOVE PALACE · Notice · 18 · 12 · 26</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/jpeg" href="../yash.jpg">
+    <meta name="theme-color" content="#1a0d12">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg-top: #1a0c12;
+            --bg-mid: #2f141e;
+            --bg-bot: #15090e;
+            --gold: #d4a64a;
+            --gold-bright: #f5d892;
+            --crimson: #8f1d2c;
+            --crimson-soft: #b82b3e;
+            --parchment: #fbf5e9;
+            --parchment-edge: #f0e2c8;
+            --ink: #2b1d1c;
+            --ink-dim: #66514e;
+            --text-light: #faf1eb;
+            --text-dim: #d8c2c8;
+        }
+        html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background:
+                radial-gradient(ellipse 85% 52% at 50% -6%, rgba(245, 216, 146, 0.16), transparent 65%),
+                radial-gradient(ellipse 70% 60% at 15% 88%, rgba(168, 36, 62, 0.18), transparent 70%),
+                radial-gradient(ellipse 70% 60% at 88% 72%, rgba(212, 166, 74, 0.11), transparent 70%),
+                linear-gradient(165deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
+            color: var(--text-light);
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+        button, a, input { touch-action: manipulation; }
+
+        /* Hidden YouTube Jukebox Host */
+        #yt-jukebox-host {
+            position: fixed; bottom: 0; left: 0; width: 1px; height: 1px;
+            opacity: 0.001; pointer-events: none; z-index: -1; overflow: hidden;
+        }
+
+        #petal-canvas {
+            position: fixed; inset: 0; width: 100%; height: 100%;
+            z-index: 0; pointer-events: none;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            position: sticky; top: 0; z-index: 60;
+            border-bottom: 1px solid rgba(245, 216, 146, 0.18);
+            background: rgba(22, 10, 15, 0.9);
+            backdrop-filter: blur(12px);
+        }
+        .top-bar-inner {
+            max-width: 980px; margin: 0 auto; padding: 12px 22px;
+            display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        }
+        .back-link { color: var(--text-dim); text-decoration: none; font-size: 0.83rem; white-space: nowrap; transition: color 0.2s; }
+        .back-link:hover { color: var(--gold-bright); }
+
+        .top-pill {
+            display: inline-flex; align-items: center; gap: 8px;
+            font-family: 'JetBrains Mono', monospace; font-size: 0.67rem; letter-spacing: 0.11em;
+            text-transform: uppercase; color: var(--gold-bright);
+            background: rgba(212, 166, 74, 0.11); border: 1px solid rgba(245, 216, 146, 0.28);
+            padding: 5px 13px; border-radius: 999px; white-space: nowrap;
+        }
+
+        .top-actions { display: inline-flex; align-items: center; gap: 7px; }
+        .ctrl-btn {
+            display: inline-flex; align-items: center; gap: 6px;
+            background: rgba(255, 245, 236, 0.05); border: 1px solid rgba(245, 216, 146, 0.24);
+            color: var(--text-dim); font-family: 'JetBrains Mono', monospace; font-size: 0.68rem;
+            letter-spacing: 0.05em; text-transform: uppercase; padding: 6px 11px; border-radius: 7px;
+            cursor: pointer; min-height: 34px; transition: all 0.2s ease;
+        }
+        .ctrl-btn:hover, .ctrl-btn.active {
+            border-color: var(--gold-bright); color: var(--gold-bright); background: rgba(212, 166, 74, 0.16);
+        }
+        .eq-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 10px; }
+        .eq-bars i { display: block; width: 2px; height: 3px; background: currentColor; border-radius: 1px; opacity: 0.45; }
+        .ctrl-btn.is-playing .eq-bars i { opacity: 1; animation: eqPulse 0.9s ease-in-out infinite alternate; }
+        .ctrl-btn.is-playing .eq-bars i:nth-child(2) { animation-delay: 0.22s; }
+        .ctrl-btn.is-playing .eq-bars i:nth-child(3) { animation-delay: 0.44s; }
+        @keyframes eqPulse { 0% { height: 3px; } 100% { height: 10px; } }
+
+        /* =====================================================================
+           TOP-BAR JUKEBOX DRAWER MENU (48 TIMESTAMPED TRACKS)
+           ===================================================================== */
+        .jukebox-backdrop {
+            position: fixed; inset: 0; z-index: 90;
+            background: rgba(9, 4, 7, 0.66); backdrop-filter: blur(6px);
+            opacity: 0; pointer-events: none; transition: opacity 0.26s ease;
+        }
+        .jukebox-backdrop.open { opacity: 1; pointer-events: auto; }
+
+        .jukebox-drawer {
+            position: fixed; top: 62px; right: 18px; z-index: 95;
+            width: min(430px, calc(100vw - 24px));
+            max-height: min(76vh, 620px);
+            border-radius: 18px;
+            background: linear-gradient(170deg, rgba(35, 16, 24, 0.98), rgba(18, 8, 13, 0.99));
+            border: 1px solid rgba(245, 216, 146, 0.36);
+            box-shadow: 0 28px 80px rgba(0, 0, 0, 0.85);
+            display: flex; flex-direction: column; overflow: hidden;
+            opacity: 0; transform: translateY(-10px) scale(0.98); pointer-events: none;
+            transition: opacity 0.26s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .jukebox-drawer.open { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+
+        .jb-head {
+            padding: 16px 18px 14px; border-bottom: 1px solid rgba(245, 216, 146, 0.18);
+            display: flex; flex-direction: column; gap: 11px;
+        }
+        .jb-top-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+        .jb-kicker {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; letter-spacing: 0.14em;
+            text-transform: uppercase; color: var(--gold-bright); margin-bottom: 3px;
+        }
+        .jb-now { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.32rem; font-weight: 600; color: #fff8ef; line-height: 1.15; }
+        .jb-mix { font-size: 0.74rem; color: var(--text-dim); margin-top: 2px; }
+        .jb-close {
+            width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0;
+            background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(245, 216, 146, 0.22);
+            color: var(--text-dim); font-size: 1rem; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .jb-close:hover { color: var(--gold-bright); border-color: var(--gold-bright); }
+
+        .jb-transport { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+        .jb-act {
+            background: rgba(255, 245, 236, 0.06); border: 1px solid rgba(245, 216, 146, 0.22);
+            color: #f6ebe4; font-family: 'JetBrains Mono', monospace; font-size: 0.64rem;
+            letter-spacing: 0.05em; text-transform: uppercase; padding: 8px 6px; border-radius: 8px;
+            cursor: pointer; transition: all 0.18s ease;
+        }
+        .jb-act:hover { border-color: var(--gold-bright); color: var(--gold-bright); background: rgba(212, 166, 74, 0.16); }
+
+        .jb-filters { display: flex; gap: 5px; flex-wrap: wrap; }
+        .jb-filter {
+            background: transparent; border: 1px solid rgba(245, 216, 146, 0.16);
+            color: var(--text-dim); font-family: 'JetBrains Mono', monospace; font-size: 0.61rem;
+            padding: 4px 9px; border-radius: 999px; cursor: pointer;
+        }
+        .jb-filter.active { background: rgba(212, 166, 74, 0.2); border-color: var(--gold-bright); color: var(--gold-bright); }
+
+        .jb-search {
+            width: 100%; background: rgba(12, 5, 9, 0.62); border: 1px solid rgba(245, 216, 146, 0.22);
+            border-radius: 9px; padding: 8px 12px; color: #fff8ef; font-size: 0.82rem; outline: none;
+        }
+        .jb-search:focus { border-color: var(--gold-bright); }
+        .jb-search::placeholder { color: rgba(216, 194, 200, 0.5); }
+
+        .jb-list { overflow-y: auto; padding: 8px 10px 14px; display: flex; flex-direction: column; gap: 4px; }
+        .jb-track {
+            width: 100%; text-align: left; background: transparent;
+            border: 1px solid transparent; border-radius: 10px; padding: 9px 12px;
+            display: flex; justify-content: space-between; align-items: center; gap: 10px;
+            cursor: pointer; transition: all 0.16s ease;
+        }
+        .jb-track:hover { background: rgba(255, 245, 236, 0.06); border-color: rgba(245, 216, 146, 0.18); }
+        .jb-track.active { background: rgba(212, 166, 74, 0.18); border-color: rgba(245, 216, 146, 0.45); }
+        .jb-t-title { font-size: 0.84rem; color: #fff6ee; font-weight: 500; }
+        .jb-t-sub { font-size: 0.69rem; color: var(--text-dim); margin-top: 1px; }
+        .jb-t-time { font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; color: var(--gold-bright); flex-shrink: 0; }
+
+        /* Main Royal Stage */
+        .palace-stage {
+            position: relative; z-index: 2; flex: 1 0 auto; width: 100%; max-width: 780px;
+            margin: 0 auto; padding: 40px 18px 82px; display: flex; flex-direction: column; align-items: center;
+        }
+        .stage-eyebrow {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; letter-spacing: 0.2em;
+            text-transform: uppercase; color: var(--gold-bright); margin-bottom: 10px; text-align: center;
+        }
+        .stage-sub {
+            font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic;
+            font-size: clamp(1.18rem, 2.5vw, 1.44rem); color: var(--text-dim); margin-bottom: 28px; text-align: center;
+        }
+
+        /* Official Love Palace Notice Sheet */
+        .notice-outer {
+            position: relative; width: 100%; max-width: 670px; padding: 10px; border-radius: 18px;
+            background: linear-gradient(145deg, rgba(245, 216, 146, 0.48), rgba(143, 29, 44, 0.36), rgba(245, 216, 146, 0.38));
+            box-shadow: 0 34px 90px rgba(8, 2, 5, 0.74), 0 0 60px rgba(212, 166, 74, 0.16);
+        }
+        .notice-sheet {
+            position: relative; overflow: hidden; border-radius: 11px;
+            background: radial-gradient(ellipse 90% 60% at 50% 0%, #fffdf8 0%, var(--parchment) 55%, var(--parchment-edge) 100%);
+            color: var(--ink); padding: 40px 42px 36px; border: 1px solid rgba(176, 134, 58, 0.45);
+        }
+        .notice-inner-frame {
+            position: relative; border: 1.5px solid rgba(143, 29, 44, 0.38); padding: 32px 34px 30px;
+        }
+        .notice-inner-frame::before {
+            content: ""; position: absolute; inset: 5px; border: 1px solid rgba(186, 142, 62, 0.36); pointer-events: none;
+        }
+        .corner-orn { position: absolute; font-size: 0.76rem; color: rgba(164, 118, 42, 0.65); line-height: 1; pointer-events: none; }
+        .corner-orn.tl { top: 9px; left: 11px; } .corner-orn.tr { top: 9px; right: 11px; }
+        .corner-orn.bl { bottom: 9px; left: 11px; } .corner-orn.br { bottom: 9px; right: 11px; }
+
+        .notice-header { text-align: center; margin-bottom: 24px; position: relative; z-index: 2; }
+        .palace-crest { width: 44px; height: 28px; margin: 0 auto 8px; display: block; color: var(--crimson); }
+        .palace-name {
+            font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(1.9rem, 4.4vw, 2.55rem);
+            font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--crimson); line-height: 1.1; margin-bottom: 6px;
+        }
+        .notice-word {
+            display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 600;
+            letter-spacing: 0.36em; text-indent: 0.36em; text-transform: uppercase; color: var(--ink);
+            padding: 4px 16px; border-top: 1px solid rgba(143, 29, 44, 0.35); border-bottom: 1px solid rgba(143, 29, 44, 0.35);
+        }
+        .notice-meta-row {
+            display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px;
+            margin-bottom: 14px; font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; color: var(--ink-dim); position: relative; z-index: 2;
+        }
+        .ref-code { font-size: 0.68rem; letter-spacing: 0.08em; opacity: 0.78; }
+        .notice-subject {
+            text-align: center; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.55rem; font-weight: 700;
+            letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); margin-bottom: 20px; position: relative; z-index: 2;
+        }
+        .notice-subject::after {
+            content: ""; display: block; width: 54px; height: 1.5px;
+            background: linear-gradient(90deg, transparent, var(--crimson), transparent); margin: 6px auto 0;
+        }
+        .notice-body {
+            position: relative; z-index: 2; font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: clamp(1.22rem, 2.4vw, 1.38rem); line-height: 1.76; color: var(--ink); text-align: left; margin-bottom: 28px;
+        }
+        .notice-body strong { color: var(--crimson); font-weight: 600; }
+        .notice-body .hl-place { border-bottom: 1px dashed rgba(143, 29, 44, 0.45); font-weight: 600; }
+
+        .notice-footer-row {
+            position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: flex-end;
+            flex-wrap: wrap; gap: 18px; padding-top: 16px; border-top: 1px dashed rgba(143, 29, 44, 0.22);
+        }
+        .undersigned-btn {
+            background: transparent; border: none; text-align: left; cursor: pointer;
+            padding: 4px 8px 4px 0; border-radius: 8px; transition: transform 0.2s ease;
+        }
+        .undersigned-btn:hover { transform: translateX(2px); }
+        .sig-script { display: block; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600; font-size: 1.52rem; color: var(--crimson); line-height: 1.15; }
+        .sig-role { display: block; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-dim); margin-top: 3px; }
+        .sig-hint { display: block; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 0.92rem; color: rgba(143, 29, 44, 0.65); margin-top: 2px; }
+
+        .query-bubble {
+            display: none; margin-top: 14px; padding: 12px 16px; border-radius: 10px;
+            background: rgba(143, 29, 44, 0.07); border: 1px solid rgba(143, 29, 44, 0.22);
+            border-left: 3px solid var(--crimson); font-family: 'Cormorant Garamond', Georgia, serif;
+            font-style: italic; font-size: 1.08rem; color: var(--ink); line-height: 1.5; animation: softFade 0.35s ease;
+        }
+        .query-bubble.show { display: block; }
+        @keyframes softFade { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+
+        .confirm-btn {
+            display: inline-flex; align-items: center; gap: 9px;
+            background: linear-gradient(135deg, #8f1d2c, #b52a3d); color: #fff8ee;
+            border: 1px solid rgba(245, 216, 146, 0.55); font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem; font-weight: 500; letter-spacing: 0.11em; text-transform: uppercase;
+            padding: 13px 20px; border-radius: 999px; cursor: pointer;
+            box-shadow: 0 10px 24px rgba(143, 29, 44, 0.34); transition: all 0.22s ease;
+        }
+        .confirm-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(143, 29, 44, 0.44); filter: brightness(1.06); }
+        .confirm-btn.is-stamped { background: linear-gradient(135deg, #275a3e, #347350); box-shadow: 0 8px 20px rgba(39, 90, 62, 0.28); }
+
+        .royal-stamp {
+            position: absolute; top: 24px; right: 22px; z-index: 8; width: 126px; height: 126px;
+            border-radius: 50%; border: 3px double rgba(143, 29, 44, 0.85); background: rgba(143, 29, 44, 0.06);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            text-align: center; color: rgba(143, 29, 44, 0.9); pointer-events: none; opacity: 0;
+            transform: scale(2.1) rotate(-24deg); transition: opacity 0.25s ease, transform 0.42s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+        }
+        .royal-stamp::before { content: ""; position: absolute; inset: 5px; border-radius: 50%; border: 1px dashed rgba(143, 29, 44, 0.55); }
+        .notice-sheet.is-confirmed .royal-stamp { opacity: 1; transform: scale(1) rotate(-13deg); }
+        .stamp-top { font-family: 'JetBrains Mono', monospace; font-size: 0.54rem; letter-spacing: 0.14em; text-transform: uppercase; }
+        .stamp-main { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; font-size: 1.08rem; letter-spacing: 0.08em; margin: 2px 0; }
+        .stamp-sub { font-family: 'JetBrains Mono', monospace; font-size: 0.52rem; letter-spacing: 0.1em; }
+
+        /* Revealed Suite */
+        .revealed-suite { width: 100%; max-width: 670px; display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.72s cubic-bezier(0.22, 1, 0.36, 1); }
+        .revealed-suite.open { grid-template-rows: 1fr; }
+        .revealed-inner { overflow: hidden; }
+        .suite-stack { padding-top: 26px; display: flex; flex-direction: column; gap: 20px; }
+
+        .date-pass {
+            border-radius: 16px; background: linear-gradient(155deg, rgba(48, 22, 31, 0.92), rgba(26, 12, 18, 0.94));
+            border: 1px solid rgba(245, 216, 146, 0.4); box-shadow: 0 24px 60px rgba(8, 2, 5, 0.62); overflow: hidden;
+        }
+        .pass-top {
+            padding: 18px 24px; border-bottom: 1px dashed rgba(245, 216, 146, 0.28);
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+        }
+        .pass-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.48rem; font-weight: 600; color: var(--gold-bright); }
+        .pass-countdown {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; letter-spacing: 0.08em;
+            color: #fce2e7; background: rgba(245, 216, 146, 0.12); border: 1px solid rgba(245, 216, 146, 0.3); padding: 5px 12px; border-radius: 999px;
+        }
+        .itinerary-grid { padding: 20px 24px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+        .stop-card { background: rgba(255, 245, 236, 0.04); border: 1px solid rgba(245, 216, 146, 0.18); border-radius: 12px; padding: 14px; }
+        .stop-time { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; letter-spacing: 0.1em; color: var(--gold-bright); margin-bottom: 5px; }
+        .stop-place { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.24rem; font-weight: 600; color: var(--text-light); margin-bottom: 3px; }
+        .stop-note { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 0.98rem; color: var(--text-dim); }
+
+        .reply-memo {
+            border-radius: 16px; background: linear-gradient(160deg, rgba(44, 19, 28, 0.92), rgba(24, 11, 17, 0.95));
+            border: 1px solid rgba(245, 216, 146, 0.36); border-left: 3px solid var(--gold-bright);
+            padding: 28px 28px 24px; box-shadow: 0 24px 60px rgba(8, 2, 5, 0.62);
+        }
+        .memo-eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-bright); margin-bottom: 12px; }
+        .memo-body { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(1.18rem, 2.3vw, 1.34rem); line-height: 1.72; color: #fcf4ee; margin-bottom: 18px; }
+        .memo-body p + p { margin-top: 12px; }
+        .memo-body em { color: var(--gold-bright); font-style: italic; }
+        .memo-body .rose { color: #f8c4d2; font-style: italic; }
+        .memo-sign { padding-top: 14px; border-top: 1px solid rgba(245, 216, 146, 0.18); display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 10px; }
+        .memo-name { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 1.44rem; color: var(--gold-bright); }
+        .memo-role { font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-dim); }
+
+        .bottom-nav {
+            margin-top: 34px; padding-bottom: env(safe-area-inset-bottom, 0px);
+            display: inline-flex; align-items: center; gap: 20px; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem;
+        }
+        .bottom-nav a { color: var(--text-dim); text-decoration: none; border-bottom: 1px solid rgba(245, 216, 146, 0.3); padding-bottom: 2px; transition: all 0.2s; }
+        .bottom-nav a:hover { color: var(--gold-bright); border-color: var(--gold-bright); }
+
+        @media (max-width: 820px) {
+            .top-bar-inner {
+                display: grid; grid-template-columns: 1fr auto;
+                align-items: center; row-gap: 8px; padding: 11px 14px 13px;
+            }
+            .top-pill { grid-column: 1 / -1; justify-self: center; font-size: 0.62rem; padding: 4px 12px; }
+            .jukebox-drawer { top: 96px; right: 12px; }
+        }
+        @media (max-width: 640px) {
+            .palace-stage { padding: 28px 14px 72px; }
+            .notice-sheet { padding: 20px 14px 20px; }
+            .notice-inner-frame { padding: 22px 15px 20px; }
+            .royal-stamp { width: 92px; height: 92px; top: 10px; right: 10px; }
+            .stamp-main { font-size: 0.84rem; }
+            .itinerary-grid { grid-template-columns: 1fr; padding: 16px; }
+            .pass-top { padding: 16px; }
+            .reply-memo { padding: 22px 18px; }
+            .confirm-btn { width: 100%; justify-content: center; }
+            .ctrl-btn .hide-sm { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="petal-canvas" aria-hidden="true"></canvas>
+
+    <!-- Hidden YouTube Jukebox Host -->
+    <div id="yt-jukebox-host" aria-hidden="true"><div id="yt-jukebox-player"></div></div>
+
+    <header class="top-bar">
+        <div class="top-bar-inner">
+            <a href="anniversary_1st.html" class="back-link">← Chapter One</a>
+            <span class="top-pill">✦ Love Palace · Notice · 18 · 12 · 26</span>
+            <div class="top-actions">
+                <button type="button" id="jb-play-btn" class="ctrl-btn" onclick="window.toggleJukeboxPlay()" title="Play or pause shuffle jukebox">
+                    <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span id="jb-play-label" class="hide-sm">Play</span>
+                </button>
+                <button type="button" id="jb-menu-btn" class="ctrl-btn" onclick="window.toggleJukeboxMenu()" aria-expanded="false" title="Open song jukebox menu">
+                    <span>♪</span>
+                    <span class="hide-sm">Songs</span>
+                </button>
+                <button type="button" class="ctrl-btn" onclick="window.lockPrivateArchive()" title="Lock private archive and return to public site">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                    <span class="hide-sm">Lock</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- TOP-BAR JUKEBOX DRAWER -->
+    <div id="jukebox-backdrop" class="jukebox-backdrop" onclick="window.closeJukeboxMenu()"></div>
+    <aside id="jukebox-drawer" class="jukebox-drawer" role="dialog" aria-label="Love Palace Jukebox">
+        <div class="jb-head">
+            <div class="jb-top-row">
+                <div>
+                    <div class="jb-kicker">Smart Shuffle Jukebox · 48 Tracks</div>
+                    <div id="jb-now-title" class="jb-now">Picking a love song…</div>
+                    <div id="jb-now-mix" class="jb-mix">Tap Play or pick any track below</div>
+                </div>
+                <button type="button" class="jb-close" onclick="window.closeJukeboxMenu()" aria-label="Close jukebox">×</button>
+            </div>
+            <div class="jb-transport">
+                <button type="button" class="jb-act" onclick="window.prevTrack()">⏮ Prev</button>
+                <button type="button" class="jb-act" id="jb-drawer-play" onclick="window.toggleJukeboxPlay()">▶ Play</button>
+                <button type="button" class="jb-act" onclick="window.nextShuffleTrack()">⏭ Next</button>
+                <button type="button" class="jb-act" onclick="window.shuffleFreshQueue()">✦ Shuffle</button>
+            </div>
+            <div class="jb-filters" id="jb-filters">
+                <button type="button" class="jb-filter active" data-mix="all" onclick="window.setMixFilter('all')">All (48)</button>
+                <button type="button" class="jb-filter" data-mix="arijit" onclick="window.setMixFilter('arijit')">Arijit Mix</button>
+                <button type="button" class="jb-filter" data-mix="atif_hits" onclick="window.setMixFilter('atif_hits')">Atif Hits</button>
+                <button type="button" class="jb-filter" data-mix="atif_classics" onclick="window.setMixFilter('atif_classics')">Atif Classics</button>
+            </div>
+            <input type="text" id="jb-search" class="jb-search" placeholder="Search song or mix…" oninput="window.renderJukeboxList()">
+        </div>
+        <div id="jb-list" class="jb-list"></div>
+    </aside>
+
+    <main class="palace-stage">
+        <div class="stage-eyebrow">Ek Saal Se 2 Din Pehle · Official Summons</div>
+        <p class="stage-sub">The cutest notice ever issued in the history of notice writing.</p>
+
+        <!-- OFFICIAL ROYAL LOVE PALACE NOTICE -->
+        <div class="notice-outer">
+            <article id="notice-sheet" class="notice-sheet">
+                <div class="royal-stamp" aria-hidden="true">
+                    <span class="stamp-top">LOVE PALACE</span>
+                    <span class="stamp-main">CONFIRMED</span>
+                    <span class="stamp-sub">1000% YES ♥</span>
+                </div>
+
+                <div class="notice-inner-frame">
+                    <span class="corner-orn tl" aria-hidden="true">✦</span>
+                    <span class="corner-orn tr" aria-hidden="true">✦</span>
+                    <span class="corner-orn bl" aria-hidden="true">✦</span>
+                    <span class="corner-orn br" aria-hidden="true">✦</span>
+
+                    <header class="notice-header">
+                        <svg class="palace-crest" viewBox="0 0 64 40" fill="none" aria-hidden="true">
+                            <path d="M8 31L4 12L19 21L32 7L45 21L60 12L56 31H8Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" fill="rgba(212,166,74,0.22)"/>
+                            <line x1="8" y1="36" x2="56" y2="36" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            <circle cx="32" cy="5" r="2.2" fill="#d4a64a"/>
+                            <circle cx="4" cy="10" r="1.8" fill="#d4a64a"/>
+                            <circle cx="60" cy="10" r="1.8" fill="#d4a64a"/>
+                        </svg>
+                        <h1 class="palace-name">LOVE PALACE</h1>
+                        <div class="notice-word">NOTICE</div>
+                    </header>
+
+                    <div class="notice-meta-row">
+                        <span>18 December 2026</span>
+                        <span class="ref-code">REF: ANNIV / YR-01 / DATE</span>
+                    </div>
+
+                    <h2 class="notice-subject">Date</h2>
+
+                    <div class="notice-body">
+                        <strong>Mr. Yash Jangid</strong> is hereby informed that <strong>Ms. Tanvi Agarwal</strong> is organizing a date on <strong>Monday, 23rd December 2026</strong>, from <strong>11:00 a.m. to 4:00 p.m.</strong> at <span class="hl-place">Triton Mall</span>, on the occasion of their <strong>One-Year Anniversary</strong>. He is required to pick her up from <span class="hl-place">Palak's house</span> at <strong>11:00 a.m.</strong> They will also visit <span class="hl-place">Alteration Cafe</span> after Triton Mall. He is required to confirm his presence to Ms. Tanvi Agarwal latest by <strong>20th December 2026</strong>. For any query, contact the undersigned.
+                    </div>
+
+                    <div class="notice-footer-row">
+                        <button type="button" class="undersigned-btn" onclick="window.showNextQuery()" title="Contact the undersigned">
+                            <span class="sig-script">Ms. Tanvi Agarwal</span>
+                            <span class="sig-role">The Girlfriend</span>
+                            <span class="sig-hint">Tap for a query ✦</span>
+                        </button>
+
+                        <button type="button" id="confirm-btn" class="confirm-btn" onclick="window.confirmPresence()">
+                            <span>✦</span>
+                            <span id="confirm-btn-label">Confirm Presence</span>
+                        </button>
+                    </div>
+
+                    <div id="query-bubble" class="query-bubble" aria-live="polite"></div>
+                </div>
+            </article>
+        </div>
+
+        <!-- REVEALED AFTER STAMPING -->
+        <section id="revealed-suite" class="revealed-suite" aria-live="polite">
+            <div class="revealed-inner">
+                <div class="suite-stack">
+                    <div class="date-pass">
+                        <div class="pass-top">
+                            <span class="pass-title">Official Anniversary Date Pass · 23 Dec</span>
+                            <span id="date-countdown" class="pass-countdown">23 Dec · 11:00 AM</span>
+                        </div>
+                        <div class="itinerary-grid">
+                            <div class="stop-card">
+                                <div class="stop-time">11:00 A.M.</div>
+                                <div class="stop-place">Palak's House</div>
+                                <div class="stop-note">Pickup sharp (probably 10:55 a.m. with a huge smile)</div>
+                            </div>
+                            <div class="stop-card">
+                                <div class="stop-time">11:00 A.M. – 4:00 P.M.</div>
+                                <div class="stop-place">Triton Mall</div>
+                                <div class="stop-note">Celebrating one whole year of us</div>
+                            </div>
+                            <div class="stop-card">
+                                <div class="stop-time">AFTER MALL</div>
+                                <div class="stop-place">Alteration Cafe</div>
+                                <div class="stop-note">Slow talks, laughs &amp; our favorite company</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <article class="reply-memo">
+                        <div class="memo-eyebrow">Official Acknowledgement · Love Palace Registry</div>
+                        <div class="memo-body">
+                            <p>
+                                <strong>Ms. Tanvi Agarwal (The Girlfriend)</strong> is hereby informed that <strong>Mr. Yash Jangid</strong> didn't even need until 20th December to decide — his presence was already confirmed the second he read the first line, <span class="rose">smiling like an idiot.</span>
+                            </p>
+                            <p>
+                                Only you could turn a formal notice into the cutest thing I've ever received, <em>meri jaaneman</em>. Counting down every single hour to 11:00 a.m. at Palak's house, Triton Mall, Alteration Cafe, and celebrating <strong>One Whole Year</strong> of having you in my life.
+                            </p>
+                        </div>
+                        <div class="memo-sign">
+                            <span class="memo-name">— Mr. Yash Jangid</span>
+                            <span class="memo-role">The Boyfriend · Confirmed Forever</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <div class="bottom-nav">
+            <a href="anniversary_1st.html">← Chapter One</a>
+        </div>
+    </main>
+
+    <script>
+        /* =====================================================================
+           0. 48-TRACK TIMESTAMPED SMART SHUFFLE JUKEBOX
+           ===================================================================== */
+        const MIX_META = {
+            arijit:        { vid: '00DvaPstcpo', label: 'Arijit Long Drive Mix' },
+            atif_hits:     { vid: '32i0WER6auE', label: 'Hits of Atif Aslam' },
+            atif_classics: { vid: 'K7o9fUEP3GU', label: 'Atif Romantic Classics' }
+        };
+
+        const JUKEBOX_TRACKS = [
+            // Arijit Singh Long Drive Mix (26)
+            { mix: 'arijit', title: 'Apna Bana Le', sec: 0, end: 261 },
+            { mix: 'arijit', title: 'Pal Pal Dil Ke Paas - Title Track', sec: 261, end: 515 },
+            { mix: 'arijit', title: 'Ve Maahi', sec: 515, end: 739 },
+            { mix: 'arijit', title: 'Kalank - Title Track', sec: 739, end: 1048 },
+            { mix: 'arijit', title: 'Atak Gaya', sec: 1048, end: 1246 },
+            { mix: 'arijit', title: 'Phir Bhi Tumko Chaahunga', sec: 1246, end: 1598 },
+            { mix: 'arijit', title: 'Qaafirana', sec: 1598, end: 1940 },
+            { mix: 'arijit', title: 'Dekha Hazaro Dafaa', sec: 1940, end: 2150 },
+            { mix: 'arijit', title: 'Dil Na Jaaneya (Unplugged)', sec: 2150, end: 2334 },
+            { mix: 'arijit', title: 'La Ilaaj', sec: 2334, end: 2596 },
+            { mix: 'arijit', title: 'Shaayraana', sec: 2596, end: 2853 },
+            { mix: 'arijit', title: 'Aaj Se Teri', sec: 2853, end: 3164 },
+            { mix: 'arijit', title: 'Mahi Aaja (Unplugged)', sec: 3164, end: 3380 },
+            { mix: 'arijit', title: 'Aahista', sec: 3380, end: 3700 },
+            { mix: 'arijit', title: 'Teri Meri Kahaani', sec: 3700, end: 4028 },
+            { mix: 'arijit', title: 'First Class', sec: 4028, end: 4305 },
+            { mix: 'arijit', title: 'Zaalima', sec: 4305, end: 4603 },
+            { mix: 'arijit', title: 'Blame The Night', sec: 4603, end: 4866 },
+            { mix: 'arijit', title: 'Main Hoon Saath Tere', sec: 4866, end: 5146 },
+            { mix: 'arijit', title: 'Kalank (Bonus Track)', sec: 5146, end: 5454 },
+            { mix: 'arijit', title: 'Kaash', sec: 5454, end: 5709 },
+            { mix: 'arijit', title: 'Tera Hoke Rahoon', sec: 5709, end: 5914 },
+            { mix: 'arijit', title: 'Akhiyaan Milavanga', sec: 5914, end: 6215 },
+            { mix: 'arijit', title: "Jaan 'Nisaar", sec: 6215, end: 6453 },
+            { mix: 'arijit', title: 'Sukoon Mila', sec: 6453, end: 6654 },
+            { mix: 'arijit', title: 'Dil Hi Toh Hai', sec: 6654, end: 6945 },
+
+            // Hits of Atif Aslam (10) — Baarishein timestamp corrected from duplicate 17:28
+            { mix: 'atif_hits', title: 'O Saathi', sec: 0, end: 251 },
+            { mix: 'atif_hits', title: 'Dekhte Dekhte', sec: 251, end: 508 },
+            { mix: 'atif_hits', title: 'Musafir', sec: 508, end: 818 },
+            { mix: 'atif_hits', title: 'Tera Hua (Unplugged)', sec: 818, end: 1048 },
+            { mix: 'atif_hits', title: 'Pehli Dafa', sec: 1048, end: 1347 },
+            { mix: 'atif_hits', title: 'Baarishein', sec: 1347, end: 1598 },
+            { mix: 'atif_hits', title: 'Paniyon Sa', sec: 1598, end: 1834 },
+            { mix: 'atif_hits', title: 'Hoor', sec: 1834, end: 2071 },
+            { mix: 'atif_hits', title: 'Zindagi Aa Raha Hoon Main', sec: 2071, end: 2359 },
+            { mix: 'atif_hits', title: 'Tu Chahiye', sec: 2359, end: 2633 },
+
+            // Best of Atif Aslam Romantic Hits (12)
+            { mix: 'atif_classics', title: 'Main Rang Sharbaton Ka', sec: 0, end: 178 },
+            { mix: 'atif_classics', title: 'Tera Hone Laga Hoon', sec: 178, end: 345 },
+            { mix: 'atif_classics', title: 'Dil Meri Na Sune', sec: 345, end: 498 },
+            { mix: 'atif_classics', title: 'Rang Jo Lagyo', sec: 498, end: 778 },
+            { mix: 'atif_classics', title: 'Bakhuda Tumhi Ho', sec: 778, end: 1058 },
+            { mix: 'atif_classics', title: 'Jeene Laga Hoon', sec: 1058, end: 1259 },
+            { mix: 'atif_classics', title: 'Pehli Nazar Mein', sec: 1259, end: 1459 },
+            { mix: 'atif_classics', title: 'Piya O Re Piya', sec: 1459, end: 1741 },
+            { mix: 'atif_classics', title: 'Tere Liye', sec: 1741, end: 1957 },
+            { mix: 'atif_classics', title: 'Tere Bin', sec: 1957, end: 2174 },
+            { mix: 'atif_classics', title: 'Tera Naam Doon', sec: 2174, end: 2404 },
+            { mix: 'atif_classics', title: 'Be Intehaan', sec: 2404, end: 2686 }
+        ];
+
+        const JUKEBOX_VOL = 32;
+        let jbPlayer = null, jbReady = false, jbPlaying = false, jbManualPause = false;
+        let jbQueue = [], jbHistory = [], currentTrackIdx = -1;
+        let activeMixFilter = 'all', isSwitchingTrack = false;
+
+        function fmtClock(sec) {
+            const h = Math.floor(sec / 3600);
+            const m = Math.floor((sec % 3600) / 60);
+            const s = Math.floor(sec % 60);
+            if (h > 0) return `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+            return `${m}:${String(s).padStart(2, '0')}`;
+        }
+
+        function refillShuffleQueue(excludeIdx = -1) {
+            const indices = JUKEBOX_TRACKS.map((_, i) => i).filter((i) => i !== excludeIdx);
+            for (let i = indices.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [indices[i], indices[j]] = [indices[j], indices[i]];
+            }
+            jbQueue = indices;
+        }
+
+        function pickRandomTrackIdx() {
+            if (jbQueue.length === 0) refillShuffleQueue(currentTrackIdx);
+            return jbQueue.pop();
+        }
+
+        function updateJukeboxUI() {
+            const t = JUKEBOX_TRACKS[currentTrackIdx];
+            const playBtn = document.getElementById('jb-play-btn');
+            const playLbl = document.getElementById('jb-play-label');
+            const drawerPlay = document.getElementById('jb-drawer-play');
+
+            if (playBtn) {
+                playBtn.classList.toggle('is-playing', jbPlaying);
+                playBtn.classList.toggle('active', jbPlaying);
+            }
+            if (playLbl) playLbl.textContent = jbPlaying ? 'Pause' : 'Play';
+            if (drawerPlay) drawerPlay.textContent = jbPlaying ? '❚❚ Pause' : '▶ Play';
+
+            const nowTitle = document.getElementById('jb-now-title');
+            const nowMix = document.getElementById('jb-now-mix');
+            if (t && nowTitle && nowMix) {
+                nowTitle.textContent = t.title;
+                nowMix.textContent = `${MIX_META[t.mix].label} · ${fmtClock(t.sec)}`;
+            }
+            window.renderJukeboxList();
+        }
+
+        function fadeVolume(toVol, ms, done) {
+            if (!jbReady || !jbPlayer) { if (done) done(); return; }
+            const steps = 8, stepMs = Math.max(20, Math.floor(ms / steps));
+            let startVol = JUKEBOX_VOL;
+            try { startVol = jbPlayer.getVolume(); } catch (e) {}
+            let i = 0;
+            const timer = setInterval(() => {
+                i++;
+                const v = Math.round(startVol + ((toVol - startVol) * i) / steps);
+                try { jbPlayer.setVolume(Math.max(0, Math.min(100, v))); } catch (e) {}
+                if (i >= steps) { clearInterval(timer); if (done) done(); }
+            }, stepMs);
+        }
+
+        function playTrackByIndex(idx, smooth = true) {
+            if (idx < 0 || idx >= JUKEBOX_TRACKS.length) return;
+            const prev = JUKEBOX_TRACKS[currentTrackIdx];
+            const next = JUKEBOX_TRACKS[idx];
+            if (currentTrackIdx !== -1 && currentTrackIdx !== idx) jbHistory.push(currentTrackIdx);
+            currentTrackIdx = idx;
+            jbManualPause = false;
+            updateJukeboxUI();
+
+            if (!jbReady || !jbPlayer) return;
+
+            const executeLoad = () => {
+                try {
+                    jbPlayer.unMute();
+                    jbPlayer.setVolume(smooth ? 4 : JUKEBOX_VOL);
+                    if (prev && prev.mix === next.mix) {
+                        jbPlayer.seekTo(next.sec, true);
+                        jbPlayer.playVideo();
+                    } else {
+                        jbPlayer.loadVideoById({
+                            videoId: MIX_META[next.mix].vid,
+                            startSeconds: next.sec
+                        });
+                    }
+                    fadeVolume(JUKEBOX_VOL, smooth ? 680 : 120, () => { isSwitchingTrack = false; });
+                } catch (e) { isSwitchingTrack = false; }
+            };
+
+            if (smooth && jbPlaying) {
+                isSwitchingTrack = true;
+                fadeVolume(2, 420, executeLoad);
+            } else {
+                executeLoad();
+            }
+        }
+
+        window.nextShuffleTrack = () => playTrackByIndex(pickRandomTrackIdx(), true);
+        window.prevTrack = () => {
+            if (jbHistory.length > 0) playTrackByIndex(jbHistory.pop(), true);
+            else window.nextShuffleTrack();
+        };
+        window.shuffleFreshQueue = () => {
+            refillShuffleQueue(currentTrackIdx);
+            window.nextShuffleTrack();
+        };
+
+        window.toggleJukeboxPlay = function() {
+            if (!jbReady || !jbPlayer) return;
+            if (jbPlaying) {
+                jbManualPause = true;
+                fadeVolume(0, 260, () => { try { jbPlayer.pauseVideo(); } catch (e) {} });
+            } else {
+                jbManualPause = false;
+                if (currentTrackIdx === -1) playTrackByIndex(pickRandomTrackIdx(), false);
+                else {
+                    try { jbPlayer.unMute(); jbPlayer.playVideo(); fadeVolume(JUKEBOX_VOL, 450); } catch (e) {}
+                }
+            }
+        };
+
+        window.toggleJukeboxMenu = function() {
+            const drawer = document.getElementById('jukebox-drawer');
+            const backdrop = document.getElementById('jukebox-backdrop');
+            const btn = document.getElementById('jb-menu-btn');
+            const open = !drawer.classList.contains('open');
+            drawer.classList.toggle('open', open);
+            backdrop.classList.toggle('open', open);
+            btn.classList.toggle('active', open);
+            btn.setAttribute('aria-expanded', String(open));
+            if (open) window.renderJukeboxList();
+        };
+
+        window.closeJukeboxMenu = function() {
+            document.getElementById('jukebox-drawer')?.classList.remove('open');
+            document.getElementById('jukebox-backdrop')?.classList.remove('open');
+            const btn = document.getElementById('jb-menu-btn');
+            if (btn) { btn.classList.remove('active'); btn.setAttribute('aria-expanded', 'false'); }
+        };
+
+        window.setMixFilter = function(mix) {
+            activeMixFilter = mix;
+            document.querySelectorAll('.jb-filter').forEach((b) => b.classList.toggle('active', b.dataset.mix === mix));
+            window.renderJukeboxList();
+        };
+
+        window.renderJukeboxList = function() {
+            const list = document.getElementById('jb-list');
+            if (!list) return;
+            const q = (document.getElementById('jb-search')?.value || '').trim().toLowerCase();
+
+            const items = JUKEBOX_TRACKS
+                .map((t, idx) => ({ ...t, idx }))
+                .filter((t) => (activeMixFilter === 'all' || t.mix === activeMixFilter))
+                .filter((t) => !q || t.title.toLowerCase().includes(q) || MIX_META[t.mix].label.toLowerCase().includes(q));
+
+            list.innerHTML = items.map((t) => `
+                <button type="button" class="jb-track${t.idx === currentTrackIdx ? ' active' : ''}" onclick="window.playTrackFromMenu(${t.idx})">
+                    <div>
+                        <div class="jb-t-title">${t.title}</div>
+                        <div class="jb-t-sub">${MIX_META[t.mix].label}</div>
+                    </div>
+                    <span class="jb-t-time">${fmtClock(t.sec)}</span>
+                </button>
+            `).join('') || `<div style="padding:18px;text-align:center;color:var(--text-dim);font-size:0.82rem;">No matching songs.</div>`;
+        };
+
+        window.playTrackFromMenu = function(idx) {
+            playTrackByIndex(idx, true);
+            window.closeJukeboxMenu();
+        };
+
+        // Monitor current song's timestamp window so it auto-shuffles into a new song at its timestamp
+        setInterval(() => {
+            if (!jbReady || !jbPlayer || !jbPlaying || isSwitchingTrack || currentTrackIdx === -1) return;
+            const t = JUKEBOX_TRACKS[currentTrackIdx];
+            try {
+                const nowSec = jbPlayer.getCurrentTime();
+                if (nowSec >= t.end - 1.2) {
+                    window.nextShuffleTrack();
+                }
+            } catch (e) {}
+        }, 1200);
+
+        function unlockJukeboxOnGesture() {
+            if (jbManualPause || jbPlaying) {
+                window.removeEventListener('pointerdown', unlockJukeboxOnGesture);
+                window.removeEventListener('keydown', unlockJukeboxOnGesture);
+                return;
+            }
+            if (jbReady) {
+                if (currentTrackIdx === -1) playTrackByIndex(pickRandomTrackIdx(), false);
+                else { try { jbPlayer.unMute(); jbPlayer.playVideo(); fadeVolume(JUKEBOX_VOL, 400); } catch (e) {} }
+            }
+        }
+        window.addEventListener('pointerdown', unlockJukeboxOnGesture, { passive: true });
+        window.addEventListener('keydown', unlockJukeboxOnGesture, { passive: true });
+
+        window.onYouTubeIframeAPIReady = function() {
+            refillShuffleQueue(-1);
+            const firstIdx = pickRandomTrackIdx();
+            currentTrackIdx = firstIdx;
+            const firstTrack = JUKEBOX_TRACKS[firstIdx];
+            updateJukeboxUI();
+
+            const vars = {
+                autoplay: 1, start: firstTrack.sec, controls: 0, disablekb: 1,
+                fs: 0, modestbranding: 1, playsinline: 1, rel: 0
+            };
+            if (location.protocol.startsWith('http')) vars.origin = location.origin;
+
+            jbPlayer = new YT.Player('yt-jukebox-player', {
+                height: '1', width: '1',
+                videoId: MIX_META[firstTrack.mix].vid,
+                playerVars: vars,
+                events: {
+                    onReady(e) {
+                        jbReady = true;
+                        e.target.setVolume(JB_INIT_VOL = 10);
+                        e.target.seekTo(firstTrack.sec, true);
+                        e.target.playVideo();
+                        fadeVolume(JUKEBOX_VOL, 900);
+                    },
+                    onStateChange(e) {
+                        if (e.data === YT.PlayerState.PLAYING) {
+                            jbPlaying = true; updateJukeboxUI();
+                        } else if (e.data === YT.PlayerState.PAUSED) {
+                            jbPlaying = false; updateJukeboxUI();
+                        } else if (e.data === YT.PlayerState.ENDED && !isSwitchingTrack) {
+                            window.nextShuffleTrack();
+                        }
+                    }
+                }
+            });
+        };
+
+        (function loadYTApi() {
+            const s = document.createElement('script');
+            s.src = 'https://www.youtube.com/iframe_api';
+            s.async = true;
+            document.head.appendChild(s);
+        })();
+
+        /* =====================================================================
+           1. NOTICE STAMP, QUERIES & COUNTDOWN
+           ===================================================================== */
+        let isConfirmed = false, queryIdx = 0;
+        const QUERIES = [
+            "Query #1 for The Girlfriend: Is bringing extra hugs and stealing your hand the entire time allowed under Love Palace rules?",
+            "Query #2: Since CBSE notices give 4/4 marks for format, can I give Ms. Tanvi Agarwal 100/4 for being this adorable?",
+            "Query #3: What if Mr. Yash Jangid shows up at Palak's house at 10:55 a.m. because he couldn't wait five more minutes?",
+            "Query #4: Do we get to extend 4:00 p.m. into a lifetime of anniversaries together?"
+        ];
+
+        window.showNextQuery = function() {
+            const box = document.getElementById('query-bubble');
+            box.textContent = QUERIES[queryIdx % QUERIES.length];
+            queryIdx++;
+            box.classList.remove('show'); void box.offsetWidth; box.classList.add('show');
+        };
+
+        window.confirmPresence = function() {
+            const sheet = document.getElementById('notice-sheet');
+            const btn = document.getElementById('confirm-btn');
+            const lbl = document.getElementById('confirm-btn-label');
+            const suite = document.getElementById('revealed-suite');
+
+            sheet.classList.add('is-confirmed');
+            btn.classList.add('is-stamped');
+            lbl.textContent = 'Confirmed · See You at 11!';
+            suite.classList.add('open');
+            burstCelebration();
+
+            if (!isConfirmed) {
+                isConfirmed = true;
+                setTimeout(() => suite.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 360);
+            }
+        };
+
+        function updateDateCountdown() {
+            const target = new Date("2026-12-23T11:00:00+05:30").getTime();
+            const diff = target - Date.now();
+            const el = document.getElementById('date-countdown');
+            if (!el) return;
+            if (diff <= 0) { el.textContent = "It's Date Day ♥"; return; }
+            const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const m = Math.floor((diff / (1000 * 60)) % 60);
+            el.textContent = `${d}d ${h}h ${m}m to 11:00 AM`;
+        }
+        updateDateCountdown();
+        setInterval(updateDateCountdown, 30000);
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') window.closeJukeboxMenu();
+        });
+
+        /* =====================================================================
+           2. WARM ROSE PETALS & GOLDEN SPARKLES CANVAS
+           ===================================================================== */
+        const canvas = document.getElementById('petal-canvas');
+        const ctx = canvas.getContext('2d');
+        let W = 0, H = 0, DPR = 1, time = 0;
+        let motes = [], petals = [], burstParticles = [];
+
+        function resize() {
+            DPR = Math.min(window.devicePixelRatio || 1, 2);
+            W = window.innerWidth; H = window.innerHeight;
+            canvas.width = Math.floor(W * DPR); canvas.height = Math.floor(H * DPR);
+            ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+            motes = Array.from({ length: Math.min(52, Math.floor((W * H) / 19000)) }, () => ({
+                x: Math.random() * W, y: Math.random() * H,
+                vy: -(0.16 + Math.random() * 0.28), r: 0.7 + Math.random() * 1.45, phase: Math.random() * Math.PI * 2
+            }));
+            petals = Array.from({ length: 18 }, () => ({
+                x: Math.random() * W, y: Math.random() * H,
+                vy: 0.3 + Math.random() * 0.42, vx: (Math.random() - 0.5) * 0.35,
+                size: 4 + Math.random() * 4.5, rot: Math.random() * Math.PI * 2,
+                vrot: (Math.random() - 0.5) * 0.02, phase: Math.random() * Math.PI * 2
+            }));
+        }
+
+        function burstCelebration() {
+            const colors = ['#f5d892', '#f7b8c6', '#fff2d8', '#e2889b', '#d4a64a'];
+            for (let i = 0; i < 60; i++) {
+                const ang = Math.random() * Math.PI * 2, spd = 2.2 + Math.random() * 5.2;
+                burstParticles.push({
+                    x: W * 0.5, y: H * 0.42, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 1.8,
+                    size: 2.2 + Math.random() * 3.8, color: colors[i % colors.length], life: 1, rot: Math.random() * Math.PI * 2
+                });
+            }
+        }
+
+        function animate() {
+            if (!document.hidden) {
+                time += 0.016;
+                ctx.clearRect(0, 0, W, H);
+
+                const g = ctx.createRadialGradient(W * 0.5, H * 0.14, 12, W * 0.5, H * 0.38, Math.max(W, H) * 0.78);
+                g.addColorStop(0, 'rgba(245, 216, 146, 0.15)');
+                g.addColorStop(0.45, 'rgba(192, 66, 92, 0.1)');
+                g.addColorStop(1, 'rgba(21, 9, 14, 0)');
+                ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+                for (const m of motes) {
+                    m.y += m.vy;
+                    if (m.y < -10) { m.y = H + 10; m.x = Math.random() * W; }
+                    const tw = 0.28 + 0.65 * ((Math.sin(time * 1.6 + m.phase) + 1) / 2);
+                    ctx.beginPath(); ctx.arc(m.x + Math.sin(time + m.phase) * 8, m.y, m.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(245, 216, 146, ${(tw * 0.5).toFixed(3)})`; ctx.fill();
+                }
+
+                for (const p of petals) {
+                    p.y += p.vy; p.x += p.vx + Math.sin(time * 0.9 + p.phase) * 0.35; p.rot += p.vrot;
+                    if (p.y > H + 18) { p.y = -18; p.x = Math.random() * W; }
+                    ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+                    ctx.fillStyle = 'rgba(244, 172, 190, 0.26)';
+                    ctx.beginPath(); ctx.ellipse(0, 0, p.size, p.size * 0.54, 0, 0, Math.PI * 2); ctx.fill();
+                    ctx.restore();
+                }
+
+                for (let i = burstParticles.length - 1; i >= 0; i--) {
+                    const b = burstParticles[i]; b.x += b.vx; b.y += b.vy; b.vy += 0.07; b.vx *= 0.985; b.life -= 0.015;
+                    if (b.life <= 0) { burstParticles.splice(i, 1); continue; }
+                    ctx.save(); ctx.globalAlpha = b.life; ctx.translate(b.x, b.y); ctx.rotate(b.rot + time * 4);
+                    ctx.fillStyle = b.color; ctx.beginPath(); ctx.ellipse(0, 0, b.size, b.size * 0.55, 0, 0, Math.PI * 2); ctx.fill();
+                    ctx.restore();
+                }
+            }
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', resize);
+        resize();
+        animate();
+
+        window.lockPrivateArchive = function() {
+            try { if (jbPlayer && jbPlayer.stopVideo) jbPlayer.stopVideo(); } catch (e) {}
+            try { sessionStorage.clear(); } catch (e) {}
+            try {
+                Object.keys(localStorage).forEach((k) => {
+                    if (/lock|unlock|vault|archive|secret|family|pass|pin|auth/i.test(k)) localStorage.removeItem(k);
+                });
+            } catch (e) {}
+            window.location.replace('../index.html');
+        };
+    </script>
+</body>
+</html>

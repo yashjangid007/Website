@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#ffe6f0">
     <title>To Tanvi... My Love... Meri Jaaneman... Cutie Pie...</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -384,17 +385,73 @@
         }
         .tk-popup-ok:hover { background-color: #e4e4e4; }
 
-        /* Mobile Layout */
+        button, a, input { touch-action: manipulation; }
+
+        /* Mobile Layout — Clean Flex Flow using 100dvh so nothing clips off-screen */
         @media (max-width: 760px) {
-            .title-row { top: 46px; gap: 8px; }
-            .subtitle-row { top: 108px; }
-            .song-text { top: 144px; }
-            #letter-box { top: 24%; height: 43%; padding: 15px; }
-            .progress-track { top: 70%; }
-            #timer-lbl { left: 50%; top: 73.8%; }
-            .tk-scale-box { left: 5%; top: 78%; width: 52%; }
-            #pause-btn { left: 61%; top: 80.5%; width: 34%; justify-content: center; }
-            #reveal-btn { left: 5%; top: 88.5%; width: 90%; }
+            html, body {
+                height: auto;
+                min-height: 100dvh;
+                overflow-y: auto;
+                overflow-x: hidden;
+            }
+            #heart-canvas { width: 100%; height: 100%; }
+            .corner-btn {
+                top: calc(10px + env(safe-area-inset-top, 0px));
+                padding: 6px 12px;
+                min-height: 34px;
+                display: inline-flex;
+                align-items: center;
+            }
+            #app-layer {
+                width: 100%;
+                height: auto;
+                min-height: 100dvh;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+                padding: calc(56px + env(safe-area-inset-top, 0px)) 14px calc(22px + env(safe-area-inset-bottom, 0px)) 14px;
+            }
+            .title-row, .subtitle-row, .song-text, #letter-box,
+            .progress-track, #timer-lbl, .tk-scale-box, #pause-btn, #reveal-btn {
+                position: static;
+                left: auto;
+                top: auto;
+                transform: none;
+            }
+            .title-row { width: 100%; gap: 8px; flex-wrap: nowrap; }
+            .title-text { font-size: clamp(2.1rem, 9.5vw, 3.1rem); }
+            .title-heart-svg { width: 32px; height: 32px; }
+            .subtitle-row { width: 100%; font-size: clamp(0.95rem, 3.9vw, 1.2rem); gap: 7px; text-align: center; }
+            .song-text { width: 100%; font-size: 0.96rem; min-height: 22px; }
+            #letter-box {
+                width: 100%;
+                height: clamp(210px, 38dvh, 330px);
+                padding: 15px;
+                font-size: 1rem;
+                -webkit-overflow-scrolling: touch;
+            }
+            .progress-track { width: 100%; height: 18px; }
+            #timer-lbl { font-size: 0.95rem; }
+            .tk-scale-box { width: 100%; padding: 6px 8px; }
+            #pause-btn {
+                width: 100%;
+                justify-content: center;
+                padding: 9px 14px;
+                font-size: 0.95rem;
+            }
+            #reveal-btn {
+                width: 100%;
+                padding: 13px 16px;
+                font-size: 1.15rem;
+                gap: 10px;
+            }
+            .tk-popup {
+                min-width: 0;
+                width: calc(100vw - 28px);
+                max-width: 340px;
+            }
         }
     </style>
 </head>
@@ -763,7 +820,7 @@ Yash 🥰🥰
             const msg = POPUPS[Math.floor(Math.random() * POPUPS.length)];
             const popup = document.createElement('div');
             popup.className = 'tk-popup';
-            const shift = (popupOffset % 5) * 14;
+            const shift = (popupOffset % 4) * (window.innerWidth <= 760 ? 5 : 14);
             popupOffset++;
             popup.style.marginLeft = `${shift}px`;
             popup.style.marginTop = `${shift}px`;

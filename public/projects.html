@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Projects &amp; Engineering Lab — Yash Jangid</title>
     <link rel="icon" type="image/jpeg" href="yash.jpg">
     <link rel="manifest" href="manifest.json">
@@ -169,11 +169,52 @@
             transform: none !important;
         }
 
+        .pdf-lightbox-shell {
+            width: min(92vw, 980px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+        .pdf-frame {
+            width: 100%;
+            height: 78vh;
+            height: 78dvh;
+            border: 1px solid var(--border-hairline);
+            border-radius: 10px;
+            background: #0d1421;
+        }
+        .pdf-status-card {
+            width: min(92vw, 520px);
+            padding: 28px 24px;
+            border-radius: 12px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            text-align: center;
+            color: var(--text-secondary);
+        }
+        .pdf-actions-bar {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
         @media (max-width: 880px) {
             .case-split { grid-template-columns: 1fr; }
             .case-card { padding: 20px 16px; }
             .card:hover, .case-card:hover { transform: none; }
             .stem-photo-frame img { height: 215px; }
+        }
+        @media (max-width: 640px) {
+            .case-actions { gap: 8px; }
+            .case-actions a, .case-actions button { width: 100%; }
+            .demo-toolbar { gap: 6px; padding: 9px 10px; }
+            .demo-btn { padding: 8px 11px !important; font-size: 0.74rem !important; }
+            .code-drawer pre { font-size: 0.76rem; padding: 12px; -webkit-overflow-scrolling: touch; }
+            .idle-input { font-size: 16px !important; }
+            .pdf-frame { height: 68dvh; }
         }
     </style>
 </head>
@@ -481,25 +522,133 @@ void loop() {
             window.openImageLightbox(stemPhotoCands[0], stemPhotoCands);
         };
 
-        window.openSetuLedgerPDF = async function() {
-            let pdfUrl = encodeURI("Infomatics practices.pdf");
-            if (window.SiteAssets) {
-                await window.SiteAssets.ready();
-                const cands = window.SiteAssets.resolveCandidates("Infomatics practices.pdf", ["", "Projects"]);
-                if (cands.length > 0) pdfUrl = cands[0];
+        let activePdfBlobUrl = null;
+        function revokeActivePdfBlob() {
+            if (activePdfBlobUrl) {
+                try { URL.revokeObjectURL(activePdfBlobUrl); } catch (e) {}
+                activePdfBlobUrl = null;
             }
+        }
+
+        window.openSetuLedgerPDF = async function() {
             const container = document.getElementById('lightbox-content-container');
+            revokeActivePdfBlob();
             container.innerHTML = `
-                <iframe src="${escapeHTML(pdfUrl)}" style="width:90vw; height:80vh; border:1px solid var(--border-hairline); border-radius:8px; background:#fff;"></iframe>
-                <div style="margin-top:12px; display:flex; gap:10px; align-items:center; flex-wrap:wrap; justify-content:center;">
-                    <a href="${escapeHTML(pdfUrl)}" target="_blank" rel="noopener" style="text-decoration:none;"><button style="padding:8px 16px !important;">Open Full PDF ↗</button></a>
+                <div class="pdf-status-card" onclick="event.stopPropagation()">
+                    <div style="color:var(--accent); font-family:'JetBrains Mono',monospace; font-size:0.78rem; margin-bottom:8px;">LOADING REPORT</div>
+                    <p style="font-size:0.94rem; color:var(--text-primary);">Fetching SetuLedger Technical Report (.PDF)...</p>
                 </div>
             `;
             document.getElementById('lightbox').style.display = 'flex';
+
+            const fileVariants = ["Infomatics practices.pdf", "Informatics practices.pdf"];
+            const rawCandidates = [];
+
+            // 1. Same-origin Hosting paths first (fast & native PDF MIME type)
+            if (location.protocol.startsWith('http')) {
+                fileVariants.forEach(name => {
+                    rawCandidates.push(encodeURI(name));
+                    rawCandidates.push(encodeURI("Projects/" + name));
+                });
+            }
+
+            // 2. SiteAssets GitHub / fallback candidates
+            if (window.SiteAssets) {
+                try {
+                    await window.SiteAssets.ready();
+                    fileVariants.forEach(name => {
+                        const resolved = window.SiteAssets.resolveCandidates(name, ["", "Projects"]);
+                        resolved.forEach(u => rawCandidates.push(u));
+                    });
+                } catch (e) {}
+            }
+
+            // Always keep local relative fallbacks
+            fileVariants.forEach(name => {
+                rawCandidates.push(encodeURI(name));
+                rawCandidates.push(encodeURI("Projects/" + name));
+            });
+
+            const candidates = [...new Set(rawCandidates)];
+            const isMobileView = window.innerWidth <= 768 || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+            // If opened directly from disk (file://), skip fetch CORS and embed directly
+            if (location.protocol === 'file:') {
+                const localUrl = encodeURI("Infomatics practices.pdf");
+                container.innerHTML = `
+                    <div class="pdf-lightbox-shell" onclick="event.stopPropagation()">
+                        <iframe class="pdf-frame" src="${escapeHTML(localUrl)}#view=FitH" title="SetuLedger Technical Report"></iframe>
+                        <div class="pdf-actions-bar">
+                            <a href="${escapeHTML(localUrl)}" target="_blank" rel="noopener" style="text-decoration:none;"><button style="padding:9px 16px !important;">Open Full PDF ↗</button></a>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            let matchedUrl = null;
+            let pdfBuffer = null;
+
+            for (const url of candidates) {
+                try {
+                    const res = await fetch(url, { cache: 'no-cache' });
+                    if (!res.ok) continue;
+                    const buf = await res.arrayBuffer();
+                    if (buf.byteLength < 5) continue;
+                    const header = new Uint8Array(buf, 0, 4);
+                    // Verify real %PDF magic bytes so HTML 404/SPA rewrites are ignored
+                    if (header[0] === 0x25 && header[1] === 0x50 && header[2] === 0x44 && header[3] === 0x46) {
+                        matchedUrl = url;
+                        pdfBuffer = buf;
+                        break;
+                    }
+                } catch (e) {}
+            }
+
+            // Guard against user closing lightbox while PDF was fetching
+            if (document.getElementById('lightbox').style.display !== 'flex') return;
+
+            if (!pdfBuffer) {
+                container.innerHTML = `
+                    <div class="pdf-status-card" onclick="event.stopPropagation()">
+                        <h3 style="color:var(--text-primary); margin-bottom:8px;">Technical Report PDF Not Found</h3>
+                        <p style="font-size:0.88rem; line-height:1.6; margin-bottom:14px;">
+                            Make sure <code>Infomatics practices.pdf</code> is placed inside your <code>public/</code> or <code>public/Projects/</code> folder and pushed to GitHub / Firebase.
+                        </p>
+                        <button type="button" class="secondary-btn" onclick="window.closeLightbox()">Close</button>
+                    </div>
+                `;
+                return;
+            }
+
+            // Force proper application/pdf Blob URL — bypasses GitHub raw's octet-stream/nosniff/sandbox blocks!
+            const pdfBlob = new Blob([pdfBuffer], { type: 'application/pdf' });
+            activePdfBlobUrl = URL.createObjectURL(pdfBlob);
+
+            const absolutePublicUrl = matchedUrl.startsWith('http')
+                ? matchedUrl
+                : new URL(matchedUrl, window.location.href).href;
+
+            const iframeSrc = isMobileView
+                ? `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(absolutePublicUrl)}`
+                : `${activePdfBlobUrl}#view=FitH`;
+
+            const openTabHref = isMobileView ? absolutePublicUrl : activePdfBlobUrl;
+
+            container.innerHTML = `
+                <div class="pdf-lightbox-shell" onclick="event.stopPropagation()">
+                    <iframe class="pdf-frame" src="${escapeHTML(iframeSrc)}" title="SetuLedger Technical Report"></iframe>
+                    <div class="pdf-actions-bar">
+                        <a href="${escapeHTML(openTabHref)}" target="_blank" rel="noopener" style="text-decoration:none;"><button style="padding:9px 16px !important;">Open Full PDF ↗</button></a>
+                        <a href="${escapeHTML(activePdfBlobUrl)}" download="SetuLedger_Informatics_Practices_Report.pdf" style="text-decoration:none;"><button class="secondary-btn" style="padding:9px 16px !important;">Download PDF</button></a>
+                    </div>
+                </div>
+            `;
         };
 
         window.closeLightbox = function(e) {
-            if (e && e.target && ['IFRAME', 'BUTTON', 'A'].includes(e.target.tagName)) return;
+            if (e && e.target && e.target.closest && e.target.closest('.pdf-lightbox-shell, iframe, button, a')) return;
+            revokeActivePdfBlob();
             document.getElementById('lightbox-content-container').innerHTML = '';
             document.getElementById('lightbox').style.display = 'none';
         };
