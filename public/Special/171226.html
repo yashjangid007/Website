@@ -38,22 +38,122 @@
             overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
         }
-        button, a { touch-action: manipulation; }
+        body.curtain-locked {
+            overflow: hidden;
+            height: 100vh;
+            height: 100dvh;
+        }
+        button, a { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 
-        /* Hidden 3-Track YouTube Crossfade Host */
+        /* In-Viewport Invisible YouTube Crossfade Host (>=200px so Mobile & Desktop never throttle or block) */
         .yt-mixer-host {
             position: fixed;
             bottom: 0;
-            left: 0;
-            width: 3px;
-            height: 1px;
+            right: 0;
+            width: 240px;
+            height: 135px;
             opacity: 0.001;
             pointer-events: none;
             z-index: -1;
             overflow: hidden;
-            display: flex;
         }
-        .yt-mixer-host > div { width: 1px; height: 1px; }
+        .yt-mixer-host > div {
+            position: absolute;
+            inset: 0;
+            width: 240px;
+            height: 135px;
+        }
+
+        /* =====================================================================
+           11:11-STYLE ENTRY CURTAIN (GUARANTEED 1-TAP AUDIO START ON PC & MOBILE)
+           ===================================================================== */
+        .entry-curtain {
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background:
+                radial-gradient(ellipse 85% 65% at 50% 30%, rgba(28, 46, 76, 0.92), rgba(7, 11, 20, 0.98) 72%);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.72s ease;
+        }
+        .entry-curtain.is-dismissed {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .entry-card {
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+            padding: 40px 30px 34px;
+            border-radius: 22px;
+            background: linear-gradient(165deg, rgba(16, 26, 44, 0.88), rgba(9, 14, 24, 0.94));
+            border: 1px solid rgba(174, 202, 228, 0.28);
+            border-top: 2px solid var(--gold-soft);
+            box-shadow: 0 32px 90px rgba(0, 0, 0, 0.78), 0 0 50px rgba(230, 186, 92, 0.1);
+        }
+        .entry-eyebrow {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--sea-mist);
+            margin-bottom: 14px;
+        }
+        .entry-title {
+            font-family: 'Tiro Devanagari Hindi', Georgia, serif;
+            font-size: clamp(2.5rem, 8vw, 3.8rem);
+            font-weight: 400;
+            color: var(--text);
+            line-height: 1.15;
+            margin-bottom: 10px;
+        }
+        .entry-sub {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-style: italic;
+            font-size: clamp(1.16rem, 3vw, 1.42rem);
+            color: var(--text-dim);
+            line-height: 1.5;
+            margin-bottom: 26px;
+        }
+        .entry-enter-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #e6ba5c, #ffe4a1);
+            color: #0b111c;
+            border: none;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.76rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            padding: 15px 30px;
+            border-radius: 999px;
+            cursor: pointer;
+            box-shadow: 0 12px 34px rgba(230, 186, 92, 0.34);
+            transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+        }
+        .entry-enter-btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.06);
+            box-shadow: 0 16px 40px rgba(230, 186, 92, 0.46);
+        }
+        .entry-enter-btn:active { transform: scale(0.97); }
+        .entry-sound-note {
+            margin-top: 16px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.65rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: rgba(214, 200, 192, 0.68);
+        }
 
         #sea-canvas, .vignette { position: fixed; inset: 0; pointer-events: none; }
         #sea-canvas { width: 100%; height: 100%; z-index: 0; }
@@ -452,6 +552,7 @@
             .top-center { grid-column: 1 / -1; justify-self: center; font-size: 0.63rem; padding: 4px 12px; gap: 8px; }
         }
         @media (max-width: 640px) {
+            .entry-card { padding: 32px 20px 28px; }
             .movement { min-height: 85vh; min-height: 85dvh; padding: 118px 16px 82px; }
             .finale-movement { padding-top: 14vh; padding-bottom: 18vh; }
             .couplet-plate { padding: 28px 18px; }
@@ -465,13 +566,26 @@
         }
     </style>
 </head>
-<body>
+<body class="curtain-locked">
+
+    <!-- 11:11-STYLE ENTRY CURTAIN: GUARANTEES INSTANT SOUND START ON PC & MOBILE -->
+    <div id="entry-curtain" class="entry-curtain" role="dialog" aria-modal="true" aria-label="Enter 17 December Keepsake">
+        <div class="entry-card">
+            <div class="entry-eyebrow">Ek Saal Se 3 Din Pehle · 17 · 12 · 26</div>
+            <h1 class="entry-title">कश्ती और घर</h1>
+            <p class="entry-sub">Toofano se ghar tak — a soundscape that shifts from storm to calm sunrise as you scroll.</p>
+            <button type="button" id="curtain-enter-btn" class="entry-enter-btn" onclick="window.enterVoyageWithAudio()">
+                <span id="curtain-btn-label">Step Into the Voyage ✦</span>
+            </button>
+            <div id="curtain-sound-note" class="entry-sound-note">♪ Preparing 3-track ambient soundscape…</div>
+        </div>
+    </div>
 
     <div class="scroll-rail" aria-hidden="true"><div id="scroll-fill" class="scroll-fill"></div></div>
     <canvas id="sea-canvas" aria-hidden="true"></canvas>
     <div class="vignette" aria-hidden="true"></div>
 
-    <!-- 3-Track Seamless YouTube Crossfade Host (Storm -> Krishna Flute -> Sunrise) -->
+    <!-- In-Viewport 240x135 Invisible YouTube Crossfade Host (Storm -> Krishna Flute -> Sunrise) -->
     <div class="yt-mixer-host" aria-hidden="true">
         <div id="yt-track-0"></div>
         <div id="yt-track-1"></div>
@@ -701,62 +815,246 @@
 
     <script>
         /* =====================================================================
-           0. 3-TRACK SEAMLESS EQUAL-POWER CROSSFADE AUDIO ENGINE
-           Track 0 (Start):  gVKEM4K8J8A — Heavy Thunderstorm & Rain
-           Track 1 (Middle): 08Y_6XOOvPg — Krishna Flute Meditation
-           Track 2 (Finale): QTpFoOkyLJw — Sunrise Piano, Violin, Flute & Birds
+           0. BULLETPROOF DUAL-ARCHITECTURE 3-TRACK AUDIO ENGINE
+           - PC (Desktop): Primes & plays ALL 3 YouTube players inside the single
+             entry curtain tap so equal-power cosine crossfading is 100% seamless.
+           - Mobile (iOS/Android): Uses 1 unlocked YouTube player that smoothly
+             transitions Storm -> Krishna Flute -> Sunrise as you scroll (since
+             mobile OSes only permit one active audio stream at a time).
            ===================================================================== */
+        const IS_MOBILE = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
         const MIXER_TRACKS = [
-            { id: 'gVKEM4K8J8A', start: 8,  maxVol: 24, name: 'Storm',   el: 'yt-track-0', player: null, ready: false, curVol: 0, zeroTicks: 0 },
-            { id: '08Y_6XOOvPg', start: 4,  maxVol: 32, name: 'Flute',   el: 'yt-track-1', player: null, ready: false, curVol: 0, zeroTicks: 0 },
-            { id: 'QTpFoOkyLJw', start: 4,  maxVol: 34, name: 'Sunrise', el: 'yt-track-2', player: null, ready: false, curVol: 0, zeroTicks: 0 }
+            { id: 'gVKEM4K8J8A', start: 10, maxVol: 26, name: 'Storm',   el: 'yt-track-0', player: null, ready: false, curVol: 0, primed: false },
+            { id: '08Y_6XOOvPg', start: 6,  maxVol: 34, name: 'Flute',   el: 'yt-track-1', player: null, ready: false, curVol: 0, primed: false },
+            { id: 'QTpFoOkyLJw', start: 6,  maxVol: 36, name: 'Sunrise', el: 'yt-track-2', player: null, ready: false, curVol: 0, primed: false }
         ];
 
-        let audioUnlocked = false;
+        let voyageEntered = false;
         let audioMuted = false;
-
-        function updateAudioButtonUI() {
-            const btn = document.getElementById('audio-toggle-btn');
-            const lbl = document.getElementById('audio-label');
-            if (!btn || !lbl) return;
-            const active = audioUnlocked && !audioMuted;
-            btn.classList.toggle('active', active);
-            btn.classList.toggle('is-playing', active);
-
-            if (!audioUnlocked) {
-                lbl.textContent = 'Sound';
-            } else if (audioMuted) {
-                lbl.textContent = 'Muted';
-            } else {
-                // Show dominant track mood subtly
-                let dom = MIXER_TRACKS[0];
-                MIXER_TRACKS.forEach((t) => { if (t.curVol > dom.curVol) dom = t; });
-                lbl.textContent = dom.name;
-            }
-        }
+        let mobileActiveZone = 0;
+        let mobileIsSwitching = false;
+        let mobileFadeTimer = null;
 
         function computeTrackTargets(p) {
-            // Smooth equal-power cosine crossfade zones:
-            // Storm (0.00 -> 0.44) -> Flute (0.28 -> 0.78) -> Sunrise (0.60 -> 1.00)
-            const f01 = smoothstep(0.28, 0.48, p);
-            const f12 = smoothstep(0.58, 0.78, p);
+            const f01 = smoothstep(0.26, 0.48, p);
+            const f12 = smoothstep(0.56, 0.78, p);
             const w0 = Math.cos(f01 * Math.PI * 0.5);
             const w1 = Math.sin(f01 * Math.PI * 0.5) * Math.cos(f12 * Math.PI * 0.5);
             const w2 = Math.sin(f12 * Math.PI * 0.5);
             return [w0, w1, w2];
         }
 
-        function unlockSeamlessAudio() {
+        function getMobileZoneForScroll(p) {
+            // Hysteresis prevents rapid re-triggering right on a boundary
+            if (mobileActiveZone === 0) {
+                if (p >= 0.70) return 2;
+                if (p >= 0.36) return 1;
+                return 0;
+            }
+            if (mobileActiveZone === 1) {
+                if (p >= 0.68) return 2;
+                if (p < 0.28) return 0;
+                return 1;
+            }
+            if (p < 0.28) return 0;
+            if (p < 0.60) return 1;
+            return 2;
+        }
+
+        function updateCurtainStatus() {
+            const note = document.getElementById('curtain-sound-note');
+            if (!note) return;
+            const readyCount = IS_MOBILE
+                ? (MIXER_TRACKS[0].ready ? 1 : 0)
+                : MIXER_TRACKS.filter((t) => t.ready).length;
+            const needed = IS_MOBILE ? 1 : 3;
+            if (readyCount >= needed) {
+                note.textContent = '♪ Soundscape ready · tap above to begin with audio';
+                note.style.color = '#ffe4a1';
+            }
+        }
+
+        function updateAudioButtonUI() {
+            const btn = document.getElementById('audio-toggle-btn');
+            const lbl = document.getElementById('audio-label');
+            if (!btn || !lbl) return;
+            const active = voyageEntered && !audioMuted;
+            btn.classList.toggle('active', active);
+            btn.classList.toggle('is-playing', active);
+
+            if (!voyageEntered) {
+                lbl.textContent = 'Sound';
+            } else if (audioMuted) {
+                lbl.textContent = 'Muted';
+            } else if (IS_MOBILE) {
+                lbl.textContent = MIXER_TRACKS[mobileActiveZone].name;
+            } else {
+                let dom = MIXER_TRACKS[0];
+                MIXER_TRACKS.forEach((t) => { if (t.curVol > dom.curVol) dom = t; });
+                lbl.textContent = dom.name;
+            }
+        }
+
+        function primeAndStartAllPlayers() {
             if (audioMuted) return;
-            audioUnlocked = true;
+            if (IS_MOBILE) {
+                const p0 = MIXER_TRACKS[0];
+                if (!p0.ready || !p0.player) return;
+                mobileActiveZone = getMobileZoneForScroll(scrollP);
+                const trk = MIXER_TRACKS[mobileActiveZone];
+                try {
+                    p0.player.unMute();
+                    p0.player.setVolume(trk.maxVol);
+                    if (mobileActiveZone === 0) {
+                        p0.player.seekTo(trk.start, true);
+                        p0.player.playVideo();
+                    } else {
+                        p0.player.loadVideoById({ videoId: trk.id, startSeconds: trk.start });
+                    }
+                    p0.primed = true;
+                } catch (e) {}
+            } else {
+                // Desktop: Synchronously unlock & play ALL 3 tracks inside the single user click!
+                const weights = computeTrackTargets(scrollP);
+                MIXER_TRACKS.forEach((t, idx) => {
+                    if (!t.ready || !t.player) return;
+                    const initVol = Math.round(weights[idx] * t.maxVol);
+                    t.curVol = initVol;
+                    try {
+                        t.player.unMute();
+                        t.player.setVolume(initVol);
+                        t.player.seekTo(t.start, true);
+                        t.player.playVideo();
+                        t.primed = true;
+                    } catch (e) {}
+                });
+            }
+            updateAudioButtonUI();
+        }
+
+        window.enterVoyageWithAudio = function() {
+            voyageEntered = true;
+            audioMuted = false;
+            document.body.classList.remove('curtain-locked');
+            document.getElementById('entry-curtain')?.classList.add('is-dismissed');
+            primeAndStartAllPlayers();
+        };
+
+        // Mobile smooth fade switch on the single unlocked YouTube player
+        function switchMobileZone(newZone) {
+            const p0 = MIXER_TRACKS[0];
+            if (!p0.ready || !p0.player || mobileIsSwitching) return;
+            mobileIsSwitching = true;
+            mobileActiveZone = newZone;
+            const trk = MIXER_TRACKS[newZone];
+            updateAudioButtonUI();
+
+            if (mobileFadeTimer) clearInterval(mobileFadeTimer);
+            let vol = trk.maxVol;
+            try { vol = p0.player.getVolume(); } catch (e) {}
+
+            // Quick smooth fade-down -> load next track -> smooth fade-up
+            let step = 0;
+            const fadeOutSteps = 5;
+            mobileFadeTimer = setInterval(() => {
+                step++;
+                try { p0.player.setVolume(Math.max(0, Math.round(vol * (1 - step / fadeOutSteps)))); } catch (e) {}
+                if (step >= fadeOutSteps) {
+                    clearInterval(mobileFadeTimer);
+                    try {
+                        if (!audioMuted) p0.player.unMute();
+                        p0.player.setVolume(audioMuted ? 0 : 4);
+                        p0.player.loadVideoById({ videoId: trk.id, startSeconds: trk.start });
+                    } catch (e) {}
+                    let inStep = 0;
+                    const fadeInSteps = 8;
+                    mobileFadeTimer = setInterval(() => {
+                        inStep++;
+                        if (!audioMuted) {
+                            try { p0.player.setVolume(Math.round((trk.maxVol * inStep) / fadeInSteps)); } catch (e) {}
+                        }
+                        if (inStep >= fadeInSteps) {
+                            clearInterval(mobileFadeTimer);
+                            mobileIsSwitching = false;
+                        }
+                    }, 75);
+                }
+            }, 65);
+        }
+
+        window.toggleAudioMute = function() {
+            if (!voyageEntered) {
+                window.enterVoyageWithAudio();
+                return;
+            }
+            audioMuted = !audioMuted;
+            if (IS_MOBILE) {
+                const p0 = MIXER_TRACKS[0];
+                if (p0.ready && p0.player) {
+                    try {
+                        if (audioMuted) { p0.player.mute(); p0.player.setVolume(0); }
+                        else {
+                            p0.player.unMute();
+                            p0.player.setVolume(MIXER_TRACKS[mobileActiveZone].maxVol);
+                            p0.player.playVideo();
+                        }
+                    } catch (e) {}
+                }
+            } else {
+                MIXER_TRACKS.forEach((t, idx) => {
+                    if (!t.ready || !t.player) return;
+                    try {
+                        if (audioMuted) { t.player.mute(); t.player.setVolume(0); }
+                        else {
+                            t.player.unMute();
+                            const weights = computeTrackTargets(scrollP);
+                            t.curVol = weights[idx] * t.maxVol;
+                            t.player.setVolume(Math.round(t.curVol));
+                            t.player.playVideo();
+                        }
+                    } catch (e) {}
+                });
+            }
+            updateAudioButtonUI();
+        };
+
+        // Crossfade / Zone Monitor Loop (55ms)
+        setInterval(() => {
+            if (!voyageEntered || document.hidden) return;
+
+            if (IS_MOBILE) {
+                const p0 = MIXER_TRACKS[0];
+                if (!p0.ready || !p0.player) return;
+                if (!p0.primed && !audioMuted) {
+                    primeAndStartAllPlayers();
+                    return;
+                }
+                const targetZone = getMobileZoneForScroll(scrollP);
+                if (targetZone !== mobileActiveZone && !mobileIsSwitching) {
+                    switchMobileZone(targetZone);
+                }
+                return;
+            }
+
+            // Desktop: True 3-Track Continuous Equal-Power Cosine Crossfade
             const weights = computeTrackTargets(scrollP);
             MIXER_TRACKS.forEach((t, idx) => {
                 if (!t.ready || !t.player) return;
+                if (!t.primed && !audioMuted) {
+                    try {
+                        t.player.unMute();
+                        t.player.setVolume(Math.round(weights[idx] * t.maxVol));
+                        t.player.playVideo();
+                        t.primed = true;
+                    } catch (e) {}
+                }
+                const desired = audioMuted ? 0 : weights[idx] * t.maxVol;
+                t.curVol += (desired - t.curVol) * 0.11;
+                if (Math.abs(desired - t.curVol) < 0.15) t.curVol = desired;
                 try {
-                    const target = weights[idx] * t.maxVol;
-                    t.player.unMute();
+                    if (!audioMuted && t.player.isMuted()) t.player.unMute();
                     t.player.setVolume(Math.round(t.curVol));
-                    if (target > 0.6) {
+                    if (!audioMuted) {
                         const st = t.player.getPlayerState();
                         if (st !== YT.PlayerState.PLAYING && st !== YT.PlayerState.BUFFERING) {
                             t.player.playVideo();
@@ -765,80 +1063,16 @@
                 } catch (e) {}
             });
             updateAudioButtonUI();
-        }
-
-        function handleFirstGesture() {
-            if (!audioUnlocked && !audioMuted) {
-                const anyReady = MIXER_TRACKS.some((t) => t.ready);
-                if (anyReady) {
-                    unlockSeamlessAudio();
-                    window.removeEventListener('pointerdown', handleFirstGesture);
-                    window.removeEventListener('keydown', handleFirstGesture);
-                }
-            }
-        }
-        window.addEventListener('pointerdown', handleFirstGesture, { passive: true });
-        window.addEventListener('keydown', handleFirstGesture, { passive: true });
-
-        window.toggleAudioMute = function() {
-            if (!audioUnlocked) {
-                audioMuted = false;
-                unlockSeamlessAudio();
-                return;
-            }
-            audioMuted = !audioMuted;
-            if (audioMuted) {
-                MIXER_TRACKS.forEach((t) => {
-                    if (t.ready && t.player) {
-                        try { t.player.setVolume(0); } catch (e) {}
-                    }
-                });
-            } else {
-                unlockSeamlessAudio();
-            }
-            updateAudioButtonUI();
-        };
-
-        // Smooth 60ms Crossfade Loop — Prevents Any Abrupt Cut Between Tracks
-        setInterval(() => {
-            if (!audioUnlocked || document.hidden) return;
-            const weights = computeTrackTargets(scrollP);
-
-            MIXER_TRACKS.forEach((t, idx) => {
-                if (!t.ready || !t.player) return;
-                const desired = audioMuted ? 0 : weights[idx] * t.maxVol;
-                // Smooth exponential ramp (~1.6s seamless glide even on fast jumps)
-                t.curVol += (desired - t.curVol) * 0.10;
-                if (Math.abs(desired - t.curVol) < 0.15) t.curVol = desired;
-
-                try {
-                    const state = t.player.getPlayerState();
-                    if (t.curVol > 0.45) {
-                        t.zeroTicks = 0;
-                        if (t.player.isMuted()) t.player.unMute();
-                        t.player.setVolume(Math.round(t.curVol));
-                        if (state !== YT.PlayerState.PLAYING && state !== YT.PlayerState.BUFFERING) {
-                            t.player.playVideo();
-                        }
-                    } else {
-                        t.player.setVolume(0);
-                        t.zeroTicks++;
-                        // After 2.5s of silence, gently pause inactive stream to save phone battery
-                        if (t.zeroTicks === 42 && state === YT.PlayerState.PLAYING) {
-                            t.player.pauseVideo();
-                        }
-                    }
-                } catch (e) {}
-            });
-            updateAudioButtonUI();
-        }, 60);
+        }, 55);
 
         window.onYouTubeIframeAPIReady = function() {
             const originObj = location.protocol.startsWith('http') ? { origin: location.origin } : {};
-            MIXER_TRACKS.forEach((t) => {
+            const tracksToInit = IS_MOBILE ? [MIXER_TRACKS[0]] : MIXER_TRACKS;
+
+            tracksToInit.forEach((t) => {
                 t.player = new YT.Player(t.el, {
-                    height: '1',
-                    width: '1',
+                    height: '135',
+                    width: '240',
                     videoId: t.id,
                     playerVars: {
                         autoplay: 0,
@@ -855,11 +1089,15 @@
                         onReady(e) {
                             t.ready = true;
                             try { e.target.setVolume(0); } catch (err) {}
-                            if (audioUnlocked && !audioMuted) unlockSeamlessAudio();
+                            updateCurtainStatus();
+                            if (voyageEntered && !audioMuted) {
+                                primeAndStartAllPlayers();
+                            }
                         },
                         onStateChange(e) {
                             if (e.data === YT.PlayerState.ENDED) {
-                                e.target.seekTo(t.start, true);
+                                const trk = IS_MOBILE ? MIXER_TRACKS[mobileActiveZone] : t;
+                                e.target.seekTo(trk.start, true);
                                 e.target.playVideo();
                             }
                         }
@@ -976,7 +1214,7 @@
         }
 
         function startAutoDrift() {
-            unlockSeamlessAudio();
+            if (!voyageEntered) window.enterVoyageWithAudio();
             const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
             if (window.scrollY >= maxScroll - 20) window.scrollTo({ top: 0, behavior: 'instant' });
             drifting = true; driftY = window.scrollY; lastDriftTs = performance.now();
@@ -1000,7 +1238,7 @@
 
         window.beginJourney = () => {
             stopAutoDrift();
-            unlockSeamlessAudio();
+            if (!voyageEntered) window.enterVoyageWithAudio();
             document.getElementById('sec-toofan').scrollIntoView({ behavior: 'smooth' });
         };
         window.jumpTo = (id) => {
@@ -1098,6 +1336,7 @@
         }
 
         window.addEventListener('pointerdown', (e) => {
+            if (!voyageEntered) return;
             if (e.target && e.target.closest && e.target.closest('button, a')) return;
             if (scrollP > 0.68 && e.clientY < H * 0.72) {
                 lanterns.push(createLantern(e.clientX, e.clientY, true));

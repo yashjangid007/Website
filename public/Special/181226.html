@@ -43,12 +43,127 @@
             overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
         }
-        button, a, input { touch-action: manipulation; }
+        body.curtain-locked {
+            overflow: hidden;
+            height: 100vh;
+            height: 100dvh;
+        }
+        button, a, input { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 
-        /* Hidden YouTube Jukebox Host */
+        /* In-Viewport 240x135 Invisible YouTube Jukebox Host (Fixes Mobile Autoplay Block) */
         #yt-jukebox-host {
-            position: fixed; bottom: 0; left: 0; width: 1px; height: 1px;
-            opacity: 0.001; pointer-events: none; z-index: -1; overflow: hidden;
+            position: fixed;
+            bottom: 0;
+            right: 0;
+            width: 240px;
+            height: 135px;
+            opacity: 0.001;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+        #yt-jukebox-player {
+            width: 240px;
+            height: 135px;
+        }
+
+        /* =====================================================================
+           11:11-STYLE ROYAL PALACE ENTRY CURTAIN (1-TAP GUARANTEED JUKEBOX START)
+           ===================================================================== */
+        .entry-curtain {
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background:
+                radial-gradient(ellipse 80% 58% at 50% 25%, rgba(68, 22, 36, 0.94), rgba(18, 7, 12, 0.98) 74%);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            transition: opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.68s ease;
+        }
+        .entry-curtain.is-dismissed {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .entry-card {
+            width: 100%;
+            max-width: 480px;
+            text-align: center;
+            padding: 38px 28px 34px;
+            border-radius: 22px;
+            background: linear-gradient(165deg, rgba(44, 18, 28, 0.92), rgba(22, 9, 15, 0.96));
+            border: 1px solid rgba(245, 216, 146, 0.36);
+            border-top: 2px solid var(--gold-bright);
+            box-shadow: 0 32px 90px rgba(0, 0, 0, 0.82), 0 0 60px rgba(212, 166, 74, 0.14);
+        }
+        .entry-crown {
+            width: 48px;
+            height: 30px;
+            margin: 0 auto 12px;
+            display: block;
+            color: var(--gold-bright);
+        }
+        .entry-eyebrow {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.68rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--gold-bright);
+            margin-bottom: 10px;
+        }
+        .entry-title {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: clamp(2.1rem, 7vw, 2.9rem);
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            color: #fff8ef;
+            line-height: 1.12;
+            margin-bottom: 10px;
+        }
+        .entry-sub {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-style: italic;
+            font-size: clamp(1.16rem, 3vw, 1.38rem);
+            color: var(--text-dim);
+            line-height: 1.5;
+            margin-bottom: 26px;
+        }
+        .entry-enter-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #d4a64a, #f5d892);
+            color: #1b0c12;
+            border: none;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.76rem;
+            font-weight: 600;
+            letter-spacing: 0.13em;
+            text-transform: uppercase;
+            padding: 15px 30px;
+            border-radius: 999px;
+            cursor: pointer;
+            box-shadow: 0 12px 34px rgba(212, 166, 74, 0.34);
+            transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+        }
+        .entry-enter-btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.06);
+            box-shadow: 0 16px 40px rgba(212, 166, 74, 0.48);
+        }
+        .entry-enter-btn:active { transform: scale(0.97); }
+        .entry-sound-note {
+            margin-top: 16px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.64rem;
+            letter-spacing: 0.11em;
+            text-transform: uppercase;
+            color: rgba(216, 194, 200, 0.72);
         }
 
         #petal-canvas {
@@ -76,6 +191,7 @@
             text-transform: uppercase; color: var(--gold-bright);
             background: rgba(212, 166, 74, 0.11); border: 1px solid rgba(245, 216, 146, 0.28);
             padding: 5px 13px; border-radius: 999px; white-space: nowrap;
+            max-width: 340px; overflow: hidden; text-overflow: ellipsis;
         }
 
         .top-actions { display: inline-flex; align-items: center; gap: 7px; }
@@ -109,7 +225,7 @@
         .jukebox-drawer {
             position: fixed; top: 62px; right: 18px; z-index: 95;
             width: min(430px, calc(100vw - 24px));
-            max-height: min(76vh, 620px);
+            max-height: min(76dvh, 620px);
             border-radius: 18px;
             background: linear-gradient(170deg, rgba(35, 16, 24, 0.98), rgba(18, 8, 13, 0.99));
             border: 1px solid rgba(245, 216, 146, 0.36);
@@ -132,9 +248,9 @@
         .jb-now { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.32rem; font-weight: 600; color: #fff8ef; line-height: 1.15; }
         .jb-mix { font-size: 0.74rem; color: var(--text-dim); margin-top: 2px; }
         .jb-close {
-            width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0;
+            width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0;
             background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(245, 216, 146, 0.22);
-            color: var(--text-dim); font-size: 1rem; cursor: pointer;
+            color: var(--text-dim); font-size: 1.1rem; cursor: pointer;
             display: flex; align-items: center; justify-content: center;
         }
         .jb-close:hover { color: var(--gold-bright); border-color: var(--gold-bright); }
@@ -143,7 +259,7 @@
         .jb-act {
             background: rgba(255, 245, 236, 0.06); border: 1px solid rgba(245, 216, 146, 0.22);
             color: #f6ebe4; font-family: 'JetBrains Mono', monospace; font-size: 0.64rem;
-            letter-spacing: 0.05em; text-transform: uppercase; padding: 8px 6px; border-radius: 8px;
+            letter-spacing: 0.05em; text-transform: uppercase; padding: 9px 6px; border-radius: 8px;
             cursor: pointer; transition: all 0.18s ease;
         }
         .jb-act:hover { border-color: var(--gold-bright); color: var(--gold-bright); background: rgba(212, 166, 74, 0.16); }
@@ -152,27 +268,27 @@
         .jb-filter {
             background: transparent; border: 1px solid rgba(245, 216, 146, 0.16);
             color: var(--text-dim); font-family: 'JetBrains Mono', monospace; font-size: 0.61rem;
-            padding: 4px 9px; border-radius: 999px; cursor: pointer;
+            padding: 5px 10px; border-radius: 999px; cursor: pointer;
         }
         .jb-filter.active { background: rgba(212, 166, 74, 0.2); border-color: var(--gold-bright); color: var(--gold-bright); }
 
         .jb-search {
             width: 100%; background: rgba(12, 5, 9, 0.62); border: 1px solid rgba(245, 216, 146, 0.22);
-            border-radius: 9px; padding: 8px 12px; color: #fff8ef; font-size: 0.82rem; outline: none;
+            border-radius: 9px; padding: 9px 12px; color: #fff8ef; font-size: 16px; outline: none;
         }
         .jb-search:focus { border-color: var(--gold-bright); }
         .jb-search::placeholder { color: rgba(216, 194, 200, 0.5); }
 
-        .jb-list { overflow-y: auto; padding: 8px 10px 14px; display: flex; flex-direction: column; gap: 4px; }
+        .jb-list { overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 8px 10px 14px; display: flex; flex-direction: column; gap: 4px; }
         .jb-track {
             width: 100%; text-align: left; background: transparent;
-            border: 1px solid transparent; border-radius: 10px; padding: 9px 12px;
+            border: 1px solid transparent; border-radius: 10px; padding: 10px 12px;
             display: flex; justify-content: space-between; align-items: center; gap: 10px;
             cursor: pointer; transition: all 0.16s ease;
         }
         .jb-track:hover { background: rgba(255, 245, 236, 0.06); border-color: rgba(245, 216, 146, 0.18); }
         .jb-track.active { background: rgba(212, 166, 74, 0.18); border-color: rgba(245, 216, 146, 0.45); }
-        .jb-t-title { font-size: 0.84rem; color: #fff6ee; font-weight: 500; }
+        .jb-t-title { font-size: 0.85rem; color: #fff6ee; font-weight: 500; }
         .jb-t-sub { font-size: 0.69rem; color: var(--text-dim); margin-top: 1px; }
         .jb-t-time { font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; color: var(--gold-bright); flex-shrink: 0; }
 
@@ -339,10 +455,11 @@
                 display: grid; grid-template-columns: 1fr auto;
                 align-items: center; row-gap: 8px; padding: 11px 14px 13px;
             }
-            .top-pill { grid-column: 1 / -1; justify-self: center; font-size: 0.62rem; padding: 4px 12px; }
+            .top-pill { grid-column: 1 / -1; justify-self: center; font-size: 0.62rem; padding: 4px 12px; max-width: 92vw; }
             .jukebox-drawer { top: 96px; right: 12px; }
         }
         @media (max-width: 640px) {
+            .entry-card { padding: 30px 20px 26px; }
             .palace-stage { padding: 28px 14px 72px; }
             .notice-sheet { padding: 20px 14px 20px; }
             .notice-inner-frame { padding: 22px 15px 20px; }
@@ -356,17 +473,35 @@
         }
     </style>
 </head>
-<body>
+<body class="curtain-locked">
+
+    <!-- 11:11-STYLE ROYAL ENTRY CURTAIN: GUARANTEES INSTANT JUKEBOX START ON PC & MOBILE -->
+    <div id="entry-curtain" class="entry-curtain" role="dialog" aria-modal="true" aria-label="Open Love Palace Notice">
+        <div class="entry-card">
+            <svg class="entry-crown" viewBox="0 0 64 40" fill="none" aria-hidden="true">
+                <path d="M8 31L4 12L19 21L32 7L45 21L60 12L56 31H8Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" fill="rgba(245,216,146,0.2)"/>
+                <line x1="8" y1="36" x2="56" y2="36" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="32" cy="5" r="2.2" fill="#f5d892"/>
+            </svg>
+            <div class="entry-eyebrow">Ek Saal Se 2 Din Pehle · 18 · 12 · 26</div>
+            <h1 class="entry-title">LOVE PALACE</h1>
+            <p class="entry-sub">An official royal summons from The Girlfriend — with a 48-song love jukebox queued up for you.</p>
+            <button type="button" id="curtain-enter-btn" class="entry-enter-btn" onclick="window.enterPalaceWithMusic()">
+                <span>Open Official Notice ✦</span>
+            </button>
+            <div id="curtain-sound-note" class="entry-sound-note">♪ Picking a random song for you…</div>
+        </div>
+    </div>
 
     <canvas id="petal-canvas" aria-hidden="true"></canvas>
 
-    <!-- Hidden YouTube Jukebox Host -->
+    <!-- In-Viewport 240x135 Invisible YouTube Jukebox Host -->
     <div id="yt-jukebox-host" aria-hidden="true"><div id="yt-jukebox-player"></div></div>
 
     <header class="top-bar">
         <div class="top-bar-inner">
             <a href="anniversary_1st.html" class="back-link">← Chapter One</a>
-            <span class="top-pill">✦ Love Palace · Notice · 18 · 12 · 26</span>
+            <span id="top-now-pill" class="top-pill">✦ Love Palace · Notice · 18 · 12 · 26</span>
             <div class="top-actions">
                 <button type="button" id="jb-play-btn" class="ctrl-btn" onclick="window.toggleJukeboxPlay()" title="Play or pause shuffle jukebox">
                     <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -527,8 +662,9 @@
 
     <script>
         /* =====================================================================
-           0. 48-TRACK TIMESTAMPED SMART SHUFFLE JUKEBOX
+           0. 48-TRACK TIMESTAMPED SMART SHUFFLE JUKEBOX (MOBILE + PC SAFE)
            ===================================================================== */
+        const IS_MOBILE = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
         const MIX_META = {
             arijit:        { vid: '00DvaPstcpo', label: 'Arijit Long Drive Mix' },
             atif_hits:     { vid: '32i0WER6auE', label: 'Hits of Atif Aslam' },
@@ -564,7 +700,7 @@
             { mix: 'arijit', title: 'Sukoon Mila', sec: 6453, end: 6654 },
             { mix: 'arijit', title: 'Dil Hi Toh Hai', sec: 6654, end: 6945 },
 
-            // Hits of Atif Aslam (10) — Baarishein timestamp corrected from duplicate 17:28
+            // Hits of Atif Aslam (10)
             { mix: 'atif_hits', title: 'O Saathi', sec: 0, end: 251 },
             { mix: 'atif_hits', title: 'Dekhte Dekhte', sec: 251, end: 508 },
             { mix: 'atif_hits', title: 'Musafir', sec: 508, end: 818 },
@@ -591,10 +727,11 @@
             { mix: 'atif_classics', title: 'Be Intehaan', sec: 2404, end: 2686 }
         ];
 
-        const JUKEBOX_VOL = 32;
+        const JUKEBOX_VOL = 34;
         let jbPlayer = null, jbReady = false, jbPlaying = false, jbManualPause = false;
+        let palaceEntered = false, fadeTimer = null;
         let jbQueue = [], jbHistory = [], currentTrackIdx = -1;
-        let activeMixFilter = 'all', isSwitchingTrack = false;
+        let activeMixFilter = 'all', isSwitchingTrack = false, loadedVideoId = '';
 
         function fmtClock(sec) {
             const h = Math.floor(sec / 3600);
@@ -623,6 +760,7 @@
             const playBtn = document.getElementById('jb-play-btn');
             const playLbl = document.getElementById('jb-play-label');
             const drawerPlay = document.getElementById('jb-drawer-play');
+            const topPill = document.getElementById('top-now-pill');
 
             if (playBtn) {
                 playBtn.classList.toggle('is-playing', jbPlaying);
@@ -636,28 +774,35 @@
             if (t && nowTitle && nowMix) {
                 nowTitle.textContent = t.title;
                 nowMix.textContent = `${MIX_META[t.mix].label} · ${fmtClock(t.sec)}`;
+                if (topPill && palaceEntered && jbPlaying) {
+                    topPill.textContent = `♪ ${t.title}`;
+                } else if (topPill) {
+                    topPill.textContent = '✦ Love Palace · Notice · 18 · 12 · 26';
+                }
             }
             window.renderJukeboxList();
         }
 
         function fadeVolume(toVol, ms, done) {
+            if (fadeTimer) { clearInterval(fadeTimer); fadeTimer = null; }
             if (!jbReady || !jbPlayer) { if (done) done(); return; }
             const steps = 8, stepMs = Math.max(20, Math.floor(ms / steps));
             let startVol = JUKEBOX_VOL;
             try { startVol = jbPlayer.getVolume(); } catch (e) {}
             let i = 0;
-            const timer = setInterval(() => {
+            fadeTimer = setInterval(() => {
                 i++;
                 const v = Math.round(startVol + ((toVol - startVol) * i) / steps);
                 try { jbPlayer.setVolume(Math.max(0, Math.min(100, v))); } catch (e) {}
-                if (i >= steps) { clearInterval(timer); if (done) done(); }
+                if (i >= steps) { clearInterval(fadeTimer); fadeTimer = null; if (done) done(); }
             }, stepMs);
         }
 
-        function playTrackByIndex(idx, smooth = true) {
+        // Synchronous inside click gestures (required by mobile Safari/Chrome!)
+        function playTrackByIndex(idx, fromAutoEnd = false) {
             if (idx < 0 || idx >= JUKEBOX_TRACKS.length) return;
-            const prev = JUKEBOX_TRACKS[currentTrackIdx];
             const next = JUKEBOX_TRACKS[idx];
+            const nextVid = MIX_META[next.mix].vid;
             if (currentTrackIdx !== -1 && currentTrackIdx !== idx) jbHistory.push(currentTrackIdx);
             currentTrackIdx = idx;
             jbManualPause = false;
@@ -665,51 +810,82 @@
 
             if (!jbReady || !jbPlayer) return;
 
-            const executeLoad = () => {
+            const executeLoadSync = () => {
+                isSwitchingTrack = true;
                 try {
                     jbPlayer.unMute();
-                    jbPlayer.setVolume(smooth ? 4 : JUKEBOX_VOL);
-                    if (prev && prev.mix === next.mix) {
+                    jbPlayer.setVolume(IS_MOBILE ? JUKEBOX_VOL : 6);
+                    if (loadedVideoId === nextVid) {
                         jbPlayer.seekTo(next.sec, true);
                         jbPlayer.playVideo();
                     } else {
-                        jbPlayer.loadVideoById({
-                            videoId: MIX_META[next.mix].vid,
-                            startSeconds: next.sec
-                        });
+                        loadedVideoId = nextVid;
+                        jbPlayer.loadVideoById({ videoId: nextVid, startSeconds: next.sec });
                     }
-                    fadeVolume(JUKEBOX_VOL, smooth ? 680 : 120, () => { isSwitchingTrack = false; });
+                    if (!IS_MOBILE) {
+                        fadeVolume(JUKEBOX_VOL, 650, () => { isSwitchingTrack = false; });
+                    } else {
+                        setTimeout(() => { isSwitchingTrack = false; }, 1200);
+                    }
                 } catch (e) { isSwitchingTrack = false; }
             };
 
-            if (smooth && jbPlaying) {
+            // Only fade-out before switching on desktop auto-advance; ALWAYS stay synchronous on user taps & mobile!
+            if (fromAutoEnd && !IS_MOBILE && jbPlaying) {
                 isSwitchingTrack = true;
-                fadeVolume(2, 420, executeLoad);
+                fadeVolume(2, 420, executeLoadSync);
             } else {
-                executeLoad();
+                executeLoadSync();
             }
         }
 
-        window.nextShuffleTrack = () => playTrackByIndex(pickRandomTrackIdx(), true);
+        window.enterPalaceWithMusic = function() {
+            palaceEntered = true;
+            jbManualPause = false;
+            document.body.classList.remove('curtain-locked');
+            document.getElementById('entry-curtain')?.classList.add('is-dismissed');
+
+            if (jbReady && jbPlayer) {
+                const t = JUKEBOX_TRACKS[currentTrackIdx];
+                try {
+                    jbPlayer.unMute();
+                    jbPlayer.setVolume(IS_MOBILE ? JUKEBOX_VOL : 8);
+                    jbPlayer.seekTo(t.sec, true);
+                    jbPlayer.playVideo();
+                    if (!IS_MOBILE) fadeVolume(JUKEBOX_VOL, 750);
+                } catch (e) {}
+            }
+        };
+
+        window.nextShuffleTrack = (fromAutoEnd = false) => playTrackByIndex(pickRandomTrackIdx(), fromAutoEnd);
         window.prevTrack = () => {
-            if (jbHistory.length > 0) playTrackByIndex(jbHistory.pop(), true);
-            else window.nextShuffleTrack();
+            if (jbHistory.length > 0) playTrackByIndex(jbHistory.pop(), false);
+            else window.nextShuffleTrack(false);
         };
         window.shuffleFreshQueue = () => {
             refillShuffleQueue(currentTrackIdx);
-            window.nextShuffleTrack();
+            window.nextShuffleTrack(false);
         };
 
         window.toggleJukeboxPlay = function() {
             if (!jbReady || !jbPlayer) return;
             if (jbPlaying) {
                 jbManualPause = true;
-                fadeVolume(0, 260, () => { try { jbPlayer.pauseVideo(); } catch (e) {} });
+                if (IS_MOBILE) {
+                    try { jbPlayer.pauseVideo(); } catch (e) {}
+                } else {
+                    fadeVolume(0, 240, () => { try { jbPlayer.pauseVideo(); } catch (e) {} });
+                }
             } else {
                 jbManualPause = false;
                 if (currentTrackIdx === -1) playTrackByIndex(pickRandomTrackIdx(), false);
                 else {
-                    try { jbPlayer.unMute(); jbPlayer.playVideo(); fadeVolume(JUKEBOX_VOL, 450); } catch (e) {}
+                    try {
+                        jbPlayer.unMute();
+                        jbPlayer.setVolume(IS_MOBILE ? JUKEBOX_VOL : 8);
+                        jbPlayer.playVideo();
+                        if (!IS_MOBILE) fadeVolume(JUKEBOX_VOL, 420);
+                    } catch (e) {}
                 }
             }
         };
@@ -761,60 +937,58 @@
         };
 
         window.playTrackFromMenu = function(idx) {
-            playTrackByIndex(idx, true);
+            playTrackByIndex(idx, false);
             window.closeJukeboxMenu();
         };
 
-        // Monitor current song's timestamp window so it auto-shuffles into a new song at its timestamp
+        // Monitor current song's timestamp window -> auto-shuffles into next random song
         setInterval(() => {
             if (!jbReady || !jbPlayer || !jbPlaying || isSwitchingTrack || currentTrackIdx === -1) return;
             const t = JUKEBOX_TRACKS[currentTrackIdx];
             try {
                 const nowSec = jbPlayer.getCurrentTime();
                 if (nowSec >= t.end - 1.2) {
-                    window.nextShuffleTrack();
+                    window.nextShuffleTrack(true);
                 }
             } catch (e) {}
-        }, 1200);
+        }, 1100);
 
-        function unlockJukeboxOnGesture() {
-            if (jbManualPause || jbPlaying) {
-                window.removeEventListener('pointerdown', unlockJukeboxOnGesture);
-                window.removeEventListener('keydown', unlockJukeboxOnGesture);
-                return;
-            }
-            if (jbReady) {
-                if (currentTrackIdx === -1) playTrackByIndex(pickRandomTrackIdx(), false);
-                else { try { jbPlayer.unMute(); jbPlayer.playVideo(); fadeVolume(JUKEBOX_VOL, 400); } catch (e) {} }
-            }
-        }
-        window.addEventListener('pointerdown', unlockJukeboxOnGesture, { passive: true });
-        window.addEventListener('keydown', unlockJukeboxOnGesture, { passive: true });
+        // Pre-pick a random song right away so the curtain shows what's queued
+        refillShuffleQueue(-1);
+        currentTrackIdx = pickRandomTrackIdx();
+        const initialTrack = JUKEBOX_TRACKS[currentTrackIdx];
+        loadedVideoId = MIX_META[initialTrack.mix].vid;
+        updateJukeboxUI();
 
         window.onYouTubeIframeAPIReady = function() {
-            refillShuffleQueue(-1);
-            const firstIdx = pickRandomTrackIdx();
-            currentTrackIdx = firstIdx;
-            const firstTrack = JUKEBOX_TRACKS[firstIdx];
-            updateJukeboxUI();
-
             const vars = {
-                autoplay: 1, start: firstTrack.sec, controls: 0, disablekb: 1,
+                autoplay: 0, start: initialTrack.sec, controls: 0, disablekb: 1,
                 fs: 0, modestbranding: 1, playsinline: 1, rel: 0
             };
             if (location.protocol.startsWith('http')) vars.origin = location.origin;
 
             jbPlayer = new YT.Player('yt-jukebox-player', {
-                height: '1', width: '1',
-                videoId: MIX_META[firstTrack.mix].vid,
+                height: '135',
+                width: '240',
+                videoId: loadedVideoId,
                 playerVars: vars,
                 events: {
                     onReady(e) {
                         jbReady = true;
-                        e.target.setVolume(JB_INIT_VOL = 10);
-                        e.target.seekTo(firstTrack.sec, true);
-                        e.target.playVideo();
-                        fadeVolume(JUKEBOX_VOL, 900);
+                        const note = document.getElementById('curtain-sound-note');
+                        if (note) {
+                            note.textContent = `♪ Queued: ${initialTrack.title} · tap above to enter`;
+                            note.style.color = '#f5d892';
+                        }
+                        if (palaceEntered && !jbManualPause) {
+                            try {
+                                e.target.unMute();
+                                e.target.setVolume(IS_MOBILE ? JUKEBOX_VOL : 8);
+                                e.target.seekTo(initialTrack.sec, true);
+                                e.target.playVideo();
+                                if (!IS_MOBILE) fadeVolume(JUKEBOX_VOL, 750);
+                            } catch (err) {}
+                        }
                     },
                     onStateChange(e) {
                         if (e.data === YT.PlayerState.PLAYING) {
@@ -822,7 +996,12 @@
                         } else if (e.data === YT.PlayerState.PAUSED) {
                             jbPlaying = false; updateJukeboxUI();
                         } else if (e.data === YT.PlayerState.ENDED && !isSwitchingTrack) {
-                            window.nextShuffleTrack();
+                            window.nextShuffleTrack(true);
+                        }
+                    },
+                    onError() {
+                        if (palaceEntered && !jbManualPause) {
+                            setTimeout(() => window.nextShuffleTrack(true), 600);
                         }
                     }
                 }
