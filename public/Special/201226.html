@@ -1,0 +1,2421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>One Whole Year · 20 · 12 · 26 — Yash &amp; Tanvi</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/jpeg" href="../yash.jpg">
+    <meta name="theme-color" content="#140710">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg-top: #12060f;
+            --bg-mid: #230d1d;
+            --bg-bot: #10060c;
+            --gold: #dfa94b;
+            --gold-soft: #fae09e;
+            --gold-ivory: #fff6df;
+            --rose: #f6b6c9;
+            --rose-soft: #fbd4e0;
+            --sky-blue: #9cd6ff;
+            --border: rgba(250, 224, 158, 0.22);
+            --border-strong: rgba(250, 224, 158, 0.48);
+            --text: #fff9f3;
+            --text-dim: #dec7cf;
+            --text-faint: #a48a94;
+        }
+        html {
+            scroll-behavior: smooth;
+            background: var(--bg-top);
+            -webkit-text-size-adjust: 100%;
+        }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-top);
+            color: var(--text);
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+        body.curtain-locked {
+            overflow: hidden;
+            height: 100vh;
+            height: 100dvh;
+        }
+        button, a, input {
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* In-Viewport 240x135 Invisible YouTube Jukebox Host (PC & Mobile Safe) */
+        #yt-jukebox-host {
+            position: fixed; bottom: 0; right: 0; width: 240px; height: 135px;
+            opacity: 0.001; pointer-events: none; z-index: -1; overflow: hidden;
+        }
+        #yt-jukebox-player { width: 240px; height: 135px; }
+
+        /* Full-Viewport Majestic Canvas */
+        #celebration-canvas {
+            position: fixed; inset: 0; width: 100%; height: 100%;
+            z-index: 0; pointer-events: none;
+        }
+
+        /* Soft Atmospheric Depth Vignette (Brightens Automatically During Angelic Wish!) */
+        .sky-vignette {
+            position: fixed; inset: 0; z-index: 1; pointer-events: none;
+            background: radial-gradient(ellipse 90% 82% at 50% 44%, transparent 40%, rgba(12, 4, 10, 0.46) 100%);
+            transition: opacity 0.9s ease;
+        }
+        body.is-angelic .sky-vignette { opacity: 0.08; }
+
+        /* =====================================================================
+           ANGELIC GOLDEN LIGHT OVERLAY + FLOATING WISH LAYER
+           ===================================================================== */
+        .angel-light-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 75;
+            pointer-events: none;
+            opacity: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background:
+                radial-gradient(ellipse 88% 72% at 50% 35%,
+                    rgba(255, 253, 244, 0.86) 0%,
+                    rgba(252, 232, 180, 0.56) 32%,
+                    rgba(246, 190, 208, 0.28) 64%,
+                    rgba(24, 10, 18, 0) 100%);
+        }
+        .angel-light-overlay.bloom {
+            animation: angelicWash 3.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes angelicWash {
+            0%   { opacity: 0; }
+            18%  { opacity: 0.92; }
+            50%  { opacity: 0.62; }
+            100% { opacity: 0; }
+        }
+        .angel-rays-svg {
+            width: min(115vw, 960px);
+            height: min(115vw, 960px);
+            opacity: 0;
+            transform: scale(0.45) rotate(-14deg);
+        }
+        .angel-light-overlay.bloom .angel-rays-svg {
+            animation: angelRaysSpin 3.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes angelRaysSpin {
+            0%   { opacity: 0; transform: scale(0.38) rotate(-18deg); }
+            22%  { opacity: 0.95; transform: scale(1.04) rotate(2deg); }
+            100% { opacity: 0; transform: scale(1.42) rotate(24deg); }
+        }
+
+        /* Floating Golden Wish Banner Stage (Rises Gracefully Across the Brightened Sky) */
+        #floating-wish-layer {
+            position: fixed;
+            inset: 0;
+            z-index: 82;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .floating-wish-banner {
+            position: fixed;
+            left: 50%;
+            bottom: 18%;
+            width: min(90vw, 590px);
+            transform: translate(-50%, 30px) scale(0.92);
+            padding: 20px 26px;
+            border-radius: 999px;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(255, 249, 234, 0.24), rgba(250, 224, 158, 0.18), rgba(246, 182, 201, 0.2));
+            border: 1px solid rgba(255, 246, 220, 0.72);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow:
+                0 16px 54px rgba(42, 18, 22, 0.42),
+                0 0 46px rgba(250, 224, 158, 0.44),
+                inset 0 1px 0 rgba(255, 255, 255, 0.65);
+            opacity: 0;
+            animation: floatWishUp 5.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .floating-wish-tag {
+            display: block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.62rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: #fff6dc;
+            margin-bottom: 5px;
+            text-shadow: 0 1px 10px rgba(32, 12, 16, 0.75);
+        }
+        .floating-wish-text {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-style: italic;
+            font-weight: 600;
+            font-size: clamp(1.22rem, 3vw, 1.62rem);
+            line-height: 1.42;
+            color: #ffffff;
+            text-shadow: 0 2px 18px rgba(34, 12, 18, 0.85), 0 0 22px rgba(255, 236, 184, 0.6);
+        }
+        @keyframes floatWishUp {
+            0%   { opacity: 0; transform: translate(-50%, 36px) scale(0.9); }
+            14%  { opacity: 1; transform: translate(-50%, -18px) scale(1); }
+            72%  { opacity: 0.98; transform: translate(-50%, -36vh) scale(1.01); }
+            100% { opacity: 0; transform: translate(-50%, -62vh) scale(0.95); }
+        }
+
+        /* Scroll Progress Rail */
+        .scroll-rail {
+            position: fixed; top: 0; left: 0; right: 0; height: 2.5px; z-index: 85;
+            background: rgba(250, 224, 158, 0.08);
+        }
+        .scroll-fill {
+            height: 100%; width: 0%;
+            background: linear-gradient(90deg, var(--rose), var(--gold-soft), #ffffff);
+            box-shadow: 0 0 12px rgba(250, 224, 158, 0.65);
+            transition: width 0.1s linear;
+        }
+
+        /* =====================================================================
+           11:11-STYLE GRAND 1ST ANNIVERSARY ENTRY CURTAIN
+           ===================================================================== */
+        .entry-curtain {
+            position: fixed; inset: 0; z-index: 220;
+            display: flex; align-items: center; justify-content: center; padding: 22px;
+            background:
+                radial-gradient(ellipse 84% 62% at 50% 24%, rgba(84, 24, 48, 0.94), rgba(15, 5, 11, 0.99) 74%);
+            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            transition: opacity 0.78s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.78s ease;
+        }
+        .entry-curtain.is-dismissed { opacity: 0; visibility: hidden; pointer-events: none; }
+        .entry-card {
+            position: relative; width: 100%; max-width: 520px; text-align: center;
+            padding: 44px 30px 36px; border-radius: 26px;
+            background:
+                radial-gradient(ellipse 80% 50% at 50% 0%, rgba(250, 224, 158, 0.14), transparent 65%),
+                linear-gradient(168deg, rgba(48, 17, 32, 0.94), rgba(20, 7, 15, 0.98));
+            border: 1px solid rgba(250, 224, 158, 0.44);
+            border-top: 2px solid var(--gold-soft);
+            box-shadow: 0 36px 100px rgba(0, 0, 0, 0.86), 0 0 90px rgba(246, 182, 201, 0.18);
+        }
+        .entry-crest-wrap {
+            position: relative; width: 92px; height: 92px; margin: 0 auto 14px;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .entry-ring {
+            position: absolute; inset: 0; border-radius: 50%;
+            border: 1px solid rgba(250, 224, 158, 0.34);
+            animation: slowOrbit 18s linear infinite;
+        }
+        .entry-ring::after {
+            content: "✦"; position: absolute; top: -7px; left: 50%; transform: translateX(-50%);
+            font-size: 0.65rem; color: var(--gold-soft);
+        }
+        @keyframes slowOrbit { to { transform: rotate(360deg); } }
+        .entry-emblem { width: 64px; height: 40px; filter: drop-shadow(0 0 18px rgba(250, 224, 158, 0.5)); }
+        .entry-eyebrow {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; letter-spacing: 0.2em;
+            text-transform: uppercase; color: var(--gold-soft); margin-bottom: 12px;
+        }
+        .entry-title {
+            font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(2.5rem, 8vw, 3.6rem);
+            font-weight: 500; line-height: 1.08;
+            background: linear-gradient(135deg, #fffdf8 0%, #fae09e 48%, #f8c2d4 100%);
+            -webkit-background-clip: text; background-clip: text; color: transparent; margin-bottom: 12px;
+        }
+        .entry-sub {
+            font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic;
+            font-size: clamp(1.16rem, 3vw, 1.42rem); color: var(--text-dim); line-height: 1.5; margin-bottom: 28px;
+        }
+        .entry-enter-btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+            background: linear-gradient(135deg, #dfa94b, #fce4a6); color: #1b0912; border: none;
+            font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; font-weight: 600;
+            letter-spacing: 0.14em; text-transform: uppercase; padding: 15px 32px; border-radius: 999px;
+            cursor: pointer; box-shadow: 0 14px 36px rgba(223, 169, 75, 0.4);
+            transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+        }
+        .entry-enter-btn:hover { transform: translateY(-2px); filter: brightness(1.06); box-shadow: 0 18px 44px rgba(223, 169, 75, 0.54); }
+        .entry-enter-btn:active { transform: scale(0.97); }
+        .entry-sound-note {
+            margin-top: 16px; font-family: 'JetBrains Mono', monospace; font-size: 0.64rem;
+            letter-spacing: 0.11em; text-transform: uppercase; color: rgba(222, 199, 207, 0.78);
+        }
+
+        /* =====================================================================
+           TOP BAR + 48-TRACK JUKEBOX DRAWER
+           ===================================================================== */
+        .top-bar {
+            position: sticky; top: 0; z-index: 60;
+            border-bottom: 1px solid rgba(250, 224, 158, 0.18);
+            background: rgba(20, 8, 15, 0.84);
+            backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+        }
+        .top-bar-inner {
+            max-width: 1020px; margin: 0 auto; padding: 12px 22px;
+            display: flex; align-items: center; justify-content: space-between; gap: 12px;
+        }
+        .back-link { color: var(--text-dim); text-decoration: none; font-size: 0.83rem; white-space: nowrap; transition: color 0.2s; }
+        .back-link:hover { color: var(--gold-soft); }
+
+        .top-pill {
+            display: inline-flex; align-items: center; gap: 8px;
+            font-family: 'JetBrains Mono', monospace; font-size: 0.67rem; letter-spacing: 0.11em;
+            text-transform: uppercase; color: var(--gold-soft);
+            background: rgba(223, 169, 75, 0.14); border: 1px solid rgba(250, 224, 158, 0.34);
+            padding: 5px 14px; border-radius: 999px; white-space: nowrap;
+            max-width: 340px; overflow: hidden; text-overflow: ellipsis;
+        }
+
+        .top-actions { display: inline-flex; align-items: center; gap: 7px; }
+        .ctrl-btn {
+            display: inline-flex; align-items: center; gap: 6px;
+            background: rgba(255, 245, 238, 0.06); border: 1px solid rgba(250, 224, 158, 0.26);
+            color: var(--text-dim); font-family: 'JetBrains Mono', monospace; font-size: 0.68rem;
+            letter-spacing: 0.05em; text-transform: uppercase; padding: 6px 11px; border-radius: 7px;
+            cursor: pointer; min-height: 34px; transition: all 0.2s ease;
+        }
+        .ctrl-btn:hover, .ctrl-btn.active {
+            border-color: var(--gold-soft); color: var(--gold-soft); background: rgba(223, 169, 75, 0.18);
+        }
+        .eq-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 10px; }
+        .eq-bars i { display: block; width: 2px; height: 3px; background: currentColor; border-radius: 1px; opacity: 0.45; }
+        .ctrl-btn.is-playing .eq-bars i { opacity: 1; animation: eqPulse 0.9s ease-in-out infinite alternate; }
+        .ctrl-btn.is-playing .eq-bars i:nth-child(2) { animation-delay: 0.22s; }
+        .ctrl-btn.is-playing .eq-bars i:nth-child(3) { animation-delay: 0.44s; }
+        @keyframes eqPulse { 0% { height: 3px; } 100% { height: 10px; } }
+
+        .jukebox-backdrop {
+            position: fixed; inset: 0; z-index: 90;
+            background: rgba(9, 4, 7, 0.68); backdrop-filter: blur(6px);
+            opacity: 0; pointer-events: none; transition: opacity 0.26s ease;
+        }
+        .jukebox-backdrop.open { opacity: 1; pointer-events: auto; }
+
+        .jukebox-drawer {
+            position: fixed; top: 62px; right: 18px; z-index: 95;
+            width: min(430px, calc(100vw - 24px)); max-height: min(76dvh, 620px);
+            border-radius: 18px;
+            background: linear-gradient(170deg, rgba(38, 15, 26, 0.98), rgba(16, 6, 12, 0.99));
+            border: 1px solid rgba(250, 224, 158, 0.4);
+            box-shadow: 0 28px 80px rgba(0, 0, 0, 0.88);
+            display: flex; flex-direction: column; overflow: hidden;
+            opacity: 0; transform: translateY(-10px) scale(0.98); pointer-events: none;
+            transition: opacity 0.26s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .jukebox-drawer.open { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+
+        .jb-head { padding: 16px 18px 14px; border-bottom: 1px solid rgba(250, 224, 158, 0.18); display: flex; flex-direction: column; gap: 11px; }
+        .jb-top-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+        .jb-kicker { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-soft); margin-bottom: 3px; }
+        .jb-now { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.32rem; font-weight: 600; color: #fff8ef; line-height: 1.15; }
+        .jb-mix { font-size: 0.74rem; color: var(--text-dim); margin-top: 2px; }
+        .jb-close {
+            width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0;
+            background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(250, 224, 158, 0.22);
+            color: var(--text-dim); font-size: 1.1rem; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .jb-close:hover { color: var(--gold-soft); border-color: var(--gold-soft); }
+
+        .jb-transport { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+        .jb-act {
+            background: rgba(255, 245, 236, 0.06); border: 1px solid rgba(250, 224, 158, 0.22);
+            color: #f6ebe4; font-family: 'JetBrains Mono', monospace; font-size: 0.64rem;
+            letter-spacing: 0.05em; text-transform: uppercase; padding: 9px 6px; border-radius: 8px;
+            cursor: pointer; transition: all 0.18s ease;
+        }
+        .jb-act:hover { border-color: var(--gold-soft); color: var(--gold-soft); background: rgba(223, 169, 75, 0.16); }
+
+        .jb-filters { display: flex; gap: 5px; flex-wrap: wrap; }
+        .jb-filter {
+            background: transparent; border: 1px solid rgba(250, 224, 158, 0.16);
+            color: var(--text-dim); font-family: 'JetBrains Mono', monospace; font-size: 0.61rem;
+            padding: 5px 10px; border-radius: 999px; cursor: pointer;
+        }
+        .jb-filter.active { background: rgba(223, 169, 75, 0.2); border-color: var(--gold-soft); color: var(--gold-soft); }
+
+        .jb-search {
+            width: 100%; background: rgba(12, 5, 9, 0.62); border: 1px solid rgba(250, 224, 158, 0.22);
+            border-radius: 9px; padding: 9px 12px; color: #fff8ef; font-size: 16px; outline: none;
+        }
+        .jb-search:focus { border-color: var(--gold-soft); }
+        .jb-search::placeholder { color: rgba(222, 199, 207, 0.5); }
+
+        .jb-list { overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 8px 10px 14px; display: flex; flex-direction: column; gap: 4px; }
+        .jb-track {
+            width: 100%; text-align: left; background: transparent;
+            border: 1px solid transparent; border-radius: 10px; padding: 10px 12px;
+            display: flex; justify-content: space-between; align-items: center; gap: 10px;
+            cursor: pointer; transition: all 0.16s ease;
+        }
+        .jb-track:hover { background: rgba(255, 245, 236, 0.06); border-color: rgba(250, 224, 158, 0.18); }
+        .jb-track.active { background: rgba(223, 169, 75, 0.18); border-color: rgba(250, 224, 158, 0.45); }
+        .jb-t-title { font-size: 0.85rem; color: #fff6ee; font-weight: 500; }
+        .jb-t-sub { font-size: 0.69rem; color: var(--text-dim); margin-top: 1px; }
+        .jb-t-time { font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; color: var(--gold-soft); flex-shrink: 0; }
+
+        /* =====================================================================
+           MAIN EDITORIAL ANNIVERSARY FLOW
+           ===================================================================== */
+        .anniv-main {
+            position: relative; z-index: 2; width: 100%; max-width: 920px; margin: 0 auto;
+            padding: 44px 20px calc(104px + env(safe-area-inset-bottom, 0px));
+            display: flex; flex-direction: column; gap: 52px;
+        }
+
+        .reveal {
+            opacity: 0; transform: translateY(22px);
+            transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.in-view { opacity: 1; transform: translateY(0); }
+
+        /* HERO STAGE WITH CELESTIAL MEDALLION */
+        .hero-stage { text-align: center; padding: 18px 10px 8px; }
+        .hero-medallion {
+            position: relative; width: 96px; height: 96px; margin: 0 auto 18px;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .hero-medallion-ring {
+            position: absolute; inset: 0; border-radius: 50%;
+            border: 1px solid rgba(250, 224, 158, 0.38);
+            box-shadow: 0 0 36px rgba(250, 224, 158, 0.18), inset 0 0 24px rgba(246, 182, 201, 0.12);
+            animation: slowOrbit 22s linear infinite;
+        }
+        .hero-medallion-ring::before {
+            content: "✦"; position: absolute; top: -7px; left: 50%; transform: translateX(-50%);
+            font-size: 0.68rem; color: var(--gold-soft);
+        }
+        .hero-medallion-ring.inner {
+            inset: 9px; border-style: dashed; border-color: rgba(246, 182, 201, 0.32);
+            animation-direction: reverse; animation-duration: 30s;
+        }
+        .hero-medallion-num {
+            font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.9rem; font-weight: 600;
+            color: var(--gold-soft); letter-spacing: 0.04em;
+            text-shadow: 0 0 22px rgba(250, 224, 158, 0.55);
+        }
+
+        .hero-dates {
+            display: inline-flex; align-items: center; gap: 12px;
+            font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; letter-spacing: 0.18em;
+            text-transform: uppercase; color: var(--gold-soft); margin-bottom: 14px;
+            text-shadow: 0 2px 14px rgba(14, 5, 10, 0.85);
+        }
+        .hero-dates::before, .hero-dates::after {
+            content: ""; width: 28px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold));
+        }
+        .hero-dates::after { background: linear-gradient(90deg, var(--gold), transparent); }
+
+        .hero-badge-num {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: clamp(3.4rem, 10vw, 6.4rem); font-weight: 500; line-height: 1.02; letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #ffffff 0%, #fce3a2 46%, #f8bfd2 100%);
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+            filter: drop-shadow(0 12px 34px rgba(250, 224, 158, 0.24));
+            margin-bottom: 14px;
+        }
+        .hero-tagline {
+            font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic;
+            font-size: clamp(1.24rem, 2.8vw, 1.68rem); color: #ebd7de;
+            max-width: 640px; margin: 0 auto 28px; line-height: 1.48;
+            text-shadow: 0 2px 18px rgba(12, 4, 10, 0.85);
+        }
+
+        /* Live 1-Year Milestone Clock */
+        .clock-shell {
+            max-width: 650px; margin: 0 auto 18px; padding: 22px 22px 20px; border-radius: 22px;
+            background: linear-gradient(165deg, rgba(38, 15, 28, 0.72), rgba(18, 7, 15, 0.78));
+            border: 1px solid var(--border-strong); backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 24px 66px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 244, 218, 0.18);
+        }
+        .clock-kicker {
+            display: inline-flex; align-items: center; gap: 8px;
+            font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; letter-spacing: 0.16em;
+            text-transform: uppercase; color: var(--rose-soft); margin-bottom: 14px;
+        }
+        .live-heart-dot {
+            width: 7px; height: 7px; border-radius: 50%; background: var(--rose);
+            box-shadow: 0 0 12px var(--rose); animation: pulseBeat 1.5s ease-in-out infinite;
+        }
+        @keyframes pulseBeat { 0%, 100% { transform: scale(0.9); opacity: 0.75; } 50% { transform: scale(1.3); opacity: 1; } }
+        .clock-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+        .clock-unit {
+            background: rgba(14, 6, 12, 0.62); border: 1px solid rgba(250, 224, 158, 0.24);
+            border-radius: 13px; padding: 12px 6px;
+        }
+        .clock-val {
+            font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(1.65rem, 4vw, 2.4rem);
+            font-weight: 600; color: var(--gold-soft); line-height: 1.05; font-variant-numeric: tabular-nums;
+        }
+        .clock-lbl {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; letter-spacing: 0.12em;
+            text-transform: uppercase; color: var(--text-faint); margin-top: 4px;
+        }
+
+        /* One Year in Numbers Stat Strip */
+        .stats-ribbon {
+            max-width: 650px; margin: 0 auto 26px;
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px;
+        }
+        .stat-chip {
+            padding: 11px 10px; border-radius: 13px;
+            background: rgba(28, 11, 22, 0.56); backdrop-filter: blur(8px);
+            border: 1px solid rgba(246, 182, 201, 0.22);
+        }
+        .stat-val {
+            font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.38rem; font-weight: 600;
+            color: var(--gold-ivory); line-height: 1.1;
+        }
+        .stat-lbl {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.58rem; letter-spacing: 0.1em;
+            text-transform: uppercase; color: var(--rose); margin-top: 3px;
+        }
+
+        .hero-actions { display: inline-flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 11px; }
+        .spark-btn {
+            display: inline-flex; align-items: center; gap: 9px;
+            background: linear-gradient(135deg, rgba(223, 169, 75, 0.28), rgba(246, 182, 201, 0.28));
+            border: 1px solid rgba(250, 224, 158, 0.68); color: #fffaf2;
+            font-family: 'JetBrains Mono', monospace; font-size: 0.71rem; letter-spacing: 0.12em;
+            text-transform: uppercase; padding: 13px 23px; border-radius: 999px; cursor: pointer;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.42), 0 0 28px rgba(250, 224, 158, 0.2);
+            transition: all 0.24s ease;
+        }
+        .spark-btn:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(135deg, rgba(223, 169, 75, 0.42), rgba(246, 182, 201, 0.4));
+            border-color: #ffffff;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48), 0 0 40px rgba(250, 224, 158, 0.36);
+        }
+        .spark-btn:active { transform: scale(0.97); }
+        .ghost-btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(20, 8, 16, 0.66); border: 1px solid var(--border);
+            backdrop-filter: blur(8px);
+            color: var(--text-dim); font-family: 'JetBrains Mono', monospace; font-size: 0.7rem;
+            letter-spacing: 0.1em; text-transform: uppercase; padding: 12px 20px; border-radius: 999px;
+            text-decoration: none; cursor: pointer; transition: all 0.22s ease;
+        }
+        .ghost-btn:hover { border-color: var(--gold-soft); color: var(--gold-soft); }
+
+        /* =====================================================================
+           UPGRADED 7-CHAPTER TIMELINE RIBBON
+           ===================================================================== */
+        .section-kicker {
+            text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 0.68rem;
+            letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-soft); margin-bottom: 8px;
+            text-shadow: 0 2px 12px rgba(14, 5, 10, 0.85);
+        }
+        .section-title {
+            text-align: center; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500;
+            font-size: clamp(1.9rem, 4.4vw, 2.7rem); color: var(--text); margin-bottom: 18px;
+            text-shadow: 0 4px 22px rgba(14, 5, 10, 0.85);
+        }
+
+        .milestones-box {
+            border-radius: 22px; padding: 26px 24px 24px;
+            background: linear-gradient(165deg, rgba(34, 14, 26, 0.72), rgba(16, 7, 13, 0.78));
+            border: 1px solid rgba(250, 224, 158, 0.28); backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 26px 68px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 240, 214, 0.14);
+        }
+        .milestone-pills {
+            display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 20px;
+        }
+        .ms-pill {
+            background: rgba(255, 245, 238, 0.05); border: 1px solid rgba(250, 224, 158, 0.22);
+            color: var(--text-dim); font-family: 'JetBrains Mono', monospace; font-size: 0.66rem;
+            letter-spacing: 0.07em; text-transform: uppercase; padding: 8px 13px; border-radius: 999px;
+            cursor: pointer; transition: all 0.22s ease;
+        }
+        .ms-pill:hover, .ms-pill.active {
+            background: linear-gradient(135deg, rgba(223, 169, 75, 0.24), rgba(246, 182, 201, 0.18));
+            border-color: var(--gold-soft); color: var(--gold-ivory);
+            box-shadow: 0 0 18px rgba(250, 224, 158, 0.18);
+        }
+        .ms-stage {
+            position: relative; text-align: center; padding: 22px 24px; border-radius: 16px;
+            background: rgba(14, 6, 12, 0.54); border: 1px solid rgba(250, 224, 158, 0.18);
+        }
+        .ms-icon { font-size: 1.3rem; margin-bottom: 6px; color: var(--gold-soft); }
+        .ms-tag {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.64rem; letter-spacing: 0.16em;
+            text-transform: uppercase; color: var(--rose); margin-bottom: 6px;
+        }
+        .ms-heading {
+            font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(1.38rem, 3vw, 1.66rem);
+            font-weight: 600; color: var(--gold-soft); margin-bottom: 8px;
+        }
+        .ms-desc {
+            font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic;
+            font-size: 1.2rem; color: var(--text); line-height: 1.58; max-width: 610px; margin: 0 auto 16px;
+        }
+        .ms-nav-row {
+            display: inline-flex; align-items: center; gap: 14px;
+            font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; color: var(--text-faint);
+        }
+        .ms-arrow-btn {
+            background: rgba(255, 245, 238, 0.06); border: 1px solid rgba(250, 224, 158, 0.26);
+            color: var(--gold-soft); padding: 6px 13px; border-radius: 999px; cursor: pointer;
+            font-family: inherit; font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.08em;
+            transition: all 0.2s ease;
+        }
+        .ms-arrow-btn:hover { background: rgba(223, 169, 75, 0.2); border-color: var(--gold-soft); }
+
+        /* =====================================================================
+           MAJESTIC MANUSCRIPT FOLIO (YASH TO SIYA)
+           ===================================================================== */
+        .folio-outer {
+            position: relative; padding: 10px; border-radius: 28px;
+            background: linear-gradient(145deg, rgba(250, 224, 158, 0.46), rgba(168, 38, 72, 0.38), rgba(250, 224, 158, 0.34));
+            box-shadow: 0 36px 96px rgba(0, 0, 0, 0.72), 0 0 80px rgba(246, 182, 201, 0.14);
+        }
+        .folio-card {
+            position: relative; border-radius: 20px;
+            background:
+                radial-gradient(ellipse 88% 30% at 50% 0%, rgba(250, 224, 158, 0.12), transparent 70%),
+                radial-gradient(ellipse 88% 30% at 50% 100%, rgba(246, 182, 201, 0.13), transparent 70%),
+                linear-gradient(175deg, rgba(28, 12, 22, 0.9) 0%, rgba(16, 7, 13, 0.94) 100%);
+            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(250, 224, 158, 0.3);
+            padding: 52px 46px 46px; overflow: hidden;
+        }
+        .folio-corner { position: absolute; width: 26px; height: 26px; border-color: rgba(250, 224, 158, 0.56); pointer-events: none; }
+        .folio-corner.tl { top: 14px; left: 14px; border-top: 1.5px solid; border-left: 1.5px solid; border-top-left-radius: 7px; }
+        .folio-corner.tr { top: 14px; right: 14px; border-top: 1.5px solid; border-right: 1.5px solid; border-top-right-radius: 7px; }
+        .folio-corner.bl { bottom: 14px; left: 14px; border-bottom: 1.5px solid; border-left: 1.5px solid; border-bottom-left-radius: 7px; }
+        .folio-corner.br { bottom: 14px; right: 14px; border-bottom: 1.5px solid; border-right: 1.5px solid; border-bottom-right-radius: 7px; }
+
+        .folio-header {
+            text-align: center; margin-bottom: 34px; padding-bottom: 26px;
+            border-bottom: 1px solid rgba(250, 224, 158, 0.22);
+        }
+        .folio-eyebrow {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.67rem; letter-spacing: 0.18em;
+            text-transform: uppercase; color: var(--gold-soft); margin-bottom: 14px;
+        }
+        .folio-shout {
+            font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(1.72rem, 3.8vw, 2.55rem);
+            font-weight: 600; line-height: 1.24; color: var(--gold-soft); margin-bottom: 12px;
+            text-shadow: 0 4px 26px rgba(0, 0, 0, 0.65), 0 0 24px rgba(250, 224, 158, 0.2);
+        }
+        .folio-shout-sub {
+            font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic;
+            font-size: clamp(1.24rem, 2.6vw, 1.56rem); color: var(--rose-soft); line-height: 1.4;
+        }
+
+        .letter-chapter-tag {
+            display: flex; align-items: center; justify-content: center; gap: 14px;
+            margin: 36px 0 22px; font-family: 'JetBrains Mono', monospace; font-size: 0.65rem;
+            letter-spacing: 0.18em; text-transform: uppercase; color: rgba(250, 224, 158, 0.88);
+        }
+        .letter-chapter-tag::before, .letter-chapter-tag::after {
+            content: ""; flex: 1; max-width: 96px; height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(250, 224, 158, 0.44));
+        }
+        .letter-chapter-tag::after { background: linear-gradient(90deg, rgba(250, 224, 158, 0.44), transparent); }
+
+        .letter-prose {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: clamp(1.22rem, 2.3vw, 1.42rem); line-height: 1.84; color: #fcf4ec;
+            max-width: 680px; margin: 0 auto;
+        }
+        .letter-prose p + p { margin-top: 20px; }
+        .letter-prose .hl-gold { color: var(--gold-soft); font-weight: 500; }
+        .letter-prose .hl-rose { color: var(--rose); font-style: italic; font-weight: 500; }
+        .letter-prose .hl-caps { color: #fff4ce; font-weight: 600; letter-spacing: 0.04em; }
+
+        /* Illuminated Shayari Verse Plaque */
+        .shayari-plaque {
+            position: relative; margin: 36px auto; padding: 36px 28px; max-width: 620px;
+            border-radius: 20px; text-align: center;
+            background:
+                radial-gradient(ellipse 84% 64% at 50% 50%, rgba(250, 224, 158, 0.14), transparent 72%),
+                rgba(16, 6, 13, 0.72);
+            border: 1px solid rgba(250, 224, 158, 0.44);
+            box-shadow: 0 20px 58px rgba(0, 0, 0, 0.55), 0 0 40px rgba(250, 224, 158, 0.1), inset 0 1px 0 rgba(255, 246, 216, 0.2);
+        }
+        .shayari-kicker {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; letter-spacing: 0.18em;
+            text-transform: uppercase; color: var(--gold-soft); margin-bottom: 20px;
+        }
+        .shayari-stanza {
+            font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic;
+            font-size: clamp(1.3rem, 2.7vw, 1.62rem); line-height: 1.74; color: #fff6e4;
+        }
+        .shayari-stanza + .shayari-stanza {
+            margin-top: 22px; padding-top: 20px; border-top: 1px dashed rgba(250, 224, 158, 0.24);
+        }
+
+        .remember-quote {
+            margin: 30px auto; padding: 26px 26px; max-width: 640px; border-radius: 16px;
+            background: linear-gradient(135deg, rgba(168, 38, 72, 0.22), rgba(223, 169, 75, 0.16));
+            border: 1px solid rgba(246, 182, 201, 0.4); border-left: 3px solid var(--gold-soft);
+            font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic;
+            font-size: clamp(1.26rem, 2.5vw, 1.52rem); line-height: 1.68; color: #fff5e0; text-align: center;
+        }
+
+        .closing-cheer {
+            text-align: center; margin: 30px auto 24px; padding: 24px 18px;
+            border-top: 1px solid rgba(250, 224, 158, 0.26); border-bottom: 1px solid rgba(250, 224, 158, 0.26);
+        }
+        .closing-cheer-main { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(1.65rem, 3.6vw, 2.3rem); font-weight: 600; color: var(--gold-soft); margin-bottom: 10px; }
+        .closing-cheer-names { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: clamp(1.18rem, 2.3vw, 1.42rem); color: var(--rose); margin-bottom: 10px; line-height: 1.5; }
+        .closing-cheer-love { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(1.34rem, 2.8vw, 1.72rem); font-weight: 600; color: #ffffff; }
+
+        .folio-signoff {
+            max-width: 680px; margin: 28px auto 0; padding-top: 22px;
+            border-top: 1px solid rgba(250, 224, 158, 0.22);
+            display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 14px;
+        }
+        .sign-lead { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 1.12rem; color: var(--text-dim); display: block; margin-bottom: 4px; }
+        .sign-name { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 1.92rem; font-weight: 500; color: var(--gold-soft); }
+        .sign-meta { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-faint); }
+
+        /* =====================================================================
+           TWO-COLUMN INTERACTIVE KEEPSAKE ROW: HOLD FOR A HUG + NICKNAME CHARMS
+           ===================================================================== */
+        .pyaara-duo {
+            display: grid;
+            grid-template-columns: 0.92fr 1.18fr;
+            gap: 20px;
+            align-items: stretch;
+        }
+
+        .hug-card, .charms-card {
+            border-radius: 22px;
+            padding: 28px 24px;
+            background: linear-gradient(162deg, rgba(38, 15, 28, 0.74), rgba(16, 7, 13, 0.8));
+            border: 1px solid rgba(246, 182, 201, 0.3);
+            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+            text-align: center;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.54), inset 0 1px 0 rgba(255, 240, 226, 0.12);
+            display: flex; flex-direction: column; justify-content: space-between; align-items: center;
+        }
+
+        /* Interactive Press & Hold Heart Hug Ring */
+        .hug-btn-wrap {
+            position: relative; width: 118px; height: 118px; margin: 14px auto;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .hug-ring-svg {
+            position: absolute; inset: 0; width: 100%; height: 100%;
+            transform: rotate(-90deg); pointer-events: none;
+        }
+        .hug-ring-track { fill: none; stroke: rgba(250, 224, 158, 0.2); stroke-width: 3; }
+        .hug-ring-fill {
+            fill: none; stroke: url(#hugGrad); stroke-width: 3.5; stroke-linecap: round;
+            stroke-dasharray: 326.7; stroke-dashoffset: 326.7;
+            transition: stroke-dashoffset 0.05s linear;
+        }
+        .hug-btn {
+            width: 90px; height: 90px; border-radius: 50%; border: 1px solid rgba(250, 224, 158, 0.45);
+            background: radial-gradient(circle at 35% 30%, rgba(246, 182, 201, 0.28), rgba(143, 29, 50, 0.42));
+            color: var(--gold-ivory); font-size: 1.9rem; cursor: pointer;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            user-select: none; -webkit-user-select: none;
+            box-shadow: 0 0 28px rgba(246, 182, 201, 0.22);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .hug-btn.is-holding {
+            transform: scale(0.94);
+            box-shadow: 0 0 44px rgba(250, 224, 158, 0.56);
+        }
+        .hug-btn small {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.52rem; letter-spacing: 0.14em;
+            text-transform: uppercase; color: var(--gold-soft); margin-top: 2px;
+        }
+        .hug-output {
+            min-height: 54px; width: 100%; padding: 12px 14px; border-radius: 12px;
+            background: rgba(14, 6, 12, 0.52); border: 1px solid rgba(250, 224, 158, 0.18);
+            font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic;
+            font-size: 1.12rem; line-height: 1.5; color: #fff4df;
+        }
+
+        .charm-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 14px 0 16px; }
+        .name-charm {
+            background: rgba(255, 245, 238, 0.06); border: 1px solid rgba(246, 182, 201, 0.3);
+            color: #fce8ef; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic;
+            font-size: 1.1rem; padding: 7px 15px; border-radius: 999px; cursor: pointer; transition: all 0.22s ease;
+        }
+        .name-charm:hover, .name-charm.active {
+            background: linear-gradient(135deg, rgba(246, 182, 201, 0.26), rgba(250, 224, 158, 0.22));
+            border-color: var(--gold-soft); color: var(--gold-ivory); transform: translateY(-2px);
+        }
+        .charm-note {
+            min-height: 54px; width: 100%; padding: 12px 16px; border-radius: 12px;
+            background: rgba(14, 6, 12, 0.52); border: 1px solid rgba(250, 224, 158, 0.18);
+            font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic;
+            font-size: 1.15rem; line-height: 1.52; color: #fff4df; transition: opacity 0.25s ease;
+        }
+
+        /* =====================================================================
+           SIYA'S LETTER — WAX-SEALED VELVET KEEPSAKE
+           ===================================================================== */
+        .siya-keepsake-card {
+            border-radius: 24px; padding: 38px 32px 34px;
+            background:
+                radial-gradient(ellipse 84% 48% at 50% 0%, rgba(168, 38, 72, 0.26), transparent 68%),
+                linear-gradient(170deg, rgba(34, 13, 24, 0.84), rgba(15, 6, 12, 0.9));
+            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(250, 224, 158, 0.36);
+            box-shadow: 0 30px 84px rgba(0, 0, 0, 0.68);
+            text-align: center;
+        }
+        .siya-intro {
+            font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic;
+            font-size: 1.2rem; color: var(--text-dim); max-width: 560px; margin: 0 auto 24px; line-height: 1.55;
+        }
+        .seal-trigger-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-bottom: 8px; }
+        .wax-seal-btn {
+            position: relative; width: 82px; height: 82px; padding: 0; border: none;
+            background: transparent; cursor: pointer; border-radius: 50%;
+            transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
+        }
+        .wax-seal-btn::before {
+            content: ""; position: absolute; inset: 6px; border-radius: 50%;
+            box-shadow: 0 0 30px rgba(188, 42, 66, 0.62), 0 0 16px rgba(250, 224, 158, 0.26);
+            animation: sealGlow 3.2s ease-in-out infinite; pointer-events: none;
+        }
+        @keyframes sealGlow { 0%, 100% { transform: scale(0.95); opacity: 0.6; } 50% { transform: scale(1.1); opacity: 1; } }
+        .wax-seal-btn:hover { transform: scale(1.08) rotate(-3deg); filter: brightness(1.08); }
+        .wax-seal-btn:active { transform: scale(0.96); }
+        .wax-seal-svg { width: 100%; height: 100%; display: block; overflow: visible; filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.78)); }
+        .seal-caption { font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-soft); }
+
+        .siya-collapse { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.78s cubic-bezier(0.22, 1, 0.36, 1); }
+        .siya-keepsake-card.is-open .siya-collapse { grid-template-rows: 1fr; }
+        .siya-collapse-inner { overflow: hidden; }
+        .siya-parchment {
+            margin-top: 26px; padding: 36px 34px 32px; border-radius: 16px; text-align: left;
+            background:
+                radial-gradient(ellipse 80% 40% at 50% 0%, rgba(246, 182, 201, 0.1), transparent 70%),
+                rgba(16, 7, 13, 0.78);
+            border: 1px solid rgba(250, 224, 158, 0.28);
+            box-shadow: inset 0 1px 0 rgba(255, 240, 224, 0.12);
+            opacity: 0; transform: translateY(-8px);
+            transition: opacity 0.55s ease 0.15s, transform 0.6s ease 0.1s;
+        }
+        .siya-keepsake-card.is-open .siya-parchment { opacity: 1; transform: translateY(0); }
+
+        .siya-prose {
+            font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(1.2rem, 2.3vw, 1.38rem);
+            line-height: 1.82; color: #faf0f3; max-width: 660px; margin: 0 auto;
+        }
+        .siya-prose p + p { margin-top: 18px; }
+        .siya-prose .siya-hl { color: var(--rose); font-style: italic; font-weight: 500; }
+        .siya-prose .siya-gold { color: var(--gold-soft); font-weight: 500; }
+
+        .siya-closing-lines {
+            margin: 26px auto 0; padding: 20px 18px; max-width: 560px; text-align: center;
+            border-top: 1px solid rgba(246, 182, 201, 0.26); border-bottom: 1px solid rgba(250, 224, 158, 0.26);
+            font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic;
+            font-size: clamp(1.26rem, 2.5vw, 1.54rem); line-height: 1.65; color: var(--gold-soft);
+        }
+        .siya-yash-promise {
+            margin-top: 22px; padding: 16px 20px; border-radius: 12px;
+            background: rgba(223, 169, 75, 0.11); border: 1px dashed rgba(250, 224, 158, 0.38);
+            text-align: center; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic;
+            font-size: 1.15rem; color: #fff3da; line-height: 1.56;
+        }
+
+        /* =====================================================================
+           GRAND ANGELIC GOLDEN WISH FINALE (OPEN-SKY RADIANT SANCTUARY)
+           ===================================================================== */
+        .year-two-stage {
+            position: relative;
+            text-align: center;
+            padding: 46px 26px 42px;
+            border-radius: 26px;
+            background:
+                radial-gradient(ellipse 90% 70% at 50% 0%, rgba(250, 224, 158, 0.16), transparent 68%),
+                radial-gradient(ellipse 90% 60% at 50% 100%, rgba(246, 182, 201, 0.14), transparent 70%),
+                linear-gradient(165deg, rgba(42, 17, 30, 0.66), rgba(18, 8, 15, 0.72));
+            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(250, 224, 158, 0.44);
+            box-shadow: 0 28px 80px rgba(0, 0, 0, 0.58), 0 0 60px rgba(250, 224, 158, 0.1);
+            transition: border-color 0.6s ease, box-shadow 0.6s ease, background 0.6s ease;
+        }
+        .year-two-stage.is-glowing {
+            border-color: rgba(255, 250, 232, 0.85);
+            box-shadow: 0 28px 80px rgba(0, 0, 0, 0.48), 0 0 90px rgba(250, 224, 158, 0.38);
+        }
+        .golden-wish-btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 11px;
+            background: linear-gradient(135deg, #dfa94b 0%, #fce5a8 52%, #f6c2d2 100%);
+            color: #1c0912; border: none;
+            font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; font-weight: 600;
+            letter-spacing: 0.14em; text-transform: uppercase;
+            padding: 15px 30px; border-radius: 999px; cursor: pointer;
+            box-shadow: 0 12px 38px rgba(223, 169, 75, 0.42), 0 0 32px rgba(250, 224, 158, 0.32);
+            transition: transform 0.24s ease, box-shadow 0.24s ease, filter 0.24s ease;
+        }
+        .golden-wish-btn:hover {
+            transform: translateY(-2px) scale(1.02);
+            filter: brightness(1.06);
+            box-shadow: 0 16px 46px rgba(223, 169, 75, 0.58), 0 0 48px rgba(255, 244, 212, 0.5);
+        }
+        .golden-wish-btn:active { transform: scale(0.97); }
+        .wish-counter-badge {
+            margin-top: 14px;
+            font-family: 'JetBrains Mono', monospace; font-size: 0.63rem; letter-spacing: 0.16em;
+            text-transform: uppercase; color: rgba(250, 224, 158, 0.78);
+        }
+        .wish-readout {
+            min-height: 44px; margin: 16px auto 0; max-width: 600px;
+            font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic;
+            font-size: clamp(1.28rem, 2.8vw, 1.6rem); line-height: 1.52; color: #fff6e2;
+            text-shadow: 0 2px 18px rgba(20, 6, 12, 0.85), 0 0 18px rgba(250, 224, 158, 0.28);
+            transition: opacity 0.28s ease;
+        }
+
+        .bottom-nav {
+            text-align: center; display: inline-flex; align-items: center; justify-content: center;
+            gap: 22px; flex-wrap: wrap; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; margin: 0 auto;
+        }
+        .bottom-nav a {
+            color: var(--text-dim); text-decoration: none; border-bottom: 1px solid rgba(250, 224, 158, 0.38);
+            padding-bottom: 2px; transition: color 0.2s, border-color 0.2s;
+            text-shadow: 0 2px 12px rgba(12, 4, 10, 0.9);
+        }
+        .bottom-nav a:hover { color: var(--gold-soft); border-color: var(--gold-soft); }
+
+        @media (max-width: 820px) {
+            .top-bar-inner {
+                display: grid; grid-template-columns: 1fr auto;
+                align-items: center; row-gap: 8px; padding: 11px 14px 13px;
+            }
+            .top-pill { grid-column: 1 / -1; justify-self: center; font-size: 0.62rem; padding: 4px 12px; max-width: 92vw; }
+            .jukebox-drawer { top: 96px; right: 12px; }
+            .pyaara-duo { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 640px) {
+            .entry-card { padding: 32px 20px 28px; }
+            .anniv-main { padding: 28px 14px calc(78px + env(safe-area-inset-bottom, 0px)); gap: 36px; }
+            .clock-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+            .stats-ribbon { grid-template-columns: repeat(2, 1fr); }
+            .folio-card { padding: 30px 18px 28px; }
+            .shayari-plaque { padding: 24px 16px; }
+            .remember-quote { padding: 18px 16px; }
+            .siya-keepsake-card { padding: 28px 16px 26px; }
+            .siya-parchment { padding: 24px 16px 22px; }
+            .milestones-box, .hug-card, .charms-card, .year-two-stage { padding: 24px 16px; }
+            .floating-wish-banner { border-radius: 20px; padding: 16px 18px; }
+            .ctrl-btn .hide-sm { display: none; }
+        }
+    </style>
+</head>
+<body class="curtain-locked">
+
+    <div class="scroll-rail" aria-hidden="true"><div id="scroll-fill" class="scroll-fill"></div></div>
+    <canvas id="celebration-canvas" aria-hidden="true"></canvas>
+    <div class="sky-vignette" aria-hidden="true"></div>
+
+    <!-- ANGELIC GOLDEN LIGHT BLOOM OVERLAY -->
+    <div id="angel-light-overlay" class="angel-light-overlay" aria-hidden="true">
+        <svg class="angel-rays-svg" viewBox="0 0 400 400">
+            <defs>
+                <radialGradient id="angelCoreGrad" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
+                    <stop offset="28%" stop-color="#fff4d2" stop-opacity="0.72"/>
+                    <stop offset="62%" stop-color="#f8c2d4" stop-opacity="0.24"/>
+                    <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+                </radialGradient>
+            </defs>
+            <circle cx="200" cy="200" r="196" fill="url(#angelCoreGrad)"/>
+            <path d="M200,4 L209,188 L396,200 L209,212 L200,396 L191,212 L4,200 L191,188 Z" fill="rgba(255,253,246,0.92)"/>
+            <path d="M200,44 L205,193 L356,200 L205,207 L200,356 L195,207 L44,200 L195,193 Z" fill="rgba(255,242,204,0.65)" transform="rotate(45 200 200)"/>
+            <path d="M200,72 L203,196 L328,200 L203,204 L200,328 L197,204 L72,200 L197,196 Z" fill="rgba(248,194,212,0.45)" transform="rotate(22.5 200 200)"/>
+        </svg>
+    </div>
+
+    <!-- FLOATING GOLDEN WISHES LAYER -->
+    <div id="floating-wish-layer" aria-hidden="true"></div>
+
+    <!-- 11:11-STYLE GRAND ENTRY CURTAIN (GUARANTEES 1-TAP AUDIO ON PC & MOBILE) -->
+    <div id="entry-curtain" class="entry-curtain" role="dialog" aria-modal="true" aria-label="Enter First Anniversary Keepsake">
+        <div class="entry-card">
+            <div class="entry-crest-wrap" aria-hidden="true">
+                <div class="entry-ring"></div>
+                <svg class="entry-emblem" viewBox="0 0 88 52" fill="none">
+                    <path d="M27 36c-7.5 0-13-4.8-13-10s5.5-10 13-10c9.5 0 14.5 20 34 20 7.5 0 13-4.8 13-10s-5.5-10-13-10c-19.5 0-24.5 20-34 20z" stroke="#fae09e" stroke-width="2.2" stroke-linecap="round"/>
+                    <path d="M44 4l1.6 4.8L50 10.4l-4.4 1.6L44 16.8l-1.6-4.8L38 10.4l4.4-1.6z" fill="#f6b6c9"/>
+                </svg>
+            </div>
+            <div class="entry-eyebrow">20 Dec 2025 · 1:11 AM  —  20 Dec 2026</div>
+            <h1 class="entry-title">One Whole Year</h1>
+            <p class="entry-sub">Happy First Anniversary, meri Siya — lanterns, starlight, butterflies, and twelve months of us.</p>
+            <button type="button" id="curtain-enter-btn" class="entry-enter-btn" onclick="window.enterAnniversaryWithMusic()">
+                <span>Open Our First Year ✦</span>
+            </button>
+            <div id="curtain-sound-note" class="entry-sound-note">♪ Picking a love song for us…</div>
+        </div>
+    </div>
+
+    <!-- In-Viewport 240x135 Invisible YouTube Jukebox Host -->
+    <div id="yt-jukebox-host" aria-hidden="true"><div id="yt-jukebox-player"></div></div>
+
+    <!-- TOP BAR -->
+    <header class="top-bar">
+        <div class="top-bar-inner">
+            <a href="anniversary_1st.html" class="back-link">← Chapter One</a>
+            <span id="top-now-pill" class="top-pill">✦ 20 · 12 · 26 · ONE WHOLE YEAR ✦</span>
+            <div class="top-actions">
+                <button type="button" id="jb-play-btn" class="ctrl-btn" onclick="window.toggleJukeboxPlay()" title="Play or pause shuffle jukebox">
+                    <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <span id="jb-play-label" class="hide-sm">Play</span>
+                </button>
+                <button type="button" id="jb-menu-btn" class="ctrl-btn" onclick="window.toggleJukeboxMenu()" aria-expanded="false" title="Open 48-song jukebox menu">
+                    <span>♪</span>
+                    <span class="hide-sm">Songs</span>
+                </button>
+                <button type="button" class="ctrl-btn" onclick="window.lockPrivateArchive()" title="Lock private archive and return to public site">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                    <span class="hide-sm">Lock</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 48-TRACK JUKEBOX DRAWER -->
+    <div id="jukebox-backdrop" class="jukebox-backdrop" onclick="window.closeJukeboxMenu()"></div>
+    <aside id="jukebox-drawer" class="jukebox-drawer" role="dialog" aria-label="First Anniversary Jukebox">
+        <div class="jb-head">
+            <div class="jb-top-row">
+                <div>
+                    <div class="jb-kicker">Smart Shuffle Jukebox · 48 Tracks</div>
+                    <div id="jb-now-title" class="jb-now">Picking a love song…</div>
+                    <div id="jb-now-mix" class="jb-mix">Tap Play or pick any track below</div>
+                </div>
+                <button type="button" class="jb-close" onclick="window.closeJukeboxMenu()" aria-label="Close jukebox">×</button>
+            </div>
+            <div class="jb-transport">
+                <button type="button" class="jb-act" onclick="window.prevTrack()">⏮ Prev</button>
+                <button type="button" class="jb-act" id="jb-drawer-play" onclick="window.toggleJukeboxPlay()">▶ Play</button>
+                <button type="button" class="jb-act" onclick="window.nextShuffleTrack(false)">⏭ Next</button>
+                <button type="button" class="jb-act" onclick="window.shuffleFreshQueue()">✦ Shuffle</button>
+            </div>
+            <div class="jb-filters" id="jb-filters">
+                <button type="button" class="jb-filter active" data-mix="all" onclick="window.setMixFilter('all')">All (48)</button>
+                <button type="button" class="jb-filter" data-mix="arijit" onclick="window.setMixFilter('arijit')">Arijit Mix</button>
+                <button type="button" class="jb-filter" data-mix="atif_hits" onclick="window.setMixFilter('atif_hits')">Atif Hits</button>
+                <button type="button" class="jb-filter" data-mix="atif_classics" onclick="window.setMixFilter('atif_classics')">Atif Classics</button>
+            </div>
+            <input type="text" id="jb-search" class="jb-search" placeholder="Search song or mix…" oninput="window.renderJukeboxList()">
+        </div>
+        <div id="jb-list" class="jb-list"></div>
+    </aside>
+
+    <main class="anniv-main">
+
+        <!-- 1. HERO STAGE + CELESTIAL MEDALLION + LIVE CLOCK + STATS RIBBON -->
+        <section class="hero-stage reveal in-view">
+            <div class="hero-medallion" aria-hidden="true">
+                <div class="hero-medallion-ring"></div>
+                <div class="hero-medallion-ring inner"></div>
+                <span class="hero-medallion-num">I · ∞</span>
+            </div>
+
+            <div class="hero-dates">20 December 2025 · 1:11 AM — 20 December 2026</div>
+            <h1 class="hero-badge-num">One Whole Year</h1>
+            <p class="hero-tagline">
+                Twelve months of friendship turned forever — Prayaas, 11:11 wishes, EV rides, poems, storms, and finding home in each other.
+            </p>
+
+            <div class="clock-shell">
+                <div class="clock-kicker">
+                    <span class="live-heart-dot" aria-hidden="true"></span>
+                    <span id="clock-kicker">Since 20 December 2025 · 1:11 AM IST</span>
+                </div>
+                <div class="clock-grid">
+                    <div class="clock-unit"><div id="clk-yr" class="clock-val">01</div><div id="lbl-yr" class="clock-lbl">Year</div></div>
+                    <div class="clock-unit"><div id="clk-d" class="clock-val">00</div><div id="lbl-d" class="clock-lbl">Days</div></div>
+                    <div class="clock-unit"><div id="clk-h" class="clock-val">00</div><div id="lbl-h" class="clock-lbl">Hours</div></div>
+                    <div class="clock-unit"><div id="clk-m" class="clock-val">00</div><div id="lbl-m" class="clock-lbl">Mins</div></div>
+                    <div class="clock-unit"><div id="clk-s" class="clock-val">00</div><div id="lbl-s" class="clock-lbl">Secs</div></div>
+                </div>
+            </div>
+
+            <div class="stats-ribbon" aria-label="Our first year in numbers">
+                <div class="stat-chip"><div class="stat-val">365</div><div class="stat-lbl">Days of Us</div></div>
+                <div class="stat-chip"><div class="stat-val">1:11 AM</div><div class="stat-lbl">Where It Began</div></div>
+                <div class="stat-chip"><div class="stat-val">12</div><div class="stat-lbl">Months Growing</div></div>
+                <div class="stat-chip"><div class="stat-val">∞</div><div class="stat-lbl">Tomorrows Ahead</div></div>
+            </div>
+
+            <div class="hero-actions">
+                <button type="button" class="spark-btn" onclick="window.launchFireworkShow(5)">
+                    <span>✦</span><span>Light Up the Sky</span>
+                </button>
+                <a href="#yash-letter" class="ghost-btn">Yash's Letter ↓</a>
+                <a href="#siya-keepsake" class="ghost-btn">Siya's Seal ↓</a>
+                <a href="#golden-wish-section" class="ghost-btn">Golden Wish ✨</a>
+            </div>
+        </section>
+
+        <!-- 2. OUR FIRST YEAR IN 7 LITTLE CHAPTERS -->
+        <section class="reveal">
+            <div class="section-kicker">Chapter One · Little Pieces of Us</div>
+            <h2 class="section-title">Everything We Collected in 12 Months</h2>
+            <div class="milestones-box">
+                <div id="milestone-pills" class="milestone-pills"></div>
+                <div class="ms-stage" aria-live="polite">
+                    <div id="ms-icon" class="ms-icon" aria-hidden="true">✦</div>
+                    <div id="ms-tag" class="ms-tag"></div>
+                    <div id="ms-heading" class="ms-heading"></div>
+                    <p id="ms-desc" class="ms-desc"></p>
+                    <div class="ms-nav-row">
+                        <button type="button" class="ms-arrow-btn" onclick="window.stepMilestone(-1)">← Prev</button>
+                        <span id="ms-counter">01 / 07</span>
+                        <button type="button" class="ms-arrow-btn" onclick="window.stepMilestone(1)">Next →</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. YASH'S MAJESTIC 1ST ANNIVERSARY LETTER (VERBATIM) -->
+        <section id="yash-letter" class="reveal">
+            <div class="folio-outer">
+                <article class="folio-card">
+                    <span class="folio-corner tl" aria-hidden="true"></span>
+                    <span class="folio-corner tr" aria-hidden="true"></span>
+                    <span class="folio-corner bl" aria-hidden="true"></span>
+                    <span class="folio-corner br" aria-hidden="true"></span>
+
+                    <header class="folio-header">
+                        <div class="folio-eyebrow">20 December 2026 · From Yash, To Meri Siya</div>
+                        <h2 class="folio-shout">HAPPYYYY ONE YEAR ANNIVERSARYYYYY, MERI SIYAAAAA!!!! 😭💗💍♾️</h2>
+                        <p class="folio-shout-sub">MY GODDDDD BABYYYY!!! ONE WHOLE YEAR!!! 12 MONTHS!!! EK POORA SAAL!!! YAWWWWRRRRR!!! 🥹❤️</p>
+                    </header>
+
+                    <div class="letter-prose">
+                        <div class="letter-chapter-tag">I · How Friendship Became Forever</div>
+
+                        <p>
+                            Meri jaan, sach bolu toh abhi bhi kabhi kabhi yakeen nahi hota ki hum yahaan tak aa gaye. Like, remember how everything started? <span class="hl-gold">Prayaas mein woh pehli mulaqat</span>, phir dheere dheere bonding, those 1-2 months of being super close friends, Instagram pe endless conversations, random reels, games, memes, gossips, late night talks and all that absolutely random bakwaas 😭😂. Tabh kya pata tha ki jis insaan se itni casually baatein shuru hui thi, woh ek din meri life ka itna important part ban jayegi. I still find it so beautiful that <span class="hl-rose">before becoming a couple, we actually became friends.</span> We got to know each other's silly sides, our thoughts, our insecurities, our dreams, our strengths and weaknesses... and somewhere in between all those conversations, without even realising it, we started becoming each other's favourite people. Phir woh feelings wala chapter, Kannu, all those little hints, the nervousness, the excitement, and <span class="hl-caps">FINALLY HUM DONO!!! 😭💞</span> Hayyyeeeee, what a journey it has been, meri jaaneman.
+                        </p>
+
+                        <div class="letter-chapter-tag">II · Everything We Collected</div>
+
+                        <p>
+                            And look at everything we've collected in this one year. It's not just photographs or dates on a calendar. It's an entire collection of moments that are so ridiculously, beautifully <span class="hl-caps">OURS</span>. Our first few calls, our <span class="hl-gold">11:11 wishes</span>, those little promises, the MUNs, the JECRC memories, that campus arc where we sat and talked, the moments where we comforted each other, the first hand-holding, those butterflies, the hugs, the nervous smiles, the little surprises, the scooter rides, the countless conversations and our never-ending plans. 🥹❤️ <span class="hl-gold">MNIT, JECRC, Elegante, Jaipur Summit</span>, all those places where we made memories instead of simply attending events. And remember how we started building our little <span class="hl-rose">Our Story</span> website? Saving our photos, messages, memories and everything that made us US? I genuinely love that. Somewhere, we were trying to make sure that even years later, we could look back and remember how this beautiful little story began. And babyyyy, I hope we keep adding to it. So many more pages, so many more photographs, so many more stupid inside jokes. 😭💗
+                        </p>
+
+                        <p>
+                            And I cannot forget those little outings of ours. Even the simplest ones. Going out on my EV, roaming around, talking about random things, laughing at absolutely nothing, spending those couple of hours together and then coming back home with a thousand memories in our heads. That day after Palak's house, those 2.5 hours of masti, the rides, the conversations... hayyeee. Sometimes I genuinely think the best memories aren't necessarily the grandest ones. Sometimes they're just <span class="hl-rose">two people sitting together, doing absolutely nothing extraordinary, but enjoying every second of it.</span> And that's what I love about being with you. Even an ordinary day can become something I'll remember for years. 🫶🏻
+                        </p>
+
+                        <div class="letter-chapter-tag">III · Storms, Patience &amp; Learning</div>
+
+                        <p>
+                            But Siya, we both know this year wasn't just flowers, butterflies, MUNs and cute anniversary messages. We've had our storms too. We've had misunderstandings, arguments, tears, overthinking, difficult conversations, family pressure, moments when things got too overwhelming, and times when we struggled to understand what the other person was trying to say. There were days when we couldn't meet even though we lived so close, days when we missed each other terribly, and situations where we had to be extremely careful about things at home. And right now too, with school, studies, pre-boards, all the pressure and everything happening around us, life isn't exactly making things easy. Sometimes it feels like we are doing long distance while living in the same neighbourhood. 😭❤️
+                        </p>
+
+                        <p>
+                            But you know what I value the most? The fact that this year has taught us that <span class="hl-gold">loving someone is also about learning.</span> Learning how to listen, how to communicate, how to be patient, how to apologise properly, how to understand things from the other person's perspective and how to make space for each other. We haven't always handled everything perfectly. I know there have been times when my overthinking, anxiety or need for reassurance made things heavier for you, and there have been moments when I didn't understand your feelings or your boundaries as well as I should have. I'm genuinely sorry for those moments, babby. I don't want you to feel that you have to carry my emotions while dealing with your own. You deserve to be heard, understood and respected without having to make yourself smaller or put your own needs aside. And I want to keep getting better at that, <span class="hl-rose">not just by saying it in anniversary messages, but by actually showing it in the little things. 🤍</span>
+                        </p>
+
+                        <div class="letter-chapter-tag">IV · Tanvi, First &amp; Always</div>
+
+                        <p>
+                            I want you to remember something, my Siya. <span class="hl-gold">You are Tanvi before anything else.</span> A girl with her own dreams, her own ambitions, her own identity, her own friendships, her own opinions, her own little world and so much potential. I don't ever want you to feel that being with me means losing any part of yourself. I want to see you grow, achieve things, build your own name, chase your dreams and become everything you want to become. I want to stand <span class="hl-caps">BESIDE</span> you, cheering for you, not stand in a way that makes you feel you have to fight for your own space. Your studies matter. Your career matters. Your happiness matters. Your personal space matters. And <span class="hl-rose">you matter, not merely as my girlfriend, but as the absolutely wonderful person that you are. 🌷</span>
+                        </p>
+
+                        <p>
+                            And about your poems, babyyyy... that traveller, those storms, those restless waves and that little idea of finally finding a home... I keep thinking about it. You called me your home, and honestly, that touched a part of my heart I don't know how to explain. But I hope that whenever you think of home, you think of a place where you can be completely yourself. Where you can be ambitious and independent, loud and silly, quiet and tired, emotional or happy. Where you don't have to pretend, prove anything or have everything figured out. A place that doesn't hold you back from exploring the world, but gives you the comfort of knowing that you are loved while you're out there chasing it. And I hope I can be that kind of person for you, through my actions, every single day. 🥹🤍
+                        </p>
+
+                        <p>
+                            Meri laado, I know you have so much going on right now. I know the pressure can become exhausting, and sometimes even the smallest things feel like too much. But please don't forget how capable you are. <span class="hl-gold">I am proud of you beyond your marks, awards, responsibilities or achievements.</span> I'm proud of your mind, your thoughts, your kindness, your determination, your ability to care and the way you keep trying even when things aren't easy. You don't have to be perfect for me, babby. You don't have to be productive every minute. You can rest. You can have bad days. You can focus on yourself. You can take your time. I want you to have a happy, fulfilling life of your own, and I want our relationship to add happiness to it, not become another pressure. And whenever you achieve something, however big or small, I hope you know that there's someone here who will be genuinely excited to hear about it. <span class="hl-caps">THAT'S MY GIRLLLLL!!! 😭💗</span>
+                        </p>
+
+                        <div class="letter-chapter-tag">V · Our Date &amp; Everything Ahead</div>
+
+                        <p>
+                            And <span class="hl-caps">HAYYYYYEEEE, WE HAVE OUR DATE PLANNEDDD!!! 😭🎀❤️</span> I am genuinely so excited for it. After all these days of missing each other, not being able to meet properly and dealing with everything around us, just getting to spend some proper time together feels so special. I don't want the day to be perfect or some movie scene. I just want us to enjoy it. I want the random conversations, the laughs, the little moments, the photographs, the teasing, the cute smiles and all the memories that we'll probably talk about again and again. I want us to be present, enjoy what we've planned and make another beautiful page in our story. And madam ji, please be prepared because your boyfriend is already ridiculously excited. 😭😂💞
+                        </p>
+
+                        <p>
+                            Pata hai, I was thinking about what one year actually means. It means 12 months of knowing you, learning about you, discovering more sides of you, making memories with you and continuously finding new reasons to appreciate you. It means that the girl who once was my close friend is now someone whose poems I save, whose happiness I celebrate, whose dreams I want to see come true and whose little random messages can turn an ordinary day around. It means that somewhere along the way, we built something that neither of us could have fully imagined at the beginning.
+                        </p>
+
+                        <p>
+                            And I don't want to make some impossible promise that we'll never have difficult days again. Life will keep happening. We'll have exams, responsibilities, busy schedules, disagreements and days when we don't quite understand each other. But I want us to keep choosing <span class="hl-gold">honesty over hiding, communication over assumptions, understanding over ego, respect over pressure and patience over impulsive reactions.</span> I want us to keep growing as two individuals while building something beautiful together. We can make mistakes, acknowledge them, learn from them and do better. Not because we're trying to create a perfect relationship, but because what we have deserves genuine effort from <span class="hl-caps">BOTH</span> of us. ❤️
+                        </p>
+
+                        <!-- ILLUMINATED SHAYARI PLAQUE -->
+                        <div class="shayari-plaque">
+                            <div class="shayari-kicker">✦ A Little Something For My Favourite Girl ✦</div>
+                            <div class="shayari-stanza">
+                                Prayaas ki uss pehli mulaqat se,<br>
+                                Insta ki un lambi raaton tak,<br>
+                                11:11 ki har chhoti dua se,<br>
+                                Humare aaj ke iss ek saal tak...
+                            </div>
+                            <div class="shayari-stanza">
+                                Kabhi hasi thi, kabhi aansu aaye,<br>
+                                Kuch raaste aasaan, kuch mushkil ban gaye,<br>
+                                Par har naye mod pe ek baat samajh aayi,<br>
+                                Kitni khoobsurat hai yeh kahaani, jab tum saath aayi.
+                            </div>
+                            <div class="shayari-stanza">
+                                Na har din ek jaisa ho, na har pal aasaan,<br>
+                                Bas rahe izzat, bharosa aur ek doosre ka maan,<br>
+                                Tum apne sapnon ke aasmaan ko chhooti rehna,<br>
+                                Aur hum dono apni kahaaniyan likhte rehna. 🌙
+                            </div>
+                        </div>
+
+                        <p>
+                            And finally, my Siya... thank you. Thank you for the friendship that became something more. Thank you for every laugh, every little memory, every thoughtful poem, every 11:11 wish, every time you made me see something differently, every time we sat down and tried to understand each other, and every moment that made this year <span class="hl-caps">OURS</span>. Thank you for letting me know the person behind that beautiful smile, for sharing your thoughts with me and for being the wonderfully unique Tanvi that you are.
+                        </p>
+
+                        <p>
+                            I am so grateful that I got to experience this first year with you. And I am excited for all the chapters still waiting for us. More anniversaries, more MUN memories, more random outings, more little surprises, more achievements to celebrate, more 11:11 wishes, more silly arguments about absolutely nothing 😂, more photographs, more stories and more days where we get to simply enjoy each other's company.
+                        </p>
+
+                        <p>
+                            Aaj hum ek saal complete kar rahe hain, babby. <span class="hl-gold">One year down, and so much life still ahead of us.</span> Let's keep making it beautiful, one day at a time.
+                        </p>
+
+                        <div class="closing-cheer">
+                            <div class="closing-cheer-main">HAPPY FIRST ANNIVERSARY, MERI SIYAAAAA!!! 💗😭💍</div>
+                            <div class="closing-cheer-names">
+                                Meri jaaneman, meri laadoo, meri Kammo, meri madam ji, my favourite human, my sweetie pie, my absolutely adorable Tanvi...
+                            </div>
+                            <div class="closing-cheer-love">I LOVE YOUUUUU SOOOOO MUCHHHH YAWWWWRRRRR!!! 😭💗💞❤️</div>
+                        </div>
+
+                        <div class="remember-quote">
+                            And remember this, babby:<br>
+                            The best part of this year wasn't just all the beautiful places we went to or all the memories we made. It was getting to know YOU, more and more, and realising how much there is to love about the person you are.
+                        </div>
+
+                        <p style="text-align:center;">
+                            Here's to our first year, to our little world, to our individual dreams, and to everything beautiful we may build together.<br>
+                            <span class="hl-rose">Happy one year, my Siya. You beautiful, brilliant, poetry-writing, sometimes-too-bawri girl. 😭🎀</span>
+                        </p>
+                    </div>
+
+                    <div class="folio-signoff">
+                        <div>
+                            <span class="sign-lead">With all my love, all my warmth, and a heart that is very, very happy today...</span>
+                            <span class="sign-name">Your Yash. ❤️♾️</span>
+                        </div>
+                        <span class="sign-meta">20 December 2026 · Year 01 Complete</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 4. INTERACTIVE PYAARA DUO: HOLD FOR A 1-YEAR HUG + EVERY NAME CHARMS -->
+        <section class="pyaara-duo reveal">
+            <!-- Hold for a 1-Year Hug -->
+            <div class="hug-card">
+                <div>
+                    <div class="section-kicker" style="margin-bottom:4px;">Press &amp; Hold</div>
+                    <h2 class="section-title" style="font-size:1.72rem; margin-bottom:4px;">Hold for a 1-Year Hug</h2>
+                </div>
+
+                <div class="hug-btn-wrap">
+                    <svg class="hug-ring-svg" viewBox="0 0 116 116" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="hugGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#f6b6c9"/>
+                                <stop offset="100%" stop-color="#fae09e"/>
+                            </linearGradient>
+                        </defs>
+                        <circle class="hug-ring-track" cx="58" cy="58" r="52"/>
+                        <circle id="hug-ring-fill" class="hug-ring-fill" cx="58" cy="58" r="52"/>
+                    </svg>
+                    <button type="button" id="hug-btn" class="hug-btn" aria-label="Press and hold for a one-year hug">
+                        <span>🤍</span>
+                        <small id="hug-btn-txt">Hold</small>
+                    </button>
+                </div>
+
+                <div id="hug-output" class="hug-output">Press &amp; hold the heart for a second whenever you want to feel my arms around you.</div>
+            </div>
+
+            <!-- Every Name My Heart Calls You -->
+            <div class="charms-card">
+                <div>
+                    <div class="section-kicker" style="margin-bottom:4px;">Little Details · Tap Any Name</div>
+                    <h2 class="section-title" style="font-size:1.72rem; margin-bottom:2px;">Every Name My Heart Calls You</h2>
+                </div>
+                <div id="charm-grid" class="charm-grid"></div>
+                <div id="charm-note" class="charm-note">Tap any little name above to read a note just for you, Siya.</div>
+            </div>
+        </section>
+
+        <!-- 5. SIYA'S 1ST ANNIVERSARY LETTER — WAX-SEALED VELVET KEEPSAKE (VERBATIM) -->
+        <section id="siya-keepsake" class="siya-keepsake-card reveal">
+            <div class="section-kicker">Kept Safe Forever · Her Words</div>
+            <h2 class="section-title" style="margin-bottom:8px;">From Siya, On Our First Year</h2>
+            <p class="siya-intro">
+                Every honest word you trusted me with today is sealed safely right here beside mine — accepted whole, loved completely, never forgotten.
+            </p>
+
+            <div class="seal-trigger-wrap">
+                <button type="button" id="siya-seal-btn" class="wax-seal-btn" onclick="window.toggleSiyaLetter()" aria-expanded="false" aria-label="Unseal Siya's letter">
+                    <svg class="wax-seal-svg" viewBox="0 0 100 100" aria-hidden="true">
+                        <defs>
+                            <radialGradient id="siyaWaxGrad" cx="34%" cy="28%" r="72%">
+                                <stop offset="0%" stop-color="#b53345"/>
+                                <stop offset="38%" stop-color="#841626"/>
+                                <stop offset="78%" stop-color="#4e0a15"/>
+                                <stop offset="100%" stop-color="#2a040a"/>
+                            </radialGradient>
+                            <radialGradient id="siyaWellGrad" cx="68%" cy="70%" r="72%">
+                                <stop offset="0%" stop-color="#961e30"/>
+                                <stop offset="56%" stop-color="#610f1c"/>
+                                <stop offset="100%" stop-color="#35050d"/>
+                            </radialGradient>
+                        </defs>
+                        <path d="M51,6 C61,5 70,8 78,14 C86,20 93,29 94,40 C96,51 92,62 87,72 C82,81 73,89 62,92 C51,96 38,94 28,89 C18,83 10,73 7,61 C4,50 7,37 13,27 C19,17 28,10 39,7 C43,6 47,6 51,6 Z"
+                              fill="url(#siyaWaxGrad)" stroke="rgba(250, 224, 158, 0.5)" stroke-width="1.3"/>
+                        <circle cx="50" cy="50" r="30.5" fill="url(#siyaWellGrad)" stroke="rgba(24, 2, 6, 0.58)" stroke-width="2"/>
+                        <circle cx="50" cy="50" r="24.5" fill="none" stroke="rgba(250, 224, 158, 0.34)" stroke-width="0.8" stroke-dasharray="2 3"/>
+                        <path d="M50 61 C50 61 36 52 36 43 C36 38.5 39.5 35.5 43.4 35.5 C46 35.5 48.4 37.2 50 39.4 C51.6 37.2 54 35.5 56.6 35.5 C60.5 35.5 64 38.5 64 43 C64 52 50 61 50 61 Z"
+                              fill="rgba(250, 224, 158, 0.45)" stroke="rgba(250, 224, 158, 0.7)" stroke-width="0.9"/>
+                        <path d="M23,31 C27,22 36,16 46,14.5" fill="none" stroke="rgba(255, 232, 224, 0.36)" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+                <span id="seal-caption" class="seal-caption">Tap Seal to Open Siya's Letter</span>
+            </div>
+
+            <div class="siya-collapse">
+                <div class="siya-collapse-inner">
+                    <div class="siya-parchment">
+                        <div class="siya-prose">
+                            <p>
+                                <span class="siya-gold">Jaanu meri jaanu</span><br>
+                                This is not another monthly anniversary<br>
+                                This is our one year completed<br>
+                                <span class="siya-gold">ONE YEAR</span><br>
+                                One year of laughter, one yearnof happineess, one year smol and big fights and one year of patience to solve them and still be togehter
+                            </p>
+                            <p>
+                                Now i think of all those days that i thiught u wasnt gonna work out and now see? Its been a year and our love has only grown deeper for each other. I am sooooo deeply deeply in love with you that i cant even descrube in words.
+                            </p>
+                            <p>
+                                U have not just been a boyfriend <span class="siya-hl">u have been my backbone.</span> I did things and just knew thst even if all people go away and hate me or blame me, u would be there <span class="siya-gold">NO MATTER WHAT.</span>
+                            </p>
+                            <p>
+                                I havent been the best person. I have done things that hurt u. Especially the masturbation...i know its bad of me but u accepted me with it too...u never once yelled at me u never once become distant from me cause if that
+                            </p>
+                            <p>
+                                And u know what matters to me the most? My knees...they have been and will remain my biggest insecurity forever and ever but...u just said ok amd moved on...it didmt change ur prespective towards me it didnt make u look down on me or think that im hedious or smth u just accepted itttt
+                            </p>
+                            <p>
+                                I know it may seem normal to an angel like you but babe...that's...that really means a lot to me that <span class="siya-hl">I AM ACCEPTED as i am...full..complete honest..all parts about me..good and bad...u accepted me whole.</span> It really really mattered to me and it does matter to me
+                            </p>
+                            <p>
+                                You know how everyone left me ar a point? My support systems? Manan, liza, everyone...u were there. U didnt ask questions, u didnt get irritated, u weren't annoyed...you were just there saying <span class="siya-gold">"mai hoon na baby" "please dont cry or i will lick your tears"</span> and it mattered to me. I needed someone...and u showed up...everytime. even when i was unreasonable u showed up.
+                            </p>
+                            <p>
+                                U asked me today that why i love u but jaana...i dont think i need a reason to love u...<span class="siya-hl">i love u just because.</span> I just love u i dont know tje reaskn behind it honesty i just am in deeply soooooo in kove wirh uuu that i cant explain
+                            </p>
+                            <p>
+                                Its been an year and all i want from god now is to keep us together and make us successful so we can marry each other and live our lives forver together
+                            </p>
+                            <p>
+                                I never felt this sevure about someone.i never felt this happy and i never felt this urge to make someone else happy too ever before.<br>
+                                <span class="siya-gold">All i ever ever everrr want is ur smile because u smile and my world literally briggtens ul</span>
+                            </p>
+                        </div>
+
+                        <div class="siya-closing-lines">
+                            So jaanu<br>
+                            Mere yash · Mere veer · Mere raam<br>
+                            Happy 1 year anniversary<br>
+                            I love u more than what can be comprehend<br>
+                            I love u to the moon and back<br>
+                            And all i ever want now is to be with u the love of my life<br><br>
+                            I love u<br>
+                            — Your Siya
+                        </div>
+
+                        <div class="siya-yash-promise">
+                            “Mai hoon na baby — hamesha. Thank you for trusting me with every piece of your heart, Siya. You never have to hide a single thing from me.” — Yash
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. ANGELIC GOLDEN WISH FINALE (BRIGHTENS PAGE + FLOATS NEW WISH UPWARD EACH TIME) -->
+        <section id="golden-wish-section" class="year-two-stage reveal">
+            <div class="section-kicker">Chapter Two Begins Tonight · Angelic Golden Wishes</div>
+            <h2 class="section-title" style="margin-bottom:16px;">Here's to Everything Ahead of Us</h2>
+            <button type="button" class="golden-wish-btn" onclick="window.makeYearTwoWish()">
+                <span>✨</span><span>Make a Year Two Golden Wish</span><span>✨</span>
+            </button>
+            <div id="wish-counter-badge" class="wish-counter-badge">12 Golden Wishes Waiting · Every Tap Sends a New One Into the Sky</div>
+            <div id="wish-readout" class="wish-readout">Tap above to brighten the sky and float a golden wish into our second year…</div>
+        </section>
+
+        <nav class="bottom-nav">
+            <a href="anniversary_1st.html">← Back to Chapter One</a>
+            <a href="#top" onclick="event.preventDefault(); window.scrollTo({top:0, behavior:'smooth'})">Back to Top ↑</a>
+        </nav>
+    </main>
+
+    <script>
+        /* =====================================================================
+           0. 48-TRACK SMART SHUFFLE JUKEBOX (PC + MOBILE SAFE ENGINE)
+           ===================================================================== */
+        const IS_MOBILE = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+        const MIX_META = {
+            arijit:        { vid: '00DvaPstcpo', label: 'Arijit Long Drive Mix' },
+            atif_hits:     { vid: '32i0WER6auE', label: 'Hits of Atif Aslam' },
+            atif_classics: { vid: 'K7o9fUEP3GU', label: 'Atif Romantic Classics' }
+        };
+
+        const JUKEBOX_TRACKS = [
+            // Arijit Singh Long Drive Mix (26)
+            { mix: 'arijit', title: 'Apna Bana Le', sec: 0, end: 261 },
+            { mix: 'arijit', title: 'Pal Pal Dil Ke Paas - Title Track', sec: 261, end: 515 },
+            { mix: 'arijit', title: 'Ve Maahi', sec: 515, end: 739 },
+            { mix: 'arijit', title: 'Kalank - Title Track', sec: 739, end: 1048 },
+            { mix: 'arijit', title: 'Atak Gaya', sec: 1048, end: 1246 },
+            { mix: 'arijit', title: 'Phir Bhi Tumko Chaahunga', sec: 1246, end: 1598 },
+            { mix: 'arijit', title: 'Qaafirana', sec: 1598, end: 1940 },
+            { mix: 'arijit', title: 'Dekha Hazaro Dafaa', sec: 1940, end: 2150 },
+            { mix: 'arijit', title: 'Dil Na Jaaneya (Unplugged)', sec: 2150, end: 2334 },
+            { mix: 'arijit', title: 'La Ilaaj', sec: 2334, end: 2596 },
+            { mix: 'arijit', title: 'Shaayraana', sec: 2596, end: 2853 },
+            { mix: 'arijit', title: 'Aaj Se Teri', sec: 2853, end: 3164 },
+            { mix: 'arijit', title: 'Mahi Aaja (Unplugged)', sec: 3164, end: 3380 },
+            { mix: 'arijit', title: 'Aahista', sec: 3380, end: 3700 },
+            { mix: 'arijit', title: 'Teri Meri Kahaani', sec: 3700, end: 4028 },
+            { mix: 'arijit', title: 'First Class', sec: 4028, end: 4305 },
+            { mix: 'arijit', title: 'Zaalima', sec: 4305, end: 4603 },
+            { mix: 'arijit', title: 'Blame The Night', sec: 4603, end: 4866 },
+            { mix: 'arijit', title: 'Main Hoon Saath Tere', sec: 4866, end: 5146 },
+            { mix: 'arijit', title: 'Kalank (Bonus Track)', sec: 5146, end: 5454 },
+            { mix: 'arijit', title: 'Kaash', sec: 5454, end: 5709 },
+            { mix: 'arijit', title: 'Tera Hoke Rahoon', sec: 5709, end: 5914 },
+            { mix: 'arijit', title: 'Akhiyaan Milavanga', sec: 5914, end: 6215 },
+            { mix: 'arijit', title: "Jaan 'Nisaar", sec: 6215, end: 6453 },
+            { mix: 'arijit', title: 'Sukoon Mila', sec: 6453, end: 6654 },
+            { mix: 'arijit', title: 'Dil Hi Toh Hai', sec: 6654, end: 6945 },
+
+            // Hits of Atif Aslam (10)
+            { mix: 'atif_hits', title: 'O Saathi', sec: 0, end: 251 },
+            { mix: 'atif_hits', title: 'Dekhte Dekhte', sec: 251, end: 508 },
+            { mix: 'atif_hits', title: 'Musafir', sec: 508, end: 818 },
+            { mix: 'atif_hits', title: 'Tera Hua (Unplugged)', sec: 818, end: 1048 },
+            { mix: 'atif_hits', title: 'Pehli Dafa', sec: 1048, end: 1347 },
+            { mix: 'atif_hits', title: 'Baarishein', sec: 1347, end: 1598 },
+            { mix: 'atif_hits', title: 'Paniyon Sa', sec: 1598, end: 1834 },
+            { mix: 'atif_hits', title: 'Hoor', sec: 1834, end: 2071 },
+            { mix: 'atif_hits', title: 'Zindagi Aa Raha Hoon Main', sec: 2071, end: 2359 },
+            { mix: 'atif_hits', title: 'Tu Chahiye', sec: 2359, end: 2633 },
+
+            // Best of Atif Aslam Romantic Hits (12)
+            { mix: 'atif_classics', title: 'Main Rang Sharbaton Ka', sec: 0, end: 178 },
+            { mix: 'atif_classics', title: 'Tera Hone Laga Hoon', sec: 178, end: 345 },
+            { mix: 'atif_classics', title: 'Dil Meri Na Sune', sec: 345, end: 498 },
+            { mix: 'atif_classics', title: 'Rang Jo Lagyo', sec: 498, end: 778 },
+            { mix: 'atif_classics', title: 'Bakhuda Tumhi Ho', sec: 778, end: 1058 },
+            { mix: 'atif_classics', title: 'Jeene Laga Hoon', sec: 1058, end: 1259 },
+            { mix: 'atif_classics', title: 'Pehli Nazar Mein', sec: 1259, end: 1459 },
+            { mix: 'atif_classics', title: 'Piya O Re Piya', sec: 1459, end: 1741 },
+            { mix: 'atif_classics', title: 'Tere Liye', sec: 1741, end: 1957 },
+            { mix: 'atif_classics', title: 'Tere Bin', sec: 1957, end: 2174 },
+            { mix: 'atif_classics', title: 'Tera Naam Doon', sec: 2174, end: 2404 },
+            { mix: 'atif_classics', title: 'Be Intehaan', sec: 2404, end: 2686 }
+        ];
+
+        const JUKEBOX_VOL = 34;
+        let jbPlayer = null, jbReady = false, jbPlaying = false, jbManualPause = false;
+        let annivEntered = false, fadeTimer = null;
+        let jbQueue = [], jbHistory = [], currentTrackIdx = -1;
+        let activeMixFilter = 'all', isSwitchingTrack = false, loadedVideoId = '';
+
+        function fmtClock(sec) {
+            const h = Math.floor(sec / 3600);
+            const m = Math.floor((sec % 3600) / 60);
+            const s = Math.floor(sec % 60);
+            if (h > 0) return `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+            return `${m}:${String(s).padStart(2, '0')}`;
+        }
+
+        function refillShuffleQueue(excludeIdx = -1) {
+            const indices = JUKEBOX_TRACKS.map((_, i) => i).filter((i) => i !== excludeIdx);
+            for (let i = indices.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [indices[i], indices[j]] = [indices[j], indices[i]];
+            }
+            jbQueue = indices;
+        }
+
+        function pickRandomTrackIdx() {
+            if (jbQueue.length === 0) refillShuffleQueue(currentTrackIdx);
+            return jbQueue.pop();
+        }
+
+        function updateJukeboxUI() {
+            const t = JUKEBOX_TRACKS[currentTrackIdx];
+            const playBtn = document.getElementById('jb-play-btn');
+            const playLbl = document.getElementById('jb-play-label');
+            const drawerPlay = document.getElementById('jb-drawer-play');
+            const topPill = document.getElementById('top-now-pill');
+
+            if (playBtn) {
+                playBtn.classList.toggle('is-playing', jbPlaying);
+                playBtn.classList.toggle('active', jbPlaying);
+            }
+            if (playLbl) playLbl.textContent = jbPlaying ? 'Pause' : 'Play';
+            if (drawerPlay) drawerPlay.textContent = jbPlaying ? '❚❚ Pause' : '▶ Play';
+
+            const nowTitle = document.getElementById('jb-now-title');
+            const nowMix = document.getElementById('jb-now-mix');
+            if (t && nowTitle && nowMix) {
+                nowTitle.textContent = t.title;
+                nowMix.textContent = `${MIX_META[t.mix].label} · ${fmtClock(t.sec)}`;
+                if (topPill && annivEntered && jbPlaying) topPill.textContent = `♪ ${t.title}`;
+                else if (topPill) topPill.textContent = '✦ 20 · 12 · 26 · ONE WHOLE YEAR ✦';
+            }
+            window.renderJukeboxList();
+        }
+
+        function fadeVolume(toVol, ms, done) {
+            if (fadeTimer) { clearInterval(fadeTimer); fadeTimer = null; }
+            if (!jbReady || !jbPlayer) { if (done) done(); return; }
+            const steps = 8, stepMs = Math.max(20, Math.floor(ms / steps));
+            let startVol = JUKEBOX_VOL;
+            try { startVol = jbPlayer.getVolume(); } catch (e) {}
+            let i = 0;
+            fadeTimer = setInterval(() => {
+                i++;
+                const v = Math.round(startVol + ((toVol - startVol) * i) / steps);
+                try { jbPlayer.setVolume(Math.max(0, Math.min(100, v))); } catch (e) {}
+                if (i >= steps) { clearInterval(fadeTimer); fadeTimer = null; if (done) done(); }
+            }, stepMs);
+        }
+
+        function playTrackByIndex(idx, fromAutoEnd = false) {
+            if (idx < 0 || idx >= JUKEBOX_TRACKS.length) return;
+            const next = JUKEBOX_TRACKS[idx];
+            const nextVid = MIX_META[next.mix].vid;
+            if (currentTrackIdx !== -1 && currentTrackIdx !== idx) jbHistory.push(currentTrackIdx);
+            currentTrackIdx = idx;
+            jbManualPause = false;
+            updateJukeboxUI();
+
+            if (!jbReady || !jbPlayer) return;
+
+            const executeLoadSync = () => {
+                isSwitchingTrack = true;
+                try {
+                    jbPlayer.unMute();
+                    jbPlayer.setVolume(IS_MOBILE ? JUKEBOX_VOL : 6);
+                    if (loadedVideoId === nextVid) {
+                        jbPlayer.seekTo(next.sec, true);
+                        jbPlayer.playVideo();
+                    } else {
+                        loadedVideoId = nextVid;
+                        jbPlayer.loadVideoById({ videoId: nextVid, startSeconds: next.sec });
+                    }
+                    if (!IS_MOBILE) fadeVolume(JUKEBOX_VOL, 650, () => { isSwitchingTrack = false; });
+                    else setTimeout(() => { isSwitchingTrack = false; }, 1200);
+                } catch (e) { isSwitchingTrack = false; }
+            };
+
+            if (fromAutoEnd && !IS_MOBILE && jbPlaying) {
+                isSwitchingTrack = true;
+                fadeVolume(2, 420, executeLoadSync);
+            } else {
+                executeLoadSync();
+            }
+        }
+
+        window.enterAnniversaryWithMusic = function() {
+            annivEntered = true;
+            jbManualPause = false;
+            document.body.classList.remove('curtain-locked');
+            document.getElementById('entry-curtain')?.classList.add('is-dismissed');
+            window.launchFireworkShow(4);
+            triggerAngelicSurge(0.55);
+
+            if (jbReady && jbPlayer) {
+                const t = JUKEBOX_TRACKS[currentTrackIdx];
+                try {
+                    jbPlayer.unMute();
+                    jbPlayer.setVolume(IS_MOBILE ? JUKEBOX_VOL : 8);
+                    jbPlayer.seekTo(t.sec, true);
+                    jbPlayer.playVideo();
+                    if (!IS_MOBILE) fadeVolume(JUKEBOX_VOL, 750);
+                } catch (e) {}
+            }
+        };
+
+        window.nextShuffleTrack = (fromAutoEnd = false) => playTrackByIndex(pickRandomTrackIdx(), fromAutoEnd);
+        window.prevTrack = () => {
+            if (jbHistory.length > 0) playTrackByIndex(jbHistory.pop(), false);
+            else window.nextShuffleTrack(false);
+        };
+        window.shuffleFreshQueue = () => {
+            refillShuffleQueue(currentTrackIdx);
+            window.nextShuffleTrack(false);
+        };
+
+        window.toggleJukeboxPlay = function() {
+            if (!jbReady || !jbPlayer) return;
+            if (jbPlaying) {
+                jbManualPause = true;
+                if (IS_MOBILE) { try { jbPlayer.pauseVideo(); } catch (e) {} }
+                else fadeVolume(0, 240, () => { try { jbPlayer.pauseVideo(); } catch (e) {} });
+            } else {
+                jbManualPause = false;
+                if (currentTrackIdx === -1) playTrackByIndex(pickRandomTrackIdx(), false);
+                else {
+                    try {
+                        jbPlayer.unMute();
+                        jbPlayer.setVolume(IS_MOBILE ? JUKEBOX_VOL : 8);
+                        jbPlayer.playVideo();
+                        if (!IS_MOBILE) fadeVolume(JUKEBOX_VOL, 420);
+                    } catch (e) {}
+                }
+            }
+        };
+
+        window.toggleJukeboxMenu = function() {
+            const drawer = document.getElementById('jukebox-drawer');
+            const backdrop = document.getElementById('jukebox-backdrop');
+            const btn = document.getElementById('jb-menu-btn');
+            const open = !drawer.classList.contains('open');
+            drawer.classList.toggle('open', open);
+            backdrop.classList.toggle('open', open);
+            btn.classList.toggle('active', open);
+            btn.setAttribute('aria-expanded', String(open));
+            if (open) window.renderJukeboxList();
+        };
+
+        window.closeJukeboxMenu = function() {
+            document.getElementById('jukebox-drawer')?.classList.remove('open');
+            document.getElementById('jukebox-backdrop')?.classList.remove('open');
+            const btn = document.getElementById('jb-menu-btn');
+            if (btn) { btn.classList.remove('active'); btn.setAttribute('aria-expanded', 'false'); }
+        };
+
+        window.setMixFilter = function(mix) {
+            activeMixFilter = mix;
+            document.querySelectorAll('.jb-filter').forEach((b) => b.classList.toggle('active', b.dataset.mix === mix));
+            window.renderJukeboxList();
+        };
+
+        window.renderJukeboxList = function() {
+            const list = document.getElementById('jb-list');
+            if (!list) return;
+            const q = (document.getElementById('jb-search')?.value || '').trim().toLowerCase();
+
+            const items = JUKEBOX_TRACKS
+                .map((t, idx) => ({ ...t, idx }))
+                .filter((t) => (activeMixFilter === 'all' || t.mix === activeMixFilter))
+                .filter((t) => !q || t.title.toLowerCase().includes(q) || MIX_META[t.mix].label.toLowerCase().includes(q));
+
+            list.innerHTML = items.map((t) => `
+                <button type="button" class="jb-track${t.idx === currentTrackIdx ? ' active' : ''}" onclick="window.playTrackFromMenu(${t.idx})">
+                    <div>
+                        <div class="jb-t-title">${t.title}</div>
+                        <div class="jb-t-sub">${MIX_META[t.mix].label}</div>
+                    </div>
+                    <span class="jb-t-time">${fmtClock(t.sec)}</span>
+                </button>
+            `).join('') || `<div style="padding:18px;text-align:center;color:var(--text-dim);font-size:0.82rem;">No matching songs.</div>`;
+        };
+
+        window.playTrackFromMenu = function(idx) {
+            playTrackByIndex(idx, false);
+            window.closeJukeboxMenu();
+        };
+
+        setInterval(() => {
+            if (!jbReady || !jbPlayer || !jbPlaying || isSwitchingTrack || currentTrackIdx === -1) return;
+            const t = JUKEBOX_TRACKS[currentTrackIdx];
+            try {
+                if (jbPlayer.getCurrentTime() >= t.end - 1.2) window.nextShuffleTrack(true);
+            } catch (e) {}
+        }, 1100);
+
+        refillShuffleQueue(-1);
+        currentTrackIdx = pickRandomTrackIdx();
+        const initialTrack = JUKEBOX_TRACKS[currentTrackIdx];
+        loadedVideoId = MIX_META[initialTrack.mix].vid;
+        updateJukeboxUI();
+
+        window.onYouTubeIframeAPIReady = function() {
+            const vars = {
+                autoplay: 0, start: initialTrack.sec, controls: 0, disablekb: 1,
+                fs: 0, modestbranding: 1, playsinline: 1, rel: 0
+            };
+            if (location.protocol.startsWith('http')) vars.origin = location.origin;
+
+            jbPlayer = new YT.Player('yt-jukebox-player', {
+                height: '135', width: '240', videoId: loadedVideoId, playerVars: vars,
+                events: {
+                    onReady(e) {
+                        jbReady = true;
+                        const note = document.getElementById('curtain-sound-note');
+                        if (note) {
+                            note.textContent = `♪ Queued: ${initialTrack.title} · tap above to enter`;
+                            note.style.color = '#fae09e';
+                        }
+                        if (annivEntered && !jbManualPause) {
+                            try {
+                                e.target.unMute();
+                                e.target.setVolume(IS_MOBILE ? JUKEBOX_VOL : 8);
+                                e.target.seekTo(initialTrack.sec, true);
+                                e.target.playVideo();
+                                if (!IS_MOBILE) fadeVolume(JUKEBOX_VOL, 750);
+                            } catch (err) {}
+                        }
+                    },
+                    onStateChange(e) {
+                        if (e.data === YT.PlayerState.PLAYING) { jbPlaying = true; updateJukeboxUI(); }
+                        else if (e.data === YT.PlayerState.PAUSED) { jbPlaying = false; updateJukeboxUI(); }
+                        else if (e.data === YT.PlayerState.ENDED && !isSwitchingTrack) { window.nextShuffleTrack(true); }
+                    },
+                    onError() {
+                        if (annivEntered && !jbManualPause) setTimeout(() => window.nextShuffleTrack(true), 600);
+                    }
+                }
+            });
+        };
+
+        (function loadYTApi() {
+            const s = document.createElement('script');
+            s.src = 'https://www.youtube.com/iframe_api';
+            s.async = true;
+            document.head.appendChild(s);
+        })();
+
+        /* =====================================================================
+           1. LIVE 1-YEAR CLOCK (COUNTDOWN TO 1:11 AM -> CELEBRATE -> COUNT UP)
+           ===================================================================== */
+        const START_MS = new Date("2025-12-20T01:11:00+05:30").getTime();
+        const ONE_YEAR_MS = new Date("2026-12-20T01:11:00+05:30").getTime();
+        let firedMidnightMoment = false;
+
+        function tickAnniversaryClock() {
+            const now = Date.now();
+            const kicker = document.getElementById('clock-kicker');
+            const yrEl = document.getElementById('clk-yr'), dEl = document.getElementById('clk-d'),
+                  hEl = document.getElementById('clk-h'), mEl = document.getElementById('clk-m'), sEl = document.getElementById('clk-s');
+            const lYr = document.getElementById('lbl-yr'), lD = document.getElementById('lbl-d');
+
+            if (now < ONE_YEAR_MS) {
+                const rem = ONE_YEAR_MS - now;
+                const d = Math.floor(rem / 86400000);
+                const h = Math.floor((rem % 86400000) / 3600000);
+                const m = Math.floor((rem % 3600000) / 60000);
+                const s = Math.floor((rem % 60000) / 1000);
+                kicker.textContent = "Counting Down to Our Exact 1:11 AM One-Year Moment";
+                yrEl.textContent = "01"; lYr.textContent = "Year In";
+                dEl.textContent = String(d).padStart(2, '0'); lD.textContent = "Days";
+                hEl.textContent = String(h).padStart(2, '0');
+                mEl.textContent = String(m).padStart(2, '0');
+                sEl.textContent = String(s).padStart(2, '0');
+            } else {
+                if (!firedMidnightMoment && annivEntered && (now - ONE_YEAR_MS) < 10000) {
+                    firedMidnightMoment = true;
+                    window.makeYearTwoWish();
+                }
+                const elapsed = now - START_MS;
+                const totalDays = Math.floor(elapsed / 86400000);
+                const yrs = Math.max(1, Math.floor(totalDays / 365));
+                const remDays = Math.max(0, totalDays - yrs * 365);
+                const h = Math.floor((elapsed % 86400000) / 3600000);
+                const m = Math.floor((elapsed % 3600000) / 60000);
+                const s = Math.floor((elapsed % 60000) / 1000);
+                kicker.textContent = "One Full Year Completed · Still Counting Forever";
+                yrEl.textContent = String(yrs).padStart(2, '0'); lYr.textContent = yrs === 1 ? "Year" : "Years";
+                dEl.textContent = String(remDays).padStart(2, '0'); lD.textContent = remDays === 1 ? "Day" : "Days";
+                hEl.textContent = String(h).padStart(2, '0');
+                mEl.textContent = String(m).padStart(2, '0');
+                sEl.textContent = String(s).padStart(2, '0');
+            }
+        }
+        tickAnniversaryClock();
+        setInterval(tickAnniversaryClock, 1000);
+
+        /* =====================================================================
+           2. 7-CHAPTER TIMELINE, HOLD-FOR-A-HUG, CHARMS, SIYA SEAL & GOLDEN WISHES
+           ===================================================================== */
+        const MILESTONES = [
+            { icon: "✧", pill: "01 · Prayaas", tag: "WHERE IT BEGAN", title: "Pehli Mulaqat & Late-Night Bakwaas", desc: "Before we ever became a couple, we became best friends — endless Instagram reels, memes, games, and falling for each other without even noticing." },
+            { icon: "♥", pill: "02 · 1:11 AM", tag: "20 DECEMBER 2025", title: "Finally Hum Dono", desc: "All the nervousness, Kannu's little hints, the butterflies, and the exact minute at 1:11 AM when our story officially started." },
+            { icon: "★", pill: "03 · MUNs & Campuses", tag: "MNIT · JECRC · ELEGANTE", title: "Turning Events Into Memories", desc: "JECRC's orange sky, sitting quietly under a tree at Elegante, Aawaaz 2.0 in the rain, and Jaipur Summit — everywhere felt better with you beside me." },
+            { icon: "☼", pill: "04 · EV Rides", tag: "SIMPLE MAGIC", title: "Roaming Around & Laughing at Nothing", desc: "Those 2.5 hours after Palak's house, cruising on my EV, talking nonstop, and realizing ordinary afternoons with you are my favourite memories." },
+            { icon: "☾", pill: "05 · Through Storms", tag: "LEARNING TOGETHER", title: "Always Choosing Each Other", desc: "Misunderstandings, tears, neighbourhood long-distance, and busy pre-boards — yet every storm only taught us how to listen, understand, and stay." },
+            { icon: "✦", pill: "06 · Our Story Site", tag: "KEEPSAKE ARCHIVE", title: "Saving Every Poem & 11:11 Wish", desc: "Building our own quiet corner of the internet so even years from now we can open these pages and feel how deeply we loved right here." },
+            { icon: "♾", pill: "07 · 23 Dec Date", tag: "TRITON MALL & ALTERATION CAFE", title: "Celebrating One Whole Year", desc: "11:00 a.m. pickup from Palak's house, Triton Mall, Alteration Cafe — a whole day of laughs, photos, teasing, and finally being right next to you." }
+        ];
+        let activeMilestone = 0;
+
+        function buildMilestones() {
+            const box = document.getElementById('milestone-pills');
+            box.innerHTML = MILESTONES.map((m, i) => `
+                <button type="button" class="ms-pill${i === 0 ? ' active' : ''}" onclick="window.selectMilestone(${i})">${m.pill}</button>
+            `).join('');
+            window.selectMilestone(0);
+        }
+        window.selectMilestone = function(idx) {
+            activeMilestone = (idx + MILESTONES.length) % MILESTONES.length;
+            const m = MILESTONES[activeMilestone];
+            document.getElementById('ms-icon').textContent = m.icon;
+            document.getElementById('ms-tag').textContent = m.tag;
+            document.getElementById('ms-heading').textContent = m.title;
+            document.getElementById('ms-desc').textContent = m.desc;
+            document.getElementById('ms-counter').textContent = `${String(activeMilestone + 1).padStart(2, '0')} / 0${MILESTONES.length}`;
+            document.querySelectorAll('.ms-pill').forEach((b, i) => b.classList.toggle('active', i === activeMilestone));
+        };
+        window.stepMilestone = (delta) => window.selectMilestone(activeMilestone + delta);
+        buildMilestones();
+
+        /* Hold-for-a-1-Year-Hug Interactive Keepsake */
+        const HUG_NOTES = [
+            "“Wrapped around you like my coat in the rain on the way to MNIT — warm, safe, and never letting go.”",
+            "“Mai hoon na baby — chahe duniya kitni bhi shor kare, mere baahon mein hamesha sukoon milega.”",
+            "“Holding your hand tight just like that vanilla ice cream day on 21 December — Happy One Year, meri Siya 🤍”",
+            "“Resting your head on my shoulder, doing absolutely nothing extraordinary, and loving every second of it.”"
+        ];
+        let hugIdx = 0, hugProg = 0, hugHolding = false, hugRaf = null;
+        const hugRing = document.getElementById('hug-ring-fill');
+        const hugBtn = document.getElementById('hug-btn');
+        const hugBtnTxt = document.getElementById('hug-btn-txt');
+        const hugOut = document.getElementById('hug-output');
+        const HUG_CIRC = 326.7;
+
+        function hugFrame() {
+            if (hugHolding) {
+                hugProg = Math.min(1, hugProg + 0.014);
+                angelBright = Math.max(angelBright, hugProg * 0.45);
+                if (hugProg >= 1) {
+                    hugHolding = false;
+                    hugBtn.classList.remove('is-holding');
+                    hugBtnTxt.textContent = 'Sent 🤍';
+                    hugOut.textContent = HUG_NOTES[hugIdx % HUG_NOTES.length];
+                    hugIdx++;
+                    triggerAngelicSurge(0.75);
+                    window.launchFireworkShow(3);
+                    releaseGoldenLanterns(2);
+                    setTimeout(() => { hugBtnTxt.textContent = 'Hold'; }, 1800);
+                }
+            } else {
+                hugProg = Math.max(0, hugProg - 0.032);
+            }
+            if (hugRing) hugRing.style.strokeDashoffset = (HUG_CIRC * (1 - hugProg)).toFixed(1);
+            if (hugHolding || hugProg > 0) hugRaf = requestAnimationFrame(hugFrame);
+            else hugRaf = null;
+        }
+
+        function startHugHold(e) {
+            e.preventDefault();
+            hugHolding = true;
+            hugBtn.classList.add('is-holding');
+            hugBtnTxt.textContent = 'Holding…';
+            if (!hugRaf) hugRaf = requestAnimationFrame(hugFrame);
+        }
+        function endHugHold() {
+            if (!hugHolding) return;
+            hugHolding = false;
+            hugBtn.classList.remove('is-holding');
+            if (hugProg < 1) {
+                hugBtnTxt.textContent = 'Hold';
+                hugOut.textContent = "Keep holding for a full second to wrap the hug all the way around you 🤍";
+            }
+        }
+        hugBtn.addEventListener('pointerdown', startHugHold);
+        window.addEventListener('pointerup', endHugHold);
+        window.addEventListener('pointercancel', endHugHold);
+
+        /* Every Name My Heart Calls You Charms */
+        const CHARMS = [
+            { name: "Meri Siya", note: "The name that feels like calm, warmth, and home all in two syllables." },
+            { name: "Meri Jaaneman", note: "For every time a single notification from you fixes my entire mood in two seconds." },
+            { name: "Meri Laadoo", note: "You don't have to act tough or figure everything out every minute — you're allowed to rest with me." },
+            { name: "Meri Kammo", note: "For the silly jokes, dramatic reactions, and the cutest teasing nobody else gets to see." },
+            { name: "Madam Ji", note: "Official issuer of the Love Palace Notice — 100/4 marks for format and 1000/10 for being adorable." },
+            { name: "Bawri Poet", note: "The girl who turned mirrors, twelve lifetimes, endless fields, and stormy oceans into my favourite words." },
+            { name: "Tanvi First", note: "Brilliant, ambitious, independent, and endlessly capable — I will always be the loudest one cheering beside you." }
+        ];
+        function buildCharms() {
+            document.getElementById('charm-grid').innerHTML = CHARMS.map((c, i) => `
+                <button type="button" class="name-charm" onclick="window.selectCharm(${i})">${c.name}</button>
+            `).join('');
+        }
+        window.selectCharm = function(idx) {
+            const c = CHARMS[idx];
+            if (!c) return;
+            const el = document.getElementById('charm-note');
+            el.style.opacity = '0.2';
+            setTimeout(() => { el.textContent = `“${c.note}”`; el.style.opacity = '1'; }, 130);
+            document.querySelectorAll('.name-charm').forEach((b, i) => b.classList.toggle('active', i === idx));
+            spawnFirework(W * (0.28 + Math.random() * 0.44), H * (0.24 + Math.random() * 0.25));
+        };
+        buildCharms();
+
+        /* Siya's Wax Seal Toggle */
+        window.toggleSiyaLetter = function() {
+            const card = document.getElementById('siya-keepsake');
+            const btn = document.getElementById('siya-seal-btn');
+            const cap = document.getElementById('seal-caption');
+            const open = card.classList.toggle('is-open');
+            btn.setAttribute('aria-expanded', String(open));
+            cap.textContent = open ? "Tap Seal to Fold Safely" : "Tap Seal to Open Siya's Letter";
+            if (open) {
+                triggerAngelicSurge(0.5);
+                spawnFirework(W * 0.5, H * 0.28);
+                setTimeout(() => card.scrollIntoView({ behavior: 'smooth', block: 'start' }), 220);
+            }
+        };
+
+        /* =====================================================================
+           ANGELIC GOLDEN WISH ENGINE (BRIGHTENS WHOLE PAGE + FLOATS NEW WISH UP!)
+           12 Non-Repeating Unique Year Two Wishes
+           ===================================================================== */
+        const YEAR_TWO_WISHES = [
+            "May Year Two bring endless 11:11 wishes, random EV rides, and a hundred new pages in Our Story.",
+            "May every dream and ambition in your heart shine brighter than you ever imagined, Tanvi — with me cheering loudest beside you.",
+            "May we always choose honesty over hiding, patience over anger, and warm hugs over long silences.",
+            "Here's to 23rd December at Triton Mall & Alteration Cafe — and a whole lifetime of little dates after it.",
+            "May you always feel completely safe, deeply cherished, and accepted whole — every single day of our lives.",
+            "May we find our real endless fields under a blushing pink sky, and finally exhale side by side.",
+            "May your smile never feel forced, and may I keep finding new little ways to make your cheeks hurt from laughing.",
+            "May every pre-board, exam, and stressful week feel lighter knowing someone is always in your corner saying 'mai hoon na baby'.",
+            "May our little storms always turn into calm golden harbors — your kashti, your qarar, your ghar, always.",
+            "May our friendship never fade no matter how many years pass — still sending random reels, stupid memes, and late-night bakwaas.",
+            "May God keep us growing stronger, kinder, and more successful together until every prayer we whispered comes true.",
+            "To the moon, beyond every constellation, past the North Star, and through all our tomorrows — Happy One Year, meri Siya. ♾️"
+        ];
+        let wishDeck = [];
+        let wishesSent = 0;
+
+        function nextUniqueWish() {
+            if (wishDeck.length === 0) {
+                wishDeck = YEAR_TWO_WISHES.map((_, i) => i);
+                for (let i = wishDeck.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [wishDeck[i], wishDeck[j]] = [wishDeck[j], wishDeck[i]];
+                }
+            }
+            return YEAR_TWO_WISHES[wishDeck.pop()];
+        }
+
+        function spawnFloatingWishBanner(wishText, num) {
+            const layer = document.getElementById('floating-wish-layer');
+            if (!layer) return;
+            const el = document.createElement('div');
+            el.className = 'floating-wish-banner';
+            el.innerHTML = `
+                <span class="floating-wish-tag">✦ Golden Wish #${num} · Rising to the Stars ✦</span>
+                <div class="floating-wish-text">“${wishText}”</div>
+            `;
+            layer.appendChild(el);
+            setTimeout(() => el.remove(), 5500);
+        }
+
+        window.makeYearTwoWish = function() {
+            const wish = nextUniqueWish();
+            wishesSent++;
+
+            // 1. Trigger Angelic Brightness Bloom Across the Whole Page & Canvas
+            triggerAngelicSurge(1.0);
+            const overlay = document.getElementById('angel-light-overlay');
+            if (overlay) {
+                overlay.classList.remove('bloom');
+                void overlay.offsetWidth;
+                overlay.classList.add('bloom');
+            }
+            document.body.classList.add('is-angelic');
+            const stage = document.getElementById('golden-wish-section');
+            stage?.classList.add('is-glowing');
+            setTimeout(() => {
+                document.body.classList.remove('is-angelic');
+                stage?.classList.remove('is-glowing');
+            }, 3100);
+
+            // 2. Float the New Golden Wish Upward Into the Brightened Sky
+            spawnFloatingWishBanner(wish, wishesSent);
+
+            // 3. Also update the calm readout & badge below the button
+            const readout = document.getElementById('wish-readout');
+            const badge = document.getElementById('wish-counter-badge');
+            if (badge) {
+                const seenCycle = ((wishesSent - 1) % YEAR_TWO_WISHES.length) + 1;
+                badge.textContent = `✦ Golden Wish ${seenCycle} of ${YEAR_TWO_WISHES.length} Sent Into Year Two ✦`;
+            }
+            if (readout) {
+                readout.style.opacity = '0';
+                setTimeout(() => {
+                    readout.textContent = `“${wish}”`;
+                    readout.style.opacity = '1';
+                }, 160);
+            }
+
+            // 4. Release Radiant Golden Sky Lanterns, Shooting Star & Fireworks!
+            releaseGoldenLanterns(3);
+            spawnShootingStar(true);
+            window.launchFireworkShow(4);
+        };
+
+        /* =====================================================================
+           3. MAJESTIC LIVING CELEBRATION SKY CANVAS
+           Aurora Nebula + Crescent Moon + North Star + Infinity Constellation
+           + Sky Lanterns + Live Small Blue Butterfly + Slow Shooting Stars
+           + Rose Petals + Golden Bokeh + Fireworks + Angelic Brightness Surge
+           ===================================================================== */
+        const canvas = document.getElementById('celebration-canvas');
+        const ctx = canvas.getContext('2d');
+        const scrollFill = document.getElementById('scroll-fill');
+
+        let W = 0, H = 0, DPR = 1, time = 0, angelBright = 0;
+        let stars = [], bokeh = [], petals = [], lanterns = [], sparks = [], shootingStars = [], infinityPts = [];
+        let nextMeteorAt = 3.2;
+        const butterfly = { x: 200, y: 200, tx: 320, ty: 240, vx: 0, vy: 0, wing: 0 };
+
+        function triggerAngelicSurge(strength = 1.0) {
+            angelBright = Math.min(1, Math.max(angelBright, strength));
+        }
+
+        function createLantern(customX, customY, isGoldenWish = false) {
+            return {
+                x: customX !== undefined ? customX : W * (0.06 + Math.random() * 0.88),
+                y: customY !== undefined ? customY : H + 20 + Math.random() * 60,
+                vy: -(isGoldenWish ? (0.68 + Math.random() * 0.34) : (0.22 + Math.random() * 0.28)),
+                drift: 0.22 + Math.random() * 0.36,
+                phase: Math.random() * Math.PI * 2,
+                size: isGoldenWish ? (13 + Math.random() * 4.5) : (6.5 + Math.random() * 6),
+                isGoldenWish
+            };
+        }
+
+        function releaseGoldenLanterns(count = 3) {
+            for (let i = 0; i < count; i++) {
+                lanterns.push(createLantern(W * (0.2 + Math.random() * 0.6), H * (0.86 + Math.random() * 0.14), true));
+            }
+            const maxL = IS_MOBILE ? 20 : 32;
+            if (lanterns.length > maxL) lanterns.splice(0, lanterns.length - maxL);
+        }
+
+        function spawnShootingStar(isGolden = false) {
+            const fromLeft = Math.random() > 0.45;
+            const sx = fromLeft ? W * (0.05 + Math.random() * 0.35) : W * (0.6 + Math.random() * 0.35);
+            const sy = H * (0.06 + Math.random() * 0.26);
+            const angle = fromLeft ? (0.28 + Math.random() * 0.22) : (Math.PI - 0.28 - Math.random() * 0.22);
+            const spd = isGolden ? 3.8 : (2.7 + Math.random() * 1.4);
+            shootingStars.push({
+                x: sx, y: sy, vx: Math.cos(angle) * spd, vy: Math.sin(angle) * spd,
+                len: isGolden ? Math.min(340, W * 0.42) : (180 + Math.random() * 110),
+                age: 0, maxAge: isGolden ? 120 : (95 + Math.random() * 35),
+                isGolden
+            });
+            if (shootingStars.length > 4) shootingStars.shift();
+        }
+
+        function spawnFirework(cx, cy) {
+            const palette = ['#fae09e', '#f6b6c9', '#fff7e2', '#ffd27d', '#9cd6ff'];
+            const count = IS_MOBILE ? 28 : 48;
+            for (let i = 0; i < count; i++) {
+                const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.16;
+                const spd = 1.5 + Math.random() * 3.8;
+                sparks.push({
+                    x: cx, y: cy, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 0.5,
+                    r: 1.2 + Math.random() * 1.8, color: palette[i % palette.length],
+                    life: 1, decay: 0.012 + Math.random() * 0.008
+                });
+            }
+            const maxS = IS_MOBILE ? 180 : 340;
+            if (sparks.length > maxS) sparks.splice(0, sparks.length - maxS);
+        }
+
+        window.launchFireworkShow = function(bursts = 3) {
+            for (let b = 0; b < bursts; b++) {
+                setTimeout(() => {
+                    spawnFirework(W * (0.16 + Math.random() * 0.68), H * (0.14 + Math.random() * 0.38));
+                }, b * 270);
+            }
+        };
+
+        function resize() {
+            DPR = Math.min(window.devicePixelRatio || 1, IS_MOBILE ? 1.75 : 2);
+            W = window.innerWidth; H = window.innerHeight;
+            canvas.width = Math.floor(W * DPR); canvas.height = Math.floor(H * DPR);
+            ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+            const starCount = IS_MOBILE ? 72 : Math.min(135, Math.floor((W * H) / 10500));
+            stars = Array.from({ length: starCount }, () => ({
+                x: Math.random() * W, y: Math.random() * H * 0.88,
+                r: 0.45 + Math.random() * 1.35, phase: Math.random() * Math.PI * 2,
+                tone: Math.random()
+            }));
+
+            bokeh = Array.from({ length: IS_MOBILE ? 10 : 18 }, () => ({
+                x: Math.random() * W, y: Math.random() * H,
+                r: (IS_MOBILE ? 24 : 34) + Math.random() * 48,
+                vy: -(0.08 + Math.random() * 0.14), phase: Math.random() * Math.PI * 2,
+                gold: Math.random() > 0.45
+            }));
+
+            petals = Array.from({ length: IS_MOBILE ? 12 : 20 }, () => ({
+                x: Math.random() * W, y: Math.random() * H,
+                vy: 0.25 + Math.random() * 0.38, vx: (Math.random() - 0.5) * 0.32,
+                size: 4 + Math.random() * 4.5, rot: Math.random() * Math.PI * 2,
+                vrot: (Math.random() - 0.5) * 0.018, phase: Math.random() * Math.PI * 2
+            }));
+
+            const initLanterns = IS_MOBILE ? 9 : 16;
+            lanterns = Array.from({ length: initLanterns }, () => ({
+                ...createLantern(),
+                y: H * (0.1 + Math.random() * 0.86)
+            }));
+
+            // Infinity Constellation Points (gently framing the background sky)
+            infinityPts = [];
+            const scaleX = Math.min(W * 0.34, 320);
+            const scaleY = Math.min(H * 0.16, 120);
+            for (let i = 0; i < 16; i++) {
+                const t = (i / 16) * Math.PI * 2;
+                const denom = 1 + Math.sin(t) * Math.sin(t);
+                infinityPts.push({
+                    x: W * 0.5 + (scaleX * Math.cos(t)) / denom,
+                    y: H * 0.48 + (scaleY * Math.sin(t) * Math.cos(t) * 1.9) / denom,
+                    phase: i * 0.7
+                });
+            }
+
+            butterfly.x = W * 0.76; butterfly.y = H * 0.28;
+            butterfly.tx = W * 0.65; butterfly.ty = H * 0.32;
+        }
+
+        // Gentle tap-anywhere stardust + guide the blue butterfly
+        window.addEventListener('pointerdown', (e) => {
+            if (!annivEntered) return;
+            if (e.target && e.target.closest && e.target.closest('button, a, input, .jukebox-drawer')) return;
+            butterfly.tx = e.clientX;
+            butterfly.ty = e.clientY;
+            for (let i = 0; i < (IS_MOBILE ? 8 : 14); i++) {
+                const ang = Math.random() * Math.PI * 2;
+                const spd = 0.7 + Math.random() * 1.8;
+                sparks.push({
+                    x: e.clientX, y: e.clientY, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 0.4,
+                    r: 1 + Math.random() * 1.4, color: i % 2 === 0 ? '#fae09e' : '#f6b6c9',
+                    life: 0.9, decay: 0.02
+                });
+            }
+        }, { passive: true });
+
+        function drawSkyAndAurora() {
+            // Velvet Plum-Rose-Gold Cosmic Backdrop that brightens warmly during Angelic Wishes!
+            const b = angelBright;
+            const g = ctx.createLinearGradient(0, 0, 0, H);
+            g.addColorStop(0, `rgb(${Math.round(18 + b * 68)}, ${Math.round(7 + b * 46)}, ${Math.round(18 + b * 36)})`);
+            g.addColorStop(0.5, `rgb(${Math.round(38 + b * 86)}, ${Math.round(14 + b * 58)}, ${Math.round(30 + b * 44)})`);
+            g.addColorStop(1, `rgb(${Math.round(28 + b * 96)}, ${Math.round(12 + b * 68)}, ${Math.round(22 + b * 32)})`);
+            ctx.fillStyle = g;
+            ctx.fillRect(0, 0, W, H);
+
+            // Soft Rose-Gold Nebula Clouds
+            const n1 = ctx.createRadialGradient(W * 0.2 + Math.sin(time * 0.25) * 35, H * 0.26, 10, W * 0.2, H * 0.28, Math.max(W, H) * 0.56);
+            n1.addColorStop(0, `rgba(210, 82, 128, ${(0.18 + b * 0.14).toFixed(3)})`);
+            n1.addColorStop(0.5, `rgba(140, 42, 82, ${(0.08 + b * 0.06).toFixed(3)})`);
+            n1.addColorStop(1, 'rgba(20, 8, 16, 0)');
+            ctx.fillStyle = n1; ctx.fillRect(0, 0, W, H);
+
+            const n2 = ctx.createRadialGradient(W * 0.8 + Math.cos(time * 0.22) * 35, H * 0.62, 10, W * 0.8, H * 0.62, Math.max(W, H) * 0.58);
+            n2.addColorStop(0, `rgba(235, 178, 92, ${(0.16 + b * 0.22).toFixed(3)})`);
+            n2.addColorStop(0.48, `rgba(190, 118, 86, ${(0.07 + b * 0.1).toFixed(3)})`);
+            n2.addColorStop(1, 'rgba(20, 8, 16, 0)');
+            ctx.fillStyle = n2; ctx.fillRect(0, 0, W, H);
+
+            // Warm Champagne-Gold Horizon Dawn Along Bottom
+            const hz = ctx.createRadialGradient(W * 0.5, H * 1.04, 10, W * 0.5, H * 0.96, Math.max(W * 0.72, 420));
+            hz.addColorStop(0, `rgba(255, 224, 152, ${(0.24 + b * 0.36).toFixed(3)})`);
+            hz.addColorStop(0.42, `rgba(242, 152, 174, ${(0.12 + b * 0.18).toFixed(3)})`);
+            hz.addColorStop(1, 'rgba(24, 10, 18, 0)');
+            ctx.fillStyle = hz; ctx.fillRect(0, 0, W, H);
+
+            // Delicate Undulating Aurora Ribbons
+            for (let r = 0; r < 2; r++) {
+                ctx.beginPath();
+                const baseY = H * (0.24 + r * 0.24);
+                for (let x = -20; x <= W + 20; x += 28) {
+                    const y = baseY + Math.sin(x * 0.0032 + time * (0.32 + r * 0.1) + r * 2) * 26
+                                    + Math.cos(x * 0.0018 - time * 0.2) * 14;
+                    x === -20 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+                }
+                ctx.strokeStyle = r === 0
+                    ? `rgba(250, 224, 158, ${(0.09 + b * 0.14).toFixed(3)})`
+                    : `rgba(246, 182, 201, ${(0.08 + b * 0.12).toFixed(3)})`;
+                ctx.lineWidth = 2.2;
+                ctx.stroke();
+            }
+
+            // Soft Glowing Golden & Rose Bokeh Orbs
+            for (const o of bokeh) {
+                o.y += o.vy;
+                if (o.y + o.r < -20) { o.y = H + o.r + 10; o.x = Math.random() * W; }
+                const bx = o.x + Math.sin(time * 0.4 + o.phase) * 12;
+                const pulse = 0.65 + 0.35 * Math.sin(time * 0.8 + o.phase);
+                const bg = ctx.createRadialGradient(bx, o.y, 1, bx, o.y, o.r);
+                bg.addColorStop(0, o.gold
+                    ? `rgba(250, 224, 158, ${(0.075 * pulse + b * 0.05).toFixed(3)})`
+                    : `rgba(246, 182, 201, ${(0.07 * pulse + b * 0.04).toFixed(3)})`);
+                bg.addColorStop(1, 'rgba(250, 224, 158, 0)');
+                ctx.fillStyle = bg;
+                ctx.beginPath(); ctx.arc(bx, o.y, o.r, 0, Math.PI * 2); ctx.fill();
+            }
+        }
+
+        function drawCelestialMotifs() {
+            // Twinkling Starfield
+            for (const s of stars) {
+                const tw = 0.25 + 0.75 * ((Math.sin(time * 1.5 + s.phase) + 1) / 2);
+                ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                ctx.fillStyle = s.tone > 0.45
+                    ? `rgba(255, 242, 204, ${(tw * 0.74).toFixed(3)})`
+                    : (s.tone > 0.18
+                        ? `rgba(250, 208, 222, ${(tw * 0.64).toFixed(3)})`
+                        : `rgba(202, 230, 255, ${(tw * 0.66).toFixed(3)})`);
+                ctx.fill();
+            }
+
+            // Faint Glowing Infinity Constellation
+            if (infinityPts.length > 2) {
+                ctx.strokeStyle = `rgba(250, 224, 158, ${(0.08 + angelBright * 0.14).toFixed(3)})`;
+                ctx.lineWidth = 0.85;
+                ctx.beginPath();
+                infinityPts.forEach((pt, idx) => {
+                    idx === 0 ? ctx.moveTo(pt.x, pt.y) : ctx.lineTo(pt.x, pt.y);
+                });
+                ctx.closePath();
+                ctx.stroke();
+
+                for (const pt of infinityPts) {
+                    const tw = 0.45 + 0.55 * Math.sin(time * 1.7 + pt.phase);
+                    ctx.beginPath(); ctx.arc(pt.x, pt.y, 1.5, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(255, 244, 212, ${(tw * (0.28 + angelBright * 0.4)).toFixed(3)})`;
+                    ctx.fill();
+                }
+            }
+
+            // Luminous Crescent Moon (Upper Right Sky)
+            const mx = W * (IS_MOBILE ? 0.84 : 0.88);
+            const my = H * (IS_MOBILE ? 0.15 : 0.17);
+            const mr = IS_MOBILE ? 18 : 24;
+            const mg = ctx.createRadialGradient(mx, my, 2, mx, my, mr * 3.8);
+            mg.addColorStop(0, `rgba(255, 248, 224, ${(0.46 + angelBright * 0.25).toFixed(3)})`);
+            mg.addColorStop(0.35, `rgba(250, 224, 158, ${(0.18 + angelBright * 0.14).toFixed(3)})`);
+            mg.addColorStop(1, 'rgba(250, 224, 158, 0)');
+            ctx.fillStyle = mg; ctx.beginPath(); ctx.arc(mx, my, mr * 3.8, 0, Math.PI * 2); ctx.fill();
+
+            ctx.save();
+            ctx.beginPath(); ctx.arc(mx, my, mr, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(255, 248, 228, 0.9)'; ctx.fill();
+            ctx.globalCompositeOperation = 'destination-out';
+            ctx.beginPath(); ctx.arc(mx + mr * 0.42, my - mr * 0.2, mr * 0.88, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+
+            // Glowing North Star (Upper Left Sky Balancing the Moon)
+            const nx = W * (IS_MOBILE ? 0.14 : 0.12);
+            const ny = H * (IS_MOBILE ? 0.16 : 0.18);
+            const pulse = 1 + Math.sin(time * 2) * 0.14 + angelBright * 0.5;
+            const ng = ctx.createRadialGradient(nx, ny, 1, nx, ny, 36 * pulse);
+            ng.addColorStop(0, 'rgba(255, 253, 242, 0.95)');
+            ng.addColorStop(0.35, 'rgba(250, 224, 158, 0.34)');
+            ng.addColorStop(1, 'rgba(250, 224, 158, 0)');
+            ctx.fillStyle = ng; ctx.beginPath(); ctx.arc(nx, ny, 36 * pulse, 0, Math.PI * 2); ctx.fill();
+
+            ctx.strokeStyle = 'rgba(255, 248, 226, 0.82)';
+            ctx.lineWidth = 1.05;
+            const ray = 13 * pulse;
+            ctx.beginPath();
+            ctx.moveTo(nx - ray, ny); ctx.lineTo(nx + ray, ny);
+            ctx.moveTo(nx, ny - ray * 1.2); ctx.lineTo(nx, ny + ray * 1.2);
+            ctx.stroke();
+        }
+
+        function drawLanternsButterflyAndMeteors() {
+            // 1. Floating Warm Sky Lanterns
+            for (let i = lanterns.length - 1; i >= 0; i--) {
+                const l = lanterns[i];
+                l.y += l.vy;
+                l.x += Math.sin(time * 0.85 + l.phase) * l.drift;
+                if (l.y < -48) {
+                    if (l.isGoldenWish) { lanterns.splice(i, 1); continue; }
+                    l.y = H + 28;
+                    l.x = W * (0.06 + Math.random() * 0.88);
+                }
+                const s = l.size;
+                const fl = 0.88 + 0.12 * Math.sin(time * 4.5 + l.phase);
+                const alpha = l.isGoldenWish ? 0.95 : 0.72;
+
+                const lg = ctx.createRadialGradient(l.x, l.y, 1, l.x, l.y, s * 3.4);
+                lg.addColorStop(0, `rgba(255, 236, 168, ${(0.52 * fl * alpha).toFixed(3)})`);
+                lg.addColorStop(0.45, `rgba(255, 174, 110, ${(0.2 * fl * alpha).toFixed(3)})`);
+                lg.addColorStop(1, 'rgba(255, 174, 110, 0)');
+                ctx.fillStyle = lg; ctx.beginPath(); ctx.arc(l.x, l.y, s * 3.4, 0, Math.PI * 2); ctx.fill();
+
+                ctx.save(); ctx.translate(l.x, l.y); ctx.rotate(Math.sin(time * 0.7 + l.phase) * 0.06);
+                const bg = ctx.createLinearGradient(0, -s, 0, s);
+                bg.addColorStop(0, `rgba(255, 178, 122, ${(0.86 * alpha).toFixed(3)})`);
+                bg.addColorStop(0.65, `rgba(255, 222, 148, ${(0.94 * alpha).toFixed(3)})`);
+                bg.addColorStop(1, `rgba(255, 252, 232, ${(0.98 * alpha).toFixed(3)})`);
+                ctx.fillStyle = bg;
+                ctx.beginPath();
+                ctx.moveTo(-s * 0.46, -s * 0.74);
+                ctx.quadraticCurveTo(0, -s * 1.04, s * 0.46, -s * 0.74);
+                ctx.lineTo(s * 0.32, s * 0.64); ctx.lineTo(-s * 0.32, s * 0.64);
+                ctx.closePath(); ctx.fill(); ctx.restore();
+            }
+
+            // 2. Live Small Blue Butterfly Gently Fluttering Across the Celebration Sky
+            if (Math.random() < 0.008) {
+                butterfly.tx = W * (0.1 + Math.random() * 0.8);
+                butterfly.ty = H * (0.15 + Math.random() * 0.65);
+            }
+            const dx = butterfly.tx - butterfly.x, dy = butterfly.ty - butterfly.y;
+            butterfly.vx = butterfly.vx * 0.94 + dx * 0.0015;
+            butterfly.vy = butterfly.vy * 0.94 + dy * 0.0015 + Math.sin(time * 3.1) * 0.08;
+            butterfly.x += butterfly.vx; butterfly.y += butterfly.vy; butterfly.wing += 0.24;
+
+            const flap = 0.28 + Math.abs(Math.sin(butterfly.wing)) * 0.72;
+            ctx.save();
+            ctx.translate(butterfly.x, butterfly.y);
+            ctx.rotate(Math.atan2(butterfly.vy, butterfly.vx) * 0.24);
+            ctx.globalAlpha = 0.84;
+
+            const bfG = ctx.createRadialGradient(0, 0, 1, 0, 0, 22);
+            bfG.addColorStop(0, 'rgba(156, 214, 255, 0.44)');
+            bfG.addColorStop(1, 'rgba(156, 214, 255, 0)');
+            ctx.fillStyle = bfG; ctx.beginPath(); ctx.arc(0, 0, 22, 0, Math.PI * 2); ctx.fill();
+
+            ctx.fillStyle = '#84ccff';
+            ctx.beginPath(); ctx.ellipse(-5 * flap, -4, 6.8 * flap, 4.9, -0.35, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.ellipse(5 * flap, -4, 6.8 * flap, 4.9, 0.35, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#c4e8ff';
+            ctx.beginPath(); ctx.ellipse(-3.8 * flap, 3.2, 4.6 * flap, 3.5, 0.3, 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.ellipse(3.8 * flap, 3.2, 4.6 * flap, 3.5, -0.3, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#182236'; ctx.beginPath(); ctx.ellipse(0, 0, 1.2, 5.2, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.restore();
+
+            // 3. Slow Romantic Shooting Stars
+            if (time >= nextMeteorAt) {
+                spawnShootingStar(false);
+                nextMeteorAt = time + 5.5 + Math.random() * 5.5;
+            }
+            for (let i = shootingStars.length - 1; i >= 0; i--) {
+                const m = shootingStars[i];
+                m.age++; m.x += m.vx; m.y += m.vy;
+                const prog = m.age / m.maxAge;
+                if (prog >= 1) { shootingStars.splice(i, 1); continue; }
+                const env = Math.sin(prog * Math.PI);
+                const spd = Math.hypot(m.vx, m.vy) || 1;
+                const tail = m.len * (0.45 + 0.55 * env);
+                const tx = m.x - (m.vx / spd) * tail, ty = m.y - (m.vy / spd) * tail;
+
+                const grad = ctx.createLinearGradient(m.x, m.y, tx, ty);
+                grad.addColorStop(0, `rgba(255, 253, 245, ${(0.95 * env).toFixed(3)})`);
+                grad.addColorStop(0.35, m.isGolden
+                    ? `rgba(250, 224, 158, ${(0.62 * env).toFixed(3)})`
+                    : `rgba(246, 182, 201, ${(0.52 * env).toFixed(3)})`);
+                grad.addColorStop(1, 'rgba(246, 182, 201, 0)');
+                ctx.strokeStyle = grad;
+                ctx.lineWidth = m.isGolden ? 2.8 : 1.9;
+                ctx.lineCap = 'round';
+                ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(tx, ty); ctx.stroke();
+
+                const fl = (m.isGolden ? 12 : 7) * env;
+                ctx.strokeStyle = `rgba(255, 252, 244, ${(0.85 * env).toFixed(3)})`;
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(m.x - fl, m.y); ctx.lineTo(m.x + fl, m.y);
+                ctx.moveTo(m.x, m.y - fl); ctx.lineTo(m.x, m.y + fl);
+                ctx.stroke();
+            }
+
+            // 4. Drifting Soft Rose Petals
+            for (const p of petals) {
+                p.y += p.vy; p.x += p.vx + Math.sin(time * 0.8 + p.phase) * 0.34; p.rot += p.vrot;
+                if (p.y > H + 18) { p.y = -18; p.x = Math.random() * W; }
+                ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+                ctx.fillStyle = `rgba(248, 182, 204, ${(0.24 + angelBright * 0.14).toFixed(3)})`;
+                ctx.beginPath(); ctx.ellipse(0, 0, p.size, p.size * 0.52, 0, 0, Math.PI * 2); ctx.fill();
+                ctx.restore();
+            }
+
+            // 5. Champagne & Rose Firework Sparks
+            for (let i = sparks.length - 1; i >= 0; i--) {
+                const sp = sparks[i];
+                sp.x += sp.vx; sp.y += sp.vy; sp.vy += 0.036; sp.vx *= 0.985; sp.vy *= 0.985; sp.life -= sp.decay;
+                if (sp.life <= 0) { sparks.splice(i, 1); continue; }
+                ctx.save(); ctx.globalAlpha = Math.max(0, sp.life);
+                ctx.fillStyle = sp.color;
+                ctx.beginPath(); ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2); ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        function animate() {
+            if (!document.hidden) {
+                time += 0.016;
+                angelBright = Math.max(0, angelBright - 0.0055);
+                drawSkyAndAurora();
+                drawCelestialMotifs();
+                drawLanternsButterflyAndMeteors();
+            }
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', resize);
+        resize();
+        animate();
+
+        // Scroll progress + section reveal
+        window.addEventListener('scroll', () => {
+            const maxS = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+            scrollFill.style.width = `${Math.min(100, (window.scrollY / maxS) * 100).toFixed(1)}%`;
+        }, { passive: true });
+
+        const revealEls = Array.from(document.querySelectorAll('.reveal'));
+        const obs = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) entry.target.classList.add('in-view');
+            });
+        }, { rootMargin: '-10% 0px -10% 0px', threshold: 0 });
+        revealEls.forEach((el) => obs.observe(el));
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') window.closeJukeboxMenu();
+        });
+
+        window.lockPrivateArchive = function() {
+            try { if (jbPlayer && jbPlayer.stopVideo) jbPlayer.stopVideo(); } catch (e) {}
+            try { sessionStorage.clear(); } catch (e) {}
+            try {
+                Object.keys(localStorage).forEach((k) => {
+                    if (/lock|unlock|vault|archive|secret|family|pass|pin|auth/i.test(k)) localStorage.removeItem(k);
+                });
+            } catch (e) {}
+            window.location.replace('../index.html');
+        };
+    </script>
+</body>
+</html>

@@ -19,7 +19,8 @@
             --border: rgba(212, 175, 55, 0.16);
             --border-hover: rgba(212, 175, 55, 0.48);
             --gold: #d4af37;
-            --gold-soft: #e6c97a;
+            --gold-soft: #f0d285;
+            --rose: #f3b2c4;
             --gold-tint: rgba(212, 175, 55, 0.09);
             --text: #f5efe6;
             --text-dim: #aba092;
@@ -30,8 +31,8 @@
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             background-color: var(--bg);
             background-image:
-                radial-gradient(ellipse 75% 45% at 50% -10%, rgba(212, 175, 55, 0.12), transparent),
-                radial-gradient(ellipse 50% 35% at 15% 100%, rgba(120, 74, 38, 0.1), transparent);
+                radial-gradient(ellipse 75% 45% at 50% -10%, rgba(212, 175, 55, 0.14), transparent),
+                radial-gradient(ellipse 50% 35% at 15% 100%, rgba(143, 29, 50, 0.12), transparent);
             color: var(--text);
             min-height: 100vh;
             min-height: 100dvh;
@@ -69,10 +70,10 @@
 
         .hub-wrap {
             max-width: 980px; width: 100%; margin: 0 auto;
-            padding: 52px 24px 72px; flex: 1 0 auto;
+            padding: 50px 24px 72px; flex: 1 0 auto;
         }
         .hero-head {
-            margin-bottom: 42px; padding-bottom: 28px; border-bottom: 1px solid var(--border);
+            margin-bottom: 34px; padding-bottom: 26px; border-bottom: 1px solid var(--border);
             display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 20px;
         }
         .eyebrow {
@@ -98,6 +99,66 @@
         }
         .milestone-val { font-family: 'JetBrains Mono', monospace; font-size: 0.92rem; color: var(--gold-soft); font-weight: 500; }
 
+        /* FEATURED 20/12/26 FIRST ANNIVERSARY SPOTLIGHT CARD (SHOWN FIRST) */
+        .featured-anniv-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            text-decoration: none;
+            color: var(--text);
+            margin-bottom: 24px;
+            padding: 32px 30px 26px;
+            border-radius: 18px;
+            overflow: hidden;
+            background:
+                radial-gradient(ellipse 80% 70% at 92% 10%, rgba(243, 178, 196, 0.18), transparent 62%),
+                radial-gradient(ellipse 75% 65% at 10% 90%, rgba(212, 175, 55, 0.16), transparent 62%),
+                linear-gradient(150deg, #211018 0%, #160c11 58%, #130b0d 100%);
+            border: 1px solid rgba(240, 210, 133, 0.5);
+            border-left: 4px solid var(--gold-soft);
+            box-shadow: 0 24px 62px rgba(0, 0, 0, 0.66), 0 0 42px rgba(212, 175, 55, 0.12);
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s, box-shadow 0.25s;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .featured-anniv-card:hover {
+            transform: translateY(-4px);
+            border-color: #fff0c2;
+            box-shadow: 0 28px 70px rgba(0, 0, 0, 0.74), 0 0 54px rgba(240, 210, 133, 0.22);
+        }
+        .feat-top {
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+        }
+        .feat-kicker {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.71rem; letter-spacing: 0.16em;
+            text-transform: uppercase; color: var(--gold-soft);
+        }
+        .feat-badge {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; letter-spacing: 0.1em;
+            text-transform: uppercase; color: #1b0a11; font-weight: 600;
+            background: linear-gradient(135deg, #d4af37, #f5db98);
+            padding: 4px 11px; border-radius: 999px;
+        }
+        .feat-title {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: clamp(2rem, 4.6vw, 2.75rem); font-weight: 600; line-height: 1.12;
+            background: linear-gradient(135deg, #fffdf8 0%, #f5db98 55%, #f3b2c4 100%);
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+            margin-bottom: 6px;
+        }
+        .feat-desc {
+            font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic;
+            font-size: clamp(1.12rem, 2.2vw, 1.32rem); color: #e6d4d8; line-height: 1.5; max-width: 680px;
+        }
+        .feat-foot {
+            display: flex; justify-content: space-between; align-items: center; padding-top: 14px;
+            border-top: 1px solid rgba(240, 210, 133, 0.2);
+            font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; color: rgba(240, 210, 133, 0.85);
+        }
+        .feat-arrow { color: var(--gold-soft); font-weight: 600; transition: transform 0.22s; }
+        .featured-anniv-card:hover .feat-arrow { transform: translateX(5px); }
+
+        /* Countdown & Keepsake Grid */
         .chapters-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
         .chapter-card {
             display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
@@ -174,9 +235,11 @@
             .top-bar-inner { padding: 12px 16px; }
             .top-meta { display: none; }
             .lock-btn span { display: none; }
-            .hub-wrap { padding: 32px 16px 52px; }
-            .hero-head { margin-bottom: 28px; padding-bottom: 22px; }
+            .hub-wrap { padding: 30px 16px 52px; }
+            .hero-head { margin-bottom: 24px; padding-bottom: 20px; }
             .milestone-pill { width: 100%; text-align: left; }
+            .featured-anniv-card { padding: 24px 20px 22px; }
+            .featured-anniv-card:hover { transform: none; }
             .chapters-grid { grid-template-columns: 1fr; gap: 14px; }
             .chapter-card { padding: 22px 18px; }
             .chapter-card:hover { transform: none; }
@@ -213,6 +276,25 @@
             </div>
         </section>
 
+        <!-- SHOWN FIRST: 20/12/26 — OUR FIRST YEAR ANNIVERSARY -->
+        <a href="201226.html" class="featured-anniv-card">
+            <div class="feat-top">
+                <span class="feat-kicker">✦ 20 · 12 · 26 · Ek Poora Saal</span>
+                <span class="feat-badge">First Anniversary</span>
+            </div>
+            <div>
+                <h2 class="feat-title">20 / 12 / 26 — One Whole Year</h2>
+                <p class="feat-desc">
+                    Twelve months of Prayaas, 11:11 wishes, EV rides, poems, storms, Yash's anniversary letter, Siya's wax-sealed words, and our 48-song jukebox.
+                </p>
+            </div>
+            <div class="feat-foot">
+                <span>Dec 20, 2025 · 1:11 AM — Forever</span>
+                <span class="feat-arrow">Open Our First Year →</span>
+            </div>
+        </a>
+
+        <!-- THEN THE DATES 13/12/26 TO 19/12/26 (+ 11:11:11:11 SANCTUARY) -->
         <section id="chapters-grid" class="chapters-grid"></section>
     </main>
 
@@ -230,14 +312,6 @@
         const CHAPTERS = [
             {
                 num: "01",
-                date: "11:11:11:11",
-                tag: "Sanctuary",
-                title: "11:11:11:11",
-                desc: "Our midnight sanctuary, dates log, and quiet assurances.",
-                href: "1111_special.html"
-            },
-            {
-                num: "02",
                 date: "13 · 12 · 26",
                 tag: "Poetry",
                 title: "13 / 12 / 26 — आईने",
@@ -245,7 +319,7 @@
                 href: "131226.html"
             },
             {
-                num: "03",
+                num: "02",
                 date: "14 · 12 · 26",
                 tag: "Keepsake",
                 title: "14 / 12 / 26 — सात जनम",
@@ -253,7 +327,7 @@
                 href: "141226.html"
             },
             {
-                num: "04",
+                num: "03",
                 date: "15 · 12 · 26",
                 tag: "Letter",
                 title: "15 / 12 / 26 — Endless Fields",
@@ -261,7 +335,7 @@
                 href: "151226.html"
             },
             {
-                num: "05",
+                num: "04",
                 date: "16 · 12 · 26",
                 tag: "Abhi Baaki",
                 title: "16 / 12 / 26 — Reserved",
@@ -270,7 +344,7 @@
                 pending: true
             },
             {
-                num: "06",
+                num: "05",
                 date: "17 · 12 · 26",
                 tag: "Keepsake",
                 title: "17 / 12 / 26 — कश्ती और घर",
@@ -278,18 +352,35 @@
                 href: "171226.html"
             },
             {
-                num: "07",
+                num: "06",
                 date: "18 · 12 · 26",
                 tag: "Notice",
                 title: "18 / 12 / 26 — Love Palace Notice",
                 desc: "An official royal summons from The Girlfriend — our 1st year anniversary date.",
                 href: "181226.html"
+            },
+            {
+                num: "07",
+                date: "19 · 12 · 26",
+                tag: "Abhi Baaki",
+                title: "19 / 12 / 26 — Reserved",
+                desc: "Ek saal se bas ek din pehle — reserved for the eve of our first year.",
+                href: "191226.html",
+                pending: true
+            },
+            {
+                num: "08",
+                date: "11:11:11:11",
+                tag: "Sanctuary",
+                title: "11:11:11:11",
+                desc: "Our midnight sanctuary, dates log, and quiet assurances.",
+                href: "1111_special.html"
             }
         ];
 
         const grid = document.getElementById('chapters-grid');
         grid.innerHTML = CHAPTERS.map((ch, idx) => `
-            <a href="${ch.href}" class="chapter-card${ch.pending ? ' is-pending' : ''}" style="animation-delay: ${idx * 65}ms;">
+            <a href="${ch.href}" class="chapter-card${ch.pending ? ' is-pending' : ''}" style="animation-delay: ${idx * 60}ms;">
                 <div>
                     <div class="card-top">
                         <span class="card-num">ENTRY ${ch.num}</span>
@@ -312,15 +403,15 @@
             const val = document.getElementById('countdown-value');
 
             if (diff <= 0) {
-                lbl.textContent = "Milestone Reached";
-                val.textContent = "1 Year Together";
+                lbl.textContent = "Milestone Reached ✦";
+                val.textContent = "1 Year Together ♥";
                 return;
             }
             const days = Math.floor(diff / (1000 * 60 * 60 * 24));
             const hrs = Math.floor((diff / (1000 * 60 * 60)) % 24);
             const mins = Math.floor((diff / (1000 * 60)) % 60);
-            lbl.textContent = "Countdown · 20 Dec";
-            val.textContent = `${days}d ${hrs}h ${mins}m left`;
+            lbl.textContent = "Countdown · 20 Dec · 1:11 AM";
+            val.textContent = days > 0 ? `${days}d ${hrs}h ${mins}m left` : `${hrs}h ${mins}m left`;
         }
         updateCountdown();
         setInterval(updateCountdown, 30000);
