@@ -54,12 +54,12 @@
             -webkit-tap-highlight-color: transparent;
         }
 
-        /* In-Viewport 240x135 Invisible YouTube Jukebox Host (PC & Mobile Safe) */
+        /* In-Viewport Non-Occluded YouTube Host (Fixes Chrome/Brave/iOS/Android Autoplay & Audio) */
         #yt-jukebox-host {
-            position: fixed; bottom: 0; right: 0; width: 240px; height: 135px;
-            opacity: 0.001; pointer-events: none; z-index: -1; overflow: hidden;
+            position: fixed; bottom: 0; right: 0; width: 220px; height: 124px;
+            opacity: 0.015; pointer-events: none; z-index: 3; overflow: hidden;
         }
-        #yt-jukebox-player { width: 240px; height: 135px; }
+        #yt-jukebox-player { width: 220px; height: 124px; }
 
         /* Full-Viewport Majestic Canvas */
         #celebration-canvas {
@@ -249,6 +249,201 @@
         .entry-sound-note {
             margin-top: 16px; font-family: 'JetBrains Mono', monospace; font-size: 0.64rem;
             letter-spacing: 0.11em; text-transform: uppercase; color: rgba(222, 199, 207, 0.78);
+        }
+
+        /* =====================================================================
+           1:11 AM LOCK SCREEN & 1:08-1:11 FINALE BUILDUP STAGE
+           ===================================================================== */
+        .lock-screen {
+            position: fixed; inset: 0; z-index: 240;
+            display: none; align-items: center; justify-content: center;
+            padding: 64px 16px calc(24px + env(safe-area-inset-bottom, 0px));
+            background: radial-gradient(ellipse 84% 66% at 50% 34%, rgba(44, 14, 28, 0.52), rgba(11, 4, 9, 0.74) 76%);
+            backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
+            overflow-y: auto;
+            transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.9s ease;
+        }
+        .lock-screen.is-active { display: flex; }
+        .lock-screen.is-unlocking { opacity: 0; visibility: hidden; pointer-events: none; }
+        .lock-screen.is-finale {
+            background: radial-gradient(ellipse 86% 68% at 50% 34%, rgba(78, 22, 46, 0.4), rgba(14, 5, 11, 0.6) 76%);
+        }
+
+        .lock-card {
+            position: relative; width: 100%; max-width: 560px; margin: auto;
+            text-align: center; padding: 38px 28px 32px; border-radius: 26px;
+            background:
+                radial-gradient(ellipse 84% 48% at 50% 0%, rgba(250, 224, 158, 0.14), transparent 66%),
+                linear-gradient(168deg, rgba(38, 14, 26, 0.88), rgba(16, 6, 12, 0.92));
+            border: 1px solid rgba(250, 224, 158, 0.4);
+            border-top: 2px solid var(--gold-soft);
+            box-shadow: 0 34px 96px rgba(0, 0, 0, 0.78), 0 0 80px rgba(246, 182, 201, 0.14);
+            transition: border-color 0.6s ease, box-shadow 0.6s ease;
+        }
+        .lock-screen.is-finale .lock-card {
+            border-color: rgba(250, 224, 158, 0.72);
+            box-shadow: 0 34px 96px rgba(0, 0, 0, 0.7), 0 0 90px rgba(250, 224, 158, 0.24);
+        }
+
+        .lock-top-links {
+            position: fixed; top: calc(14px + env(safe-area-inset-top, 0px)); left: 16px; right: 16px;
+            z-index: 250; display: none; justify-content: space-between; align-items: center;
+            pointer-events: none;
+        }
+        .lock-top-links.is-active { display: flex; }
+        .lock-top-links a, .lock-top-links button {
+            pointer-events: auto;
+            background: rgba(20, 8, 15, 0.78); border: 1px solid rgba(250, 224, 158, 0.28);
+            color: var(--text-dim); text-decoration: none;
+            font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; letter-spacing: 0.08em;
+            text-transform: uppercase; padding: 8px 13px; border-radius: 999px; cursor: pointer;
+            backdrop-filter: blur(8px); transition: all 0.2s ease;
+        }
+        .lock-top-links a:hover, .lock-top-links button:hover {
+            color: var(--gold-soft); border-color: var(--gold-soft);
+        }
+
+        .lock-status-pill {
+            display: inline-flex; align-items: center; gap: 8px;
+            font-family: 'JetBrains Mono', monospace; font-size: 0.64rem; letter-spacing: 0.15em;
+            text-transform: uppercase; color: var(--gold-soft);
+            background: rgba(223, 169, 75, 0.14); border: 1px solid rgba(250, 224, 158, 0.34);
+            padding: 5px 14px; border-radius: 999px; margin-bottom: 14px;
+        }
+        .lock-title {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: clamp(2.3rem, 7.6vw, 3.45rem); font-weight: 500; line-height: 1.08;
+            background: linear-gradient(135deg, #ffffff 0%, #fce3a2 48%, #f8bfd2 100%);
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+            margin-bottom: 8px; user-select: none; cursor: default;
+        }
+        .lock-sub {
+            font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic;
+            font-size: clamp(1.12rem, 2.8vw, 1.38rem); color: var(--text-dim);
+            line-height: 1.48; margin-bottom: 22px;
+        }
+
+        .lock-clock-wrap {
+            position: relative;
+            padding: 18px 16px; border-radius: 18px; margin-bottom: 18px;
+            background: rgba(12, 5, 10, 0.66); border: 1px solid rgba(250, 224, 158, 0.26);
+            user-select: none; cursor: default;
+            transition: transform 0.22s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+        }
+        .lock-clock-wrap.final-ten {
+            border-color: rgba(255, 246, 218, 0.88);
+            box-shadow: 0 0 44px rgba(250, 224, 158, 0.46);
+            transform: scale(1.03);
+        }
+        .lock-clock-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+            max-width: 380px; margin: 0 auto;
+        }
+        .lc-box {
+            background: rgba(26, 10, 20, 0.65); border: 1px solid rgba(250, 224, 158, 0.2);
+            border-radius: 12px; padding: 12px 6px;
+        }
+        .lc-num {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: clamp(2rem, 7vw, 3rem); font-weight: 600; line-height: 1;
+            color: var(--gold-ivory); font-variant-numeric: tabular-nums;
+            text-shadow: 0 0 22px rgba(250, 224, 158, 0.35);
+        }
+        .lc-lbl {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.58rem; letter-spacing: 0.14em;
+            text-transform: uppercase; color: var(--rose); margin-top: 5px;
+        }
+
+        .finale-progress-wrap {
+            display: none; flex-direction: column; gap: 12px; margin-bottom: 18px;
+        }
+        .lock-screen.is-finale .finale-progress-wrap { display: flex; }
+
+        .finale-song-pill {
+            display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            margin: 0 auto; padding: 6px 14px; border-radius: 999px;
+            background: rgba(246, 182, 201, 0.14); border: 1px solid rgba(246, 182, 201, 0.38);
+            font-family: 'JetBrains Mono', monospace; font-size: 0.64rem; letter-spacing: 0.1em;
+            text-transform: uppercase; color: var(--rose-soft);
+        }
+        .finale-bar-track {
+            width: 100%; height: 5px; border-radius: 999px; overflow: hidden;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        .finale-bar-fill {
+            height: 100%; width: 0%;
+            background: linear-gradient(90deg, var(--rose), var(--gold-soft), #ffffff);
+            box-shadow: 0 0 14px rgba(250, 224, 158, 0.8);
+            transition: width 0.5s linear;
+        }
+        .finale-whisper-box {
+            min-height: 78px; padding: 15px 18px; border-radius: 14px;
+            background: linear-gradient(135deg, rgba(250, 224, 158, 0.1), rgba(246, 182, 201, 0.1));
+            border: 1px solid rgba(250, 224, 158, 0.32);
+            display: flex; flex-direction: column; justify-content: center; gap: 5px;
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+        .finale-whisper-tag {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; letter-spacing: 0.16em;
+            text-transform: uppercase; color: var(--gold-soft);
+        }
+        .finale-whisper-text {
+            font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic;
+            font-size: clamp(1.14rem, 2.8vw, 1.38rem); line-height: 1.48; color: #fffaf2;
+        }
+
+        .lock-sound-btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+            background: linear-gradient(135deg, #dfa94b, #fce4a6); color: #1b0912; border: none;
+            font-family: 'JetBrains Mono', monospace; font-size: 0.71rem; font-weight: 600;
+            letter-spacing: 0.11em; text-transform: uppercase; padding: 13px 24px; border-radius: 999px;
+            cursor: pointer; box-shadow: 0 12px 32px rgba(223, 169, 75, 0.36);
+            transition: all 0.24s ease;
+        }
+        .lock-sound-btn:hover { transform: translateY(-2px); filter: brightness(1.06); }
+        .lock-sound-btn.is-ready {
+            background: rgba(250, 224, 158, 0.14); color: var(--gold-soft);
+            border: 1px solid rgba(250, 224, 158, 0.48); box-shadow: none;
+        }
+        .lock-foot-note {
+            margin-top: 14px; font-family: 'JetBrains Mono', monospace; font-size: 0.61rem;
+            letter-spacing: 0.11em; text-transform: uppercase; color: var(--text-faint);
+        }
+
+        .lock-halo {
+            position: absolute; top: 50%; left: 50%; width: 280px; height: 280px;
+            transform: translate(-50%, -50%); border-radius: 50%;
+            border: 1.5px solid rgba(250, 224, 158, 0.48);
+            box-shadow: 0 0 42px rgba(246, 182, 201, 0.34);
+            opacity: 0; pointer-events: none; z-index: -1;
+        }
+        .lock-halo.pulsing { animation: lockHaloExpand 2.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        @keyframes lockHaloExpand {
+            0%   { transform: translate(-50%, -50%) scale(0.5); opacity: 0; }
+            20%  { opacity: 0.85; }
+            100% { transform: translate(-50%, -50%) scale(2.8); opacity: 0; }
+        }
+
+        .sound-nudge-pill {
+            position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+            transform: translateX(-50%) translateY(20px);
+            z-index: 84; display: inline-flex; align-items: center; gap: 9px;
+            background: linear-gradient(135deg, rgba(223, 169, 75, 0.96), rgba(250, 224, 158, 0.98));
+            color: #1a0911; border: none; border-radius: 999px;
+            padding: 12px 22px; font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+            cursor: pointer; box-shadow: 0 12px 34px rgba(0, 0, 0, 0.65), 0 0 28px rgba(250, 224, 158, 0.48);
+            opacity: 0; pointer-events: none; transition: all 0.35s ease; white-space: nowrap;
+        }
+        .sound-nudge-pill.visible {
+            opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0);
+        }
+
+        @media (max-width: 640px) {
+            .lock-card { padding: 28px 18px 24px; }
+            .lock-clock-grid { gap: 8px; }
+            .lc-box { padding: 10px 4px; }
+            .lock-sound-btn { width: 100%; padding: 13px 16px; font-size: 0.66rem; }
         }
 
         /* =====================================================================
@@ -944,6 +1139,52 @@
     <!-- FLOATING GOLDEN WISHES LAYER -->
     <div id="floating-wish-layer" aria-hidden="true"></div>
 
+    <!-- LOCK SCREEN TOP CONTROLS (VISIBLE WHILE LOCKED UNTIL 1:11 AM) -->
+    <div id="lock-top-links" class="lock-top-links">
+        <a href="anniversary_1st.html">← Chapter One</a>
+        <button type="button" onclick="window.lockPrivateArchive()">Lock</button>
+    </div>
+
+    <!-- REAL LOCK SCREEN UNTIL 1:11:00 AM IST + 1:08-1:11 FINALE BUILDUP -->
+    <div id="lock-screen" class="lock-screen" role="dialog" aria-modal="true" aria-label="Locked until 1:11 AM">
+        <div class="lock-card">
+            <div id="lock-halo" class="lock-halo" aria-hidden="true"></div>
+            <div id="lock-status-pill" class="lock-status-pill">✦ Locked Until Our Exact Minute · 1:11 AM ✦</div>
+            <h1 id="lock-secret-title" class="lock-title">One Whole Year</h1>
+            <p id="lock-sub" class="lock-sub">
+                20 December 2025, 1:11 AM — stay right here with me, meri Siya. Something magical begins at 1:08 AM.
+            </p>
+
+            <div id="lock-clock-wrap" class="lock-clock-wrap">
+                <div class="lock-clock-grid">
+                    <div class="lc-box"><div id="lc-h" class="lc-num">00</div><div class="lc-lbl">Hours</div></div>
+                    <div class="lc-box"><div id="lc-m" class="lc-num">00</div><div class="lc-lbl">Mins</div></div>
+                    <div class="lc-box"><div id="lc-s" class="lc-num">00</div><div class="lc-lbl">Secs</div></div>
+                </div>
+            </div>
+
+            <!-- Active from 1:08:00 AM to 1:11:00 AM IST -->
+            <div id="finale-progress-wrap" class="finale-progress-wrap">
+                <div id="finale-song-pill" class="finale-song-pill">♪ Yeh Fitoor Mera — Arijit Singh</div>
+                <div class="finale-bar-track"><div id="finale-bar-fill" class="finale-bar-fill"></div></div>
+                <div id="finale-whisper-box" class="finale-whisper-box" aria-live="polite">
+                    <span id="finale-whisper-tag" class="finale-whisper-tag">✦ THE FINAL 3 MINUTES · 1:08 AM ✦</span>
+                    <span id="finale-whisper-text" class="finale-whisper-text">Three minutes to one whole year... take my hand and watch the sky with me, Siya.</span>
+                </div>
+            </div>
+
+            <button type="button" id="lock-sound-btn" class="lock-sound-btn" onclick="window.armLockAudio()">
+                <span id="lock-sound-label">♪ Enable Sound &amp; Wait Together</span>
+            </button>
+            <div id="lock-foot-note" class="lock-foot-note">Auto-unlocks at 1:11:00 AM IST · 1:08 AM Prelude with Yeh Fitoor Mera</div>
+        </div>
+    </div>
+
+    <!-- Subtle Mobile/Desktop Sound Resume Pill (only shown if browser blocked cold autoplay) -->
+    <button type="button" id="sound-nudge-pill" class="sound-nudge-pill" onclick="window.forceStartMusicNow()">
+        <span>♪</span><span>Tap to Start Background Music</span>
+    </button>
+
     <!-- 11:11-STYLE GRAND ENTRY CURTAIN (GUARANTEES 1-TAP AUDIO ON PC & MOBILE) -->
     <div id="entry-curtain" class="entry-curtain" role="dialog" aria-modal="true" aria-label="Enter First Anniversary Keepsake">
         <div class="entry-card">
@@ -1375,9 +1616,20 @@
 
     <script>
         /* =====================================================================
-           0. 48-TRACK SMART SHUFFLE JUKEBOX (PC + MOBILE SAFE ENGINE)
+           0. UNIFIED AUTO-START AUDIO + 1:08-1:11 YEH FITOOR MERA + 48-SONG JUKEBOX
+           Works seamlessly on BOTH PC & Mobile:
+           - Non-occluded 220x124 host (opacity 0.015, z-index 3)
+           - Muted pre-buffer on load + immediate unmute attempt + 1-tap sync unmute
            ===================================================================== */
         const IS_MOBILE = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+        const START_MS        = new Date("2025-12-20T01:11:00+05:30").getTime();
+        const FINALE_START_MS = new Date("2026-12-20T01:08:00+05:30").getTime();
+        const ONE_YEAR_MS     = new Date("2026-12-20T01:11:00+05:30").getTime();
+
+        // Official Yeh Fitoor Mera (Arijit Singh) + verified embed fallbacks
+        const FITOOR_FALLBACK_IDS = ['4tZhTmrlf8M', 'OsLlPMQ9Uds', 'ccw-bhwtLTw'];
+        let fitoorFallbackIdx = 0;
+
         const MIX_META = {
             arijit:        { vid: '00DvaPstcpo', label: 'Arijit Long Drive Mix' },
             atif_hits:     { vid: '32i0WER6auE', label: 'Hits of Atif Aslam' },
@@ -1440,11 +1692,25 @@
             { mix: 'atif_classics', title: 'Be Intehaan', sec: 2404, end: 2686 }
         ];
 
-        const JUKEBOX_VOL = 34;
+        const JUKEBOX_VOL = 36;
+        const FITOOR_VOL = 42;
+
         let jbPlayer = null, jbReady = false, jbPlaying = false, jbManualPause = false;
+        let audioGestureUnlocked = false;
         let annivEntered = false, fadeTimer = null;
         let jbQueue = [], jbHistory = [], currentTrackIdx = -1;
         let activeMixFilter = 'all', isSwitchingTrack = false, loadedVideoId = '';
+        let playingFitoorMode = false;
+
+        // Lock & 1:08-1:11 Finale State
+        let isPageLocked = Date.now() < ONE_YEAR_MS;
+        let previewBypassLock = false;
+        let finaleTestMode = false;
+        let finaleTestStartMs = 0;
+        let finaleActive = false;
+        let fitoorStarted = false;
+        let lastTriggeredBeat = -1;
+        let lastFinalTenSec = -1;
 
         function fmtClock(sec) {
             const h = Math.floor(sec / 3600);
@@ -1468,6 +1734,20 @@
             return jbQueue.pop();
         }
 
+        function isAudiblyPlaying() {
+            if (!jbReady || !jbPlayer) return false;
+            try {
+                return jbPlayer.getPlayerState() === YT.PlayerState.PLAYING && !jbPlayer.isMuted() && jbPlayer.getVolume() > 0;
+            } catch (e) { return false; }
+        }
+
+        function updateSoundNudge() {
+            const nudge = document.getElementById('sound-nudge-pill');
+            if (!nudge) return;
+            const shouldShow = annivEntered && !isPageLocked && !jbManualPause && !isAudiblyPlaying();
+            nudge.classList.toggle('visible', shouldShow);
+        }
+
         function updateJukeboxUI() {
             const t = JUKEBOX_TRACKS[currentTrackIdx];
             const playBtn = document.getElementById('jb-play-btn');
@@ -1475,21 +1755,27 @@
             const drawerPlay = document.getElementById('jb-drawer-play');
             const topPill = document.getElementById('top-now-pill');
 
+            const audible = isAudiblyPlaying();
             if (playBtn) {
-                playBtn.classList.toggle('is-playing', jbPlaying);
-                playBtn.classList.toggle('active', jbPlaying);
+                playBtn.classList.toggle('is-playing', audible);
+                playBtn.classList.toggle('active', audible);
             }
-            if (playLbl) playLbl.textContent = jbPlaying ? 'Pause' : 'Play';
-            if (drawerPlay) drawerPlay.textContent = jbPlaying ? '❚❚ Pause' : '▶ Play';
+            if (playLbl) playLbl.textContent = audible ? 'Pause' : 'Play';
+            if (drawerPlay) drawerPlay.textContent = audible ? '❚❚ Pause' : '▶ Play';
 
             const nowTitle = document.getElementById('jb-now-title');
             const nowMix = document.getElementById('jb-now-mix');
-            if (t && nowTitle && nowMix) {
+            if (playingFitoorMode) {
+                if (nowTitle) nowTitle.textContent = 'Yeh Fitoor Mera';
+                if (nowMix) nowMix.textContent = '1:08 AM Prelude · Arijit Singh';
+                if (topPill && annivEntered && audible) topPill.textContent = '♪ Yeh Fitoor Mera';
+            } else if (t && nowTitle && nowMix) {
                 nowTitle.textContent = t.title;
                 nowMix.textContent = `${MIX_META[t.mix].label} · ${fmtClock(t.sec)}`;
-                if (topPill && annivEntered && jbPlaying) topPill.textContent = `♪ ${t.title}`;
+                if (topPill && annivEntered && audible) topPill.textContent = `♪ ${t.title}`;
                 else if (topPill) topPill.textContent = '✦ 20 · 12 · 26 · ONE WHOLE YEAR ✦';
             }
+            updateSoundNudge();
             window.renderJukeboxList();
         }
 
@@ -1508,8 +1794,41 @@
             }, stepMs);
         }
 
+        function startYehFitoorMera(syncFromGesture = false, restartFromZero = false) {
+            playingFitoorMode = true;
+            fitoorStarted = true;
+            jbManualPause = false;
+            const fid = FITOOR_FALLBACK_IDS[fitoorFallbackIdx] || FITOOR_FALLBACK_IDS[0];
+            updateJukeboxUI();
+
+            if (!jbReady || !jbPlayer) return;
+            try {
+                const startAt = restartFromZero
+                    ? 0
+                    : Math.max(0, Math.min(165, Math.floor((Date.now() - FINALE_START_MS) / 1000)));
+                if (loadedVideoId !== fid) {
+                    loadedVideoId = fid;
+                    jbPlayer.loadVideoById({ videoId: fid, startSeconds: finaleTestMode ? 0 : startAt });
+                } else {
+                    if (restartFromZero) jbPlayer.seekTo(0, true);
+                    jbPlayer.playVideo();
+                }
+                if (audioGestureUnlocked || syncFromGesture || !IS_MOBILE) {
+                    jbPlayer.unMute();
+                    if (IS_MOBILE) {
+                        jbPlayer.setVolume(FITOOR_VOL);
+                    } else {
+                        jbPlayer.setVolume(6);
+                        fadeVolume(FITOOR_VOL, 1200);
+                    }
+                }
+            } catch (e) {}
+            setTimeout(updateJukeboxUI, 300);
+        }
+
         function playTrackByIndex(idx, fromAutoEnd = false) {
             if (idx < 0 || idx >= JUKEBOX_TRACKS.length) return;
+            playingFitoorMode = false;
             const next = JUKEBOX_TRACKS[idx];
             const nextVid = MIX_META[next.mix].vid;
             if (currentTrackIdx !== -1 && currentTrackIdx !== idx) jbHistory.push(currentTrackIdx);
@@ -1523,7 +1842,7 @@
                 isSwitchingTrack = true;
                 try {
                     jbPlayer.unMute();
-                    jbPlayer.setVolume(IS_MOBILE ? JUKEBOX_VOL : 6);
+                    jbPlayer.setVolume(IS_MOBILE ? JUKEBOX_VOL : 8);
                     if (loadedVideoId === nextVid) {
                         jbPlayer.seekTo(next.sec, true);
                         jbPlayer.playVideo();
@@ -1531,8 +1850,8 @@
                         loadedVideoId = nextVid;
                         jbPlayer.loadVideoById({ videoId: nextVid, startSeconds: next.sec });
                     }
-                    if (!IS_MOBILE) fadeVolume(JUKEBOX_VOL, 650, () => { isSwitchingTrack = false; });
-                    else setTimeout(() => { isSwitchingTrack = false; }, 1200);
+                    if (!IS_MOBILE) fadeVolume(JUKEBOX_VOL, 650, () => { isSwitchingTrack = false; updateJukeboxUI(); });
+                    else setTimeout(() => { isSwitchingTrack = false; updateJukeboxUI(); }, 1200);
                 } catch (e) { isSwitchingTrack = false; }
             };
 
@@ -1544,25 +1863,80 @@
             }
         }
 
+        // Synchronous inside click/touch gestures — unlocks & unmutes YouTube reliably on PC & Mobile
+        window.forceStartMusicNow = function() {
+            audioGestureUnlocked = true;
+            jbManualPause = false;
+            if (!jbReady || !jbPlayer) return;
+            try {
+                jbPlayer.unMute();
+                if (isPageLocked) {
+                    if (finaleActive) {
+                        startYehFitoorMera(true, false);
+                    } else {
+                        // Keep player unlocked & warmly ticking at volume 0 until 1:08:00 AM!
+                        jbPlayer.setVolume(0);
+                        jbPlayer.playVideo();
+                    }
+                } else if (playingFitoorMode) {
+                    jbPlayer.setVolume(FITOOR_VOL);
+                    jbPlayer.playVideo();
+                } else {
+                    const t = JUKEBOX_TRACKS[currentTrackIdx];
+                    const wantVid = MIX_META[t.mix].vid;
+                    jbPlayer.setVolume(IS_MOBILE ? JUKEBOX_VOL : 10);
+                    if (loadedVideoId !== wantVid) {
+                        loadedVideoId = wantVid;
+                        jbPlayer.loadVideoById({ videoId: wantVid, startSeconds: t.sec });
+                    } else {
+                        const st = jbPlayer.getPlayerState();
+                        if (st !== YT.PlayerState.PLAYING && st !== YT.PlayerState.BUFFERING) {
+                            jbPlayer.playVideo();
+                        }
+                    }
+                    if (!IS_MOBILE) fadeVolume(JUKEBOX_VOL, 600);
+                }
+            } catch (e) {}
+            setTimeout(updateJukeboxUI, 280);
+        };
+
+        window.armLockAudio = function() {
+            audioGestureUnlocked = true;
+            const btn = document.getElementById('lock-sound-btn');
+            const lbl = document.getElementById('lock-sound-label');
+            if (btn) btn.classList.add('is-ready');
+            if (lbl) {
+                lbl.textContent = finaleActive
+                    ? '♪ Playing Yeh Fitoor Mera · Enjoy the Final 3 Mins ✦'
+                    : '✓ Sound Ready · Yeh Fitoor Mera Starts at 1:08 AM ✦';
+            }
+            window.forceStartMusicNow();
+            triggerAngelicSurge(0.32);
+            spawnFirework(W * 0.5, H * 0.3);
+        };
+
         window.enterAnniversaryWithMusic = function() {
             annivEntered = true;
+            audioGestureUnlocked = true;
             jbManualPause = false;
             document.body.classList.remove('curtain-locked');
             document.getElementById('entry-curtain')?.classList.add('is-dismissed');
             window.launchFireworkShow(4);
             triggerAngelicSurge(0.55);
-
-            if (jbReady && jbPlayer) {
-                const t = JUKEBOX_TRACKS[currentTrackIdx];
-                try {
-                    jbPlayer.unMute();
-                    jbPlayer.setVolume(IS_MOBILE ? JUKEBOX_VOL : 8);
-                    jbPlayer.seekTo(t.sec, true);
-                    jbPlayer.playVideo();
-                    if (!IS_MOBILE) fadeVolume(JUKEBOX_VOL, 750);
-                } catch (e) {}
-            }
+            window.forceStartMusicNow();
         };
+
+        // Universal gesture safety net: if YouTube finished loading 1s after her curtain click,
+        // the very next touch anywhere on the page guarantees unmuted playback starts!
+        function autoUnlockGestureListener(e) {
+            if (jbManualPause) return;
+            if (e.target && e.target.closest && e.target.closest('#jb-play-btn, #jb-drawer-play, #lock-sound-btn')) return;
+            if (!isAudiblyPlaying() && (annivEntered || finaleActive)) {
+                window.forceStartMusicNow();
+            }
+        }
+        window.addEventListener('pointerdown', autoUnlockGestureListener, { passive: true });
+        window.addEventListener('keydown', autoUnlockGestureListener, { passive: true });
 
         window.nextShuffleTrack = (fromAutoEnd = false) => playTrackByIndex(pickRandomTrackIdx(), fromAutoEnd);
         window.prevTrack = () => {
@@ -1576,21 +1950,15 @@
 
         window.toggleJukeboxPlay = function() {
             if (!jbReady || !jbPlayer) return;
-            if (jbPlaying) {
+            if (isAudiblyPlaying()) {
                 jbManualPause = true;
                 if (IS_MOBILE) { try { jbPlayer.pauseVideo(); } catch (e) {} }
                 else fadeVolume(0, 240, () => { try { jbPlayer.pauseVideo(); } catch (e) {} });
             } else {
+                audioGestureUnlocked = true;
                 jbManualPause = false;
                 if (currentTrackIdx === -1) playTrackByIndex(pickRandomTrackIdx(), false);
-                else {
-                    try {
-                        jbPlayer.unMute();
-                        jbPlayer.setVolume(IS_MOBILE ? JUKEBOX_VOL : 8);
-                        jbPlayer.playVideo();
-                        if (!IS_MOBILE) fadeVolume(JUKEBOX_VOL, 420);
-                    } catch (e) {}
-                }
+                else window.forceStartMusicNow();
             }
         };
 
@@ -1630,7 +1998,7 @@
                 .filter((t) => !q || t.title.toLowerCase().includes(q) || MIX_META[t.mix].label.toLowerCase().includes(q));
 
             list.innerHTML = items.map((t) => `
-                <button type="button" class="jb-track${t.idx === currentTrackIdx ? ' active' : ''}" onclick="window.playTrackFromMenu(${t.idx})">
+                <button type="button" class="jb-track${!playingFitoorMode && t.idx === currentTrackIdx ? ' active' : ''}" onclick="window.playTrackFromMenu(${t.idx})">
                     <div>
                         <div class="jb-t-title">${t.title}</div>
                         <div class="jb-t-sub">${MIX_META[t.mix].label}</div>
@@ -1641,12 +2009,15 @@
         };
 
         window.playTrackFromMenu = function(idx) {
+            audioGestureUnlocked = true;
             playTrackByIndex(idx, false);
             window.closeJukeboxMenu();
         };
 
         setInterval(() => {
-            if (!jbReady || !jbPlayer || !jbPlaying || isSwitchingTrack || currentTrackIdx === -1) return;
+            if (!jbReady || !jbPlayer || !jbPlaying || isSwitchingTrack) return;
+            if (playingFitoorMode) return;
+            if (currentTrackIdx === -1) return;
             const t = JUKEBOX_TRACKS[currentTrackIdx];
             try {
                 if (jbPlayer.getCurrentTime() >= t.end - 1.2) window.nextShuffleTrack(true);
@@ -1656,18 +2027,26 @@
         refillShuffleQueue(-1);
         currentTrackIdx = pickRandomTrackIdx();
         const initialTrack = JUKEBOX_TRACKS[currentTrackIdx];
-        loadedVideoId = MIX_META[initialTrack.mix].vid;
+        loadedVideoId = isPageLocked ? FITOOR_FALLBACK_IDS[0] : MIX_META[initialTrack.mix].vid;
         updateJukeboxUI();
 
         window.onYouTubeIframeAPIReady = function() {
+            const startSec = isPageLocked ? 0 : initialTrack.sec;
             const vars = {
-                autoplay: 0, start: initialTrack.sec, controls: 0, disablekb: 1,
-                fs: 0, modestbranding: 1, playsinline: 1, rel: 0
+                autoplay: 1,
+                mute: 1,
+                start: startSec,
+                controls: 0,
+                disablekb: 1,
+                fs: 0,
+                modestbranding: 1,
+                playsinline: 1,
+                rel: 0
             };
             if (location.protocol.startsWith('http')) vars.origin = location.origin;
 
             jbPlayer = new YT.Player('yt-jukebox-player', {
-                height: '135', width: '240', videoId: loadedVideoId, playerVars: vars,
+                height: '124', width: '220', videoId: loadedVideoId, playerVars: vars,
                 events: {
                     onReady(e) {
                         jbReady = true;
@@ -1676,23 +2055,63 @@
                             note.textContent = `♪ Queued: ${initialTrack.title} · tap above to enter`;
                             note.style.color = '#fae09e';
                         }
-                        if (annivEntered && !jbManualPause) {
-                            try {
+                        try {
+                            e.target.playVideo();
+                            if (!isPageLocked && !jbManualPause) {
                                 e.target.unMute();
-                                e.target.setVolume(IS_MOBILE ? JUKEBOX_VOL : 8);
-                                e.target.seekTo(initialTrack.sec, true);
+                                e.target.setVolume(JUKEBOX_VOL);
                                 e.target.playVideo();
-                                if (!IS_MOBILE) fadeVolume(JUKEBOX_VOL, 750);
-                            } catch (err) {}
-                        }
+                                setTimeout(() => {
+                                    try {
+                                        const st = e.target.getPlayerState();
+                                        if (st !== YT.PlayerState.PLAYING && st !== YT.PlayerState.BUFFERING && !jbManualPause) {
+                                            e.target.mute();
+                                            e.target.playVideo();
+                                        }
+                                        updateJukeboxUI();
+                                    } catch (err) {}
+                                }, 600);
+                            } else if (isPageLocked && finaleActive && !jbManualPause) {
+                                startYehFitoorMera(audioGestureUnlocked, false);
+                            } else if (isPageLocked && audioGestureUnlocked) {
+                                e.target.unMute();
+                                e.target.setVolume(0);
+                                e.target.playVideo();
+                            }
+                        } catch (err) {}
                     },
                     onStateChange(e) {
-                        if (e.data === YT.PlayerState.PLAYING) { jbPlaying = true; updateJukeboxUI(); }
-                        else if (e.data === YT.PlayerState.PAUSED) { jbPlaying = false; updateJukeboxUI(); }
-                        else if (e.data === YT.PlayerState.ENDED && !isSwitchingTrack) { window.nextShuffleTrack(true); }
+                        if (e.data === YT.PlayerState.PLAYING) {
+                            jbPlaying = true;
+                            updateJukeboxUI();
+                        } else if (e.data === YT.PlayerState.PAUSED) {
+                            jbPlaying = false;
+                            updateJukeboxUI();
+                        } else if (e.data === YT.PlayerState.ENDED && !isSwitchingTrack) {
+                            if (playingFitoorMode) {
+                                if (!isPageLocked) {
+                                    playingFitoorMode = false;
+                                    playTrackByIndex(currentTrackIdx >= 0 ? currentTrackIdx : pickRandomTrackIdx(), false);
+                                } else {
+                                    e.target.seekTo(0, true);
+                                    e.target.playVideo();
+                                }
+                            } else {
+                                window.nextShuffleTrack(true);
+                            }
+                        }
                     },
                     onError() {
-                        if (annivEntered && !jbManualPause) setTimeout(() => window.nextShuffleTrack(true), 600);
+                        if (playingFitoorMode && fitoorFallbackIdx + 1 < FITOOR_FALLBACK_IDS.length) {
+                            fitoorFallbackIdx++;
+                            loadedVideoId = FITOOR_FALLBACK_IDS[fitoorFallbackIdx];
+                            try {
+                                jbPlayer.loadVideoById({ videoId: loadedVideoId, startSeconds: 0 });
+                                if (audioGestureUnlocked) { jbPlayer.unMute(); jbPlayer.setVolume(FITOOR_VOL); }
+                            } catch (e) {}
+                        } else if (annivEntered && !jbManualPause) {
+                            setTimeout(() => window.nextShuffleTrack(true), 600);
+                        }
                     }
                 }
             });
@@ -1706,14 +2125,215 @@
         })();
 
         /* =====================================================================
-           1. LIVE 1-YEAR CLOCK (COUNTDOWN TO 1:11 AM -> CELEBRATE -> COUNT UP)
+           1. REAL 1:11 AM LOCK SCREEN + 1:08-1:11 CHOREOGRAPHED FINALE ENGINE
            ===================================================================== */
-        const START_MS = new Date("2025-12-20T01:11:00+05:30").getTime();
-        const ONE_YEAR_MS = new Date("2026-12-20T01:11:00+05:30").getTime();
-        let firedMidnightMoment = false;
+        const FINALE_BEATS = [
+            {
+                atRemSec: 180,
+                tag: "✦ 1:08 AM · 3 MINUTES TO ONE YEAR ✦",
+                text: "Three minutes left, meri Siya… remember Prayaas, where two close friends didn't even know their forever had already started?",
+                fx: () => { triggerAngelicSurge(0.45); releaseGoldenLanterns(4); }
+            },
+            {
+                atRemSec: 156,
+                tag: "✦ 21 DECEMBER · WHERE IT STARTED ✦",
+                text: "Two scoops of vanilla ice cream, first hand-holding… and that little keychain that still hangs on my EV key every single morning.",
+                fx: () => { spawnShootingStar(true); setTimeout(() => spawnShootingStar(false), 600); }
+            },
+            {
+                atRemSec: 132,
+                tag: "✦ ORANGE SKIES & QUIET TREES ✦",
+                text: "JECRC's orange sky, sitting completely still beside you at Elegante, getting drenched in the rain on the way to MNIT — you are my calm.",
+                fx: () => { butterfly.tx = W * 0.5; butterfly.ty = H * 0.34; releaseGoldenLanterns(3); triggerAngelicSurge(0.38); }
+            },
+            {
+                atRemSec: 108,
+                tag: "✦ THROUGH EVERY STORM ✦",
+                text: "Not just flowers and MUNs — through tears, overthinking, neighbourhood long-distance, and busy pre-boards, we still chose each other.",
+                fx: () => { spawnFirework(W * 0.28, H * 0.28); spawnFirework(W * 0.72, H * 0.28); }
+            },
+            {
+                atRemSec: 84,
+                tag: "✦ EVERY POEM YOU WROTE ✦",
+                text: "Mirrors, twelve lifetimes, endless fields with velvet grass, stormy waves finding a kashti and ghar — every single word lives in my heart.",
+                fx: () => { window.launchFireworkShow(3); releaseGoldenLanterns(3); }
+            },
+            {
+                atRemSec: 60,
+                tag: "✦ ONE MINUTE TO 1:11 AM ✦",
+                text: "60 seconds left, meri jaaneman… 12 months, 365 days, and every 11:11 wish we ever whispered has led straight to this minute.",
+                fx: () => { triggerAngelicSurge(0.75); spawnShootingStar(true); setTimeout(() => spawnShootingStar(true), 500); pulseLockHalo(); }
+            },
+            {
+                atRemSec: 35,
+                tag: "✦ MAI HOON NA BABY · ALWAYS ✦",
+                text: "35 seconds… take a deep breath, smile that unforced smile of yours, and feel how deeply loved you are tonight, Tanvi.",
+                fx: () => { pulseLockHalo(); window.launchFireworkShow(4); releaseGoldenLanterns(4); }
+            },
+            {
+                atRemSec: 15,
+                tag: "✦ 15 SECONDS TO ONE WHOLE YEAR ✦",
+                text: "Almost 1:11 AM, meri Siya… ready for Chapter Two together? 💗💍♾️",
+                fx: () => { triggerAngelicSurge(0.88); pulseLockHalo(); spawnShootingStar(true); }
+            }
+        ];
 
-        function tickAnniversaryClock() {
+        function pulseLockHalo() {
+            const halo = document.getElementById('lock-halo');
+            if (!halo) return;
+            halo.classList.remove('pulsing');
+            void halo.offsetWidth;
+            halo.classList.add('pulsing');
+        }
+
+        function setFinaleWhisper(tag, text) {
+            const box = document.getElementById('finale-whisper-box');
+            const tagEl = document.getElementById('finale-whisper-tag');
+            const txtEl = document.getElementById('finale-whisper-text');
+            if (!box || !tagEl || !txtEl) return;
+            box.style.opacity = '0.18';
+            box.style.transform = 'translateY(5px)';
+            setTimeout(() => {
+                tagEl.textContent = tag;
+                txtEl.textContent = text;
+                box.style.opacity = '1';
+                box.style.transform = 'translateY(0)';
+            }, 200);
+        }
+
+        function applyInitialLockVisibility() {
+            const lockEl = document.getElementById('lock-screen');
+            const lockTop = document.getElementById('lock-top-links');
+            const entryEl = document.getElementById('entry-curtain');
+
+            if (isPageLocked && !previewBypassLock) {
+                lockEl.classList.add('is-active');
+                lockTop.classList.add('is-active');
+                entryEl.classList.add('is-dismissed');
+                document.body.classList.add('curtain-locked');
+            } else {
+                lockEl.classList.remove('is-active');
+                lockTop.classList.remove('is-active');
+                if (!annivEntered) {
+                    entryEl.classList.remove('is-dismissed');
+                    document.body.classList.add('curtain-locked');
+                }
+            }
+        }
+
+        function completeUnlockAt111(fromLiveCountdown = true) {
+            isPageLocked = false;
+            finaleTestMode = false;
+            annivEntered = true;
+
+            const lockEl = document.getElementById('lock-screen');
+            const lockTop = document.getElementById('lock-top-links');
+            const entryEl = document.getElementById('entry-curtain');
+
+            triggerAngelicSurge(1.0);
+            const overlay = document.getElementById('angel-light-overlay');
+            if (overlay) {
+                overlay.classList.remove('bloom');
+                void overlay.offsetWidth;
+                overlay.classList.add('bloom');
+            }
+            document.body.classList.add('is-angelic');
+            setTimeout(() => document.body.classList.remove('is-angelic'), 3400);
+
+            if (fromLiveCountdown) {
+                spawnFloatingWishBanner("HAPPYYYY ONE YEAR ANNIVERSARYYYYY, MERI SIYAAAAA!!!! 💗💍♾️", "1:11");
+                window.launchFireworkShow(7);
+                releaseGoldenLanterns(5);
+                spawnShootingStar(true);
+            }
+
+            lockEl.classList.add('is-unlocking');
+            lockTop.classList.remove('is-active');
+            entryEl.classList.add('is-dismissed');
+            document.body.classList.remove('curtain-locked');
+
+            setTimeout(() => {
+                lockEl.classList.remove('is-active', 'is-unlocking', 'is-finale');
+            }, 950);
+
+            if (!playingFitoorMode) {
+                window.forceStartMusicNow();
+            } else {
+                updateJukeboxUI();
+            }
+        }
+
+        function tickAllClocks() {
             const now = Date.now();
+
+            // 1. LOCK SCREEN & 1:08-1:11 FINALE HANDLER
+            if (isPageLocked && !previewBypassLock) {
+                let remMs = ONE_YEAR_MS - now;
+                let inFinaleWindow = now >= FINALE_START_MS && now < ONE_YEAR_MS;
+
+                if (finaleTestMode) {
+                    const elapsedTest = (now - finaleTestStartMs) / 1000;
+                    const simRemSec = Math.max(0, 180 - elapsedTest * 4.5);
+                    remMs = simRemSec * 1000;
+                    inFinaleWindow = simRemSec > 0;
+                }
+
+                if (remMs <= 0) {
+                    completeUnlockAt111(true);
+                } else {
+                    const remSec = Math.ceil(remMs / 1000);
+                    const h = Math.floor(remSec / 3600);
+                    const m = Math.floor((remSec % 3600) / 60);
+                    const s = remSec % 60;
+                    document.getElementById('lc-h').textContent = String(h).padStart(2, '0');
+                    document.getElementById('lc-m').textContent = String(m).padStart(2, '0');
+                    document.getElementById('lc-s').textContent = String(s).padStart(2, '0');
+
+                    if (inFinaleWindow) {
+                        const lockEl = document.getElementById('lock-screen');
+                        if (!finaleActive) {
+                            finaleActive = true;
+                            lockEl.classList.add('is-finale');
+                            document.getElementById('lock-status-pill').textContent = '✨ 1:08 AM PRELUDE · ALMOST ONE YEAR ✨';
+                            const btnLbl = document.getElementById('lock-sound-label');
+                            if (btnLbl && !audioGestureUnlocked) {
+                                btnLbl.textContent = '♪ Tap to Hear Yeh Fitoor Mera';
+                            } else if (btnLbl) {
+                                btnLbl.textContent = '♪ Playing Yeh Fitoor Mera · Enjoy the Final 3 Mins ✦';
+                            }
+                            if (!fitoorStarted) startYehFitoorMera(audioGestureUnlocked, true);
+                        }
+
+                        const pct = Math.max(0, Math.min(100, ((180 - remSec) / 180) * 100));
+                        const barFill = document.getElementById('finale-bar-fill');
+                        if (barFill) barFill.style.width = `${pct.toFixed(1)}%`;
+
+                        for (let i = 0; i < FINALE_BEATS.length; i++) {
+                            if (remSec <= FINALE_BEATS[i].atRemSec && lastTriggeredBeat < i) {
+                                lastTriggeredBeat = i;
+                                setFinaleWhisper(FINALE_BEATS[i].tag, FINALE_BEATS[i].text);
+                                FINALE_BEATS[i].fx();
+                            }
+                        }
+
+                        const clkWrap = document.getElementById('lock-clock-wrap');
+                        if (remSec <= 10 && remSec > 0) {
+                            clkWrap?.classList.add('final-ten');
+                            if (lastFinalTenSec !== remSec) {
+                                lastFinalTenSec = remSec;
+                                spawnFirework(W * (0.2 + Math.random() * 0.6), H * (0.18 + Math.random() * 0.28));
+                                angelBright = Math.max(angelBright, 0.25 + (11 - remSec) * 0.055);
+                                if (remSec === 10) pulseLockHalo();
+                                if (remSec === 5) { pulseLockHalo(); releaseGoldenLanterns(3); }
+                            }
+                        } else {
+                            clkWrap?.classList.remove('final-ten');
+                        }
+                    }
+                }
+            }
+
+            // 2. MAIN SITE MILESTONE CLOCK
             const kicker = document.getElementById('clock-kicker');
             const yrEl = document.getElementById('clk-yr'), dEl = document.getElementById('clk-d'),
                   hEl = document.getElementById('clk-h'), mEl = document.getElementById('clk-m'), sEl = document.getElementById('clk-s');
@@ -1732,10 +2352,6 @@
                 mEl.textContent = String(m).padStart(2, '0');
                 sEl.textContent = String(s).padStart(2, '0');
             } else {
-                if (!firedMidnightMoment && annivEntered && (now - ONE_YEAR_MS) < 10000) {
-                    firedMidnightMoment = true;
-                    window.makeYearTwoWish();
-                }
                 const elapsed = now - START_MS;
                 const totalDays = Math.floor(elapsed / 86400000);
                 const yrs = Math.max(1, Math.floor(totalDays / 365));
@@ -1751,8 +2367,49 @@
                 sEl.textContent = String(s).padStart(2, '0');
             }
         }
-        tickAnniversaryClock();
-        setInterval(tickAnniversaryClock, 1000);
+
+        // Hidden Yash Test Triggers (Laptop & Mobile)
+        function triggerFinalePreviewMode() {
+            if (!isPageLocked) return;
+            audioGestureUnlocked = true;
+            finaleTestMode = true;
+            finaleTestStartMs = Date.now();
+            finaleActive = false;
+            fitoorStarted = false;
+            lastTriggeredBeat = -1;
+            lastFinalTenSec = -1;
+            tickAllClocks();
+        }
+        function triggerLockBypass() {
+            previewBypassLock = true;
+            audioGestureUnlocked = true;
+            completeUnlockAt111(false);
+            playingFitoorMode = false;
+            window.forceStartMusicNow();
+        }
+
+        let titleTaps = 0, titleTapTmr = null;
+        document.getElementById('lock-secret-title')?.addEventListener('click', () => {
+            titleTaps++; clearTimeout(titleTapTmr);
+            titleTapTmr = setTimeout(() => { titleTaps = 0; }, 1600);
+            if (titleTaps >= 5) { titleTaps = 0; triggerLockBypass(); }
+        });
+
+        let clkTaps = 0, clkTapTmr = null;
+        document.getElementById('lock-clock-wrap')?.addEventListener('click', () => {
+            clkTaps++; clearTimeout(clkTapTmr);
+            clkTapTmr = setTimeout(() => { clkTaps = 0; }, 1600);
+            if (clkTaps >= 5) { clkTaps = 0; triggerFinalePreviewMode(); }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.altKey && (e.key === 'y' || e.key === 'Y') && isPageLocked) {
+                e.preventDefault(); triggerLockBypass();
+            }
+            if (e.altKey && e.key === '8' && isPageLocked) {
+                e.preventDefault(); triggerFinalePreviewMode();
+            }
+        });
 
         /* =====================================================================
            2. 7-CHAPTER TIMELINE, HOLD-FOR-A-HUG, CHARMS, SIYA SEAL & GOLDEN WISHES
@@ -2106,7 +2763,7 @@
 
         // Gentle tap-anywhere stardust + guide the blue butterfly
         window.addEventListener('pointerdown', (e) => {
-            if (!annivEntered) return;
+            if (!annivEntered && !isPageLocked) return;
             if (e.target && e.target.closest && e.target.closest('button, a, input, .jukebox-drawer')) return;
             butterfly.tx = e.clientX;
             butterfly.ty = e.clientY;
@@ -2387,6 +3044,11 @@
         window.addEventListener('resize', resize);
         resize();
         animate();
+
+        // Start Lock Screen, 1:08-1:11 Finale Engine & Live Clock once canvas globals are ready
+        applyInitialLockVisibility();
+        tickAllClocks();
+        setInterval(tickAllClocks, 1000);
 
         // Scroll progress + section reveal
         window.addEventListener('scroll', () => {
