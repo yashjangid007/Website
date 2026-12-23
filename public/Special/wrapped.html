@@ -1,0 +1,2764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1e0919" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Module 02 · 205K Wrapped — Yash &amp; Tanvi</title>
+  <link rel="icon" type="image/jpeg" href="../yash.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #190715;
+      --bg-plum: #270c21;
+      --bg-card: rgba(46, 16, 39, 0.78);
+      --bg-card-deep: rgba(24, 8, 21, 0.84);
+      --rose-bright: #ff8fb8;
+      --rose-blush: #ffc2d9;
+      --peach-warm: #ffb89a;
+      --sky-blue: #93dcff;
+      --gold: #f0b857;
+      --gold-soft: #ffe2a4;
+      --ivory: #fff7f0;
+      --text-main: #fceee6;
+      --text-muted: #d8b8c8;
+      --text-dim: #a88398;
+      --border-rose: rgba(255, 165, 202, 0.24);
+      --border-gold: rgba(240, 184, 87, 0.44);
+      --border-soft: rgba(255, 214, 230, 0.14);
+      --wa-color: #6ee7b7;
+      --ig-color: #ff94c2;
+      --header-h: 64px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+      overflow-x: clip;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      min-height: 100vh;
+      min-height: 100dvh;
+      line-height: 1.56;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    input, select { font-family: inherit; color: var(--ivory); }
+
+    ::-webkit-scrollbar { width: 8px; height: 6px; }
+    ::-webkit-scrollbar-track { background: rgba(24, 7, 20, 0.65); }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, rgba(255, 143, 184, 0.5), rgba(240, 184, 87, 0.5));
+      border-radius: 99px;
+    }
+
+    .hidden { display: none !important; }
+
+    /* ================= DYNAMIC LIVING CANVAS ================= */
+    #wrappedCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .soft-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: radial-gradient(ellipse 88% 78% at 50% 42%, transparent 40%, rgba(12, 3, 10, 0.52) 100%);
+    }
+
+    /* ================= 5-MODULE TOP STRIP ================= */
+    .module-strip-wrap {
+      position: relative;
+      z-index: 92;
+      border-bottom: 1px solid rgba(255, 194, 217, 0.14);
+      background: linear-gradient(90deg, rgba(64, 16, 46, 0.94), rgba(50, 14, 38, 0.94), rgba(64, 16, 46, 0.94));
+    }
+
+    .module-strip-inner { max-width: 1220px; margin: 0 auto; }
+
+    .module-strip {
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      scroll-snap-type: x proximity;
+    }
+    .module-strip::-webkit-scrollbar { display: none; }
+
+    @media (max-width: 780px) {
+      .module-strip {
+        padding-right: 36px;
+        -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 86%, transparent 100%);
+        mask-image: linear-gradient(90deg, #000 0%, #000 86%, transparent 100%);
+      }
+    }
+
+    .mod-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      white-space: nowrap;
+      color: var(--text-muted);
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+      scroll-snap-align: start;
+    }
+    .mod-tab .mod-num { font-family: 'JetBrains Mono', monospace; font-size: 0.64rem; opacity: 0.85; }
+    .mod-tab:hover { color: var(--ivory); background: rgba(255, 143, 184, 0.14); border-color: rgba(255, 165, 202, 0.26); }
+    .mod-tab.active {
+      color: #2b0a1f;
+      background: linear-gradient(135deg, #ffe09e, #ffb3ce);
+      border-color: rgba(255, 236, 188, 0.85);
+      box-shadow: 0 3px 14px rgba(255, 143, 184, 0.32);
+    }
+    .mod-tab.soon { opacity: 0.84; }
+    .mod-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 194, 217, 0.45); flex-shrink: 0; }
+    .mod-tab.active .mod-dot { background: #7d194d; }
+
+    /* ================= STICKY HEADER ================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      background: rgba(28, 8, 23, 0.86);
+      border-bottom: 1px solid var(--border-rose);
+      box-shadow: 0 8px 28px rgba(12, 2, 10, 0.38);
+    }
+
+    .topbar-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .topbar-primary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; min-width: 0; }
+
+    .brand-seal {
+      width: 36px; height: 36px; border-radius: 50%;
+      border: 1.5px solid var(--gold-soft);
+      background: radial-gradient(circle at 30% 25%, rgba(255, 214, 150, 0.44), rgba(168, 38, 98, 0.92));
+      display: grid; place-items: center;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 700; font-size: 1.1rem; color: var(--ivory);
+      box-shadow: 0 0 20px rgba(255, 143, 184, 0.34);
+      flex-shrink: 0;
+    }
+
+    .brand-text { min-width: 0; }
+    .brand-text small {
+      display: block; font-family: 'JetBrains Mono', monospace;
+      font-size: 0.58rem; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--gold-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .brand-text strong {
+      display: block; font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.24rem; font-weight: 700; color: var(--ivory); line-height: 1.12;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    .nav-right { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .nav-actions-group { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+    /* Pills & Buttons */
+    .pill-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 14px; min-height: 36px; border-radius: 999px;
+      border: 1px solid var(--border-rose); background: rgba(58, 20, 48, 0.78);
+      color: var(--ivory); font-size: 0.77rem; font-weight: 600;
+      transition: all 0.2s ease; white-space: nowrap; max-width: 100%;
+    }
+    .pill-btn:hover {
+      border-color: var(--gold-soft); background: rgba(94, 30, 72, 0.9);
+      transform: translateY(-1px); box-shadow: 0 5px 18px rgba(255, 143, 184, 0.22);
+    }
+    .pill-btn.warm {
+      border-color: rgba(255, 224, 158, 0.72);
+      background: linear-gradient(135deg, rgba(196, 52, 114, 0.94), rgba(140, 34, 86, 0.95));
+      color: var(--ivory); box-shadow: 0 6px 20px rgba(219, 64, 129, 0.3);
+    }
+    .pill-btn.warm:hover { box-shadow: 0 8px 26px rgba(255, 143, 184, 0.45); }
+    .pill-btn.gold {
+      border-color: rgba(255, 224, 158, 0.78);
+      background: linear-gradient(135deg, rgba(240, 184, 87, 0.28), rgba(180, 48, 108, 0.86));
+      color: var(--gold-soft);
+    }
+    .pill-btn.active {
+      border-color: var(--gold-soft);
+      background: linear-gradient(135deg, rgba(255, 224, 158, 0.26), rgba(210, 58, 122, 0.42));
+      color: var(--gold-soft);
+    }
+
+    /* Soundtrack Mini-Pill */
+    .music-pill-wrap {
+      position: relative; display: inline-flex; align-items: center;
+      border-radius: 999px; border: 1px solid rgba(255, 206, 146, 0.52);
+      background: linear-gradient(135deg, rgba(96, 26, 72, 0.9), rgba(58, 18, 48, 0.94));
+      padding: 2px 5px; gap: 2px; box-shadow: 0 4px 16px rgba(255, 143, 184, 0.2); min-width: 0;
+    }
+    .music-ctrl {
+      width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+      color: var(--gold-soft); font-size: 0.78rem; flex-shrink: 0; transition: background 0.18s ease;
+    }
+    .music-ctrl:hover { background: rgba(255, 224, 158, 0.18); }
+    .music-track-trigger {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px 4px 4px;
+      font-size: 0.75rem; font-weight: 600; color: var(--ivory);
+      max-width: 170px; min-width: 0; flex: 1 1 auto;
+    }
+    .music-track-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; flex: 1; min-width: 0; }
+    .eq-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 11px; flex-shrink: 0; }
+    .eq-bars span { width: 2.5px; height: 4px; background: var(--rose-bright); border-radius: 2px; }
+    .music-playing .eq-bars span:nth-child(1) { animation: eq 0.85s infinite ease-in-out; }
+    .music-playing .eq-bars span:nth-child(2) { animation: eq 0.65s infinite ease-in-out 0.18s; background: var(--gold-soft); }
+    .music-playing .eq-bars span:nth-child(3) { animation: eq 1.0s infinite ease-in-out 0.32s; }
+    @keyframes eq { 0%, 100% { height: 3px; } 50% { height: 11px; } }
+
+    .soundtrack-popover {
+      position: fixed; top: calc(var(--header-h) + 8px); right: 16px; z-index: 130;
+      width: min(360px, calc(100vw - 24px));
+      background: linear-gradient(160deg, rgba(48, 16, 40, 0.98), rgba(26, 8, 22, 0.99));
+      border: 1.5px solid var(--border-gold); border-radius: 18px; padding: 14px;
+      box-shadow: 0 24px 60px rgba(8, 1, 8, 0.72);
+    }
+    .st-pop-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--border-soft); }
+    .st-pop-head h4 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.28rem; color: var(--gold-soft); }
+    .st-vol-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; color: var(--text-muted); }
+    .st-vol-row input[type="range"] { flex: 1; accent-color: var(--rose-bright); }
+    .st-list { display: flex; flex-direction: column; gap: 5px; max-height: min(300px, 46dvh); overflow-y: auto; }
+    .st-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 9px 11px; border-radius: 11px; border: 1px solid transparent;
+      background: rgba(255, 255, 255, 0.03); text-align: left; transition: all 0.18s ease;
+    }
+    .st-item:hover { background: rgba(255, 143, 184, 0.12); border-color: var(--border-rose); }
+    .st-item.active { background: linear-gradient(135deg, rgba(196, 52, 114, 0.34), rgba(240, 184, 87, 0.16)); border-color: var(--gold-soft); }
+    .st-item-title { font-size: 0.82rem; font-weight: 600; color: var(--ivory); display: block; }
+    .st-item-sub { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; color: var(--text-muted); }
+
+    /* ================= STORY DECK VIEW (SWIPEABLE WRAPPED CARDS) ================= */
+    .story-shell {
+      position: relative;
+      z-index: 5;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 18px 16px calc(36px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .story-progress {
+      display: grid;
+      grid-template-columns: repeat(11, 1fr);
+      gap: 5px;
+      padding: 2px 0;
+    }
+    .prog-seg {
+      height: 5px;
+      border-radius: 99px;
+      background: rgba(255, 214, 230, 0.18);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.2s ease;
+    }
+    .prog-seg:hover { transform: scaleY(1.4); background: rgba(255, 214, 230, 0.36); }
+    .prog-seg.done { background: linear-gradient(90deg, var(--rose-bright), var(--gold-soft)); }
+    .prog-seg.active {
+      background: linear-gradient(90deg, #ffe2a4, #ff9bc2);
+      box-shadow: 0 0 12px rgba(255, 210, 142, 0.65);
+    }
+
+    .story-stage {
+      position: relative;
+      border-radius: 26px;
+      border: 1.5px solid rgba(255, 194, 217, 0.34);
+      background:
+        radial-gradient(circle at 86% 10%, rgba(255, 206, 146, 0.18), transparent 46%),
+        radial-gradient(circle at 12% 92%, rgba(255, 120, 174, 0.18), transparent 48%),
+        linear-gradient(158deg, rgba(58, 19, 48, 0.84), rgba(28, 9, 25, 0.9));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 28px 72px rgba(10, 2, 10, 0.58), inset 0 1px 0 rgba(255, 238, 220, 0.16);
+      padding: 32px 30px 28px;
+      min-height: 560px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      transition: border-color 0.55s ease, background 0.55s ease;
+    }
+
+    /* Special Transparent Celestial Mode for Slide 05 ("To the Moon & Back" 15/12/26 Tribute) */
+    .story-stage.moon-mode {
+      border-color: rgba(235, 208, 137, 0.52);
+      background:
+        radial-gradient(ellipse 85% 42% at 50% 0%, rgba(242, 180, 194, 0.16), transparent 64%),
+        linear-gradient(175deg, rgba(14, 15, 32, 0.52) 0%, rgba(8, 10, 22, 0.44) 68%, rgba(6, 7, 15, 0.25) 100%);
+      box-shadow: 0 28px 80px rgba(3, 4, 12, 0.62), inset 0 1px 0 rgba(235, 208, 137, 0.26);
+    }
+
+    .slide-anim {
+      animation: slideReveal 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes slideReveal {
+      from { opacity: 0; transform: translateY(14px) scale(0.99); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .slide-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .slide-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.67rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+    }
+
+    .slide-index-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.66rem;
+      color: var(--rose-blush);
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255, 143, 184, 0.14);
+      border: 1px solid rgba(255, 180, 212, 0.32);
+    }
+
+    .slide-heading {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.07;
+      color: var(--ivory);
+      margin-bottom: 10px;
+    }
+    .slide-heading em {
+      background: linear-gradient(120deg, #ffe2a4, #ff9bc2);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-style: italic;
+    }
+
+    .slide-lead {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      max-width: 660px;
+      margin-bottom: 22px;
+    }
+
+    .hero-giant-num {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(3.4rem, 11vw, 5.8rem);
+      font-weight: 700;
+      line-height: 0.98;
+      background: linear-gradient(135deg, #ffffff 0%, #ffe2a4 48%, #ff9bc2 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 8px 28px rgba(255, 180, 140, 0.25));
+      margin: 8px 0 12px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 11px;
+      margin-bottom: 18px;
+    }
+    .kpi-grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .kpi-grid.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    .kpi-card {
+      border: 1px solid rgba(255, 194, 217, 0.22);
+      border-radius: 15px;
+      background: rgba(24, 7, 20, 0.62);
+      padding: 14px 15px;
+      min-width: 0;
+    }
+    .kpi-val {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.55rem, 3.2vw, 2.05rem);
+      font-weight: 700;
+      color: var(--gold-soft);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-val.rose { color: var(--rose-blush); }
+    .kpi-val.sky { color: var(--sky-blue); }
+    .kpi-val.mint { color: var(--wa-color); }
+    .kpi-lbl {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.61rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+    .kpi-sub {
+      font-size: 0.76rem;
+      color: var(--text-dim);
+      margin-top: 4px;
+    }
+
+    /* Split Ratio Bar */
+    .split-bar-wrap {
+      border: 1px solid var(--border-rose);
+      border-radius: 16px;
+      padding: 15px 16px;
+      background: rgba(24, 7, 20, 0.62);
+      margin-bottom: 14px;
+    }
+    .split-labels {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+    }
+    .split-track {
+      height: 14px;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 224, 158, 0.22);
+    }
+    .split-yash {
+      background: linear-gradient(90deg, #f0b857, #ffe2a4);
+      height: 100%;
+      transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .split-tanvi {
+      background: linear-gradient(90deg, #ff7eb3, #ffc2d9);
+      height: 100%;
+      transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Bar Charts (Hourly & Monthly) */
+    .chart-box {
+      border: 1px solid rgba(255, 194, 217, 0.22);
+      border-radius: 16px;
+      background: rgba(22, 7, 18, 0.64);
+      padding: 15px 14px 12px;
+      margin-bottom: 14px;
+    }
+    .chart-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+    }
+    .hourly-bars {
+      display: grid;
+      grid-template-columns: repeat(24, minmax(0, 1fr));
+      gap: 3px;
+      height: 110px;
+      align-items: flex-end;
+    }
+    .h-col {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px;
+    }
+    .h-bar {
+      width: 100%;
+      min-height: 4px;
+      border-radius: 4px 4px 1px 1px;
+      background: linear-gradient(180deg, #ff98c4, #9c2b66);
+      transition: filter 0.18s ease;
+    }
+    .h-col.late .h-bar { background: linear-gradient(180deg, #93dcff, #4c5aa8); }
+    .h-col.peak .h-bar { background: linear-gradient(180deg, #ffe2a4, #f59f5b); box-shadow: 0 0 12px rgba(255, 210, 140, 0.55); }
+    .h-lbl { font-family: 'JetBrains Mono', monospace; font-size: 0.52rem; color: var(--text-dim); }
+
+    /* List rows & clickable jumps */
+    .rank-list { display: flex; flex-direction: column; gap: 8px; }
+    .rank-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 13px;
+      border-radius: 12px;
+      background: rgba(26, 8, 22, 0.68);
+      border: 1px solid rgba(255, 194, 217, 0.18);
+      transition: all 0.18s ease;
+    }
+    a.rank-row:hover, button.rank-row:hover {
+      border-color: var(--gold-soft);
+      background: rgba(58, 18, 48, 0.88);
+      transform: translateX(3px);
+    }
+    .rank-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--gold-soft);
+      min-width: 24px;
+    }
+    .rank-main { flex: 1; min-width: 0; }
+    .rank-title { font-size: 0.86rem; font-weight: 600; color: var(--ivory); }
+    .rank-sub { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; color: var(--text-muted); }
+    .rank-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--gold-soft);
+      white-space: nowrap;
+    }
+
+    /* Moon & Back 15/12/26 Tribute Elements */
+    .moon-vow-quote {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(1.38rem, 3.2vw, 1.95rem);
+      line-height: 1.44;
+      color: #fff8ea;
+      text-align: center;
+      margin: 6px 0 18px;
+      text-shadow: 0 4px 26px rgba(0, 0, 0, 0.85), 0 0 22px rgba(242, 180, 194, 0.28);
+    }
+    .moon-quote-card {
+      border: 1px solid rgba(235, 208, 137, 0.36);
+      border-radius: 16px;
+      background: rgba(12, 13, 26, 0.66);
+      backdrop-filter: blur(10px);
+      padding: 15px 18px;
+      margin-bottom: 14px;
+    }
+    .moon-quote-txt {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.18rem;
+      line-height: 1.5;
+      color: #fff6e8;
+      margin-bottom: 8px;
+    }
+    .moon-quote-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--gold-soft);
+    }
+
+    /* Phrase Chips & Emoji Pills */
+    .phrase-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 9px;
+    }
+    .phrase-card {
+      border: 1px solid rgba(255, 194, 217, 0.2);
+      border-radius: 13px;
+      background: rgba(24, 7, 20, 0.66);
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .phrase-card:hover { border-color: var(--gold-soft); transform: translateY(-2px); }
+    .phrase-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .phrase-lbl { font-size: 0.77rem; font-weight: 600; color: var(--ivory); }
+    .phrase-cnt { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.5rem; font-weight: 700; color: var(--gold-soft); line-height: 1; }
+    .phrase-mini-bar { height: 5px; border-radius: 99px; overflow: hidden; display: flex; background: rgba(255,255,255,0.08); }
+    .phrase-split { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; color: var(--text-dim); display: flex; justify-content: space-between; }
+
+    .emoji-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .emoji-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(26, 8, 22, 0.72);
+      border: 1px solid var(--border-rose);
+      font-size: 1.05rem;
+    }
+    .emoji-pill span { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--gold-soft); }
+
+    .sig-word-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .sig-chip {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 224, 158, 0.12);
+      border: 1px solid rgba(255, 224, 158, 0.3);
+      color: var(--gold-soft);
+    }
+    .sig-chip.her {
+      background: rgba(255, 143, 184, 0.14);
+      border-color: rgba(255, 180, 212, 0.34);
+      color: var(--rose-blush);
+    }
+
+    /* ================= 5 POEMS & STORIES ANTHOLOGY SHOWCASE (13, 14, 15, 17, 18) ================= */
+    .poem-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin-bottom: 14px;
+      padding-bottom: 2px;
+    }
+    .poem-tabs::-webkit-scrollbar { display: none; }
+    .poem-tab {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-rose);
+      background: rgba(24, 7, 20, 0.7);
+      color: var(--text-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+    .poem-tab:hover, .poem-tab.active {
+      border-color: var(--gold-soft);
+      background: linear-gradient(135deg, rgba(240, 184, 87, 0.24), rgba(196, 52, 114, 0.36));
+      color: var(--ivory);
+    }
+
+    .poem-showcase-card {
+      position: relative;
+      border-radius: 20px;
+      padding: 24px 22px 20px;
+      border: 1.5px solid var(--border-gold);
+      overflow: hidden;
+      transition: all 0.35s ease;
+    }
+
+    /* Distinct Authentic Website Motif Styles for Each of the 5 Keepsakes */
+    .poem-showcase-card.theme-13 {
+      border-radius: 130px 130px 18px 18px;
+      background: radial-gradient(circle at 50% 18%, rgba(235, 208, 137, 0.16), transparent 62%), linear-gradient(165deg, #19130f, #0d0a08);
+      border-color: rgba(212, 175, 55, 0.52);
+      text-align: center;
+    }
+    .poem-showcase-card.theme-14 {
+      background: radial-gradient(circle at 85% 15%, rgba(239, 214, 145, 0.18), transparent 55%), linear-gradient(160deg, #1b140e, #0d0907);
+      border-color: rgba(239, 214, 145, 0.52);
+    }
+    .poem-showcase-card.theme-15 {
+      background:
+        radial-gradient(ellipse 80% 45% at 50% 105%, rgba(228, 234, 244, 0.24), transparent 62%),
+        radial-gradient(circle at 82% 18%, rgba(242, 180, 194, 0.22), transparent 52%),
+        linear-gradient(170deg, #15142b, #090b18);
+      border-color: rgba(242, 180, 194, 0.5);
+    }
+    .poem-showcase-card.theme-17 {
+      background:
+        radial-gradient(ellipse 80% 48% at 50% 96%, rgba(255, 204, 134, 0.3), transparent 65%),
+        linear-gradient(170deg, #1a2844 0%, #5c2e48 56%, #8c4c48 100%);
+      border-color: rgba(255, 228, 161, 0.54);
+    }
+    .poem-showcase-card.theme-18 {
+      background: radial-gradient(ellipse 90% 60% at 50% 0%, #fffdf8 0%, #fbf4e6 60%, #f0e1c4 100%);
+      color: #2b1d1c;
+      border: 2px solid #d4a64a;
+    }
+    .poem-showcase-card.theme-18 .poem-excerpt,
+    .poem-showcase-card.theme-18 .poem-title-big { color: #8f1d2c; }
+    .poem-showcase-card.theme-18 .poem-site-desc { color: #543d3a; }
+    .poem-showcase-card.theme-18 .poem-motif-pill {
+      background: rgba(143, 29, 44, 0.1);
+      border-color: rgba(143, 29, 44, 0.35);
+      color: #8f1d2c;
+    }
+
+    .poem-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .poem-showcase-card.theme-13 .poem-header-row { justify-content: center; }
+
+    .poem-motif-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255, 224, 158, 0.14);
+      border: 1px solid rgba(255, 224, 158, 0.38);
+      color: var(--gold-soft);
+    }
+
+    .poem-title-big {
+      font-family: 'Cormorant Garamond', 'Tiro Devanagari Hindi', Georgia, serif;
+      font-size: clamp(1.65rem, 4vw, 2.25rem);
+      font-weight: 700;
+      color: var(--ivory);
+      line-height: 1.18;
+      margin-bottom: 10px;
+    }
+
+    .poem-excerpt {
+      font-family: 'Cormorant Garamond', 'Tiro Devanagari Hindi', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(1.14rem, 2.6vw, 1.42rem);
+      line-height: 1.66;
+      color: #fff6e4;
+      margin-bottom: 12px;
+    }
+
+    .poem-site-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    .royal-mini-stamp {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #8f1d2c;
+      border: 2px double #8f1d2c;
+      border-radius: 999px;
+      padding: 3px 11px;
+      transform: rotate(-4deg);
+      margin-bottom: 10px;
+    }
+
+    /* Longest Message Cards */
+    .letter-card {
+      border: 1px solid rgba(255, 194, 217, 0.26);
+      border-radius: 16px;
+      background: rgba(24, 7, 20, 0.72);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .letter-snip {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.12rem;
+      line-height: 1.55;
+      color: var(--ivory);
+    }
+
+    /* Final Keepsake Receipt Card */
+    .receipt-card {
+      border: 1.5px solid var(--gold-soft);
+      border-radius: 20px;
+      padding: 22px 22px 18px;
+      background:
+        radial-gradient(circle at 90% 10%, rgba(255, 224, 158, 0.2), transparent 50%),
+        linear-gradient(155deg, rgba(84, 24, 64, 0.92), rgba(32, 10, 28, 0.96));
+      box-shadow: 0 20px 54px rgba(10, 2, 8, 0.55), 0 0 34px rgba(240, 184, 87, 0.18);
+    }
+    .receipt-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px dashed rgba(255, 224, 158, 0.34);
+    }
+    .receipt-rows {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px 18px;
+      margin-bottom: 14px;
+    }
+    .r-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      border-bottom: 1px dotted rgba(255, 194, 217, 0.18);
+      padding-bottom: 4px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+    }
+    .r-line span { color: var(--text-muted); }
+    .r-line strong { color: var(--gold-soft); }
+
+    /* Story Deck Bottom Nav */
+    .story-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 16px;
+      margin-top: 16px;
+      border-top: 1px solid rgba(255, 194, 217, 0.16);
+    }
+    .story-hint {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.64rem;
+      color: var(--text-dim);
+      text-align: center;
+    }
+
+    /* ================= FULL DASHBOARD VIEW ================= */
+    .dashboard-shell {
+      position: relative;
+      z-index: 5;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 24px 16px calc(88px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .dash-section {
+      border: 1px solid rgba(255, 194, 217, 0.26);
+      border-radius: 22px;
+      padding: 24px 22px;
+      background: linear-gradient(158deg, rgba(50, 17, 42, 0.84), rgba(26, 8, 22, 0.9));
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 18px 46px rgba(10, 2, 10, 0.45);
+    }
+
+    .dash-section.moon-panel {
+      border-color: rgba(235, 208, 137, 0.44);
+      background:
+        radial-gradient(ellipse 85% 45% at 50% 105%, rgba(228, 234, 244, 0.18), transparent 62%),
+        radial-gradient(circle at 86% 12%, rgba(242, 180, 194, 0.18), transparent 48%),
+        linear-gradient(165deg, rgba(18, 18, 38, 0.86), rgba(9, 10, 22, 0.92));
+    }
+
+    .dash-sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .dash-sec-head h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.65rem, 3.6vw, 2.2rem);
+      color: var(--ivory);
+    }
+
+    /* Interactive Calendar Heatmap */
+    .heatmap-months {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 14px;
+    }
+    .hm-month {
+      border: 1px solid rgba(255, 194, 217, 0.16);
+      border-radius: 14px;
+      background: rgba(20, 6, 17, 0.65);
+      padding: 11px 12px;
+    }
+    .hm-month-head {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--gold-soft);
+      margin-bottom: 8px;
+    }
+    .hm-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+    }
+    .hm-cell {
+      aspect-ratio: 1;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .hm-cell.lv1 { background: rgba(255, 143, 184, 0.28); }
+    .hm-cell.lv2 { background: rgba(255, 143, 184, 0.56); }
+    .hm-cell.lv3 { background: rgba(240, 184, 87, 0.72); }
+    .hm-cell.lv4 { background: linear-gradient(135deg, #ffe2a4, #ff8fb8); box-shadow: 0 0 8px rgba(255, 224, 158, 0.55); }
+    .hm-cell:hover { transform: scale(1.25); border-color: #fff; z-index: 2; }
+    .hm-cell.empty { opacity: 0; pointer-events: none; }
+
+    .hm-legend {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.62rem;
+      color: var(--text-dim);
+      margin-top: 12px;
+      justify-content: flex-end;
+    }
+    .hm-legend i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; }
+
+    /* Anthology 5-Card Grid in Dashboard */
+    .anthology-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
+    }
+
+    /* Monthly Stacked Bars */
+    .month-bars {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+      height: 155px;
+      align-items: flex-end;
+      padding-top: 16px;
+    }
+    .m-col {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 5px;
+    }
+    .m-stack {
+      width: 100%;
+      max-width: 54px;
+      border-radius: 8px 8px 3px 3px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column-reverse;
+      border: 1px solid rgba(255, 224, 158, 0.25);
+    }
+    .m-seg-wa { background: linear-gradient(180deg, #6ee7b7, #2f9e75); }
+    .m-seg-ig { background: linear-gradient(180deg, #ff9bc2, #c93b7b); }
+    .m-val { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; color: var(--gold-soft); }
+    .m-lbl { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; color: var(--text-muted); }
+
+    /* Modal (Coming Soon for 03-05) */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 140;
+      background: rgba(14, 3, 12, 0.78); backdrop-filter: blur(9px);
+      display: flex; align-items: center; justify-content: center; padding: 14px;
+    }
+    .modal-card.compact {
+      width: min(460px, 94vw); padding: 26px 22px; text-align: center;
+      border-radius: 22px; background: linear-gradient(162deg, #2b0d24, #1b0716);
+      border: 1.5px solid var(--border-gold);
+      display: flex; flex-direction: column; gap: 12px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72);
+    }
+
+    .toast {
+      position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%) translateY(20px); z-index: 160;
+      padding: 10px 18px; border-radius: 999px;
+      background: linear-gradient(135deg, rgba(84, 24, 64, 0.98), rgba(44, 12, 36, 0.98));
+      border: 1px solid var(--gold-soft); color: var(--gold-soft);
+      font-size: 0.8rem; font-weight: 600; opacity: 0; pointer-events: none;
+      transition: all 0.25s ease; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+      max-width: calc(100vw - 32px); text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ================= ELEMENT-BY-ELEMENT MOBILE RESPONSIVENESS ================= */
+    .btn-label-desktop { display: inline; }
+
+    @media (max-width: 900px) {
+      .topbar-inner { padding: 10px 14px; gap: 8px; }
+      .nav-right { width: 100%; justify-content: space-between; }
+    }
+
+    @media (max-width: 680px) {
+      input, select { font-size: 16px !important; }
+
+      .topbar-inner { padding: 8px 12px; gap: 7px; flex-direction: column; align-items: stretch; }
+      .brand-seal { width: 32px; height: 32px; font-size: 0.98rem; }
+      .brand-text small { font-size: 0.54rem; letter-spacing: 0.12em; }
+      .brand-text strong { font-size: 1.04rem; }
+
+      .nav-right { width: 100%; display: grid; grid-template-columns: 1fr; gap: 7px; }
+      .nav-actions-group {
+        width: 100%;
+        display: grid;
+        grid-template-columns: auto 1fr 1fr;
+        gap: 6px;
+      }
+      .nav-actions-group .pill-btn { padding: 6px 9px; min-height: 34px; font-size: 0.72rem; }
+      .btn-label-desktop { display: none; }
+
+      .music-pill-wrap { width: 100%; padding: 2px 6px; justify-content: space-between; }
+      .music-ctrl { width: 28px; height: 28px; font-size: 0.74rem; }
+      .music-track-trigger { max-width: none; flex: 1 1 auto; padding: 4px 6px; font-size: 0.74rem; }
+      .soundtrack-popover { left: 10px; right: 10px; width: auto; }
+
+      .story-shell { padding: 12px 10px calc(28px + env(safe-area-inset-bottom, 0px)); gap: 10px; }
+      .story-stage {
+        padding: 20px 15px 18px;
+        border-radius: 20px;
+        min-height: 490px;
+      }
+
+      .kpi-grid, .kpi-grid.cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .kpi-grid.cols-2 { grid-template-columns: 1fr; }
+      .kpi-card { padding: 11px 12px; }
+      .kpi-val { font-size: 1.4rem; }
+
+      .hourly-bars { height: 90px; gap: 2px; }
+      .h-lbl { font-size: 0.44rem; }
+
+      .phrase-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .phrase-card { padding: 10px 10px; }
+      .phrase-lbl { font-size: 0.72rem; }
+      .phrase-cnt { font-size: 1.32rem; }
+
+      .poem-showcase-card { padding: 18px 15px 16px; }
+      .poem-showcase-card.theme-13 { border-radius: 90px 90px 16px 16px; }
+
+      .receipt-rows { grid-template-columns: 1fr; gap: 7px; }
+      .month-bars { gap: 6px; height: 132px; }
+      .m-val, .m-lbl { font-size: 0.56rem; }
+
+      .story-nav { gap: 8px; }
+      .story-nav .pill-btn { padding: 9px 14px; font-size: 0.75rem; }
+      .story-hint { display: none; }
+
+      .dashboard-shell { padding: 14px 12px 76px; gap: 16px; }
+      .dash-section { padding: 18px 14px; border-radius: 18px; }
+      .anthology-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 380px) {
+      .phrase-grid { grid-template-columns: 1fr; }
+      .story-stage { padding: 16px 12px 15px; }
+      .slide-heading { font-size: 1.85rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Dynamic Mood Canvas (Velvet Bokeh + 15/12/26 Moon-and-Back Sky Transformation) -->
+  <canvas id="wrappedCanvas" aria-hidden="true"></canvas>
+  <div class="soft-vignette" aria-hidden="true"></div>
+
+  <!-- ================= 5-MODULE TOP STRIP ================= -->
+  <div class="module-strip-wrap">
+    <div class="module-strip-inner">
+      <nav class="module-strip" aria-label="Archive Modules">
+        <button class="mod-tab" data-mod-id="1" data-mod-href="first_five_months.html">
+          <span class="mod-dot"></span><span class="mod-num">01</span> First Five Months
+        </button>
+        <button class="mod-tab active" data-mod-id="2" data-mod-href="wrapped.html">
+          <span class="mod-dot"></span><span class="mod-num">02</span> 205K Wrapped
+        </button>
+        <button class="mod-tab soon" data-mod-id="3" data-mod-href="story_mode.html" data-mod-title="Story Mode" data-mod-desc="A cinematic, distraction-free scroll through the defining moments and voice notes from Delegate of Chile to Month Four.">
+          <span class="mod-dot"></span><span class="mod-num">03</span> Story Mode
+        </button>
+        <button class="mod-tab soon" data-mod-id="4" data-mod-href="milestones.html" data-mod-title="Milestones & Vault" data-mod-desc="Every anniversary, 1:11 AM promise, birthday drop, song cover, and secret code preserved in one gallery.">
+          <span class="mod-dot"></span><span class="mod-num">04</span> Milestones
+        </button>
+        <button class="mod-tab soon" data-mod-id="5" data-mod-href="time_capsule.html" data-mod-title="Time Capsule" data-mod-desc="Letters, future promises, and sealed keepsakes waiting for upcoming anniversaries.">
+          <span class="mod-dot"></span><span class="mod-num">05</span> Time Capsule
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ================= STICKY HEADER ================= -->
+  <header class="site-header" id="siteHeader">
+    <div class="topbar-inner">
+      <div class="topbar-primary">
+        <div class="brand" id="brandTop" title="Restart 205K Wrapped">
+          <div class="brand-seal">II</div>
+          <div class="brand-text">
+            <small>MODULE 02 · OUR STATS &amp; KEEPSAKES</small>
+            <strong>205K Wrapped</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-right">
+        <div class="nav-actions-group">
+          <a class="pill-btn" href="anniversary_1st.html">← Hub</a>
+          <button class="pill-btn active" id="modeStoryBtn">✦ Story<span class="btn-label-desktop"> Deck</span></button>
+          <button class="pill-btn" id="modeDashBtn">📊 Full<span class="btn-label-desktop"> Dashboard</span></button>
+        </div>
+
+        <!-- 8-Track Keepsake Soundtrack Mini-Pill -->
+        <div class="music-pill-wrap" id="musicPillWrap">
+          <button class="music-ctrl" id="musicPrevBtn" title="Previous song">⏮</button>
+          <button class="music-ctrl" id="musicPlayBtn" title="Play / Pause soundtrack">▶</button>
+          <button class="music-ctrl" id="musicNextBtn" title="Next song">⏭</button>
+          <button class="music-track-trigger" id="musicListToggleBtn" title="Choose a keepsake song">
+            <span class="eq-bars"><span></span><span></span><span></span></span>
+            <span class="music-track-name" id="musicTrackName">Soundtrack</span>
+            <span style="font-size:0.65rem;opacity:0.75;flex-shrink:0;">▾</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Soundtrack Popover -->
+  <div class="soundtrack-popover hidden" id="soundtrackPopover">
+    <div class="st-pop-head">
+      <h4>♪ Keepsake Soundtrack</h4>
+      <button class="pill-btn" style="padding:4px 10px;min-height:28px;font-size:0.7rem;" id="closeSoundtrackBtn">✕</button>
+    </div>
+    <div class="st-vol-row">
+      <span>VOL</span>
+      <input type="range" id="soundtrackVol" min="0" max="1" step="0.05" value="0.52" />
+      <span id="soundtrackStatusTag">Ready</span>
+    </div>
+    <div class="st-list" id="soundtrackList"></div>
+  </div>
+
+  <!-- ================= STORY DECK VIEW ================= -->
+  <main class="story-shell" id="storyView">
+    <div class="story-progress" id="storyProgress" aria-label="Wrapped slide progress"></div>
+    <section class="story-stage" id="storyStage">
+      <div id="slideBody" style="flex:1;display:flex;flex-direction:column;justify-content:center;">
+        <div style="text-align:center;padding:40px 10px;color:var(--text-muted);">Loading 205K Wrapped…</div>
+      </div>
+
+      <div class="story-nav">
+        <button class="pill-btn" id="prevSlideBtn">← Back</button>
+        <span class="story-hint" id="storyHint">Swipe or use ← → arrow keys · Tap progress bars to jump</span>
+        <button class="pill-btn warm" id="nextSlideBtn">Next →</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FULL DASHBOARD VIEW ================= -->
+  <main class="dashboard-shell hidden" id="dashboardView"></main>
+
+  <!-- ================= MODULE COMING SOON MODAL ================= -->
+  <div class="modal-backdrop hidden" id="moduleSoonModal">
+    <div class="modal-card compact">
+      <div class="brand-seal" style="margin:0 auto;width:48px;height:48px;font-size:1.35rem;" id="soonModNum">03</div>
+      <small class="slide-kicker">MODULE IN PROGRESS</small>
+      <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.85rem;color:var(--ivory);" id="soonModTitle">Story Mode</h3>
+      <p style="font-size:0.88rem;color:var(--text-muted);line-height:1.58;" id="soonModDesc"></p>
+      <div style="display:flex;justify-content:center;gap:8px;margin-top:6px;">
+        <button class="pill-btn warm" id="closeSoonModalBtn">Back to 205K Wrapped ♥</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastEl"></div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const $ = (id) => document.getElementById(id);
+      const STORAGE_TRACK_IDX = "special_mod1_track_idx_v2";
+      const TOTAL_SLIDES = 11;
+
+      const state = {
+        data: null,
+        mode: "story", // "story" | "dash"
+        slide: 0,
+        moonQuoteIdx: 0,
+        poemTabIdx: 0,
+      };
+
+      // The 5 Poems & Stories She Wrote — Mirroring Exactly How They Live on the Website
+      const HER_FIVE_KEEPSAKES = [
+        {
+          id: "13",
+          date: "13 · 12 · 26",
+          daysNote: "7 Days Before One Year",
+          title: "आईने (Mirrors)",
+          href: "131226.html",
+          theme: "theme-13",
+          motif: "Arched Mirror · Look Closer Mode",
+          excerpt: "“हम घर के आईने देखते हैं, तो तुम नज़र आते हो…\nतो यूँ आते हो, कि हम हमें देखते हैं, पर तुम नज़र आते हो।”",
+          siteDesc: "Displayed on your site inside a golden arched glass mirror with a live light sheen, a verse-by-verse ‘Look Closer · आईने में झाँकें’ focus mode, and a soft inverted mirror reflection echo at the base.",
+        },
+        {
+          id: "14",
+          date: "14 · 12 · 26",
+          daysNote: "6 Days Before One Year",
+          title: "सात जनम (Twelve Lifetimes)",
+          href: "141226.html",
+          theme: "theme-14",
+          motif: "12-Star Astrolabe · Raag Yaman · Wax Seal",
+          excerpt: "“Jaise koi murtikar murti tarashta hai…\n3 Muskurahat + 2 Aankhen + 1 Chehra + 1 Raub = 7,\nphir +2 Awaz aur +3 Soch = 12 Janam — aur phir bhi saat janam kam pade.”",
+          siteDesc: "Displayed as a 7-scene generative canvas scroll accompanied by Ustad Shahid Parvez’s Raag Yaman sitar, an interactive 12-star celestial astrolabe wheel, and Yash’s hidden crimson wax-sealed scroll.",
+        },
+        {
+          id: "15",
+          date: "15 · 12 · 26",
+          daysNote: "5 Days Before One Year",
+          title: "Endless Fields (To the Moon & Back)",
+          href: "151226.html",
+          theme: "theme-15",
+          motif: "Sunset → Moon Horizon · 4 Constellations · North Star",
+          excerpt: "“May a small blue butterfly sit on your nose…\nYou finally exhale. You finally breathe. Your heart finally smile.\nI love you Yash, I love u so much — I love u to the moon and back.”",
+          siteDesc: "Displayed as an atmospheric journey from velvet grass and pink skies into deep space with 4 clickable love constellations (Cygnus, Lyra, Corona Borealis, Cassiopeia), a curved silver Moon, and Yash’s secret sanctuary hidden inside the North Star.",
+        },
+        {
+          id: "17",
+          date: "17 · 12 · 26",
+          daysNote: "3 Days Before One Year",
+          title: "कश्ती और घर (Storm to Harbor)",
+          href: "171226.html",
+          theme: "theme-17",
+          motif: "3-Track Audio Crossfade · Sky Lanterns",
+          excerpt: "“Phir tum toofano ki KASHTI ban gaye,\nBechain lehron ka QARAR ban gaye,\nMusafir ka ASRA ban gaye — Jaan, phir tum hamara GHAR ban gaye.”",
+          siteDesc: "Displayed as a living ocean voyage that crossfades seamlessly from thunder & rain to Krishna flute to golden sunrise, complete with a floating kashti, mirrored before/after pairs, and interactive sky lanterns.",
+        },
+        {
+          id: "18",
+          date: "18 · 12 · 26",
+          daysNote: "2 Days Before One Year",
+          title: "LOVE PALACE — Official Date Notice",
+          href: "181226.html",
+          theme: "theme-18",
+          motif: "Royal Notice · Confirmed Stamp · 48-Song Jukebox",
+          isNotice: true,
+          excerpt: "“Mr. Yash Jangid is hereby informed that Ms. Tanvi Agarwal (The Girlfriend) is organizing a date on Monday, 23rd Dec — Triton Mall & Alteration Cafe.”",
+          siteDesc: "Displayed as an official gold-framed parchment summons with a crimson ‘CONFIRMED · 1000% YES ♥’ royal stamp, clickable query notes, an interactive 23 Dec Date Pass, and a 48-song Arijit & Atif shuffle jukebox.",
+        },
+      ];
+
+      function escHTML(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function numFmt(n) {
+        return Number(n || 0).toLocaleString("en-IN");
+      }
+
+      function loadJSON(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch { return fallback; }
+      }
+      function saveJSON(key, val) {
+        try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = $("toastEl");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+      }
+
+      function syncHeaderHeight() {
+        const hdr = $("siteHeader");
+        if (hdr) document.documentElement.style.setProperty("--header-h", `${Math.ceil(hdr.getBoundingClientRect().height)}px`);
+      }
+      if (typeof ResizeObserver !== "undefined") new ResizeObserver(syncHeaderHeight).observe($("siteHeader"));
+      window.addEventListener("resize", syncHeaderHeight, { passive: true });
+      syncHeaderHeight();
+
+      // =========================================================================
+      // KEEPSAKE SOUNDTRACK PLAYER
+      // =========================================================================
+      const SoundtrackPlayer = (() => {
+        const audio = new Audio();
+        audio.preload = "metadata";
+        let tracks = [];
+        let idx = Number(loadJSON(STORAGE_TRACK_IDX, 0)) || 0;
+        let playingWanted = false;
+        let baseVol = 0.52;
+        audio.volume = baseVol;
+
+        function syncUI() {
+          const wrap = $("musicPillWrap");
+          const playBtn = $("musicPlayBtn");
+          const nameEl = $("musicTrackName");
+          const statusEl = $("soundtrackStatusTag");
+          const playing = !audio.paused && !audio.ended;
+          wrap.classList.toggle("music-playing", playing);
+          playBtn.textContent = playing ? "⏸" : "▶";
+          if (!tracks.length) {
+            nameEl.textContent = "No Tracks";
+            statusEl.textContent = "Empty";
+            return;
+          }
+          nameEl.textContent = (tracks[idx] || tracks[0]).title;
+          statusEl.textContent = playing ? "Playing ♪" : "Paused";
+          $("soundtrackList").querySelectorAll(".st-item").forEach((el, i) => {
+            el.classList.toggle("active", i === idx);
+          });
+        }
+
+        function renderList() {
+          const box = $("soundtrackList");
+          if (!tracks.length) {
+            box.innerHTML = `<div style="padding:14px;text-align:center;color:var(--text-muted);font-size:0.84rem;">No soundtrack tracks found.</div>`;
+            return;
+          }
+          box.innerHTML = tracks.map((t, i) => `
+            <button class="st-item ${i === idx ? "active" : ""}" data-track-i="${i}">
+              <div style="min-width:0;">
+                <span class="st-item-title">${escHTML(t.title)}</span>
+                <span class="st-item-sub">${escHTML(t.artist || "Keepsake")}</span>
+              </div>
+              <span style="color:var(--gold-soft);font-size:0.78rem;flex-shrink:0;">${i === idx ? "♪" : "▶"}</span>
+            </button>
+          `).join("");
+          box.querySelectorAll(".st-item").forEach(btn => {
+            btn.addEventListener("click", () => selectTrack(Number(btn.dataset.trackI), true));
+          });
+        }
+
+        function selectTrack(newIdx, autoPlay = true) {
+          if (!tracks.length) return;
+          idx = ((newIdx % tracks.length) + tracks.length) % tracks.length;
+          saveJSON(STORAGE_TRACK_IDX, idx);
+          audio.src = tracks[idx].url;
+          audio.load();
+          if (autoPlay) {
+            playingWanted = true;
+            audio.volume = baseVol;
+            audio.play().then(syncUI).catch(() => {
+              playingWanted = false;
+              syncUI();
+              showToast("Tap ▶ to start soundtrack");
+            });
+          } else {
+            syncUI();
+          }
+        }
+
+        function togglePlay() {
+          if (!tracks.length) return;
+          if (!audio.src) { selectTrack(idx, true); return; }
+          if (!audio.paused) {
+            playingWanted = false;
+            audio.pause();
+            syncUI();
+          } else {
+            playingWanted = true;
+            audio.volume = baseVol;
+            audio.play().then(syncUI).catch(() => selectTrack(idx + 1, true));
+          }
+        }
+
+        audio.addEventListener("ended", () => {
+          if (playingWanted && tracks.length > 1) selectTrack(idx + 1, true);
+          else { playingWanted = false; syncUI(); }
+        });
+
+        function init(list) {
+          tracks = Array.isArray(list) ? list : [];
+          if (idx >= tracks.length) idx = 0;
+          renderList();
+          if (tracks.length) audio.src = tracks[idx].url;
+          syncUI();
+        }
+
+        return {
+          init,
+          togglePlay,
+          next: () => selectTrack(idx + 1, true),
+          prev: () => selectTrack(idx - 1, true),
+          setVolume: (v) => { baseVol = Math.max(0, Math.min(1, Number(v))); audio.volume = baseVol; },
+        };
+      })();
+
+      // =========================================================================
+      // DYNAMIC BACKGROUND CANVAS (VELVET ROSE + 15/12/26 MOON & BACK SKY)
+      // =========================================================================
+      const CanvasFX = (() => {
+        const canvas = $("wrappedCanvas");
+        const ctx = canvas.getContext("2d");
+        let W = 0, H = 0, DPR = 1, t = 0;
+        let targetMoonMix = 0, moonMix = 0;
+        let stars = [], bokeh = [], meteors = [];
+        const butterfly = { x: 180, y: 180, tx: 300, ty: 220, vx: 0, vy: 0, wing: 0 };
+
+        function resize() {
+          DPR = Math.min(window.devicePixelRatio || 1, 2);
+          W = window.innerWidth; H = window.innerHeight;
+          canvas.width = Math.floor(W * DPR); canvas.height = Math.floor(H * DPR);
+          ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+          const isMob = W < 680;
+          stars = Array.from({ length: isMob ? 65 : 130 }, () => ({
+            x: Math.random() * W, y: Math.random() * H * 0.86,
+            r: 0.45 + Math.random() * 1.35, phase: Math.random() * Math.PI * 2,
+            warm: Math.random() > 0.55,
+          }));
+          bokeh = Array.from({ length: isMob ? 12 : 22 }, () => ({
+            x: Math.random() * W, y: Math.random() * H,
+            r: (isMob ? 18 : 28) + Math.random() * 38,
+            vy: -(0.12 + Math.random() * 0.2), phase: Math.random() * Math.PI * 2,
+            gold: Math.random() > 0.48,
+          }));
+          butterfly.x = W * 0.72; butterfly.y = H * 0.28;
+        }
+
+        function spawnMeteor(isGolden = true) {
+          const fromLeft = Math.random() > 0.4;
+          const sx = fromLeft ? W * (0.06 + Math.random() * 0.34) : W * (0.62 + Math.random() * 0.32);
+          const sy = H * (0.06 + Math.random() * 0.26);
+          const ang = fromLeft ? (0.3 + Math.random() * 0.2) : (Math.PI - 0.3 - Math.random() * 0.2);
+          const spd = 4.2 + Math.random() * 1.6;
+          meteors.push({
+            x: sx, y: sy, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd,
+            len: Math.min(280, W * 0.38), age: 0, maxAge: 95, isGolden,
+          });
+          if (meteors.length > 6) meteors.shift();
+        }
+
+        function setMoonMode(active) {
+          targetMoonMix = active ? 1 : 0;
+          if (active) spawnMeteor(true);
+        }
+
+        function lerp(a, b, k) { return a + (b - a) * k; }
+
+        function frame() {
+          if (!document.hidden) {
+            t += 0.016;
+            moonMix += (targetMoonMix - moonMix) * 0.045;
+
+            // Interpolate sky gradient: Warm Velvet-Rose -> 15/12/26 Pink-Dusk-to-Deep-Space
+            const g = ctx.createLinearGradient(0, 0, 0, H);
+            g.addColorStop(0, `rgb(${Math.round(lerp(33, 8, moonMix))},${Math.round(lerp(9, 10, moonMix))},${Math.round(lerp(27, 24, moonMix))})`);
+            g.addColorStop(0.5, `rgb(${Math.round(lerp(45, 22, moonMix))},${Math.round(lerp(14, 18, moonMix))},${Math.round(lerp(38, 42, moonMix))})`);
+            g.addColorStop(1, `rgb(${Math.round(lerp(30, 12, moonMix))},${Math.round(lerp(9, 12, moonMix))},${Math.round(lerp(26, 26, moonMix))})`);
+            ctx.fillStyle = g;
+            ctx.fillRect(0, 0, W, H);
+
+            // Warm Velvet-Rose Nebulas (fade softly in Moon mode)
+            const warmVis = 1 - moonMix * 0.72;
+            if (warmVis > 0.02) {
+              const n1 = ctx.createRadialGradient(W * 0.14, H * 0.08, 10, W * 0.14, H * 0.08, Math.max(W, H) * 0.62);
+              n1.addColorStop(0, `rgba(219, 64, 129, ${(0.32 * warmVis).toFixed(3)})`);
+              n1.addColorStop(1, "rgba(28, 8, 22, 0)");
+              ctx.fillStyle = n1; ctx.fillRect(0, 0, W, H);
+
+              const n2 = ctx.createRadialGradient(W * 0.88, H * 0.12, 10, W * 0.88, H * 0.12, Math.max(W, H) * 0.56);
+              n2.addColorStop(0, `rgba(255, 179, 118, ${(0.22 * warmVis).toFixed(3)})`);
+              n2.addColorStop(1, "rgba(28, 8, 22, 0)");
+              ctx.fillStyle = n2; ctx.fillRect(0, 0, W, H);
+            }
+
+            // Soft Bokeh Orbs
+            for (const o of bokeh) {
+              o.y += o.vy;
+              if (o.y + o.r < -15) { o.y = H + o.r + 10; o.x = Math.random() * W; }
+              const bx = o.x + Math.sin(t * 0.5 + o.phase) * 12;
+              const bg = ctx.createRadialGradient(bx, o.y, 1, bx, o.y, o.r);
+              const al = (0.075 * (1 - moonMix * 0.5)).toFixed(3);
+              bg.addColorStop(0, o.gold ? `rgba(255, 224, 158, ${al})` : `rgba(255, 143, 184, ${al})`);
+              bg.addColorStop(1, "rgba(255, 224, 158, 0)");
+              ctx.fillStyle = bg; ctx.beginPath(); ctx.arc(bx, o.y, o.r, 0, Math.PI * 2); ctx.fill();
+            }
+
+            // Starfield (brighter in Moon Mode)
+            const starAlpha = 0.25 + moonMix * 0.72;
+            for (const s of stars) {
+              const tw = 0.28 + 0.72 * ((Math.sin(t * 1.5 + s.phase) + 1) / 2);
+              ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+              ctx.fillStyle = s.warm
+                ? `rgba(255, 236, 192, ${(tw * starAlpha).toFixed(3)})`
+                : `rgba(214, 230, 255, ${(tw * starAlpha).toFixed(3)})`;
+              ctx.fill();
+            }
+
+            // 15/12/26 Celestial Features when Moon Mode is active
+            if (moonMix > 0.04) {
+              // Soft Pink-Blush Horizon Mist
+              const blush = ctx.createRadialGradient(W * 0.5, H * 0.16, 10, W * 0.5, H * 0.22, Math.max(W, H) * 0.52);
+              blush.addColorStop(0, `rgba(242, 180, 194, ${(0.18 * moonMix).toFixed(3)})`);
+              blush.addColorStop(1, "rgba(10, 12, 24, 0)");
+              ctx.fillStyle = blush; ctx.fillRect(0, 0, W, H);
+
+              // Glowing North Star
+              const nx = W * 0.5, ny = H * 0.17;
+              const pulse = 1 + Math.sin(t * 2) * 0.14;
+              const ng = ctx.createRadialGradient(nx, ny, 1, nx, ny, 44 * pulse);
+              ng.addColorStop(0, `rgba(255, 253, 242, ${(0.95 * moonMix).toFixed(3)})`);
+              ng.addColorStop(0.32, `rgba(235, 208, 137, ${(0.38 * moonMix).toFixed(3)})`);
+              ng.addColorStop(1, "rgba(235, 208, 137, 0)");
+              ctx.fillStyle = ng; ctx.beginPath(); ctx.arc(nx, ny, 44 * pulse, 0, Math.PI * 2); ctx.fill();
+              ctx.strokeStyle = `rgba(255, 248, 224, ${(0.82 * moonMix).toFixed(3)})`;
+              ctx.lineWidth = 1.1;
+              const ray = 15 * pulse;
+              ctx.beginPath();
+              ctx.moveTo(nx - ray, ny); ctx.lineTo(nx + ray, ny);
+              ctx.moveTo(nx, ny - ray * 1.25); ctx.lineTo(nx, ny + ray * 1.25);
+              ctx.stroke();
+
+              // Giant Curved Silver Moon Horizon (Signature 151226.html Motif!)
+              const rx = Math.max(W * 0.78, 520), ry = Math.max(H * 0.52, 320);
+              const apexY = lerp(H + 110, H * 0.84, moonMix);
+              const cx = W * 0.5, cy = apexY + ry;
+
+              const corona = ctx.createRadialGradient(cx, apexY - 6, 4, cx, apexY - 12, Math.max(W * 0.58, 420));
+              corona.addColorStop(0, `rgba(255, 253, 245, ${(0.52 * moonMix).toFixed(3)})`);
+              corona.addColorStop(0.18, `rgba(220, 230, 248, ${(0.24 * moonMix).toFixed(3)})`);
+              corona.addColorStop(1, "rgba(8, 10, 20, 0)");
+              ctx.fillStyle = corona; ctx.fillRect(0, 0, W, H);
+
+              ctx.save();
+              ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, Math.PI, Math.PI * 2);
+              ctx.lineTo(cx + rx, H + 60); ctx.lineTo(cx - rx, H + 60); ctx.closePath();
+              const bodyGrad = ctx.createRadialGradient(cx, apexY - 12, 10, cx, apexY + ry * 0.35, rx * 0.9);
+              bodyGrad.addColorStop(0, "#353b4a");
+              bodyGrad.addColorStop(0.16, "#181c28");
+              bodyGrad.addColorStop(1, "#06070d");
+              ctx.fillStyle = bodyGrad; ctx.fill();
+              ctx.strokeStyle = `rgba(240, 244, 255, ${(0.85 * moonMix).toFixed(3)})`;
+              ctx.lineWidth = 2.2;
+              ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, Math.PI, Math.PI * 2); ctx.stroke();
+              ctx.restore();
+
+              // Small Blue Butterfly Gently Fluttering
+              if (Math.random() < 0.01) {
+                butterfly.tx = W * (0.12 + Math.random() * 0.76);
+                butterfly.ty = H * (0.18 + Math.random() * 0.55);
+              }
+              butterfly.vx = butterfly.vx * 0.94 + (butterfly.tx - butterfly.x) * 0.0018;
+              butterfly.vy = butterfly.vy * 0.94 + (butterfly.ty - butterfly.y) * 0.0018 + Math.sin(t * 3.2) * 0.08;
+              butterfly.x += butterfly.vx; butterfly.y += butterfly.vy; butterfly.wing += 0.25;
+              const flap = 0.28 + Math.abs(Math.sin(butterfly.wing)) * 0.72;
+              ctx.save();
+              ctx.translate(butterfly.x, butterfly.y);
+              ctx.rotate(Math.atan2(butterfly.vy, butterfly.vx) * 0.24);
+              ctx.globalAlpha = 0.9 * moonMix;
+              ctx.fillStyle = "#7ec8ff";
+              ctx.beginPath(); ctx.ellipse(-5 * flap, -4, 7 * flap, 5, -0.35, 0, Math.PI * 2); ctx.fill();
+              ctx.beginPath(); ctx.ellipse(5 * flap, -4, 7 * flap, 5, 0.35, 0, Math.PI * 2); ctx.fill();
+              ctx.fillStyle = "#bfe6ff";
+              ctx.beginPath(); ctx.ellipse(-3.6 * flap, 3.2, 4.6 * flap, 3.4, 0.3, 0, Math.PI * 2); ctx.fill();
+              ctx.beginPath(); ctx.ellipse(3.6 * flap, 3.2, 4.6 * flap, 3.4, -0.3, 0, Math.PI * 2); ctx.fill();
+              ctx.fillStyle = "#182236"; ctx.beginPath(); ctx.ellipse(0, 0, 1.2, 5.2, 0, 0, Math.PI * 2); ctx.fill();
+              ctx.restore();
+            }
+
+            // Shooting Stars
+            if (moonMix > 0.5 && Math.random() < 0.008) spawnMeteor(Math.random() > 0.4);
+            for (let i = meteors.length - 1; i >= 0; i--) {
+              const m = meteors[i];
+              m.age++; m.x += m.vx; m.y += m.vy;
+              const p = m.age / m.maxAge;
+              if (p >= 1) { meteors.splice(i, 1); continue; }
+              const env = Math.sin(p * Math.PI);
+              const spd = Math.hypot(m.vx, m.vy) || 1;
+              const tx = m.x - (m.vx / spd) * m.len * (0.45 + 0.55 * env);
+              const ty = m.y - (m.vy / spd) * m.len * (0.45 + 0.55 * env);
+              const mg = ctx.createLinearGradient(m.x, m.y, tx, ty);
+              mg.addColorStop(0, `rgba(255, 253, 245, ${(0.95 * env).toFixed(3)})`);
+              mg.addColorStop(0.35, m.isGolden ? `rgba(255, 224, 158, ${(0.58 * env).toFixed(3)})` : `rgba(180, 222, 255, ${(0.55 * env).toFixed(3)})`);
+              mg.addColorStop(1, "rgba(255, 224, 158, 0)");
+              ctx.strokeStyle = mg; ctx.lineWidth = 2.4; ctx.lineCap = "round";
+              ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(tx, ty); ctx.stroke();
+            }
+          }
+          requestAnimationFrame(frame);
+        }
+
+        window.addEventListener("resize", resize);
+        resize();
+        frame();
+        return { setMoonMode, spawnMeteor };
+      })();
+
+      // =========================================================================
+      // COUNT-UP ANIMATION HELPER
+      // =========================================================================
+      function animateNumbers(container) {
+        container.querySelectorAll("[data-count-to]").forEach(el => {
+          const target = Number(el.dataset.countTo || 0);
+          const suffix = el.dataset.suffix || "";
+          const decimals = Number(el.dataset.decimals || 0);
+          const dur = 760;
+          const startTs = performance.now();
+          function step(now) {
+            const p = Math.min(1, (now - startTs) / dur);
+            const ease = 1 - Math.pow(1 - p, 3);
+            const cur = target * ease;
+            el.textContent = (decimals > 0
+              ? cur.toFixed(decimals)
+              : Math.round(cur).toLocaleString("en-IN")) + suffix;
+            if (p < 1) requestAnimationFrame(step);
+          }
+          requestAnimationFrame(step);
+        });
+      }
+
+      // =========================================================================
+      // STORY SLIDE RENDERERS (11 SLIDES)
+      // =========================================================================
+      function buildSlideHTML(idx) {
+        const d = state.data;
+        const ov = d.overview;
+        const pt = d.participants;
+        const ts = d.time_stats;
+        const cal = d.calendar;
+        const mp = d.media_and_platforms;
+        const voc = d.vocabulary;
+        const rec = d.records;
+        const moon = d.moon_journey;
+        const phraseMap = Object.fromEntries(voc.phrases.map(p => [p.key, p]));
+
+        // SLIDE 0: THE GRAND NUMBER
+        if (idx === 0) {
+          return `
+            <div class="slide-anim">
+              <div class="slide-top-meta">
+                <span class="slide-kicker">✦ 205K WRAPPED · ${escHTML(ov.date_start)} — ${escHTML(ov.date_end)}</span>
+                <span class="slide-index-badge">01 / ${TOTAL_SLIDES}</span>
+              </div>
+              <h1 class="slide-heading">In Five Months, We Wrote <em>A Whole Universe</em></h1>
+              <div class="hero-giant-num" data-count-to="${ov.total_messages}">0</div>
+              <p class="slide-lead">
+                Every late-night rant, every voice note, every inside joke, and every quiet Instagram check-in — stitched together across <strong>${ov.active_days} active days</strong>.
+              </p>
+              <div class="kpi-grid">
+                <div class="kpi-card">
+                  <div class="kpi-val" data-count-to="${ov.total_words}">0</div>
+                  <div class="kpi-lbl">Words Typed</div>
+                  <div class="kpi-sub">≈ ${ov.harry_potter_books} Harry Potter books</div>
+                </div>
+                <div class="kpi-card">
+                  <div class="kpi-val rose" data-count-to="${ov.avg_msgs_per_active_day}">0</div>
+                  <div class="kpi-lbl">Avg Msgs / Day</div>
+                  <div class="kpi-sub">${ov.reading_hours} hrs non-stop reading</div>
+                </div>
+                <div class="kpi-card">
+                  <div class="kpi-val sky" data-count-to="${ov.total_highlights}">0</div>
+                  <div class="kpi-lbl">Pinned Keepsakes</div>
+                  <div class="kpi-sub">Across ${ov.total_chapters} chapters</div>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        // SLIDE 1: THE TWO OF US
+        if (idx === 1) {
+          const yb = pt.yash.best_burst;
+          const tb = pt.tanvi.best_burst;
+          return `
+            <div class="slide-anim">
+              <div class="slide-top-meta">
+                <span class="slide-kicker">✦ THE TWO OF US · TEXTING CHEMISTRY</span>
+                <span class="slide-index-badge">02 / ${TOTAL_SLIDES}</span>
+              </div>
+              <h1 class="slide-heading">Yash Talks <em>Faster</em>, Tanvi Writes <em>Deeper</em></h1>
+              <p class="slide-lead">
+                From rapid-fire bursts to soulful late-night paragraphs — here is how our two rhythms balanced each other out.
+              </p>
+
+              <div class="split-bar-wrap">
+                <div class="split-labels">
+                  <span style="color:var(--gold-soft)">Yash · ${numFmt(pt.yash.messages)} (${pt.yash.pct}%)</span>
+                  <span style="color:var(--rose-blush)">Tanvi · ${numFmt(pt.tanvi.messages)} (${pt.tanvi.pct}%)</span>
+                </div>
+                <div class="split-track">
+                  <div class="split-yash" style="width:${pt.yash.pct}%"></div>
+                  <div class="split-tanvi" style="width:${pt.tanvi.pct}%"></div>
+                </div>
+              </div>
+
+              <div class="kpi-grid cols-2">
+                <div class="kpi-card">
+                  <div class="kpi-val">${numFmt(pt.yash.words)} <small style="font-size:0.85rem;color:var(--text-muted)">words</small></div>
+                  <div class="kpi-lbl">Yash · ${pt.yash.avg_words} words/msg</div>
+                  <div class="kpi-sub">Broke silence first ${pt.yash.starter_pct}% of the time (${numFmt(pt.yash.starters)} convos)</div>
+                  ${yb.count ? `<div style="margin-top:8px;"><a class="pill-btn" style="padding:5px 11px;min-height:30px;font-size:0.68rem;" href="first_five_months.html#ch=${yb.ch_id}&m=${yb.idx}">Longest burst: ${yb.count} texts in a row →</a></div>` : ""}
+                </div>
+                <div class="kpi-card">
+                  <div class="kpi-val rose">${numFmt(pt.tanvi.words)} <small style="font-size:0.85rem;color:var(--text-muted)">words</small></div>
+                  <div class="kpi-lbl">Tanvi · ${pt.tanvi.avg_words} words/msg</div>
+                  <div class="kpi-sub">Broke silence first ${pt.tanvi.starter_pct}% of the time (${numFmt(pt.tanvi.starters)} convos)</div>
+                  ${tb.count ? `<div style="margin-top:8px;"><a class="pill-btn" style="padding:5px 11px;min-height:30px;font-size:0.68rem;" href="first_five_months.html#ch=${tb.ch_id}&m=${tb.idx}">Longest burst: ${tb.count} texts in a row →</a></div>` : ""}
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        // SLIDE 2: 110-DAY STREAK & PEAK DAY
+        if (idx === 2) {
+          const topDays = cal.top_days || [];
+          return `
+            <div class="slide-anim">
+              <div class="slide-top-meta">
+                <span class="slide-kicker">✦ UNBROKEN STREAK &amp; PEAK STORM</span>
+                <span class="slide-index-badge">03 / ${TOTAL_SLIDES}</span>
+              </div>
+              <h1 class="slide-heading"><em>${cal.longest_streak_days} Days</em> Without Missing a Single Day</h1>
+              <p class="slide-lead">
+                From <strong>${escHTML(cal.longest_streak_start)}</strong> straight through <strong>${escHTML(cal.longest_streak_end)}</strong>, not a single day passed without us finding our way back to each other.
+              </p>
+
+              <div class="kpi-grid cols-2" style="margin-bottom:14px;">
+                <div class="kpi-card">
+                  <div class="kpi-val" data-count-to="${cal.longest_streak_days}" data-suffix=" days">0</div>
+                  <div class="kpi-lbl">Longest Daily Streak</div>
+                  <div class="kpi-sub">${escHTML(cal.longest_streak_start)} → ${escHTML(cal.longest_streak_end)}</div>
+                </div>
+                <div class="kpi-card">
+                  <div class="kpi-val rose" data-count-to="${topDays[0]?.count || 0}">0</div>
+                  <div class="kpi-lbl">#1 Peak Day · ${escHTML(topDays[0]?.label || "")}</div>
+                  <div class="kpi-sub">Entry ${escHTML(topDays[0]?.entry || "")}: ${escHTML(topDays[0]?.ch_title || "")}</div>
+                </div>
+              </div>
+
+              <div class="rank-list">
+                ${topDays.slice(0, 4).map((day, i) => `
+                  <a class="rank-row" href="first_five_months.html#ch=${day.ch_id}&m=${day.first_idx}">
+                    <span class="rank-num">#${i + 1}</span>
+                    <div class="rank-main">
+                      <div class="rank-title">${escHTML(day.label)} · Entry ${escHTML(day.entry)} (${escHTML(day.ch_title)})</div>
+                      <div class="rank-sub">WA ${numFmt(day.wa)} · IG ${numFmt(day.ig)} — tap to jump to that day</div>
+                    </div>
+                    <span class="rank-val">${numFmt(day.count)} →</span>
+                  </a>
+                `).join("")}
+              </div>
+            </div>
+          `;
+        }
+
+        // SLIDE 3: MIDNIGHT CONFIDANTS & 1:11 / 11:11 MAGIC
+        if (idx === 3) {
+          const maxH = Math.max(1, ...ts.hourly.map(x => x.total));
+          const mc = ts.magic_clocks;
+          const sample111 = mc.samples?.["01:11 AM"] || Object.values(mc.samples || {})[0];
+          return `
+            <div class="slide-anim">
+              <div class="slide-top-meta">
+                <span class="slide-kicker">✦ NIGHT OWLS &amp; THE 1:11 CLOCK</span>
+                <span class="slide-index-badge">04 / ${TOTAL_SLIDES}</span>
+              </div>
+              <h1 class="slide-heading">Our World Came Alive at <em>${escHTML(ts.peak_hour)}</em></h1>
+              <p class="slide-lead">
+                <strong>${numFmt(ts.late_night_total)} messages (${ts.late_night_pct}%)</strong> were sent between midnight and 5 AM—when the rest of Jaipur was asleep.
+              </p>
+
+              <div class="chart-box">
+                <div class="chart-head">
+                  <span>24-Hour Heartbeat (IST)</span>
+                  <span>Peak: ${escHTML(ts.peak_hour)} (${numFmt(ts.peak_hour_count)}) · Busiest Day: ${escHTML(ts.peak_weekday)}</span>
+                </div>
+                <div class="hourly-bars">
+                  ${ts.hourly.map(h => {
+                    const pct = Math.max(5, Math.round((h.total / maxH) * 100));
+                    const isLate = h.hour >= 0 && h.hour <= 4;
+                    const isPeak = h.label === ts.peak_hour;
+                    const showLbl = h.hour % 3 === 0 ? h.label.replace(" ", "") : "";
+                    return `
+                      <div class="h-col ${isPeak ? "peak" : (isLate ? "late" : "")}" title="${h.label}: ${numFmt(h.total)} msgs">
+                        <div class="h-bar" style="height:${pct}%"></div>
+                        <span class="h-lbl">${showLbl}</span>
+                      </div>
+                    `;
+                  }).join("")}
+                </div>
+              </div>
+
+              <div class="kpi-grid cols-4" style="margin-bottom:10px;">
+                <div class="kpi-card">
+                  <div class="kpi-val" data-count-to="${mc.total}">0</div>
+                  <div class="kpi-lbl">1:11 &amp; 11:11 Texts</div>
+                </div>
+                <div class="kpi-card">
+                  <div class="kpi-val rose" data-count-to="${mc.at_0111_am}">0</div>
+                  <div class="kpi-lbl">At 01:11 AM</div>
+                </div>
+                <div class="kpi-card">
+                  <div class="kpi-val sky" data-count-to="${mc.at_1111_pm}">0</div>
+                  <div class="kpi-lbl">At 11:11 PM</div>
+                </div>
+                <div class="kpi-card">
+                  <div class="kpi-val mint" data-count-to="${mc.mentions_in_text}">0</div>
+                  <div class="kpi-lbl">Written Wishes</div>
+                </div>
+              </div>
+              ${sample111 ? `
+                <a class="rank-row" href="first_five_months.html#ch=${sample111.ch_id}&m=${sample111.idx}">
+                  <span class="rank-num">✦</span>
+                  <div class="rank-main">
+                    <div class="rank-title">“${escHTML(sample111.snippet)}”</div>
+                    <div class="rank-sub">${escHTML(sample111.sender)} · ${escHTML(sample111.date_pretty)} at ${escHTML(sample111.time)}</div>
+                  </div>
+                  <span class="rank-val">Read →</span>
+                </a>
+              ` : ""}
+            </div>
+          `;
+        }
+
+        // SLIDE 4: TO THE MOON & BACK (15/12/26 CELESTIAL TRIBUTE!)
+        if (idx === 4) {
+          const quotes = moon.quotes || [];
+          const q = quotes[state.moonQuoteIdx % Math.max(1, quotes.length)];
+          return `
+            <div class="slide-anim">
+              <div class="slide-top-meta">
+                <span class="slide-kicker">✦ INSPIRED BY 15 · 12 · 26 · ENDLESS FIELDS</span>
+                <span class="slide-index-badge">05 / ${TOTAL_SLIDES}</span>
+              </div>
+              <h1 class="slide-heading" style="text-align:center;">I Love You <em>To the Moon &amp; Back</em></h1>
+              <p class="moon-vow-quote">
+                “From the endless fields under pink skies, past the North Star and four constellations — all 768,800 km to the Moon and back.”
+              </p>
+
+              <div class="kpi-grid cols-4" style="margin-bottom:16px;">
+                <div class="kpi-card" style="background:rgba(12,13,26,0.68);">
+                  <div class="kpi-val" data-count-to="${moon.scroll_km}" data-decimals="2" data-suffix=" km">0</div>
+                  <div class="kpi-lbl">Chat Height</div>
+                  <div class="kpi-sub">${moon.everests_climbed}× Mount Everest</div>
+                </div>
+                <div class="kpi-card" style="background:rgba(12,13,26,0.68);">
+                  <div class="kpi-val sky">${moon.km_per_message_to_reach_moon_and_back} km</div>
+                  <div class="kpi-lbl">Per Message</div>
+                  <div class="kpi-sub">To span Moon &amp; Back</div>
+                </div>
+                <div class="kpi-card" style="background:rgba(12,13,26,0.68);">
+                  <div class="kpi-val rose" data-count-to="${moon.love_you_total}">0</div>
+                  <div class="kpi-lbl">I Love You / Prem</div>
+                  <div class="kpi-sub">Every single one real</div>
+                </div>
+                <div class="kpi-card" style="background:rgba(12,13,26,0.68);">
+                  <div class="kpi-val" data-count-to="${moon.celestial_mentions}">0</div>
+                  <div class="kpi-lbl">Moon &amp; Star Mentions</div>
+                  <div class="kpi-sub">In our actual chats</div>
+                </div>
+              </div>
+
+              ${q ? `
+                <div class="moon-quote-card">
+                  <div class="moon-quote-txt" id="moonQuoteTxt">“${escHTML(q.snippet)}”</div>
+                  <div class="moon-quote-meta">
+                    <span id="moonQuoteMeta">${escHTML(q.sender)} · ${escHTML(q.date_pretty)} · Entry ${escHTML(q.entry)}</span>
+                    <div style="display:flex;gap:7px;flex-wrap:wrap;">
+                      ${quotes.length > 1 ? `<button class="pill-btn" id="cycleMoonQuoteBtn" style="padding:4px 10px;min-height:28px;font-size:0.68rem;">Next Sky Quote ↻</button>` : ""}
+                      <a class="pill-btn" id="moonQuoteLink" href="first_five_months.html#ch=${q.ch_id}&m=${q.idx}" style="padding:4px 10px;min-height:28px;font-size:0.68rem;">Jump to Chat →</a>
+                    </div>
+                  </div>
+                </div>
+              ` : ""}
+
+              <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:6px;">
+                <button class="pill-btn gold" id="wishStarBtn">✦ Send a Shooting Star</button>
+                <a class="pill-btn" href="151226.html">Open 15/12 · Endless Fields →</a>
+              </div>
+            </div>
+          `;
+        }
+
+        // SLIDE 5: OUR SECRET LANGUAGE (NICKNAMES & LOVE COUNTERS)
+        if (idx === 5) {
+          const spotlight = ["baby", "love_you", "jaan", "safe_space", "forever", "khaman_dhokla", "touchwood", "kuchi_puchi"]
+            .map(k => phraseMap[k]).filter(Boolean);
+          return `
+            <div class="slide-anim">
+              <div class="slide-top-meta">
+                <span class="slide-kicker">✦ OUR SECRET LANGUAGE · INSIDE JOKES &amp; PET NAMES</span>
+                <span class="slide-index-badge">06 / ${TOTAL_SLIDES}</span>
+              </div>
+              <h1 class="slide-heading"><em>7,777</em> Babys &amp; <em>4,728</em> I Love Yous</h1>
+              <p class="slide-lead">
+                Yes, “Baby / Babby / Babe” literally landed on <strong>${numFmt(phraseMap.baby?.count || 0)}</strong>. Here is the dictionary only we understand:
+              </p>
+
+              <div class="phrase-grid">
+                ${spotlight.map(p => {
+                  const tot = Math.max(1, p.count);
+                  const yp = Math.round((p.yash / tot) * 100);
+                  return `
+                    <div class="phrase-card">
+                      <div class="phrase-top">
+                        <span class="phrase-lbl">${escHTML(p.emoji)} ${escHTML(p.label)}</span>
+                      </div>
+                      <div class="phrase-cnt">${numFmt(p.count)}</div>
+                      <div class="phrase-mini-bar">
+                        <div class="split-yash" style="width:${yp}%"></div>
+                        <div class="split-tanvi" style="width:${100 - yp}%"></div>
+                      </div>
+                      <div class="phrase-split">
+                        <span>Yash ${numFmt(p.yash)}</span>
+                        <span>Tanvi ${numFmt(p.tanvi)}</span>
+                      </div>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+          `;
+        }
+
+        // SLIDE 6: EMOJIS, REACTIONS & SIGNATURE WORDS
+        if (idx === 6) {
+          return `
+            <div class="slide-anim">
+              <div class="slide-top-meta">
+                <span class="slide-kicker">✦ EXPRESSIONS &amp; SIGNATURE WORDS</span>
+                <span class="slide-index-badge">07 / ${TOTAL_SLIDES}</span>
+              </div>
+              <h1 class="slide-heading"><em>${numFmt(mp.total_reactions)}</em> Reactions &amp; Unfiltered Emotions</h1>
+              <p class="slide-lead">The emojis that carried our laughter, tears, and melting moments — plus the words uniquely yours vs. mine.</p>
+
+              <div class="emoji-cloud">
+                ${voc.top_emojis.slice(0, 10).map(e => `
+                  <div class="emoji-pill" title="Yash ${numFmt(e.yash)} · Tanvi ${numFmt(e.tanvi)}">${e.emoji} <span>${numFmt(e.count)}</span></div>
+                `).join("")}
+              </div>
+
+              <div class="kpi-grid cols-2">
+                <div class="kpi-card">
+                  <div class="kpi-lbl" style="color:var(--gold-soft);margin-top:0;">Uniquely Yash Words</div>
+                  <div class="sig-word-row">
+                    ${voc.yash_signature.slice(0, 8).map(w => `<span class="sig-chip">${escHTML(w.word)} · ${numFmt(w.count)}</span>`).join("")}
+                  </div>
+                </div>
+                <div class="kpi-card">
+                  <div class="kpi-lbl" style="color:var(--rose-blush);margin-top:0;">Uniquely Tanvi Words</div>
+                  <div class="sig-word-row">
+                    ${voc.tanvi_signature.slice(0, 8).map(w => `<span class="sig-chip her">${escHTML(w.word)} · ${numFmt(w.count)}</span>`).join("")}
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        // SLIDE 7: PLATFORM ARC & MEDIA VAULT
+        if (idx === 7) {
+          const maxM = Math.max(1, ...ts.monthly.map(m => m.total));
+          return `
+            <div class="slide-anim">
+              <div class="slide-top-meta">
+                <span class="slide-kicker">✦ WHATSAPP → INSTAGRAM &amp; SHARED MEDIA</span>
+                <span class="slide-index-badge">08 / ${TOTAL_SLIDES}</span>
+              </div>
+              <h1 class="slide-heading">From WhatsApp Lobbying to <em>Stolen IG Windows</em></h1>
+              <p class="slide-lead">
+                <strong>${numFmt(mp.total_media)}</strong> shared memories—including <strong>${numFmt(mp.audio)} voice notes &amp; piano clips</strong>—bridging both platforms before WhatsApp went quiet on 14 March.
+              </p>
+
+              <div class="chart-box">
+                <div class="chart-head">
+                  <span>Monthly Volume (Green = WA · Rose = IG)</span>
+                  <span>WA ${ov.wa_pct}% · IG ${ov.ig_pct}%</span>
+                </div>
+                <div class="month-bars">
+                  ${ts.monthly.map(m => {
+                    const totH = Math.max(10, Math.round((m.total / maxM) * 100));
+                    const waH = m.total > 0 ? Math.round((m.wa / m.total) * 100) : 0;
+                    const igH = 100 - waH;
+                    return `
+                      <div class="m-col" title="${m.label}: ${numFmt(m.total)} msgs (WA ${numFmt(m.wa)} · IG ${numFmt(m.ig)})">
+                        <span class="m-val">${(m.total / 1000).toFixed(1)}k</span>
+                        <div class="m-stack" style="height:${totH}%">
+                          <div class="m-seg-wa" style="height:${waH}%"></div>
+                          <div class="m-seg-ig" style="height:${igH}%"></div>
+                        </div>
+                        <span class="m-lbl">${m.label.replace(" 202", " '2")}</span>
+                      </div>
+                    `;
+                  }).join("")}
+                </div>
+              </div>
+
+              <div class="kpi-grid cols-4">
+                <div class="kpi-card"><div class="kpi-val sky" data-count-to="${mp.audio}">0</div><div class="kpi-lbl">Voice &amp; Songs</div></div>
+                <div class="kpi-card"><div class="kpi-val rose" data-count-to="${mp.photos}">0</div><div class="kpi-lbl">Photos</div></div>
+                <div class="kpi-card"><div class="kpi-val" data-count-to="${mp.videos}">0</div><div class="kpi-lbl">Videos</div></div>
+                <div class="kpi-card"><div class="kpi-val mint" data-count-to="${mp.gifs}">0</div><div class="kpi-lbl">GIFs</div></div>
+              </div>
+            </div>
+          `;
+        }
+
+        // SLIDE 8: HER FIVE KEEPSAKES (13, 14, 15, 17, 18 DEC ANTHOLOGY SHOWCASE!)
+        if (idx === 8) {
+          const p = HER_FIVE_KEEPSAKES[state.poemTabIdx] || HER_FIVE_KEEPSAKES[0];
+          return `
+            <div class="slide-anim">
+              <div class="slide-top-meta">
+                <span class="slide-kicker">✦ HER FIVE KEEPSAKES · LIVE ON OUR SITE</span>
+                <span class="slide-index-badge">09 / ${TOTAL_SLIDES}</span>
+              </div>
+              <h1 class="slide-heading">Five Pieces She Wrote, <em>Immortalized in Code</em></h1>
+              <p class="slide-lead">
+                Between 13 and 18 December, she turned mirrors, twelve lifetimes, endless fields, stormy oceans, and even a royal date summons into art—each already alive on its own page:
+              </p>
+
+              <div class="poem-tabs" id="slidePoemTabs">
+                ${HER_FIVE_KEEPSAKES.map((item, i) => `
+                  <button class="poem-tab ${i === state.poemTabIdx ? "active" : ""}" data-poem-i="${i}">${item.id} Dec · ${escHTML(item.title.split(" (")[0])}</button>
+                `).join("")}
+              </div>
+
+              <div class="poem-showcase-card ${p.theme}">
+                <div class="poem-header-row">
+                  <span class="poem-motif-pill">${escHTML(p.date)} · ${escHTML(p.daysNote)}</span>
+                  <span class="poem-motif-pill">${escHTML(p.motif)}</span>
+                </div>
+                ${p.isNotice ? `<div class="royal-mini-stamp">CONFIRMED · 1000% YES ♥</div>` : ""}
+                <h2 class="poem-title-big">${escHTML(p.title)}</h2>
+                <p class="poem-excerpt">${escHTML(p.excerpt).replace(/\n/g, "<br/>")}</p>
+                <p class="poem-site-desc">${escHTML(p.siteDesc)}</p>
+                <a class="pill-btn warm" href="${escHTML(p.href)}">Experience ${escHTML(p.date)} Live Page →</a>
+              </div>
+            </div>
+          `;
+        }
+
+        // SLIDE 9: LONGEST MESSAGES (463 & 740 WORDS)
+        if (idx === 9) {
+          const ly = rec.longest_yash;
+          const lt = rec.longest_tanvi;
+          return `
+            <div class="slide-anim">
+              <div class="slide-top-meta">
+                <span class="slide-kicker">✦ WHEN SHORT TEXTS WEREN'T ENOUGH</span>
+                <span class="slide-index-badge">10 / ${TOTAL_SLIDES}</span>
+              </div>
+              <h1 class="slide-heading">The Two <em>Longest Letters</em> in the Archive</h1>
+              <p class="slide-lead">
+                When our hearts spilled past a single screen—tap either card to read the complete message inside Module 01.
+              </p>
+
+              <div class="kpi-grid cols-2">
+                <div class="letter-card">
+                  <div class="slide-top-meta" style="margin-bottom:0;">
+                    <span class="slide-kicker">YASH'S RECORD</span>
+                    <span class="slide-index-badge">${numFmt(ly.words)} words</span>
+                  </div>
+                  <div style="font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:var(--text-muted);">
+                    ${escHTML(ly.date_pretty)} · ${escHTML(ly.time)} · Entry ${escHTML(ly.entry)} (${escHTML(ly.ch_title)})
+                  </div>
+                  <p class="letter-snip">“${escHTML(ly.snippet)}”</p>
+                  <a class="pill-btn gold" href="first_five_months.html#ch=${ly.ch_id}&m=${ly.idx}" style="align-self:flex-start;">Read Full Message →</a>
+                </div>
+
+                <div class="letter-card">
+                  <div class="slide-top-meta" style="margin-bottom:0;">
+                    <span class="slide-kicker" style="color:var(--rose-blush);">TANVI'S RECORD</span>
+                    <span class="slide-index-badge">${numFmt(lt.words)} words</span>
+                  </div>
+                  <div style="font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:var(--text-muted);">
+                    ${escHTML(lt.date_pretty)} · ${escHTML(lt.time)} · Entry ${escHTML(lt.entry)} (${escHTML(lt.ch_title)})
+                  </div>
+                  <p class="letter-snip">“${escHTML(lt.snippet)}”</p>
+                  <a class="pill-btn warm" href="first_five_months.html#ch=${lt.ch_id}&m=${lt.idx}" style="align-self:flex-start;">Read Full Message →</a>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        // SLIDE 10: FINAL KEEPSAKE RECEIPT CARD
+        return `
+          <div class="slide-anim">
+            <div class="slide-top-meta">
+              <span class="slide-kicker">✦ OUR FIRST FIVE MONTHS · KEEPSAKE RECEIPT</span>
+              <span class="slide-index-badge">11 / ${TOTAL_SLIDES}</span>
+            </div>
+            <h1 class="slide-heading">Saved Forever, <em>To the Moon &amp; Back</em></h1>
+
+            <div class="receipt-card">
+              <div class="receipt-head">
+                <div>
+                  <div style="font-family:'Cormorant Garamond',serif;font-size:1.55rem;font-weight:700;color:var(--ivory);">Yash ♥ Tanvi · Volume I</div>
+                  <div style="font-family:'JetBrains Mono',monospace;font-size:0.64rem;color:var(--rose-blush);">${escHTML(ov.date_start)} — ${escHTML(ov.date_end)} · IST</div>
+                </div>
+                <span class="slide-index-badge">1:11 AM ♾️</span>
+              </div>
+
+              <div class="receipt-rows">
+                <div class="r-line"><span>Total Messages</span><strong>${numFmt(ov.total_messages)}</strong></div>
+                <div class="r-line"><span>Total Words</span><strong>${numFmt(ov.total_words)}</strong></div>
+                <div class="r-line"><span>Longest Streak</span><strong>${cal.longest_streak_days} days</strong></div>
+                <div class="r-line"><span>#1 Peak Day</span><strong>${numFmt(cal.top_days?.[0]?.count || 0)} (${escHTML(cal.top_days?.[0]?.label || "")})</strong></div>
+                <div class="r-line"><span>1:11 &amp; 11:11 Clock</span><strong>${numFmt(ts.magic_clocks.total)} times</strong></div>
+                <div class="r-line"><span>“I Love You” &amp; Prem</span><strong>${numFmt(phraseMap.love_you?.count || 0)}</strong></div>
+                <div class="r-line"><span>“Baby / Babby”</span><strong>${numFmt(phraseMap.baby?.count || 0)}</strong></div>
+                <div class="r-line"><span>Voice &amp; Song Clips</span><strong>${numFmt(mp.audio)}</strong></div>
+                <div class="r-line"><span>Scroll Height</span><strong>${moon.scroll_km} km (${moon.everests_climbed}× Everest)</strong></div>
+                <div class="r-line"><span>Her Poems Immortalized</span><strong>5 Live Pages (13–18 Dec)</strong></div>
+              </div>
+
+              <div style="display:flex;gap:9px;flex-wrap:wrap;justify-content:center;padding-top:6px;">
+                <button class="pill-btn gold" id="downloadReceiptBtn">⬇ Save Keepsake PNG</button>
+                <button class="pill-btn warm" id="openFullDashFromEndBtn">📊 Open Full Dashboard</button>
+                <a class="pill-btn" href="first_five_months.html">← Read Chats (Module 01)</a>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderStorySlide(newIdx) {
+        state.slide = Math.max(0, Math.min(TOTAL_SLIDES - 1, newIdx));
+
+        // Update progress bar
+        $("storyProgress").innerHTML = Array.from({ length: TOTAL_SLIDES }, (_, i) => `
+          <div class="prog-seg ${i < state.slide ? "done" : (i === state.slide ? "active" : "")}" data-prog-i="${i}" title="Slide ${i + 1}"></div>
+        `).join("");
+        $("storyProgress").querySelectorAll(".prog-seg").forEach(seg => {
+          seg.addEventListener("click", () => renderStorySlide(Number(seg.dataset.progI)));
+        });
+
+        // Toggle 15/12/26 Moon & Back Celestial Canvas on Slide 05 (index 4)
+        const isMoon = state.slide === 4;
+        $("storyStage").classList.toggle("moon-mode", isMoon);
+        CanvasFX.setMoonMode(isMoon);
+
+        $("slideBody").innerHTML = buildSlideHTML(state.slide);
+        animateNumbers($("slideBody"));
+
+        // Bind interactive slide controls
+        const wishBtn = $("wishStarBtn");
+        if (wishBtn) {
+          wishBtn.onclick = () => {
+            CanvasFX.spawnMeteor(true);
+            setTimeout(() => CanvasFX.spawnMeteor(false), 260);
+            showToast("✦ Wish sent past the North Star");
+          };
+        }
+
+        const cycleMoonBtn = $("cycleMoonQuoteBtn");
+        if (cycleMoonBtn) {
+          cycleMoonBtn.onclick = () => {
+            const quotes = state.data.moon_journey.quotes || [];
+            if (!quotes.length) return;
+            state.moonQuoteIdx = (state.moonQuoteIdx + 1) % quotes.length;
+            const q = quotes[state.moonQuoteIdx];
+            $("moonQuoteTxt").textContent = `“${q.snippet}”`;
+            $("moonQuoteMeta").textContent = `${q.sender} · ${q.date_pretty} · Entry ${q.entry}`;
+            $("moonQuoteLink").href = `first_five_months.html#ch=${q.ch_id}&m=${q.idx}`;
+            CanvasFX.spawnMeteor(true);
+          };
+        }
+
+        const poemTabs = $("slidePoemTabs");
+        if (poemTabs) {
+          poemTabs.querySelectorAll(".poem-tab").forEach(btn => {
+            btn.addEventListener("click", () => {
+              state.poemTabIdx = Number(btn.dataset.poemI);
+              renderStorySlide(8);
+            });
+          });
+        }
+
+        const dlBtn = $("downloadReceiptBtn");
+        if (dlBtn) dlBtn.onclick = downloadKeepsakePNG;
+
+        const openDashBtn = $("openFullDashFromEndBtn");
+        if (openDashBtn) openDashBtn.onclick = () => setViewMode("dash");
+
+        $("prevSlideBtn").disabled = state.slide === 0;
+        $("prevSlideBtn").style.opacity = state.slide === 0 ? "0.4" : "1";
+        $("nextSlideBtn").textContent = state.slide === TOTAL_SLIDES - 1 ? "Full Dashboard →" : "Next →";
+      }
+
+      // =========================================================================
+      // FULL DASHBOARD RENDERER
+      // =========================================================================
+      function buildCalendarHeatmapHTML(dailyList) {
+        const dayMap = new Map(dailyList.map(d => [d.date, d]));
+        const months = [
+          { y: 2025, m: 10, label: "Nov 2025" },
+          { y: 2025, m: 11, label: "Dec 2025" },
+          { y: 2026, m: 0,  label: "Jan 2026" },
+          { y: 2026, m: 1,  label: "Feb 2026" },
+          { y: 2026, m: 2,  label: "Mar 2026" },
+          { y: 2026, m: 3,  label: "Apr 2026" },
+        ];
+
+        return `
+          <div class="heatmap-months">
+            ${months.map(mo => {
+              const firstDay = new Date(mo.y, mo.m, 1);
+              const daysInMonth = new Date(mo.y, mo.m + 1, 0).getDate();
+              const pad = (firstDay.getDay() + 6) % 7; // Mon=0
+              let mSum = 0;
+              const cells = [];
+              for (let p = 0; p < pad; p++) cells.push(`<div class="hm-cell empty"></div>`);
+              for (let day = 1; day <= daysInMonth; day++) {
+                const iso = `${mo.y}-${String(mo.m + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+                const info = dayMap.get(iso);
+                const cnt = info ? info.count : 0;
+                mSum += cnt;
+                let lv = "";
+                if (cnt >= 2500) lv = "lv4";
+                else if (cnt >= 1000) lv = "lv3";
+                else if (cnt >= 250) lv = "lv2";
+                else if (cnt > 0) lv = "lv1";
+                if (info) {
+                  cells.push(`<a class="hm-cell ${lv}" href="first_five_months.html#ch=${info.ch_id}&m=${info.first_idx}" title="${escHTML(info.label)}: ${numFmt(cnt)} msgs (click to read)"></a>`);
+                } else {
+                  cells.push(`<div class="hm-cell" title="${iso}: 0 msgs"></div>`);
+                }
+              }
+              return `
+                <div class="hm-month">
+                  <div class="hm-month-head"><span>${mo.label}</span><span>${numFmt(mSum)}</span></div>
+                  <div class="hm-grid">${cells.join("")}</div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+          <div class="hm-legend">
+            <span>Quiet</span>
+            <i style="background:rgba(255,255,255,0.06)"></i>
+            <i style="background:rgba(255,143,184,0.28)"></i>
+            <i style="background:rgba(255,143,184,0.56)"></i>
+            <i style="background:rgba(240,184,87,0.72)"></i>
+            <i style="background:linear-gradient(135deg,#ffe2a4,#ff8fb8)"></i>
+            <span>4,900+ Peak (Tap any square to jump to that day)</span>
+          </div>
+        `;
+      }
+
+      function renderDashboard() {
+        const d = state.data;
+        const ov = d.overview;
+        const pt = d.participants;
+        const ts = d.time_stats;
+        const cal = d.calendar;
+        const mp = d.media_and_platforms;
+        const voc = d.vocabulary;
+        const rec = d.records;
+        const moon = d.moon_journey;
+        const maxH = Math.max(1, ...ts.hourly.map(x => x.total));
+        const maxM = Math.max(1, ...ts.monthly.map(m => m.total));
+        const maxCh = Math.max(1, ...rec.chapter_arc.map(c => c.total));
+
+        $("dashboardView").innerHTML = `
+          <!-- 1. Overview & Keepsake PNG Export -->
+          <section class="dash-section">
+            <div class="dash-sec-head">
+              <div>
+                <div class="slide-kicker">MODULE 02 · FULL ANALYTICS DASHBOARD</div>
+                <h2>205K Wrapped — Complete Overview</h2>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="pill-btn gold" id="dashDownloadPngBtn">⬇ Save Keepsake PNG</button>
+                <button class="pill-btn warm" id="dashReplayStoryBtn">✦ Replay Story Deck</button>
+              </div>
+            </div>
+            <div class="kpi-grid cols-4">
+              <div class="kpi-card"><div class="kpi-val">${numFmt(ov.total_messages)}</div><div class="kpi-lbl">Total Messages</div><div class="kpi-sub">WA ${numFmt(ov.whatsapp_messages)} · IG ${numFmt(ov.instagram_messages)}</div></div>
+              <div class="kpi-card"><div class="kpi-val rose">${numFmt(ov.total_words)}</div><div class="kpi-lbl">Words Typed</div><div class="kpi-sub">${ov.harry_potter_books} HP books · ${ov.reading_hours} hrs</div></div>
+              <div class="kpi-card"><div class="kpi-val">${cal.longest_streak_days} days</div><div class="kpi-lbl">Unbroken Streak</div><div class="kpi-sub">${escHTML(cal.longest_streak_start)} → ${escHTML(cal.longest_streak_end)}</div></div>
+              <div class="kpi-card"><div class="kpi-val sky">${numFmt(ts.magic_clocks.total)}</div><div class="kpi-lbl">1:11 &amp; 11:11 Moments</div><div class="kpi-sub">${numFmt(ts.magic_clocks.at_0111_am)} at 01:11 AM</div></div>
+            </div>
+          </section>
+
+          <!-- 2. Moon & Back 15/12/26 Tribute Panel -->
+          <section class="dash-section moon-panel">
+            <div class="dash-sec-head">
+              <div>
+                <div class="slide-kicker">INSPIRED BY 15 · 12 · 26 · ENDLESS FIELDS</div>
+                <h2>I Love You To the Moon &amp; Back 🌙</h2>
+              </div>
+              <a class="pill-btn gold" href="151226.html">Open 15/12 Endless Fields →</a>
+            </div>
+            <div class="kpi-grid cols-4" style="margin-bottom:14px;">
+              <div class="kpi-card" style="background:rgba(12,13,26,0.7);"><div class="kpi-val">${moon.scroll_km} km</div><div class="kpi-lbl">Total Scroll Height</div><div class="kpi-sub">${moon.everests_climbed}× Everest · ${moon.burj_khalifas}× Burj Khalifa</div></div>
+              <div class="kpi-card" style="background:rgba(12,13,26,0.7);"><div class="kpi-val sky">${moon.km_per_message_to_reach_moon_and_back} km</div><div class="kpi-lbl">Per Message</div><div class="kpi-sub">Across 768,800 km round-trip</div></div>
+              <div class="kpi-card" style="background:rgba(12,13,26,0.7);"><div class="kpi-val rose">${numFmt(moon.love_you_total)}</div><div class="kpi-lbl">I Love You &amp; Prem</div><div class="kpi-sub">Yash + Tanvi combined</div></div>
+              <div class="kpi-card" style="background:rgba(12,13,26,0.7);"><div class="kpi-val">${numFmt(moon.celestial_mentions)}</div><div class="kpi-lbl">Moon, Stars &amp; Sky</div><div class="kpi-sub">Verbatim celestial mentions</div></div>
+            </div>
+            <div class="rank-list">
+              ${(moon.quotes || []).map(q => `
+                <a class="rank-row" style="background:rgba(12,13,26,0.68);" href="first_five_months.html#ch=${q.ch_id}&m=${q.idx}">
+                  <span class="rank-num">🌙</span>
+                  <div class="rank-main">
+                    <div class="rank-title" style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.08rem;">“${escHTML(q.snippet)}”</div>
+                    <div class="rank-sub">${escHTML(q.sender)} · ${escHTML(q.date_pretty)} · Entry ${escHTML(q.entry)}</div>
+                  </div>
+                  <span class="rank-val">Read →</span>
+                </a>
+              `).join("")}
+            </div>
+          </section>
+
+          <!-- 3. Her 5 Poems & Stories Live Showcase (13, 14, 15, 17, 18) -->
+          <section class="dash-section">
+            <div class="dash-sec-head">
+              <div>
+                <div class="slide-kicker">HER WORDS · ALREADY LIVE ON OUR WEBSITE</div>
+                <h2>The Five Keepsakes (13 – 18 December)</h2>
+              </div>
+              <a class="pill-btn" href="anniversary_1st.html">Open Chapter One Hub →</a>
+            </div>
+            <div class="anthology-grid">
+              ${HER_FIVE_KEEPSAKES.map(p => `
+                <article class="poem-showcase-card ${p.theme}" style="display:flex;flex-direction:column;justify-content:space-between;">
+                  <div>
+                    <div class="poem-header-row">
+                      <span class="poem-motif-pill">${escHTML(p.date)}</span>
+                      <span class="poem-motif-pill">${escHTML(p.motif.split(" · ")[0])}</span>
+                    </div>
+                    ${p.isNotice ? `<div class="royal-mini-stamp">CONFIRMED ♥</div>` : ""}
+                    <h3 class="poem-title-big" style="font-size:1.55rem;">${escHTML(p.title)}</h3>
+                    <p class="poem-excerpt" style="font-size:1.06rem;">${escHTML(p.excerpt).replace(/\n/g, "<br/>")}</p>
+                    <p class="poem-site-desc">${escHTML(p.siteDesc)}</p>
+                  </div>
+                  <div><a class="pill-btn warm" href="${escHTML(p.href)}">Open Live Page →</a></div>
+                </article>
+              `).join("")}
+            </div>
+          </section>
+
+          <!-- 4. Interactive Calendar Heatmap -->
+          <section class="dash-section">
+            <div class="dash-sec-head">
+              <div>
+                <div class="slide-kicker">EVERY SINGLE DAY · NOV 2025 — APR 2026</div>
+                <h2>Activity Calendar Heatmap</h2>
+              </div>
+              <span class="slide-index-badge">${ov.active_days} / ${ov.total_span_days} active days</span>
+            </div>
+            ${buildCalendarHeatmapHTML(cal.daily)}
+          </section>
+
+          <!-- 5. 24-Hour Heartbeat & Monthly WA/IG Arc -->
+          <section class="dash-section">
+            <div class="dash-sec-head">
+              <div>
+                <div class="slide-kicker">TIME RHYTHMS &amp; PLATFORM EVOLUTION</div>
+                <h2>When We Talked &amp; How We Moved</h2>
+              </div>
+            </div>
+            <div class="kpi-grid cols-2">
+              <div class="chart-box" style="margin-bottom:0;">
+                <div class="chart-head"><span>24-Hour IST Clock</span><span>12–5 AM: ${ts.late_night_pct}%</span></div>
+                <div class="hourly-bars">
+                  ${ts.hourly.map(h => {
+                    const pct = Math.max(5, Math.round((h.total / maxH) * 100));
+                    const cls = h.label === ts.peak_hour ? "peak" : (h.hour <= 4 ? "late" : "");
+                    return `<div class="h-col ${cls}" title="${h.label}: ${numFmt(h.total)}"><div class="h-bar" style="height:${pct}%"></div><span class="h-lbl">${h.hour % 4 === 0 ? h.label.replace(" ", "") : ""}</span></div>`;
+                  }).join("")}
+                </div>
+              </div>
+
+              <div class="chart-box" style="margin-bottom:0;">
+                <div class="chart-head"><span>Monthly Volume (WA + IG)</span><span>${numFmt(mp.total_media)} Media</span></div>
+                <div class="month-bars">
+                  ${ts.monthly.map(m => {
+                    const totH = Math.max(10, Math.round((m.total / maxM) * 100));
+                    const waH = m.total > 0 ? Math.round((m.wa / m.total) * 100) : 0;
+                    return `
+                      <div class="m-col" title="${m.label}: ${numFmt(m.total)}">
+                        <span class="m-val">${(m.total / 1000).toFixed(1)}k</span>
+                        <div class="m-stack" style="height:${totH}%">
+                          <div class="m-seg-wa" style="height:${waH}%"></div>
+                          <div class="m-seg-ig" style="height:${100 - waH}%"></div>
+                        </div>
+                        <span class="m-lbl">${m.label.replace(" 202", " '2")}</span>
+                      </div>
+                    `;
+                  }).join("")}
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 6. All 14 Curated Phrase & Nickname Counters -->
+          <section class="dash-section">
+            <div class="dash-sec-head">
+              <div>
+                <div class="slide-kicker">ALL 14 CURATED COUNTERS</div>
+                <h2>Our Vocabulary of Love &amp; Inside Jokes</h2>
+              </div>
+            </div>
+            <div class="phrase-grid">
+              ${voc.phrases.map(p => {
+                const tot = Math.max(1, p.count);
+                const yp = Math.round((p.yash / tot) * 100);
+                const link = p.sample ? `first_five_months.html#ch=${p.sample.ch_id}&m=${p.sample.idx}` : "#";
+                return `
+                  <a class="phrase-card" href="${link}" title="${p.sample ? escHTML(p.sample.snippet) : ""}">
+                    <div class="phrase-top"><span class="phrase-lbl">${escHTML(p.emoji)} ${escHTML(p.label)}</span></div>
+                    <div class="phrase-cnt">${numFmt(p.count)}</div>
+                    <div class="phrase-mini-bar">
+                      <div class="split-yash" style="width:${yp}%"></div>
+                      <div class="split-tanvi" style="width:${100 - yp}%"></div>
+                    </div>
+                    <div class="phrase-split"><span>Yash ${numFmt(p.yash)}</span><span>Tanvi ${numFmt(p.tanvi)}</span></div>
+                  </a>
+                `;
+              }).join("")}
+            </div>
+          </section>
+
+          <!-- 7. Emojis, Reactions & Signature Words -->
+          <section class="dash-section">
+            <div class="dash-sec-head">
+              <div>
+                <div class="slide-kicker">EMOJIS, REACTIONS &amp; WORD FINGERPRINTS</div>
+                <h2>${numFmt(mp.total_reactions)} Reactions &amp; Favorite Words</h2>
+              </div>
+            </div>
+            <div class="emoji-cloud">
+              ${voc.top_emojis.map(e => `<div class="emoji-pill">${e.emoji} <span>${numFmt(e.count)}</span></div>`).join("")}
+            </div>
+            <div class="kpi-grid cols-2">
+              <div class="kpi-card">
+                <div class="kpi-lbl" style="color:var(--gold-soft);margin-top:0;">Uniquely Yash</div>
+                <div class="sig-word-row">${voc.yash_signature.map(w => `<span class="sig-chip">${escHTML(w.word)} · ${numFmt(w.count)}</span>`).join("")}</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-lbl" style="color:var(--rose-blush);margin-top:0;">Uniquely Tanvi</div>
+                <div class="sig-word-row">${voc.tanvi_signature.map(w => `<span class="sig-chip her">${escHTML(w.word)} · ${numFmt(w.count)}</span>`).join("")}</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 8. 22-Chapter Volume Arc -->
+          <section class="dash-section">
+            <div class="dash-sec-head">
+              <div>
+                <div class="slide-kicker">VOLUME I · ALL 22 ENTRIES</div>
+                <h2>Chapter-by-Chapter Story Arc</h2>
+              </div>
+            </div>
+            <div class="rank-list">
+              ${rec.chapter_arc.map(c => {
+                const pct = Math.max(3, Math.round((c.total / maxCh) * 100));
+                return `
+                  <a class="rank-row" href="first_five_months.html#ch=${c.id}">
+                    <span class="rank-num">${escHTML(c.entry)}</span>
+                    <div class="rank-main">
+                      <div class="rank-title">${c.featured ? "★ " : ""}${escHTML(c.title)}</div>
+                      <div style="height:5px;border-radius:99px;background:rgba(255,255,255,0.07);margin:5px 0 4px;overflow:hidden;">
+                        <div style="height:100%;width:${pct}%;background:linear-gradient(90deg,#ffe2a4,#ff8fb8);"></div>
+                      </div>
+                      <div class="rank-sub">${escHTML(c.date_label)} · ${c.highlights} highlights · ${c.voice_notes} audio</div>
+                    </div>
+                    <span class="rank-val">${numFmt(c.total)} →</span>
+                  </a>
+                `;
+              }).join("")}
+            </div>
+          </section>
+        `;
+
+        $("dashDownloadPngBtn").onclick = downloadKeepsakePNG;
+        $("dashReplayStoryBtn").onclick = () => {
+          setViewMode("story");
+          renderStorySlide(0);
+        };
+      }
+
+      // =========================================================================
+      // OFFLINE KEEPSAKE PNG CARD GENERATOR (PHONE & DESKTOP READY)
+      // =========================================================================
+      function downloadKeepsakePNG() {
+        if (!state.data) return;
+        const d = state.data;
+        const ov = d.overview, cal = d.calendar, ts = d.time_stats, mp = d.media_and_platforms, moon = d.moon_journey;
+        const pMap = Object.fromEntries(d.vocabulary.phrases.map(p => [p.key, p]));
+
+        const c = document.createElement("canvas");
+        c.width = 1080; c.height = 1440;
+        const g = c.getContext("2d");
+
+        // Warm Sunset-to-Moon Backdrop
+        const bg = g.createLinearGradient(0, 0, 1080, 1440);
+        bg.addColorStop(0, "#240a1d");
+        bg.addColorStop(0.5, "#3a1230");
+        bg.addColorStop(1, "#120c24");
+        g.fillStyle = bg; g.fillRect(0, 0, 1080, 1440);
+
+        const glow1 = g.createRadialGradient(900, 180, 20, 900, 180, 540);
+        glow1.addColorStop(0, "rgba(255, 210, 140, 0.25)"); glow1.addColorStop(1, "rgba(0,0,0,0)");
+        g.fillStyle = glow1; g.fillRect(0, 0, 1080, 1440);
+
+        const glow2 = g.createRadialGradient(540, 1460, 40, 540, 1420, 620);
+        glow2.addColorStop(0, "rgba(235, 240, 255, 0.28)"); glow2.addColorStop(1, "rgba(0,0,0,0)");
+        g.fillStyle = glow2; g.fillRect(0, 0, 1080, 1440);
+
+        // Border frame
+        g.strokeStyle = "rgba(255, 226, 164, 0.55)";
+        g.lineWidth = 4;
+        g.strokeRect(48, 48, 984, 1344);
+
+        g.fillStyle = "#ffe2a4";
+        g.font = "600 24px monospace";
+        g.textAlign = "center";
+        g.fillText("YASH  ♥  TANVI  ·  205K WRAPPED", 540, 128);
+
+        g.fillStyle = "#fff7f0";
+        g.font = "700 84px Georgia, serif";
+        g.fillText("The First Five Months", 540, 224);
+
+        g.fillStyle = "#ffc2d9";
+        g.font = "italic 34px Georgia, serif";
+        g.fillText(`${ov.date_start}  —  ${ov.date_end}  ·  To the Moon & Back`, 540, 282);
+
+        const rows = [
+          ["TOTAL MESSAGES", numFmt(ov.total_messages)],
+          ["WORDS TYPED", `${numFmt(ov.total_words)} (${ov.harry_potter_books} HP books)`],
+          ["UNBROKEN STREAK", `${cal.longest_streak_days} days`],
+          ["#1 PEAK DAY", `${numFmt(cal.top_days?.[0]?.count || 0)} (${cal.top_days?.[0]?.label || ""})`],
+          ["1:11 & 11:11 MAGIC", `${numFmt(ts.magic_clocks.total)} exact timestamps`],
+          ["I LOVE YOU & PREM", numFmt(pMap.love_you?.count || 0)],
+          ["BABY / BABBY", numFmt(pMap.baby?.count || 0)],
+          ["VOICE & SONG CLIPS", numFmt(mp.audio)],
+          ["SCROLL HEIGHT", `${moon.scroll_km} km (${moon.everests_climbed}× Everest)`],
+          ["HER KEEPSAKES LIVE", "5 Pages (13, 14, 15, 17, 18 Dec)"],
+        ];
+
+        let y = 376;
+        rows.forEach(([k, v]) => {
+          g.fillStyle = "rgba(255, 255, 255, 0.05)";
+          g.fillRect(96, y - 44, 888, 72);
+          g.textAlign = "left";
+          g.fillStyle = "#d8b8c8";
+          g.font = "600 24px monospace";
+          g.fillText(k, 128, y);
+
+          g.textAlign = "right";
+          g.fillStyle = "#ffe2a4";
+          g.font = "700 30px Georgia, serif";
+          g.fillText(v, 952, y);
+          y += 88;
+        });
+
+        g.textAlign = "center";
+        g.fillStyle = "#fff7f0";
+        g.font = "italic 34px Georgia, serif";
+        g.fillText("“I love you to the moon and back — 1:11 AM ♾️”", 540, 1326);
+
+        const a = document.createElement("a");
+        a.download = "Yash_Tanvi_205K_Wrapped.png";
+        a.href = c.toDataURL("image/png");
+        a.click();
+        showToast("Keepsake PNG saved ♥");
+      }
+
+      // =========================================================================
+      // VIEW SWITCHING, SWIPE GESTURES & MODULE STRIP
+      // =========================================================================
+      function setViewMode(mode) {
+        state.mode = mode;
+        const isStory = mode === "story";
+        $("storyView").classList.toggle("hidden", !isStory);
+        $("dashboardView").classList.toggle("hidden", isStory);
+        $("modeStoryBtn").classList.toggle("active", isStory);
+        $("modeDashBtn").classList.toggle("active", !isStory);
+        if (isStory) {
+          CanvasFX.setMoonMode(state.slide === 4);
+        } else {
+          CanvasFX.setMoonMode(false);
+          if (!$("dashboardView").innerHTML.trim()) renderDashboard();
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function wireSwipe() {
+        let sx = 0, sy = 0;
+        const stage = $("storyStage");
+        stage.addEventListener("touchstart", (e) => {
+          if (e.touches.length !== 1) return;
+          sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+        }, { passive: true });
+        stage.addEventListener("touchend", (e) => {
+          if (!e.changedTouches.length) return;
+          const dx = e.changedTouches[0].clientX - sx;
+          const dy = e.changedTouches[0].clientY - sy;
+          if (Math.abs(dx) > 54 && Math.abs(dx) > Math.abs(dy) * 1.35) {
+            if (dx < 0) {
+              if (state.slide < TOTAL_SLIDES - 1) renderStorySlide(state.slide + 1);
+              else setViewMode("dash");
+            } else if (state.slide > 0) {
+              renderStorySlide(state.slide - 1);
+            }
+          }
+        }, { passive: true });
+      }
+
+      function wireModuleSwitcher() {
+        document.querySelectorAll(".mod-tab").forEach(tab => {
+          tab.addEventListener("click", async () => {
+            const id = tab.dataset.modId;
+            if (id === "2") return;
+            const href = tab.dataset.modHref;
+            if (id === "1") { window.location.href = href; return; }
+            try {
+              const check = await fetch(href, { method: "HEAD" });
+              if (check.ok) { window.location.href = href; return; }
+            } catch {}
+            $("soonModNum").textContent = `0${id}`;
+            $("soonModTitle").textContent = tab.dataset.modTitle || `Module 0${id}`;
+            $("soonModDesc").textContent = tab.dataset.modDesc || "This module is being crafted next.";
+            $("moduleSoonModal").classList.remove("hidden");
+          });
+        });
+      }
+
+      // =========================================================================
+      // BOOT & EVENT WIRING
+      // =========================================================================
+      async function boot() {
+        wireModuleSwitcher();
+        wireSwipe();
+
+        $("brandTop").onclick = () => { setViewMode("story"); renderStorySlide(0); };
+        $("modeStoryBtn").onclick = () => setViewMode("story");
+        $("modeDashBtn").onclick = () => setViewMode("dash");
+
+        $("prevSlideBtn").onclick = () => { if (state.slide > 0) renderStorySlide(state.slide - 1); };
+        $("nextSlideBtn").onclick = () => {
+          if (state.slide < TOTAL_SLIDES - 1) renderStorySlide(state.slide + 1);
+          else setViewMode("dash");
+        };
+
+        $("musicPlayBtn").onclick = () => SoundtrackPlayer.togglePlay();
+        $("musicPrevBtn").onclick = () => SoundtrackPlayer.prev();
+        $("musicNextBtn").onclick = () => SoundtrackPlayer.next();
+        $("musicListToggleBtn").onclick = (e) => {
+          e.stopPropagation();
+          syncHeaderHeight();
+          $("soundtrackPopover").classList.toggle("hidden");
+        };
+        $("closeSoundtrackBtn").onclick = () => $("soundtrackPopover").classList.add("hidden");
+        $("soundtrackVol").addEventListener("input", (e) => SoundtrackPlayer.setVolume(e.target.value));
+        document.addEventListener("click", (e) => {
+          if (!e.target.closest("#soundtrackPopover") && !e.target.closest("#musicPillWrap")) {
+            $("soundtrackPopover").classList.add("hidden");
+          }
+        });
+
+        $("closeSoonModalBtn").onclick = () => $("moduleSoonModal").classList.add("hidden");
+        $("moduleSoonModal").addEventListener("click", (e) => {
+          if (e.target === $("moduleSoonModal")) $("moduleSoonModal").classList.add("hidden");
+        });
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") {
+            $("moduleSoonModal").classList.add("hidden");
+            $("soundtrackPopover").classList.add("hidden");
+          }
+          if (state.mode !== "story" || !state.data) return;
+          if (e.key === "ArrowRight") {
+            if (state.slide < TOTAL_SLIDES - 1) renderStorySlide(state.slide + 1);
+          } else if (e.key === "ArrowLeft") {
+            if (state.slide > 0) renderStorySlide(state.slide - 1);
+          }
+        });
+
+        try {
+          const res = await fetch("data/wrapped.json", { cache: "no-cache" });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          state.data = await res.json();
+          SoundtrackPlayer.init(state.data.soundtrack || []);
+          renderStorySlide(0);
+          syncHeaderHeight();
+        } catch (err) {
+          $("slideBody").innerHTML = `
+            <div style="text-align:center;padding:36px 14px;color:var(--text-muted);">
+              Could not load <code>data/wrapped.json</code> (${escHTML(err.message)}).<br/>
+              Run <code>python build_module2.py</code> inside <code>Special/</code> and open via HTTP.
+            </div>`;
+        }
+      }
+
+      boot();
+    })();
+  </script>
+</body>
+</html>

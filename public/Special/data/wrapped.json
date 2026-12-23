@@ -1,0 +1,2829 @@
+{
+  "generated_at": "2026-12-23 15:24:48 IST",
+  "soundtrack": [
+    {
+      "title": "Tera Fitoor — Piano Cover (Nov 30)",
+      "artist": "Yash · Entry 04 Keepsake",
+      "url": "https://raw.githubusercontent.com/yashjangid007/Media/main/audio/757646864011975.mp4",
+      "source": "archive"
+    },
+    {
+      "title": "Tera Fitoor",
+      "artist": "Keepsake Collection",
+      "url": "../Audios/Tera%20Fitoor.m4a",
+      "source": "local"
+    },
+    {
+      "title": "Lag Ja Gale",
+      "artist": "Keepsake Collection",
+      "url": "../Audios/Lag%20Ja%20Gale.m4a",
+      "source": "local"
+    },
+    {
+      "title": "Janam Janam",
+      "artist": "Keepsake Collection",
+      "url": "../Audios/Janam%20Janam%20VOCAL.m4a",
+      "source": "local"
+    },
+    {
+      "title": "Yeh Fitoor Mera",
+      "artist": "Keepsake Collection",
+      "url": "../Audios/Yeh%20Fitoor%20Mera%20V3.m4a",
+      "source": "local"
+    },
+    {
+      "title": "Sun Saathiya",
+      "artist": "Keepsake Collection",
+      "url": "../Audios/Sun%20Saathiya.m4a",
+      "source": "local"
+    },
+    {
+      "title": "Tu Chahiye",
+      "artist": "Keepsake Collection",
+      "url": "../Audios/Tu%20Chahiye%20Vocal.m4a",
+      "source": "local"
+    },
+    {
+      "title": "Aashayein",
+      "artist": "Keepsake Collection",
+      "url": "../Audios/Aashayein%20sung%20by%20YASH.wav",
+      "source": "local"
+    }
+  ],
+  "overview": {
+    "total_messages": 205341,
+    "whatsapp_messages": 23619,
+    "instagram_messages": 181722,
+    "wa_pct": 11.5,
+    "ig_pct": 88.5,
+    "total_words": 669798,
+    "total_chars": 3532034,
+    "avg_words_per_msg": 3.26,
+    "harry_potter_books": 8.7,
+    "reading_hours": 50.7,
+    "active_days": 141,
+    "total_span_days": 161,
+    "avg_msgs_per_active_day": 1456,
+    "date_start": "13 Nov 2025",
+    "date_end": "22 Apr 2026",
+    "total_chapters": 22,
+    "total_highlights": 205
+  },
+  "moon_journey": {
+    "earth_to_moon_km": 384400,
+    "round_trip_km": 768800,
+    "km_per_message_to_reach_moon_and_back": 3.74,
+    "scroll_meters": 9035,
+    "scroll_km": 9.04,
+    "everests_climbed": 1.02,
+    "burj_khalifas": 10.9,
+    "celestial_mentions": 73,
+    "love_you_total": 4728,
+    "quotes": [
+      {
+        "ch_id": 10,
+        "entry": "10",
+        "idx": 1237,
+        "date_pretty": "27 Dec 2025",
+        "time": "01:38 AM",
+        "sender": "Yash",
+        "snippet": "mera chaand inko apne saath hi"
+      },
+      {
+        "ch_id": 10,
+        "entry": "10",
+        "idx": 4969,
+        "date_pretty": "28 Dec 2025",
+        "time": "11:12 PM",
+        "sender": "Tanvi",
+        "snippet": "I love you...to the moon and back my love"
+      },
+      {
+        "ch_id": 10,
+        "entry": "10",
+        "idx": 6500,
+        "date_pretty": "29 Dec 2025",
+        "time": "06:33 PM",
+        "sender": "Tanvi",
+        "snippet": "I LOVE YOU TOOO MERI JAAN (TO THE MOON AND BACK) (edited)"
+      },
+      {
+        "ch_id": 11,
+        "entry": "11",
+        "idx": 289,
+        "date_pretty": "30 Dec 2025",
+        "time": "03:04 AM",
+        "sender": "Tanvi",
+        "snippet": "I love you too meri jaan (To the moon and back)"
+      },
+      {
+        "ch_id": 11,
+        "entry": "11",
+        "idx": 6040,
+        "date_pretty": "01 Jan 2026",
+        "time": "12:35 AM",
+        "sender": "Tanvi",
+        "snippet": "To the moon and back"
+      },
+      {
+        "ch_id": 11,
+        "entry": "11",
+        "idx": 7867,
+        "date_pretty": "02 Jan 2026",
+        "time": "02:41 PM",
+        "sender": "Tanvi",
+        "snippet": "From the deepest corner of me heart...i love youuu, to the moon and back"
+      }
+    ]
+  },
+  "participants": {
+    "yash": {
+      "messages": 122508,
+      "pct": 59.7,
+      "words": 390401,
+      "word_pct": 58.3,
+      "chars": 1969865,
+      "avg_words": 3.19,
+      "late_night": 29888,
+      "starters": 106,
+      "starter_pct": 53.3,
+      "best_burst": {
+        "count": 153,
+        "ch_id": 17,
+        "entry": "17",
+        "idx": 18986,
+        "date_pretty": "16 Feb 2026",
+        "time": "04:36 AM",
+        "snippet": "🥲🥲🥲🥲"
+      },
+      "media": {
+        "photo": 1164,
+        "video": 620,
+        "file": 277,
+        "audio": 1024,
+        "gif": 2
+      }
+    },
+    "tanvi": {
+      "messages": 82833,
+      "pct": 40.3,
+      "words": 279397,
+      "word_pct": 41.7,
+      "chars": 1562169,
+      "avg_words": 3.37,
+      "late_night": 18812,
+      "starters": 93,
+      "starter_pct": 46.7,
+      "best_burst": {
+        "count": 131,
+        "ch_id": 14,
+        "entry": "14",
+        "idx": 3143,
+        "date_pretty": "20 Jan 2026",
+        "time": "10:25 PM",
+        "snippet": "Okon"
+      },
+      "media": {
+        "audio": 898,
+        "file": 291,
+        "photo": 449,
+        "video": 201
+      }
+    },
+    "system_messages": 0
+  },
+  "time_stats": {
+    "hourly": [
+      {
+        "hour": 0,
+        "label": "12 AM",
+        "total": 19108,
+        "yash": 11341,
+        "tanvi": 7767
+      },
+      {
+        "hour": 1,
+        "label": "1 AM",
+        "total": 13329,
+        "yash": 8292,
+        "tanvi": 5037
+      },
+      {
+        "hour": 2,
+        "label": "2 AM",
+        "total": 9714,
+        "yash": 6099,
+        "tanvi": 3615
+      },
+      {
+        "hour": 3,
+        "label": "3 AM",
+        "total": 5508,
+        "yash": 3507,
+        "tanvi": 2001
+      },
+      {
+        "hour": 4,
+        "label": "4 AM",
+        "total": 1041,
+        "yash": 649,
+        "tanvi": 392
+      },
+      {
+        "hour": 5,
+        "label": "5 AM",
+        "total": 778,
+        "yash": 498,
+        "tanvi": 280
+      },
+      {
+        "hour": 6,
+        "label": "6 AM",
+        "total": 430,
+        "yash": 267,
+        "tanvi": 163
+      },
+      {
+        "hour": 7,
+        "label": "7 AM",
+        "total": 1956,
+        "yash": 1405,
+        "tanvi": 551
+      },
+      {
+        "hour": 8,
+        "label": "8 AM",
+        "total": 1870,
+        "yash": 1112,
+        "tanvi": 758
+      },
+      {
+        "hour": 9,
+        "label": "9 AM",
+        "total": 2979,
+        "yash": 1779,
+        "tanvi": 1200
+      },
+      {
+        "hour": 10,
+        "label": "10 AM",
+        "total": 4570,
+        "yash": 2469,
+        "tanvi": 2101
+      },
+      {
+        "hour": 11,
+        "label": "11 AM",
+        "total": 5843,
+        "yash": 3554,
+        "tanvi": 2289
+      },
+      {
+        "hour": 12,
+        "label": "12 PM",
+        "total": 7004,
+        "yash": 4133,
+        "tanvi": 2871
+      },
+      {
+        "hour": 13,
+        "label": "1 PM",
+        "total": 8406,
+        "yash": 4976,
+        "tanvi": 3430
+      },
+      {
+        "hour": 14,
+        "label": "2 PM",
+        "total": 10037,
+        "yash": 6071,
+        "tanvi": 3966
+      },
+      {
+        "hour": 15,
+        "label": "3 PM",
+        "total": 10247,
+        "yash": 6096,
+        "tanvi": 4151
+      },
+      {
+        "hour": 16,
+        "label": "4 PM",
+        "total": 7640,
+        "yash": 4394,
+        "tanvi": 3246
+      },
+      {
+        "hour": 17,
+        "label": "5 PM",
+        "total": 7348,
+        "yash": 4536,
+        "tanvi": 2812
+      },
+      {
+        "hour": 18,
+        "label": "6 PM",
+        "total": 8190,
+        "yash": 4763,
+        "tanvi": 3427
+      },
+      {
+        "hour": 19,
+        "label": "7 PM",
+        "total": 9331,
+        "yash": 5587,
+        "tanvi": 3744
+      },
+      {
+        "hour": 20,
+        "label": "8 PM",
+        "total": 14566,
+        "yash": 8667,
+        "tanvi": 5899
+      },
+      {
+        "hour": 21,
+        "label": "9 PM",
+        "total": 16291,
+        "yash": 9635,
+        "tanvi": 6656
+      },
+      {
+        "hour": 22,
+        "label": "10 PM",
+        "total": 17617,
+        "yash": 10084,
+        "tanvi": 7533
+      },
+      {
+        "hour": 23,
+        "label": "11 PM",
+        "total": 21538,
+        "yash": 12594,
+        "tanvi": 8944
+      }
+    ],
+    "peak_hour": "11 PM",
+    "peak_hour_count": 21538,
+    "late_night_total": 48700,
+    "late_night_pct": 23.7,
+    "weekdays": [
+      {
+        "day": "Mon",
+        "count": 25571
+      },
+      {
+        "day": "Tue",
+        "count": 36550
+      },
+      {
+        "day": "Wed",
+        "count": 28417
+      },
+      {
+        "day": "Thu",
+        "count": 29246
+      },
+      {
+        "day": "Fri",
+        "count": 24519
+      },
+      {
+        "day": "Sat",
+        "count": 28622
+      },
+      {
+        "day": "Sun",
+        "count": 32416
+      }
+    ],
+    "peak_weekday": "Tue",
+    "peak_weekday_count": 36550,
+    "monthly": [
+      {
+        "key": "2025-11",
+        "label": "Nov 2025",
+        "total": 3804,
+        "wa": 2109,
+        "ig": 1695,
+        "active_days": 16
+      },
+      {
+        "key": "2025-12",
+        "label": "Dec 2025",
+        "total": 38706,
+        "wa": 2611,
+        "ig": 36095,
+        "active_days": 31
+      },
+      {
+        "key": "2026-01",
+        "label": "Jan 2026",
+        "total": 62122,
+        "wa": 7160,
+        "ig": 54962,
+        "active_days": 31
+      },
+      {
+        "key": "2026-02",
+        "label": "Feb 2026",
+        "total": 63755,
+        "wa": 8542,
+        "ig": 55213,
+        "active_days": 28
+      },
+      {
+        "key": "2026-03",
+        "label": "Mar 2026",
+        "total": 36327,
+        "wa": 3197,
+        "ig": 33130,
+        "active_days": 27
+      },
+      {
+        "key": "2026-04",
+        "label": "Apr 2026",
+        "total": 627,
+        "wa": 0,
+        "ig": 627,
+        "active_days": 8
+      }
+    ],
+    "magic_clocks": {
+      "total": 998,
+      "at_0111_am": 234,
+      "at_0111_pm": 190,
+      "at_1111_am": 132,
+      "at_1111_pm": 442,
+      "mentions_in_text": 21,
+      "samples": {
+        "11:11 PM": {
+          "ch_id": 4,
+          "entry": "04",
+          "idx": 216,
+          "date_pretty": "28 Nov 2025",
+          "time": "11:11 PM",
+          "sender": "Yash",
+          "snippet": "thats why i said... U know Who... kon hai.. u only know..."
+        },
+        "01:11 AM": {
+          "ch_id": 4,
+          "entry": "04",
+          "idx": 1388,
+          "date_pretty": "30 Nov 2025",
+          "time": "01:11 AM",
+          "sender": "Tanvi",
+          "snippet": "You jnow when god re.oces people from your life, even tough it hurts, it means he is planning to introduce..."
+        },
+        "11:11 AM": {
+          "ch_id": 4,
+          "entry": "04",
+          "idx": 3460,
+          "date_pretty": "02 Dec 2025",
+          "time": "11:11 AM",
+          "sender": "Tanvi",
+          "snippet": "Bhai lets let go this id"
+        },
+        "01:11 PM": {
+          "ch_id": 4,
+          "entry": "04",
+          "idx": 4082,
+          "date_pretty": "02 Dec 2025",
+          "time": "01:11 PM",
+          "sender": "Yash",
+          "snippet": "Mere uss 15 memeber wale group mein toh puchna bhi nahi padta naa... so i sometimes get too much when playi..."
+        }
+      }
+    }
+  },
+  "calendar": {
+    "longest_streak_days": 110,
+    "longest_streak_start": "28 Nov 2025",
+    "longest_streak_end": "17 Mar 2026",
+    "top_days": [
+      {
+        "date": "2026-01-18",
+        "label": "18 Jan 2026",
+        "count": 4923,
+        "wa": 664,
+        "ig": 4259,
+        "ch_id": 13,
+        "entry": "13",
+        "ch_title": "The Surprise & The Brahmastra",
+        "first_idx": 6040
+      },
+      {
+        "date": "2026-02-24",
+        "label": "24 Feb 2026",
+        "count": 4640,
+        "wa": 57,
+        "ig": 4583,
+        "ch_id": 18,
+        "entry": "18",
+        "ch_title": "Month Two & First Kiss",
+        "first_idx": 11327
+      },
+      {
+        "date": "2026-01-26",
+        "label": "26 Jan 2026",
+        "count": 4418,
+        "wa": 614,
+        "ig": 3804,
+        "ch_id": 15,
+        "entry": "15",
+        "ch_title": "The MNIT Walk",
+        "first_idx": 3666
+      },
+      {
+        "date": "2026-03-14",
+        "label": "14 Mar 2026",
+        "count": 4418,
+        "wa": 482,
+        "ig": 3936,
+        "ch_id": 20,
+        "entry": "20",
+        "ch_title": "\"I Am Healthy, Are You?\"",
+        "first_idx": 7293
+      },
+      {
+        "date": "2026-01-17",
+        "label": "17 Jan 2026",
+        "count": 4167,
+        "wa": 132,
+        "ig": 4035,
+        "ch_id": 13,
+        "entry": "13",
+        "ch_title": "The Surprise & The Brahmastra",
+        "first_idx": 1873
+      }
+    ],
+    "daily": [
+      {
+        "date": "2025-11-13",
+        "label": "13 Nov 2025",
+        "count": 277,
+        "wa": 277,
+        "ig": 0,
+        "ch_id": 1,
+        "first_idx": 0
+      },
+      {
+        "date": "2025-11-14",
+        "label": "14 Nov 2025",
+        "count": 389,
+        "wa": 389,
+        "ig": 0,
+        "ch_id": 1,
+        "first_idx": 277
+      },
+      {
+        "date": "2025-11-15",
+        "label": "15 Nov 2025",
+        "count": 113,
+        "wa": 113,
+        "ig": 0,
+        "ch_id": 2,
+        "first_idx": 0
+      },
+      {
+        "date": "2025-11-16",
+        "label": "16 Nov 2025",
+        "count": 13,
+        "wa": 13,
+        "ig": 0,
+        "ch_id": 2,
+        "first_idx": 113
+      },
+      {
+        "date": "2025-11-17",
+        "label": "17 Nov 2025",
+        "count": 82,
+        "wa": 73,
+        "ig": 9,
+        "ch_id": 2,
+        "first_idx": 126
+      },
+      {
+        "date": "2025-11-18",
+        "label": "18 Nov 2025",
+        "count": 83,
+        "wa": 83,
+        "ig": 0,
+        "ch_id": 2,
+        "first_idx": 208
+      },
+      {
+        "date": "2025-11-19",
+        "label": "19 Nov 2025",
+        "count": 100,
+        "wa": 100,
+        "ig": 0,
+        "ch_id": 3,
+        "first_idx": 0
+      },
+      {
+        "date": "2025-11-20",
+        "label": "20 Nov 2025",
+        "count": 271,
+        "wa": 271,
+        "ig": 0,
+        "ch_id": 3,
+        "first_idx": 100
+      },
+      {
+        "date": "2025-11-21",
+        "label": "21 Nov 2025",
+        "count": 26,
+        "wa": 25,
+        "ig": 1,
+        "ch_id": 3,
+        "first_idx": 371
+      },
+      {
+        "date": "2025-11-23",
+        "label": "23 Nov 2025",
+        "count": 104,
+        "wa": 33,
+        "ig": 71,
+        "ch_id": 3,
+        "first_idx": 397
+      },
+      {
+        "date": "2025-11-24",
+        "label": "24 Nov 2025",
+        "count": 44,
+        "wa": 0,
+        "ig": 44,
+        "ch_id": 3,
+        "first_idx": 501
+      },
+      {
+        "date": "2025-11-25",
+        "label": "25 Nov 2025",
+        "count": 13,
+        "wa": 6,
+        "ig": 7,
+        "ch_id": 3,
+        "first_idx": 545
+      },
+      {
+        "date": "2025-11-26",
+        "label": "26 Nov 2025",
+        "count": 34,
+        "wa": 0,
+        "ig": 34,
+        "ch_id": 4,
+        "first_idx": 0
+      },
+      {
+        "date": "2025-11-28",
+        "label": "28 Nov 2025",
+        "count": 273,
+        "wa": 272,
+        "ig": 1,
+        "ch_id": 4,
+        "first_idx": 34
+      },
+      {
+        "date": "2025-11-29",
+        "label": "29 Nov 2025",
+        "count": 699,
+        "wa": 303,
+        "ig": 396,
+        "ch_id": 4,
+        "first_idx": 307
+      },
+      {
+        "date": "2025-11-30",
+        "label": "30 Nov 2025",
+        "count": 1283,
+        "wa": 151,
+        "ig": 1132,
+        "ch_id": 4,
+        "first_idx": 1006
+      },
+      {
+        "date": "2025-12-01",
+        "label": "01 Dec 2025",
+        "count": 790,
+        "wa": 337,
+        "ig": 453,
+        "ch_id": 4,
+        "first_idx": 2289
+      },
+      {
+        "date": "2025-12-02",
+        "label": "02 Dec 2025",
+        "count": 1488,
+        "wa": 62,
+        "ig": 1426,
+        "ch_id": 4,
+        "first_idx": 3079
+      },
+      {
+        "date": "2025-12-03",
+        "label": "03 Dec 2025",
+        "count": 440,
+        "wa": 7,
+        "ig": 433,
+        "ch_id": 5,
+        "first_idx": 0
+      },
+      {
+        "date": "2025-12-04",
+        "label": "04 Dec 2025",
+        "count": 838,
+        "wa": 143,
+        "ig": 695,
+        "ch_id": 5,
+        "first_idx": 440
+      },
+      {
+        "date": "2025-12-05",
+        "label": "05 Dec 2025",
+        "count": 548,
+        "wa": 18,
+        "ig": 530,
+        "ch_id": 5,
+        "first_idx": 1278
+      },
+      {
+        "date": "2025-12-06",
+        "label": "06 Dec 2025",
+        "count": 1010,
+        "wa": 31,
+        "ig": 979,
+        "ch_id": 5,
+        "first_idx": 1826
+      },
+      {
+        "date": "2025-12-07",
+        "label": "07 Dec 2025",
+        "count": 632,
+        "wa": 0,
+        "ig": 632,
+        "ch_id": 6,
+        "first_idx": 0
+      },
+      {
+        "date": "2025-12-08",
+        "label": "08 Dec 2025",
+        "count": 677,
+        "wa": 59,
+        "ig": 618,
+        "ch_id": 6,
+        "first_idx": 632
+      },
+      {
+        "date": "2025-12-09",
+        "label": "09 Dec 2025",
+        "count": 706,
+        "wa": 8,
+        "ig": 698,
+        "ch_id": 6,
+        "first_idx": 1309
+      },
+      {
+        "date": "2025-12-10",
+        "label": "10 Dec 2025",
+        "count": 187,
+        "wa": 10,
+        "ig": 177,
+        "ch_id": 6,
+        "first_idx": 2015
+      },
+      {
+        "date": "2025-12-11",
+        "label": "11 Dec 2025",
+        "count": 1422,
+        "wa": 68,
+        "ig": 1354,
+        "ch_id": 6,
+        "first_idx": 2202
+      },
+      {
+        "date": "2025-12-12",
+        "label": "12 Dec 2025",
+        "count": 492,
+        "wa": 0,
+        "ig": 492,
+        "ch_id": 6,
+        "first_idx": 3624
+      },
+      {
+        "date": "2025-12-13",
+        "label": "13 Dec 2025",
+        "count": 1220,
+        "wa": 4,
+        "ig": 1216,
+        "ch_id": 6,
+        "first_idx": 4116
+      },
+      {
+        "date": "2025-12-14",
+        "label": "14 Dec 2025",
+        "count": 355,
+        "wa": 0,
+        "ig": 355,
+        "ch_id": 6,
+        "first_idx": 5336
+      },
+      {
+        "date": "2025-12-15",
+        "label": "15 Dec 2025",
+        "count": 657,
+        "wa": 0,
+        "ig": 657,
+        "ch_id": 7,
+        "first_idx": 0
+      },
+      {
+        "date": "2025-12-16",
+        "label": "16 Dec 2025",
+        "count": 549,
+        "wa": 4,
+        "ig": 545,
+        "ch_id": 7,
+        "first_idx": 657
+      },
+      {
+        "date": "2025-12-17",
+        "label": "17 Dec 2025",
+        "count": 1535,
+        "wa": 59,
+        "ig": 1476,
+        "ch_id": 7,
+        "first_idx": 1206
+      },
+      {
+        "date": "2025-12-18",
+        "label": "18 Dec 2025",
+        "count": 1250,
+        "wa": 25,
+        "ig": 1225,
+        "ch_id": 7,
+        "first_idx": 2741
+      },
+      {
+        "date": "2025-12-19",
+        "label": "19 Dec 2025",
+        "count": 1162,
+        "wa": 37,
+        "ig": 1125,
+        "ch_id": 8,
+        "first_idx": 0
+      },
+      {
+        "date": "2025-12-20",
+        "label": "20 Dec 2025",
+        "count": 1393,
+        "wa": 431,
+        "ig": 962,
+        "ch_id": 8,
+        "first_idx": 1162
+      },
+      {
+        "date": "2025-12-21",
+        "label": "21 Dec 2025",
+        "count": 1177,
+        "wa": 43,
+        "ig": 1134,
+        "ch_id": 9,
+        "first_idx": 0
+      },
+      {
+        "date": "2025-12-22",
+        "label": "22 Dec 2025",
+        "count": 1437,
+        "wa": 22,
+        "ig": 1415,
+        "ch_id": 9,
+        "first_idx": 1177
+      },
+      {
+        "date": "2025-12-23",
+        "label": "23 Dec 2025",
+        "count": 2152,
+        "wa": 413,
+        "ig": 1739,
+        "ch_id": 9,
+        "first_idx": 2614
+      },
+      {
+        "date": "2025-12-24",
+        "label": "24 Dec 2025",
+        "count": 1022,
+        "wa": 91,
+        "ig": 931,
+        "ch_id": 9,
+        "first_idx": 4766
+      },
+      {
+        "date": "2025-12-25",
+        "label": "25 Dec 2025",
+        "count": 2726,
+        "wa": 459,
+        "ig": 2267,
+        "ch_id": 9,
+        "first_idx": 5788
+      },
+      {
+        "date": "2025-12-26",
+        "label": "26 Dec 2025",
+        "count": 1027,
+        "wa": 224,
+        "ig": 803,
+        "ch_id": 10,
+        "first_idx": 0
+      },
+      {
+        "date": "2025-12-27",
+        "label": "27 Dec 2025",
+        "count": 1522,
+        "wa": 35,
+        "ig": 1487,
+        "ch_id": 10,
+        "first_idx": 1027
+      },
+      {
+        "date": "2025-12-28",
+        "label": "28 Dec 2025",
+        "count": 2650,
+        "wa": 20,
+        "ig": 2630,
+        "ch_id": 10,
+        "first_idx": 2549
+      },
+      {
+        "date": "2025-12-29",
+        "label": "29 Dec 2025",
+        "count": 1840,
+        "wa": 1,
+        "ig": 1839,
+        "ch_id": 10,
+        "first_idx": 5199
+      },
+      {
+        "date": "2025-12-30",
+        "label": "30 Dec 2025",
+        "count": 2639,
+        "wa": 0,
+        "ig": 2639,
+        "ch_id": 11,
+        "first_idx": 0
+      },
+      {
+        "date": "2025-12-31",
+        "label": "31 Dec 2025",
+        "count": 3163,
+        "wa": 0,
+        "ig": 3163,
+        "ch_id": 11,
+        "first_idx": 2639
+      },
+      {
+        "date": "2026-01-01",
+        "label": "01 Jan 2026",
+        "count": 1460,
+        "wa": 4,
+        "ig": 1456,
+        "ch_id": 11,
+        "first_idx": 5802
+      },
+      {
+        "date": "2026-01-02",
+        "label": "02 Jan 2026",
+        "count": 1255,
+        "wa": 3,
+        "ig": 1252,
+        "ch_id": 11,
+        "first_idx": 7262
+      },
+      {
+        "date": "2026-01-03",
+        "label": "03 Jan 2026",
+        "count": 652,
+        "wa": 2,
+        "ig": 650,
+        "ch_id": 11,
+        "first_idx": 8517
+      },
+      {
+        "date": "2026-01-04",
+        "label": "04 Jan 2026",
+        "count": 1952,
+        "wa": 24,
+        "ig": 1928,
+        "ch_id": 11,
+        "first_idx": 9169
+      },
+      {
+        "date": "2026-01-05",
+        "label": "05 Jan 2026",
+        "count": 854,
+        "wa": 0,
+        "ig": 854,
+        "ch_id": 11,
+        "first_idx": 11121
+      },
+      {
+        "date": "2026-01-06",
+        "label": "06 Jan 2026",
+        "count": 459,
+        "wa": 0,
+        "ig": 459,
+        "ch_id": 11,
+        "first_idx": 11975
+      },
+      {
+        "date": "2026-01-07",
+        "label": "07 Jan 2026",
+        "count": 1537,
+        "wa": 15,
+        "ig": 1522,
+        "ch_id": 11,
+        "first_idx": 12434
+      },
+      {
+        "date": "2026-01-08",
+        "label": "08 Jan 2026",
+        "count": 533,
+        "wa": 9,
+        "ig": 524,
+        "ch_id": 11,
+        "first_idx": 13971
+      },
+      {
+        "date": "2026-01-09",
+        "label": "09 Jan 2026",
+        "count": 389,
+        "wa": 61,
+        "ig": 328,
+        "ch_id": 11,
+        "first_idx": 14504
+      },
+      {
+        "date": "2026-01-10",
+        "label": "10 Jan 2026",
+        "count": 573,
+        "wa": 29,
+        "ig": 544,
+        "ch_id": 11,
+        "first_idx": 14893
+      },
+      {
+        "date": "2026-01-11",
+        "label": "11 Jan 2026",
+        "count": 727,
+        "wa": 35,
+        "ig": 692,
+        "ch_id": 12,
+        "first_idx": 0
+      },
+      {
+        "date": "2026-01-12",
+        "label": "12 Jan 2026",
+        "count": 378,
+        "wa": 76,
+        "ig": 302,
+        "ch_id": 12,
+        "first_idx": 727
+      },
+      {
+        "date": "2026-01-13",
+        "label": "13 Jan 2026",
+        "count": 2453,
+        "wa": 46,
+        "ig": 2407,
+        "ch_id": 12,
+        "first_idx": 1105
+      },
+      {
+        "date": "2026-01-14",
+        "label": "14 Jan 2026",
+        "count": 2556,
+        "wa": 36,
+        "ig": 2520,
+        "ch_id": 12,
+        "first_idx": 3558
+      },
+      {
+        "date": "2026-01-15",
+        "label": "15 Jan 2026",
+        "count": 2133,
+        "wa": 88,
+        "ig": 2045,
+        "ch_id": 12,
+        "first_idx": 6114
+      },
+      {
+        "date": "2026-01-16",
+        "label": "16 Jan 2026",
+        "count": 1873,
+        "wa": 111,
+        "ig": 1762,
+        "ch_id": 13,
+        "first_idx": 0
+      },
+      {
+        "date": "2026-01-17",
+        "label": "17 Jan 2026",
+        "count": 4167,
+        "wa": 132,
+        "ig": 4035,
+        "ch_id": 13,
+        "first_idx": 1873
+      },
+      {
+        "date": "2026-01-18",
+        "label": "18 Jan 2026",
+        "count": 4923,
+        "wa": 664,
+        "ig": 4259,
+        "ch_id": 13,
+        "first_idx": 6040
+      },
+      {
+        "date": "2026-01-19",
+        "label": "19 Jan 2026",
+        "count": 2634,
+        "wa": 216,
+        "ig": 2418,
+        "ch_id": 13,
+        "first_idx": 10963
+      },
+      {
+        "date": "2026-01-20",
+        "label": "20 Jan 2026",
+        "count": 3940,
+        "wa": 157,
+        "ig": 3783,
+        "ch_id": 14,
+        "first_idx": 0
+      },
+      {
+        "date": "2026-01-21",
+        "label": "21 Jan 2026",
+        "count": 2708,
+        "wa": 195,
+        "ig": 2513,
+        "ch_id": 14,
+        "first_idx": 3940
+      },
+      {
+        "date": "2026-01-22",
+        "label": "22 Jan 2026",
+        "count": 1428,
+        "wa": 1050,
+        "ig": 378,
+        "ch_id": 14,
+        "first_idx": 6648
+      },
+      {
+        "date": "2026-01-23",
+        "label": "23 Jan 2026",
+        "count": 2065,
+        "wa": 598,
+        "ig": 1467,
+        "ch_id": 14,
+        "first_idx": 8076
+      },
+      {
+        "date": "2026-01-24",
+        "label": "24 Jan 2026",
+        "count": 599,
+        "wa": 271,
+        "ig": 328,
+        "ch_id": 15,
+        "first_idx": 0
+      },
+      {
+        "date": "2026-01-25",
+        "label": "25 Jan 2026",
+        "count": 3067,
+        "wa": 558,
+        "ig": 2509,
+        "ch_id": 15,
+        "first_idx": 599
+      },
+      {
+        "date": "2026-01-26",
+        "label": "26 Jan 2026",
+        "count": 4418,
+        "wa": 614,
+        "ig": 3804,
+        "ch_id": 15,
+        "first_idx": 3666
+      },
+      {
+        "date": "2026-01-27",
+        "label": "27 Jan 2026",
+        "count": 3326,
+        "wa": 123,
+        "ig": 3203,
+        "ch_id": 15,
+        "first_idx": 8084
+      },
+      {
+        "date": "2026-01-28",
+        "label": "28 Jan 2026",
+        "count": 2530,
+        "wa": 250,
+        "ig": 2280,
+        "ch_id": 15,
+        "first_idx": 11410
+      },
+      {
+        "date": "2026-01-29",
+        "label": "29 Jan 2026",
+        "count": 3416,
+        "wa": 839,
+        "ig": 2577,
+        "ch_id": 15,
+        "first_idx": 13940
+      },
+      {
+        "date": "2026-01-30",
+        "label": "30 Jan 2026",
+        "count": 2178,
+        "wa": 572,
+        "ig": 1606,
+        "ch_id": 15,
+        "first_idx": 17356
+      },
+      {
+        "date": "2026-01-31",
+        "label": "31 Jan 2026",
+        "count": 939,
+        "wa": 382,
+        "ig": 557,
+        "ch_id": 16,
+        "first_idx": 0
+      },
+      {
+        "date": "2026-02-01",
+        "label": "01 Feb 2026",
+        "count": 1806,
+        "wa": 267,
+        "ig": 1539,
+        "ch_id": 16,
+        "first_idx": 939
+      },
+      {
+        "date": "2026-02-02",
+        "label": "02 Feb 2026",
+        "count": 1455,
+        "wa": 101,
+        "ig": 1354,
+        "ch_id": 16,
+        "first_idx": 2745
+      },
+      {
+        "date": "2026-02-03",
+        "label": "03 Feb 2026",
+        "count": 3735,
+        "wa": 723,
+        "ig": 3012,
+        "ch_id": 16,
+        "first_idx": 4200
+      },
+      {
+        "date": "2026-02-04",
+        "label": "04 Feb 2026",
+        "count": 949,
+        "wa": 372,
+        "ig": 577,
+        "ch_id": 16,
+        "first_idx": 7935
+      },
+      {
+        "date": "2026-02-05",
+        "label": "05 Feb 2026",
+        "count": 2676,
+        "wa": 135,
+        "ig": 2541,
+        "ch_id": 16,
+        "first_idx": 8884
+      },
+      {
+        "date": "2026-02-06",
+        "label": "06 Feb 2026",
+        "count": 1931,
+        "wa": 490,
+        "ig": 1441,
+        "ch_id": 17,
+        "first_idx": 0
+      },
+      {
+        "date": "2026-02-07",
+        "label": "07 Feb 2026",
+        "count": 1607,
+        "wa": 115,
+        "ig": 1492,
+        "ch_id": 17,
+        "first_idx": 1931
+      },
+      {
+        "date": "2026-02-08",
+        "label": "08 Feb 2026",
+        "count": 2071,
+        "wa": 351,
+        "ig": 1720,
+        "ch_id": 17,
+        "first_idx": 3538
+      },
+      {
+        "date": "2026-02-09",
+        "label": "09 Feb 2026",
+        "count": 1023,
+        "wa": 238,
+        "ig": 785,
+        "ch_id": 17,
+        "first_idx": 5609
+      },
+      {
+        "date": "2026-02-10",
+        "label": "10 Feb 2026",
+        "count": 2429,
+        "wa": 87,
+        "ig": 2342,
+        "ch_id": 17,
+        "first_idx": 6632
+      },
+      {
+        "date": "2026-02-11",
+        "label": "11 Feb 2026",
+        "count": 1397,
+        "wa": 100,
+        "ig": 1297,
+        "ch_id": 17,
+        "first_idx": 9061
+      },
+      {
+        "date": "2026-02-12",
+        "label": "12 Feb 2026",
+        "count": 1358,
+        "wa": 292,
+        "ig": 1066,
+        "ch_id": 17,
+        "first_idx": 10458
+      },
+      {
+        "date": "2026-02-13",
+        "label": "13 Feb 2026",
+        "count": 1406,
+        "wa": 270,
+        "ig": 1136,
+        "ch_id": 17,
+        "first_idx": 11816
+      },
+      {
+        "date": "2026-02-14",
+        "label": "14 Feb 2026",
+        "count": 3153,
+        "wa": 781,
+        "ig": 2372,
+        "ch_id": 17,
+        "first_idx": 13222
+      },
+      {
+        "date": "2026-02-15",
+        "label": "15 Feb 2026",
+        "count": 2607,
+        "wa": 119,
+        "ig": 2488,
+        "ch_id": 17,
+        "first_idx": 16375
+      },
+      {
+        "date": "2026-02-16",
+        "label": "16 Feb 2026",
+        "count": 1981,
+        "wa": 605,
+        "ig": 1376,
+        "ch_id": 17,
+        "first_idx": 18982
+      },
+      {
+        "date": "2026-02-17",
+        "label": "17 Feb 2026",
+        "count": 3466,
+        "wa": 18,
+        "ig": 3448,
+        "ch_id": 17,
+        "first_idx": 20963
+      },
+      {
+        "date": "2026-02-18",
+        "label": "18 Feb 2026",
+        "count": 2353,
+        "wa": 368,
+        "ig": 1985,
+        "ch_id": 17,
+        "first_idx": 24429
+      },
+      {
+        "date": "2026-02-19",
+        "label": "19 Feb 2026",
+        "count": 2579,
+        "wa": 396,
+        "ig": 2183,
+        "ch_id": 18,
+        "first_idx": 0
+      },
+      {
+        "date": "2026-02-20",
+        "label": "20 Feb 2026",
+        "count": 1651,
+        "wa": 373,
+        "ig": 1278,
+        "ch_id": 18,
+        "first_idx": 2579
+      },
+      {
+        "date": "2026-02-21",
+        "label": "21 Feb 2026",
+        "count": 1938,
+        "wa": 370,
+        "ig": 1568,
+        "ch_id": 18,
+        "first_idx": 4230
+      },
+      {
+        "date": "2026-02-22",
+        "label": "22 Feb 2026",
+        "count": 2201,
+        "wa": 82,
+        "ig": 2119,
+        "ch_id": 18,
+        "first_idx": 6168
+      },
+      {
+        "date": "2026-02-23",
+        "label": "23 Feb 2026",
+        "count": 2958,
+        "wa": 116,
+        "ig": 2842,
+        "ch_id": 18,
+        "first_idx": 8369
+      },
+      {
+        "date": "2026-02-24",
+        "label": "24 Feb 2026",
+        "count": 4640,
+        "wa": 57,
+        "ig": 4583,
+        "ch_id": 18,
+        "first_idx": 11327
+      },
+      {
+        "date": "2026-02-25",
+        "label": "25 Feb 2026",
+        "count": 3122,
+        "wa": 576,
+        "ig": 2546,
+        "ch_id": 18,
+        "first_idx": 15967
+      },
+      {
+        "date": "2026-02-26",
+        "label": "26 Feb 2026",
+        "count": 2788,
+        "wa": 190,
+        "ig": 2598,
+        "ch_id": 18,
+        "first_idx": 19089
+      },
+      {
+        "date": "2026-02-27",
+        "label": "27 Feb 2026",
+        "count": 2816,
+        "wa": 470,
+        "ig": 2346,
+        "ch_id": 18,
+        "first_idx": 21877
+      },
+      {
+        "date": "2026-02-28",
+        "label": "28 Feb 2026",
+        "count": 1659,
+        "wa": 480,
+        "ig": 1179,
+        "ch_id": 18,
+        "first_idx": 24693
+      },
+      {
+        "date": "2026-03-01",
+        "label": "01 Mar 2026",
+        "count": 2907,
+        "wa": 100,
+        "ig": 2807,
+        "ch_id": 18,
+        "first_idx": 26352
+      },
+      {
+        "date": "2026-03-02",
+        "label": "02 Mar 2026",
+        "count": 2633,
+        "wa": 172,
+        "ig": 2461,
+        "ch_id": 19,
+        "first_idx": 0
+      },
+      {
+        "date": "2026-03-03",
+        "label": "03 Mar 2026",
+        "count": 3055,
+        "wa": 117,
+        "ig": 2938,
+        "ch_id": 19,
+        "first_idx": 2633
+      },
+      {
+        "date": "2026-03-04",
+        "label": "04 Mar 2026",
+        "count": 2347,
+        "wa": 35,
+        "ig": 2312,
+        "ch_id": 19,
+        "first_idx": 5688
+      },
+      {
+        "date": "2026-03-05",
+        "label": "05 Mar 2026",
+        "count": 921,
+        "wa": 128,
+        "ig": 793,
+        "ch_id": 19,
+        "first_idx": 8035
+      },
+      {
+        "date": "2026-03-06",
+        "label": "06 Mar 2026",
+        "count": 1671,
+        "wa": 157,
+        "ig": 1514,
+        "ch_id": 19,
+        "first_idx": 8956
+      },
+      {
+        "date": "2026-03-07",
+        "label": "07 Mar 2026",
+        "count": 1359,
+        "wa": 409,
+        "ig": 950,
+        "ch_id": 19,
+        "first_idx": 10627
+      },
+      {
+        "date": "2026-03-08",
+        "label": "08 Mar 2026",
+        "count": 1893,
+        "wa": 239,
+        "ig": 1654,
+        "ch_id": 19,
+        "first_idx": 11986
+      },
+      {
+        "date": "2026-03-09",
+        "label": "09 Mar 2026",
+        "count": 1227,
+        "wa": 49,
+        "ig": 1178,
+        "ch_id": 19,
+        "first_idx": 13879
+      },
+      {
+        "date": "2026-03-10",
+        "label": "10 Mar 2026",
+        "count": 1213,
+        "wa": 193,
+        "ig": 1020,
+        "ch_id": 19,
+        "first_idx": 15106
+      },
+      {
+        "date": "2026-03-11",
+        "label": "11 Mar 2026",
+        "count": 2195,
+        "wa": 917,
+        "ig": 1278,
+        "ch_id": 20,
+        "first_idx": 0
+      },
+      {
+        "date": "2026-03-12",
+        "label": "12 Mar 2026",
+        "count": 2711,
+        "wa": 138,
+        "ig": 2573,
+        "ch_id": 20,
+        "first_idx": 2195
+      },
+      {
+        "date": "2026-03-13",
+        "label": "13 Mar 2026",
+        "count": 2387,
+        "wa": 61,
+        "ig": 2326,
+        "ch_id": 20,
+        "first_idx": 4906
+      },
+      {
+        "date": "2026-03-14",
+        "label": "14 Mar 2026",
+        "count": 4418,
+        "wa": 482,
+        "ig": 3936,
+        "ch_id": 20,
+        "first_idx": 7293
+      },
+      {
+        "date": "2026-03-15",
+        "label": "15 Mar 2026",
+        "count": 1954,
+        "wa": 0,
+        "ig": 1954,
+        "ch_id": 21,
+        "first_idx": 0
+      },
+      {
+        "date": "2026-03-16",
+        "label": "16 Mar 2026",
+        "count": 242,
+        "wa": 0,
+        "ig": 242,
+        "ch_id": 21,
+        "first_idx": 1954
+      },
+      {
+        "date": "2026-03-17",
+        "label": "17 Mar 2026",
+        "count": 147,
+        "wa": 0,
+        "ig": 147,
+        "ch_id": 21,
+        "first_idx": 2196
+      },
+      {
+        "date": "2026-03-19",
+        "label": "19 Mar 2026",
+        "count": 139,
+        "wa": 0,
+        "ig": 139,
+        "ch_id": 21,
+        "first_idx": 2343
+      },
+      {
+        "date": "2026-03-20",
+        "label": "20 Mar 2026",
+        "count": 578,
+        "wa": 0,
+        "ig": 578,
+        "ch_id": 21,
+        "first_idx": 2482
+      },
+      {
+        "date": "2026-03-21",
+        "label": "21 Mar 2026",
+        "count": 1596,
+        "wa": 0,
+        "ig": 1596,
+        "ch_id": 21,
+        "first_idx": 3060
+      },
+      {
+        "date": "2026-03-22",
+        "label": "22 Mar 2026",
+        "count": 20,
+        "wa": 0,
+        "ig": 20,
+        "ch_id": 21,
+        "first_idx": 4656
+      },
+      {
+        "date": "2026-03-23",
+        "label": "23 Mar 2026",
+        "count": 16,
+        "wa": 0,
+        "ig": 16,
+        "ch_id": 21,
+        "first_idx": 4676
+      },
+      {
+        "date": "2026-03-24",
+        "label": "24 Mar 2026",
+        "count": 57,
+        "wa": 0,
+        "ig": 57,
+        "ch_id": 21,
+        "first_idx": 4692
+      },
+      {
+        "date": "2026-03-25",
+        "label": "25 Mar 2026",
+        "count": 237,
+        "wa": 0,
+        "ig": 237,
+        "ch_id": 21,
+        "first_idx": 4749
+      },
+      {
+        "date": "2026-03-26",
+        "label": "26 Mar 2026",
+        "count": 314,
+        "wa": 0,
+        "ig": 314,
+        "ch_id": 21,
+        "first_idx": 4986
+      },
+      {
+        "date": "2026-03-27",
+        "label": "27 Mar 2026",
+        "count": 85,
+        "wa": 0,
+        "ig": 85,
+        "ch_id": 21,
+        "first_idx": 5300
+      },
+      {
+        "date": "2026-03-28",
+        "label": "28 Mar 2026",
+        "count": 5,
+        "wa": 0,
+        "ig": 5,
+        "ch_id": 21,
+        "first_idx": 5385
+      },
+      {
+        "date": "2026-04-03",
+        "label": "03 Apr 2026",
+        "count": 295,
+        "wa": 0,
+        "ig": 295,
+        "ch_id": 21,
+        "first_idx": 5390
+      },
+      {
+        "date": "2026-04-10",
+        "label": "10 Apr 2026",
+        "count": 22,
+        "wa": 0,
+        "ig": 22,
+        "ch_id": 22,
+        "first_idx": 0
+      },
+      {
+        "date": "2026-04-12",
+        "label": "12 Apr 2026",
+        "count": 71,
+        "wa": 0,
+        "ig": 71,
+        "ch_id": 22,
+        "first_idx": 22
+      },
+      {
+        "date": "2026-04-15",
+        "label": "15 Apr 2026",
+        "count": 1,
+        "wa": 0,
+        "ig": 1,
+        "ch_id": 22,
+        "first_idx": 93
+      },
+      {
+        "date": "2026-04-16",
+        "label": "16 Apr 2026",
+        "count": 6,
+        "wa": 0,
+        "ig": 6,
+        "ch_id": 22,
+        "first_idx": 94
+      },
+      {
+        "date": "2026-04-19",
+        "label": "19 Apr 2026",
+        "count": 3,
+        "wa": 0,
+        "ig": 3,
+        "ch_id": 22,
+        "first_idx": 100
+      },
+      {
+        "date": "2026-04-20",
+        "label": "20 Apr 2026",
+        "count": 225,
+        "wa": 0,
+        "ig": 225,
+        "ch_id": 22,
+        "first_idx": 103
+      },
+      {
+        "date": "2026-04-22",
+        "label": "22 Apr 2026",
+        "count": 4,
+        "wa": 0,
+        "ig": 4,
+        "ch_id": 22,
+        "first_idx": 328
+      }
+    ]
+  },
+  "media_and_platforms": {
+    "whatsapp_first": "2025-11-13",
+    "whatsapp_last": "2026-03-14",
+    "instagram_first": "2025-11-17",
+    "instagram_last": "2026-04-22",
+    "total_media": 4926,
+    "photos": 1613,
+    "videos": 821,
+    "audio": 1922,
+    "gifs": 2,
+    "files": 568,
+    "total_reactions": 44922,
+    "top_reactions": [
+      {
+        "emoji": "❤️",
+        "count": 43201
+      },
+      {
+        "emoji": "😂",
+        "count": 1086
+      },
+      {
+        "emoji": "👍",
+        "count": 307
+      },
+      {
+        "emoji": "😢",
+        "count": 158
+      },
+      {
+        "emoji": "😮",
+        "count": 43
+      },
+      {
+        "emoji": "🥹",
+        "count": 16
+      },
+      {
+        "emoji": "😔",
+        "count": 5
+      },
+      {
+        "emoji": "😌",
+        "count": 4
+      }
+    ]
+  },
+  "vocabulary": {
+    "phrases": [
+      {
+        "key": "love_you",
+        "label": "I Love You & Prem",
+        "emoji": "♥",
+        "cat": "love",
+        "count": 4728,
+        "yash": 2068,
+        "tanvi": 2660,
+        "sample": {
+          "ch_id": 7,
+          "entry": "07",
+          "idx": 1152,
+          "date_pretty": "16 Dec 2025",
+          "time": "11:43 PM",
+          "sender": "Yash",
+          "snippet": "I LOVE YOU!!!!!!!!!!!!!!!!!!!!!!!!!!!"
+        }
+      },
+      {
+        "key": "moon_and_stars",
+        "label": "Moon, Stars & Sky",
+        "emoji": "🌙",
+        "cat": "celestial",
+        "count": 73,
+        "yash": 21,
+        "tanvi": 52,
+        "sample": {
+          "ch_id": 5,
+          "entry": "05",
+          "idx": 1738,
+          "date_pretty": "05 Dec 2025",
+          "time": "11:21 PM",
+          "sender": "Tanvi",
+          "snippet": "Are i remember so randomly, one day i went to terrace and the noon looked like it was sooo bug and soo close but my camera not..."
+        }
+      },
+      {
+        "key": "jaan",
+        "label": "Meri Jaan / Jaanu",
+        "emoji": "💗",
+        "cat": "nickname",
+        "count": 1977,
+        "yash": 1280,
+        "tanvi": 697,
+        "sample": {
+          "ch_id": 4,
+          "entry": "04",
+          "idx": 1522,
+          "date_pretty": "30 Nov 2025",
+          "time": "10:53 AM",
+          "sender": "Yash",
+          "snippet": "insta pe jaana when you finish this audio"
+        }
+      },
+      {
+        "key": "baby",
+        "label": "Baby / Babby / Babe",
+        "emoji": "🎀",
+        "cat": "nickname",
+        "count": 7777,
+        "yash": 3615,
+        "tanvi": 4162,
+        "sample": {
+          "ch_id": 9,
+          "entry": "09",
+          "idx": 2,
+          "date_pretty": "21 Dec 2025",
+          "time": "12:02 AM",
+          "sender": "Yash",
+          "snippet": "my love.. babe... me going to sleep now"
+        }
+      },
+      {
+        "key": "khaman_dhokla",
+        "label": "Khaman Dhokla",
+        "emoji": "💛",
+        "cat": "inside",
+        "count": 52,
+        "yash": 7,
+        "tanvi": 45,
+        "sample": {
+          "ch_id": 7,
+          "entry": "07",
+          "idx": 656,
+          "date_pretty": "15 Dec 2025",
+          "time": "11:31 PM",
+          "sender": "Tanvi",
+          "snippet": "Tera namm khaman rakh du??"
+        }
+      },
+      {
+        "key": "kuchi_puchi",
+        "label": "Kuchi Puchi",
+        "emoji": "🧸",
+        "cat": "inside",
+        "count": 16,
+        "yash": 5,
+        "tanvi": 11,
+        "sample": {
+          "ch_id": 5,
+          "entry": "05",
+          "idx": 82,
+          "date_pretty": "03 Dec 2025",
+          "time": "03:16 PM",
+          "sender": "Tanvi",
+          "snippet": "But i didnt mean that, i meant ki...i didnt mean it that way, i really appreciate that we talk so much and youve become such a..."
+        }
+      },
+      {
+        "key": "magic_111",
+        "label": "1:11 & 11:11 Mentions",
+        "emoji": "✦",
+        "cat": "celestial",
+        "count": 21,
+        "yash": 13,
+        "tanvi": 8,
+        "sample": {
+          "ch_id": 15,
+          "entry": "15",
+          "idx": 8403,
+          "date_pretty": "27 Jan 2026",
+          "time": "01:11 AM",
+          "sender": "Tanvi",
+          "snippet": "I love youif 1:11 means smt"
+        }
+      },
+      {
+        "key": "safe_space",
+        "label": "Safe Space & Sukoon",
+        "emoji": "🤍",
+        "cat": "deep",
+        "count": 626,
+        "yash": 395,
+        "tanvi": 231,
+        "sample": {
+          "ch_id": 1,
+          "entry": "01",
+          "idx": 117,
+          "date_pretty": "13 Nov 2025",
+          "time": "04:09 PM",
+          "sender": "Yash",
+          "snippet": "Sodhani Ki gali mein hai Sir ka Ghar"
+        }
+      },
+      {
+        "key": "forever",
+        "label": "Forever & Hamesha",
+        "emoji": "♾️",
+        "cat": "love",
+        "count": 225,
+        "yash": 152,
+        "tanvi": 73,
+        "sample": {
+          "ch_id": 1,
+          "entry": "01",
+          "idx": 486,
+          "date_pretty": "14 Nov 2025",
+          "time": "06:22 PM",
+          "sender": "Tanvi",
+          "snippet": "Wow, unke Ghar pe hamesha koi na kii hota hi hoga phir"
+        }
+      },
+      {
+        "key": "touchwood",
+        "label": "Touchwood & Nazar",
+        "emoji": "🧿",
+        "cat": "inside",
+        "count": 24,
+        "yash": 17,
+        "tanvi": 7,
+        "sample": {
+          "ch_id": 3,
+          "entry": "03",
+          "idx": 291,
+          "date_pretty": "20 Nov 2025",
+          "time": "07:27 PM",
+          "sender": "Yash",
+          "snippet": "kyu nazar laga rahi hai yaa"
+        }
+      },
+      {
+        "key": "sorry",
+        "label": "Sorrys & Making Up",
+        "emoji": "🩹",
+        "cat": "deep",
+        "count": 1916,
+        "yash": 926,
+        "tanvi": 990,
+        "sample": {
+          "ch_id": 1,
+          "entry": "01",
+          "idx": 253,
+          "date_pretty": "13 Nov 2025",
+          "time": "04:25 PM",
+          "sender": "Yash",
+          "snippet": "aree .... sorry sorry... Romania in other committee.."
+        }
+      },
+      {
+        "key": "good_greetings",
+        "label": "Good Morning & Good Night",
+        "emoji": "🌅",
+        "cat": "daily",
+        "count": 416,
+        "yash": 283,
+        "tanvi": 133,
+        "sample": {
+          "ch_id": 4,
+          "entry": "04",
+          "idx": 161,
+          "date_pretty": "28 Nov 2025",
+          "time": "11:05 PM",
+          "sender": "Yash",
+          "snippet": "Byee..good night sweet dreams"
+        }
+      },
+      {
+        "key": "music_singing",
+        "label": "Songs, Piano & Singing",
+        "emoji": "♪",
+        "cat": "music",
+        "count": 382,
+        "yash": 255,
+        "tanvi": 127,
+        "sample": {
+          "ch_id": 3,
+          "entry": "03",
+          "idx": 315,
+          "date_pretty": "20 Nov 2025",
+          "time": "07:30 PM",
+          "sender": "Yash",
+          "snippet": "aree.. i though ki you just Heard Lag Ja Gale and uss mein hi itana bol diya"
+        }
+      },
+      {
+        "key": "mun_world",
+        "label": "MUNs, Prayaas & MNIT",
+        "emoji": "🏛️",
+        "cat": "inside",
+        "count": 316,
+        "yash": 196,
+        "tanvi": 120,
+        "sample": {
+          "ch_id": 1,
+          "entry": "01",
+          "idx": 0,
+          "date_pretty": "13 Nov 2025",
+          "time": "12:25 PM",
+          "sender": "Yash",
+          "snippet": "Hello Delegate... This is the Delegate of Chile, Can we make a Formal Bloc for Lobbying in the committee?? Our Countries relati..."
+        }
+      }
+    ],
+    "top_words": [
+      {
+        "word": "love",
+        "count": 6111
+      },
+      {
+        "word": "baby",
+        "count": 3197
+      },
+      {
+        "word": "babe",
+        "count": 3051
+      },
+      {
+        "word": "sorry",
+        "count": 1496
+      },
+      {
+        "word": "jaan",
+        "count": 1329
+      },
+      {
+        "word": "talk",
+        "count": 1259
+      },
+      {
+        "word": "wanna",
+        "count": 1165
+      },
+      {
+        "word": "cause",
+        "count": 1162
+      },
+      {
+        "word": "giphy",
+        "count": 1093
+      },
+      {
+        "word": "text",
+        "count": 972
+      },
+      {
+        "word": "sleep",
+        "count": 865
+      },
+      {
+        "word": "sooo",
+        "count": 833
+      },
+      {
+        "word": "aree",
+        "count": 822
+      },
+      {
+        "word": "care",
+        "count": 686
+      },
+      {
+        "word": "need",
+        "count": 655
+      },
+      {
+        "word": "chat",
+        "count": 651
+      },
+      {
+        "word": "phone",
+        "count": 644
+      },
+      {
+        "word": "insta",
+        "count": 641
+      },
+      {
+        "word": "amazing",
+        "count": 633
+      },
+      {
+        "word": "again",
+        "count": 603
+      },
+      {
+        "word": "lets",
+        "count": 591
+      },
+      {
+        "word": "yaawwrr",
+        "count": 576
+      },
+      {
+        "word": "areee",
+        "count": 529
+      },
+      {
+        "word": "darling",
+        "count": 492
+      }
+    ],
+    "yash_signature": [
+      {
+        "word": "hayyeee",
+        "count": 300,
+        "ratio": 215.4
+      },
+      {
+        "word": "babbyy",
+        "count": 278,
+        "ratio": 199.7
+      },
+      {
+        "word": "atchaa",
+        "count": 241,
+        "ratio": 173.2
+      },
+      {
+        "word": "babbyyy",
+        "count": 411,
+        "ratio": 147.4
+      },
+      {
+        "word": "kutch",
+        "count": 341,
+        "ratio": 122.4
+      },
+      {
+        "word": "buss",
+        "count": 124,
+        "ratio": 89.5
+      },
+      {
+        "word": "cannot",
+        "count": 121,
+        "ratio": 87.3
+      },
+      {
+        "word": "comming",
+        "count": 105,
+        "ratio": 75.9
+      },
+      {
+        "word": "mene",
+        "count": 104,
+        "ratio": 75.1
+      },
+      {
+        "word": "atche",
+        "count": 103,
+        "ratio": 74.4
+      }
+    ],
+    "tanvi_signature": [
+      {
+        "word": "giphy",
+        "count": 1091,
+        "ratio": 508.6
+      },
+      {
+        "word": "kikicat",
+        "count": 214,
+        "ratio": 300.4
+      },
+      {
+        "word": "yeahhh",
+        "count": 213,
+        "ratio": 299.0
+      },
+      {
+        "word": "aram",
+        "count": 167,
+        "ratio": 234.7
+      },
+      {
+        "word": "acchaaa",
+        "count": 115,
+        "ratio": 162.1
+      },
+      {
+        "word": "okie",
+        "count": 108,
+        "ratio": 152.3
+      },
+      {
+        "word": "cindysuen",
+        "count": 95,
+        "ratio": 134.1
+      },
+      {
+        "word": "lemme",
+        "count": 93,
+        "ratio": 131.3
+      },
+      {
+        "word": "happisketchu",
+        "count": 90,
+        "ratio": 127.2
+      },
+      {
+        "word": "hayeeeeeee",
+        "count": 89,
+        "ratio": 125.8
+      }
+    ],
+    "top_emojis": [
+      {
+        "emoji": "💖",
+        "count": 9435,
+        "yash": 3037,
+        "tanvi": 6398
+      },
+      {
+        "emoji": "🤣",
+        "count": 8646,
+        "yash": 1731,
+        "tanvi": 6915
+      },
+      {
+        "emoji": "😭",
+        "count": 8544,
+        "yash": 3496,
+        "tanvi": 5048
+      },
+      {
+        "emoji": "😘",
+        "count": 7469,
+        "yash": 2199,
+        "tanvi": 5270
+      },
+      {
+        "emoji": "🥺",
+        "count": 7015,
+        "yash": 3247,
+        "tanvi": 3768
+      },
+      {
+        "emoji": "🫠",
+        "count": 6936,
+        "yash": 1742,
+        "tanvi": 5194
+      },
+      {
+        "emoji": "🥰",
+        "count": 6583,
+        "yash": 3799,
+        "tanvi": 2784
+      },
+      {
+        "emoji": "💞",
+        "count": 4762,
+        "yash": 2319,
+        "tanvi": 2443
+      },
+      {
+        "emoji": "❤️",
+        "count": 4749,
+        "yash": 4487,
+        "tanvi": 262
+      },
+      {
+        "emoji": "💓",
+        "count": 4300,
+        "yash": 1434,
+        "tanvi": 2866
+      },
+      {
+        "emoji": "🥹",
+        "count": 3716,
+        "yash": 1237,
+        "tanvi": 2479
+      },
+      {
+        "emoji": "💕",
+        "count": 3429,
+        "yash": 2070,
+        "tanvi": 1359
+      },
+      {
+        "emoji": "😌",
+        "count": 3156,
+        "yash": 1713,
+        "tanvi": 1443
+      },
+      {
+        "emoji": "💗",
+        "count": 3037,
+        "yash": 2603,
+        "tanvi": 434
+      }
+    ]
+  },
+  "records": {
+    "longest_yash": {
+      "words": 463,
+      "chars": 2595,
+      "ch_id": 11,
+      "entry": "11",
+      "ch_title": "Saath Chalne Ka Wada",
+      "idx": 6258,
+      "date_pretty": "01 Jan 2026",
+      "time": "12:20 PM",
+      "snippet": "Soo.. the first time we met... hmm... Prayaas mein mile the and thodi si vibe set hogayi ig.. probably due to me messaged u first.. USA for alliance + ki you were in Mahaveer and Abhijeet don ka rishta mil gaya hum do..."
+    },
+    "longest_tanvi": {
+      "words": 740,
+      "chars": 3889,
+      "ch_id": 14,
+      "entry": "14",
+      "ch_title": "Month One",
+      "idx": 8210,
+      "date_pretty": "23 Jan 2026",
+      "time": "12:16 AM",
+      "snippet": "To, Mera Khaman Dhokla... You are my first and the the last thought of the day. Each day, I wake up, and even before I open my eyes, there is you, in my mind and my heart and each and every part of me, yearning for yo..."
+    },
+    "top_chapters": [
+      {
+        "id": 18,
+        "entry": "18",
+        "title": "Month Two & First Kiss",
+        "date_label": "Feb 19 - Mar 01, 2026",
+        "featured": false,
+        "total": 29259,
+        "wa": 3210,
+        "ig": 26049,
+        "media": 432,
+        "voice_notes": 157,
+        "late_night_pct": 20,
+        "highlights": 13
+      },
+      {
+        "id": 17,
+        "entry": "17",
+        "title": "64 kbps & Valentine's Website",
+        "date_label": "Feb 06 - 18, 2026",
+        "featured": false,
+        "total": 26782,
+        "wa": 3834,
+        "ig": 22948,
+        "media": 781,
+        "voice_notes": 438,
+        "late_night_pct": 16,
+        "highlights": 14
+      },
+      {
+        "id": 15,
+        "entry": "15",
+        "title": "The MNIT Walk",
+        "date_label": "Jan 24 - 30, 2026",
+        "featured": false,
+        "total": 19534,
+        "wa": 3227,
+        "ig": 16307,
+        "media": 428,
+        "voice_notes": 174,
+        "late_night_pct": 27,
+        "highlights": 11
+      },
+      {
+        "id": 19,
+        "entry": "19",
+        "title": "5th March: Birthday Queen",
+        "date_label": "Mar 02 - 10, 2026",
+        "featured": false,
+        "total": 16319,
+        "wa": 1499,
+        "ig": 14820,
+        "media": 221,
+        "voice_notes": 38,
+        "late_night_pct": 23,
+        "highlights": 10
+      },
+      {
+        "id": 11,
+        "entry": "11",
+        "title": "Saath Chalne Ka Wada",
+        "date_label": "Dec 30 - Jan 10, 2026",
+        "featured": false,
+        "total": 15466,
+        "wa": 147,
+        "ig": 15319,
+        "media": 372,
+        "voice_notes": 137,
+        "late_night_pct": 38,
+        "highlights": 14
+      }
+    ],
+    "chapter_arc": [
+      {
+        "id": 1,
+        "entry": "01",
+        "title": "Delegate of Chile",
+        "date_label": "Nov 13 - 14, 2025",
+        "featured": false,
+        "total": 666,
+        "wa": 666,
+        "ig": 0,
+        "media": 0,
+        "voice_notes": 0,
+        "late_night_pct": 0,
+        "highlights": 4
+      },
+      {
+        "id": 2,
+        "entry": "02",
+        "title": "Prayaas MUN",
+        "date_label": "Nov 15 - 18, 2025",
+        "featured": false,
+        "total": 291,
+        "wa": 282,
+        "ig": 9,
+        "media": 1,
+        "voice_notes": 0,
+        "late_night_pct": 0,
+        "highlights": 5
+      },
+      {
+        "id": 3,
+        "entry": "03",
+        "title": "Lag Ja Gale",
+        "date_label": "Nov 19 - 25, 2025",
+        "featured": false,
+        "total": 558,
+        "wa": 435,
+        "ig": 123,
+        "media": 1,
+        "voice_notes": 1,
+        "late_night_pct": 0,
+        "highlights": 6
+      },
+      {
+        "id": 4,
+        "entry": "04",
+        "title": "TDS & Tera Fitoor",
+        "date_label": "Nov 26 - Dec 02, 2025",
+        "featured": false,
+        "total": 4567,
+        "wa": 1125,
+        "ig": 3442,
+        "media": 192,
+        "voice_notes": 138,
+        "late_night_pct": 10,
+        "highlights": 11
+      },
+      {
+        "id": 5,
+        "entry": "05",
+        "title": "Almost Confessions",
+        "date_label": "Dec 03 - 06, 2025",
+        "featured": false,
+        "total": 2836,
+        "wa": 199,
+        "ig": 2637,
+        "media": 126,
+        "voice_notes": 79,
+        "late_night_pct": 3,
+        "highlights": 9
+      },
+      {
+        "id": 6,
+        "entry": "06",
+        "title": "Life Path 11 & Safe Space",
+        "date_label": "Dec 07 - 14, 2025",
+        "featured": false,
+        "total": 5691,
+        "wa": 149,
+        "ig": 5542,
+        "media": 269,
+        "voice_notes": 165,
+        "late_night_pct": 20,
+        "highlights": 9
+      },
+      {
+        "id": 7,
+        "entry": "07",
+        "title": "The 0.1% Fear",
+        "date_label": "Dec 15 - 18, 2025",
+        "featured": false,
+        "total": 3991,
+        "wa": 88,
+        "ig": 3903,
+        "media": 152,
+        "voice_notes": 64,
+        "late_night_pct": 26,
+        "highlights": 6
+      },
+      {
+        "id": 8,
+        "entry": "08",
+        "title": "1:11 AM",
+        "date_label": "Dec 19 - 20, 2025",
+        "featured": true,
+        "total": 2555,
+        "wa": 468,
+        "ig": 2087,
+        "media": 76,
+        "voice_notes": 36,
+        "late_night_pct": 30,
+        "highlights": 11
+      },
+      {
+        "id": 9,
+        "entry": "09",
+        "title": "Mujhe Prem Hai Tujhse",
+        "date_label": "Dec 21 - 25, 2025",
+        "featured": false,
+        "total": 8514,
+        "wa": 1028,
+        "ig": 7486,
+        "media": 305,
+        "voice_notes": 102,
+        "late_night_pct": 14,
+        "highlights": 11
+      },
+      {
+        "id": 10,
+        "entry": "10",
+        "title": "Khaman Dhokla & First Storms",
+        "date_label": "Dec 26 - 29, 2025",
+        "featured": false,
+        "total": 7039,
+        "wa": 280,
+        "ig": 6759,
+        "media": 260,
+        "voice_notes": 76,
+        "late_night_pct": 20,
+        "highlights": 11
+      },
+      {
+        "id": 11,
+        "entry": "11",
+        "title": "Saath Chalne Ka Wada",
+        "date_label": "Dec 30 - Jan 10, 2026",
+        "featured": false,
+        "total": 15466,
+        "wa": 147,
+        "ig": 15319,
+        "media": 372,
+        "voice_notes": 137,
+        "late_night_pct": 38,
+        "highlights": 14
+      },
+      {
+        "id": 12,
+        "entry": "12",
+        "title": "The Jigsaw Promise",
+        "date_label": "Jan 11 - 15, 2026",
+        "featured": false,
+        "total": 8247,
+        "wa": 281,
+        "ig": 7966,
+        "media": 234,
+        "voice_notes": 64,
+        "late_night_pct": 26,
+        "highlights": 7
+      },
+      {
+        "id": 13,
+        "entry": "13",
+        "title": "The Surprise & The Brahmastra",
+        "date_label": "Jan 16 - 19, 2026",
+        "featured": false,
+        "total": 13597,
+        "wa": 1123,
+        "ig": 12474,
+        "media": 380,
+        "voice_notes": 41,
+        "late_night_pct": 35,
+        "highlights": 9
+      },
+      {
+        "id": 14,
+        "entry": "14",
+        "title": "Month One",
+        "date_label": "Jan 20 - 23, 2026",
+        "featured": false,
+        "total": 10141,
+        "wa": 2000,
+        "ig": 8141,
+        "media": 107,
+        "voice_notes": 27,
+        "late_night_pct": 40,
+        "highlights": 10
+      },
+      {
+        "id": 15,
+        "entry": "15",
+        "title": "The MNIT Walk",
+        "date_label": "Jan 24 - 30, 2026",
+        "featured": false,
+        "total": 19534,
+        "wa": 3227,
+        "ig": 16307,
+        "media": 428,
+        "voice_notes": 174,
+        "late_night_pct": 27,
+        "highlights": 11
+      },
+      {
+        "id": 16,
+        "entry": "16",
+        "title": "MUN Days & Late-Night Dreams",
+        "date_label": "Jan 31 - Feb 05, 2026",
+        "featured": false,
+        "total": 11560,
+        "wa": 1980,
+        "ig": 9580,
+        "media": 306,
+        "voice_notes": 118,
+        "late_night_pct": 35,
+        "highlights": 8
+      },
+      {
+        "id": 17,
+        "entry": "17",
+        "title": "64 kbps & Valentine's Website",
+        "date_label": "Feb 06 - 18, 2026",
+        "featured": false,
+        "total": 26782,
+        "wa": 3834,
+        "ig": 22948,
+        "media": 781,
+        "voice_notes": 438,
+        "late_night_pct": 16,
+        "highlights": 14
+      },
+      {
+        "id": 18,
+        "entry": "18",
+        "title": "Month Two & First Kiss",
+        "date_label": "Feb 19 - Mar 01, 2026",
+        "featured": false,
+        "total": 29259,
+        "wa": 3210,
+        "ig": 26049,
+        "media": 432,
+        "voice_notes": 157,
+        "late_night_pct": 20,
+        "highlights": 13
+      },
+      {
+        "id": 19,
+        "entry": "19",
+        "title": "5th March: Birthday Queen",
+        "date_label": "Mar 02 - 10, 2026",
+        "featured": false,
+        "total": 16319,
+        "wa": 1499,
+        "ig": 14820,
+        "media": 221,
+        "voice_notes": 38,
+        "late_night_pct": 23,
+        "highlights": 10
+      },
+      {
+        "id": 20,
+        "entry": "20",
+        "title": "\"I Am Healthy, Are You?\"",
+        "date_label": "Mar 11 - 14, 2026",
+        "featured": false,
+        "total": 11711,
+        "wa": 1598,
+        "ig": 10113,
+        "media": 144,
+        "voice_notes": 54,
+        "late_night_pct": 16,
+        "highlights": 11
+      },
+      {
+        "id": 21,
+        "entry": "21",
+        "title": "Stolen Check-Ins & 27th March",
+        "date_label": "Mar 15 - Apr 05, 2026",
+        "featured": false,
+        "total": 5685,
+        "wa": 0,
+        "ig": 5685,
+        "media": 119,
+        "voice_notes": 7,
+        "late_night_pct": 13,
+        "highlights": 10
+      },
+      {
+        "id": 22,
+        "entry": "22",
+        "title": "Four Months & Epilogue",
+        "date_label": "Apr 06 - 22, 2026",
+        "featured": false,
+        "total": 332,
+        "wa": 0,
+        "ig": 332,
+        "media": 20,
+        "voice_notes": 6,
+        "late_night_pct": 3,
+        "highlights": 5
+      }
+    ]
+  }
+}
