@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Class 12 Pre-Board 2 &amp; Boards Study Plan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      background-color: #F8F8F6;
+      color: #18181B;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .chart-container {
+      position: relative;
+      width: 100%;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      height: 260px;
+      max-height: 340px;
+    }
+    @media (min-width: 768px) {
+      .chart-container {
+        height: 290px;
+      }
+    }
+    .surface-card {
+      background-color: #FFFFFF;
+      border: 1px solid #E4E4E7;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03), 0 4px 12px rgba(0, 0, 0, 0.02);
+    }
+    .tab-active {
+      background-color: #1F4E46;
+      color: #FFFFFF;
+      border-color: #1F4E46;
+    }
+    .tab-inactive {
+      background-color: #FFFFFF;
+      color: #52525B;
+      border-color: #D4D4D8;
+    }
+    .tab-inactive:hover {
+      border-color: #1F4E46;
+      color: #1F4E46;
+    }
+  </style>
+</head>
+<body class="antialiased overflow-x-hidden selection:bg-emerald-900 selection:text-white">
+  <!-- Chosen Palette: Editorial Stone & Deep Forest (#F8F8F6 Alabaster Stone background, #FFFFFF cards, #1F4E46 Deep Forest Green accent, #18181B Charcoal Ink, #B45309 Warm Ochre highlight, #334155 Slate secondary accent) -->
+  <!-- Application Structure Plan: Five-section interactive planner built around the Jan 4–9, 2027 Pre-Board 2 datesheet and UT-1 syllabus baseline: (1) Datesheet & Zero-Gap Plan written directly by Yash Jangid, (2) Subject-by-Subject Study Breakdown with dynamic daily hour allocations, (3) Dec 26–Jan 9 Day-by-Day Action Cards synced to the user's daily study hour slider, (4) Interactive Daily Study Hours Slider (3.0 to 9.0 hrs), Dynamic Schedule, Doughnut Chart, and 45/60-min Focus Timer, and (5) Live Chapter Tracker with custom chapter entry, UT-1 baseline toggles, and localStorage persistence. -->
+  <!-- Visualization & Content Choices:
+    1. Pre-Board 2 Datesheet Grid (HTML/CSS): Shows exact Jan 4–9 exam dates and highlights the back-to-back History (Jan 6), Pol Sci (Jan 7), and Geography (Jan 8) stretch -> Goal: Sequence & Prioritize -> Justifies completing core chapters before Jan 4.
+    2. Global Daily Study Hours Slider (HTML Range + JS State): Adjusts daily study commitment from 3.0 to 9.0 hours in 0.5-hour increments -> Goal: Personalize & Sync -> Dynamically updates the top bar, subject daily minute targets, 15-day calendar time budgets, routine blocks, and Chart.js Doughnut chart.
+    3. Daily Subject Time Split Doughnut Chart (Chart.js Canvas): Visualizes Geography-first block allocation -> Goal: Proportion -> Updates live as slider or phase mode changes.
+    4. Knowledge vs. Confidence Bar Chart (Chart.js Canvas) + Chapter Tracker: Tracks UT-1 completed units vs. remaining syllabus -> Goal: Diagnose & Track -> Supports live sliders, confidence ratings, custom chapter addition, and scratchpad notes.
+  -->
+  <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+  <header class="sticky top-0 z-40 bg-[#F8F8F6]/95 backdrop-blur-md border-b border-[#E4E4E7]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <nav class="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs font-medium">
+        <a href="#datesheet" class="px-2.5 py-1.5 rounded-lg text-zinc-700 hover:bg-zinc-200/70 hover:text-zinc-900 transition">Datesheet</a>
+        <a href="#subjects" class="px-2.5 py-1.5 rounded-lg text-zinc-700 hover:bg-zinc-200/70 hover:text-zinc-900 transition">Subjects</a>
+        <a href="#calendar" class="px-2.5 py-1.5 rounded-lg text-zinc-700 hover:bg-zinc-200/70 hover:text-zinc-900 transition">Dec 26&ndash;Jan 9</a>
+        <a href="#routine" class="px-2.5 py-1.5 rounded-lg text-zinc-700 hover:bg-zinc-200/70 hover:text-zinc-900 transition">Daily Hours</a>
+        <a href="#tracker" class="px-3 py-1.5 rounded-lg bg-[#1F4E46] text-white hover:bg-[#173c36] transition">Chapter Tracker</a>
+      </nav>
+
+      <div class="flex items-center gap-2 text-xs">
+        <a href="#routine" class="px-2.5 py-1 rounded-md bg-white border border-zinc-200 text-zinc-700 font-semibold hover:border-[#1F4E46] transition">
+          Target: <span id="navHoursBadge" class="text-[#1F4E46] font-bold">5.5 hrs/day</span>
+        </a>
+        <span class="hidden sm:inline-block px-2.5 py-1 rounded-md bg-amber-50 border border-amber-200 text-amber-900 font-semibold" id="navCountdownBadge">
+          9 Days to Exam 1
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-7 sm:py-9 space-y-11">
+
+    <section id="datesheet" class="surface-card rounded-2xl p-6 sm:p-8 space-y-6">
+      <div class="max-w-3xl space-y-3">
+        <div class="inline-flex flex-wrap items-center gap-2 px-2.5 py-1 rounded-md bg-emerald-50 border border-emerald-200/80 text-[#1F4E46] text-xs font-semibold">
+          <span>Plan by Yash Jangid</span>
+          <span>&bull;</span>
+          <span>Dec 26 &ndash; Jan 9</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-zinc-900 tracking-tight leading-snug">
+          2nd Pre-Board &amp; Boards Study Plan (Jan 4 &ndash; Jan 9 Datesheet)
+        </h1>
+        <p class="text-zinc-600 text-sm sm:text-base leading-relaxed">
+          Hey &mdash; I put this plan together around your 2nd Pre-Board datesheet starting January 4. Since you already have your UT-1 chapters done, there is no reason to stress or pull late-night cramming sessions. We have 9 days before English on Jan 4, so if you put in steady <strong id="heroDailyHrsText">5.5 hrs/day</strong> broken into simple 45&ndash;60 minute sittings &mdash; always starting with Geography first &mdash; you will get through the main chapters comfortably before exams begin.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 pt-2 border-t border-zinc-100">
+        <div class="lg:col-span-7 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="font-display font-bold text-zinc-900 text-sm sm:text-base">2nd Pre-Board Datesheet (Class XII)</h2>
+            <span class="text-[11px] font-semibold text-zinc-500">Maheshwari Public School, Jaipur</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div class="p-3.5 rounded-xl bg-[#F8F8F6] border border-zinc-200/90 flex items-center justify-between">
+              <div>
+                <div class="text-[11px] font-semibold text-zinc-500">MON &bull; 04 JAN 2027</div>
+                <div class="font-display font-bold text-zinc-900 text-sm mt-0.5">English Core</div>
+              </div>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-50 text-[#1F4E46] border border-emerald-200">Prep: Jan 2&ndash;3</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-emerald-50/50 border border-emerald-200/80 flex items-center justify-between">
+              <div>
+                <div class="text-[11px] font-semibold text-[#1F4E46]">TUE &bull; 05 JAN 2027</div>
+                <div class="font-display font-bold text-[#1F4E46] text-sm mt-0.5">Full Study Gap Day</div>
+              </div>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-white text-[#1F4E46] border border-emerald-200">History Revision</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#F8F8F6] border border-zinc-200/90 flex items-center justify-between">
+              <div>
+                <div class="text-[11px] font-semibold text-zinc-500">WED &bull; 06 JAN 2027</div>
+                <div class="font-display font-bold text-zinc-900 text-sm mt-0.5">History</div>
+              </div>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-zinc-200/70 text-zinc-700">1 Gap Day Prior</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-amber-50/60 border border-amber-200/90 flex items-center justify-between">
+              <div>
+                <div class="text-[11px] font-semibold text-amber-800">THU &bull; 07 JAN 2027</div>
+                <div class="font-display font-bold text-zinc-900 text-sm mt-0.5">Political Science</div>
+              </div>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300">0 Gap Days</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-amber-50/60 border border-amber-200/90 flex items-center justify-between">
+              <div>
+                <div class="text-[11px] font-semibold text-amber-800">FRI &bull; 08 JAN 2027</div>
+                <div class="font-display font-bold text-zinc-900 text-sm mt-0.5">Geography</div>
+              </div>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300">0 Gap Days</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#F8F8F6] border border-zinc-200/90 flex items-center justify-between">
+              <div>
+                <div class="text-[11px] font-semibold text-zinc-500">SAT &bull; 09 JAN 2027+</div>
+                <div class="font-display font-bold text-zinc-900 text-sm mt-0.5">Psychology (5th Sub)</div>
+              </div>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-white text-zinc-600 border border-zinc-200">School Slot</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 p-5 rounded-xl bg-[#F8F8F6] border border-zinc-200/90 flex flex-col justify-between space-y-3">
+          <div class="space-y-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-800">Main Catch in the Datesheet</span>
+            <h3 class="font-display font-bold text-zinc-900 text-base">History, Pol Sci &amp; Geography Are Back-to-Back</h3>
+            <p class="text-xs sm:text-sm text-zinc-600 leading-relaxed">
+              Because <strong>History (Jan 6), Political Science (Jan 7), and Geography (Jan 8)</strong> fall on three straight days with zero breaks, you cannot leave Pol Sci or Geography for the evening before.
+            </p>
+            <ul class="space-y-1.5 text-xs text-zinc-700 pt-1">
+              <li class="flex items-start gap-2">
+                <span class="inline-block w-1.5 h-1.5 rounded-full bg-[#1F4E46] mt-1.5 shrink-0"></span>
+                <span><strong>Dec 26 &ndash; Jan 1 (7 Days):</strong> Finish core chapters of Geo, Pol Sci, History &amp; Psych now (<span id="prepWeekTotalHrs" class="font-semibold text-[#1F4E46]">38.5 hrs</span> total at your pace).</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="inline-block w-1.5 h-1.5 rounded-full bg-[#1F4E46] mt-1.5 shrink-0"></span>
+                <span><strong>Jan 2 &ndash; Jan 3 (2 Days):</strong> Switch completely to English Core for Monday's exam.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="inline-block w-1.5 h-1.5 rounded-full bg-[#1F4E46] mt-1.5 shrink-0"></span>
+                <span><strong>Jan 10 &ndash; Feb 14 (35 Days):</strong> Cover every remaining post-UT-1 chapter and solve full CBSE sample papers.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-4 sm:p-5 rounded-xl bg-emerald-50/50 border border-emerald-200/80">
+        <div class="text-xs font-bold uppercase tracking-wider text-[#1F4E46] mb-2">How to Cover Any New Chapter in 60 Minutes</div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
+          <div class="p-3 rounded-lg bg-white border border-zinc-200/80">
+            <span class="font-bold text-zinc-900 block mb-0.5">1. Quick Skim (20 Mins)</span>
+            <span class="text-zinc-600">Read just the NCERT headings, bold terms, summary box, and maps/tables first so the chapter stops feeling unfamiliar.</span>
+          </div>
+          <div class="p-3 rounded-lg bg-white border border-zinc-200/80">
+            <span class="font-bold text-zinc-900 block mb-0.5">2. Understand &amp; Note (25 Mins)</span>
+            <span class="text-zinc-600">Watch a crisp 20-minute summary or read clean notes, and jot down 6&ndash;8 bullet points in your own simple words.</span>
+          </div>
+          <div class="p-3 rounded-lg bg-white border border-zinc-200/80">
+            <span class="font-bold text-zinc-900 block mb-0.5">3. Past Board Questions (15 Mins)</span>
+            <span class="text-zinc-600">Go through answers to 3 repeated CBSE Board questions from that chapter to see what points actually fetch marks.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="subjects" class="space-y-5">
+      <div class="max-w-3xl space-y-1.5">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#1F4E46]">01 &bull; Subject-Wise Breakdown</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-zinc-900">What to Study in Each of Your 5 Subjects</h2>
+        <p class="text-zinc-600 text-sm leading-relaxed">
+          Click any subject tab to check your UT-1 starting base, what needs to be ready by Jan 8 for Pre-Board 2, your post-Pre-Board target list, and where easy marks come from.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-2" id="subjectPlanTabs"></div>
+
+      <div id="subjectPlanDetail" class="surface-card rounded-2xl p-6 sm:p-7"></div>
+    </section>
+
+    <section id="calendar" class="space-y-5">
+      <div class="max-w-3xl space-y-1.5">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#1F4E46]">02 &bull; Dec 26 to Jan 9 Daily Targets</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-zinc-900">Day-by-Day Checklist Till Exams Finish</h2>
+        <p class="text-zinc-600 text-sm leading-relaxed">
+          Here is what to cover each day from today through Jan 9. Time splits on each card adjust automatically based on your <strong id="calSliderSyncLabel">5.5 hrs/day</strong> target. Tick off each day once done.
+        </p>
+      </div>
+
+      <div class="surface-card rounded-2xl p-5 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-100 pb-4">
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-cal-filter="all" class="cal-filter-btn tab-active px-3.5 py-1.5 rounded-lg border text-xs font-semibold cursor-pointer">All 15 Days (Dec 26 &ndash; Jan 9)</button>
+            <button type="button" data-cal-filter="prep" class="cal-filter-btn tab-inactive px-3.5 py-1.5 rounded-lg border text-xs font-semibold cursor-pointer">Prep Days (Dec 26 &ndash; Jan 3)</button>
+            <button type="button" data-cal-filter="exam" class="cal-filter-btn tab-inactive px-3.5 py-1.5 rounded-lg border text-xs font-semibold cursor-pointer">Exam Week (Jan 4 &ndash; Jan 9)</button>
+          </div>
+          <div class="text-xs font-semibold text-zinc-500" id="calendarProgressLabel">0 / 15 Days Completed</div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5" id="calendarCardsGrid"></div>
+      </div>
+    </section>
+
+    <section id="routine" class="space-y-5">
+      <div class="max-w-3xl space-y-1.5">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#1F4E46]">03 &bull; Daily Timetable &amp; Study Hours</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-zinc-900">Set Your Daily Study Hours (Geography First)</h2>
+        <p class="text-zinc-600 text-sm leading-relaxed">
+          Slide to set how many hours you want to put in each day (from 3 to 9 hours). Changing this updates your subject time split, daily calendar budgets, and summary across the entire page.
+        </p>
+      </div>
+
+      <div class="surface-card rounded-2xl p-5 sm:p-6 space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center pb-5 border-b border-zinc-100">
+          <div class="lg:col-span-6 p-4 rounded-xl bg-[#F8F8F6] border border-zinc-200/90 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <label for="dailyHoursSlider" class="text-xs font-bold uppercase tracking-wider text-zinc-600">Daily Study Time Slider</label>
+              <span id="dailyHoursValueDisplay" class="font-display text-lg font-extrabold text-[#1F4E46]">5.5 hrs / day</span>
+            </div>
+            <input id="dailyHoursSlider" type="range" min="3" max="9" step="0.5" value="5.5" class="w-full accent-[#1F4E46] cursor-pointer">
+            <div class="flex justify-between text-[11px] font-medium text-zinc-500">
+              <span>3.0 hrs (Light)</span>
+              <span>5.5 hrs (Recommended)</span>
+              <span>9.0 hrs (Intense)</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 space-y-2">
+            <div class="text-xs font-bold uppercase tracking-wider text-zinc-500">Select Current Phase:</div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" data-rhythm="preboardPrep" class="rhythm-btn tab-active px-3 py-2 rounded-lg border text-xs font-semibold cursor-pointer">Dec 26 &ndash; Jan 3 (Pre-Board Prep)</button>
+              <button type="button" data-rhythm="examWeek" class="rhythm-btn tab-inactive px-3 py-2 rounded-lg border text-xs font-semibold cursor-pointer">Jan 4 &ndash; Jan 9 (Exam Week)</button>
+              <button type="button" data-rhythm="boardPrep" class="rhythm-btn tab-inactive px-3 py-2 rounded-lg border text-xs font-semibold cursor-pointer">Jan 10 &ndash; Feb 14 (Board Prep)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-7 space-y-3" id="scheduleBlocksContainer"></div>
+
+          <div class="lg:col-span-5 bg-[#F8F8F6] rounded-xl p-4 sm:p-5 border border-zinc-200/80 space-y-4">
+            <div>
+              <h3 class="font-display font-bold text-zinc-900 text-sm sm:text-base mb-0.5">Daily Subject Time Split</h3>
+              <p class="text-xs text-zinc-500 mb-3" id="chartSubCaption">Exact breakdown of your 5.5 hrs/day.</p>
+              <div class="chart-container">
+                <canvas id="dailySplitChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-4 sm:p-5 rounded-xl bg-[#F8F8F6] border border-zinc-200/90 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-0.5">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-[#1F4E46]">Study Sitting Timer</div>
+            <div class="text-xs text-zinc-600">Run a 45-min or 60-min sitting right here without picking up your phone.</div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <div id="timerDisplay" class="font-display text-xl sm:text-2xl font-extrabold text-zinc-900 bg-white border border-zinc-200 px-3.5 py-1.5 rounded-lg min-w-[92px] text-center">
+              45:00
+            </div>
+            <button type="button" data-timer-mins="45" class="timer-preset-btn px-2.5 py-1.5 rounded-lg border border-zinc-300 bg-white text-xs font-semibold text-zinc-700 hover:border-[#1F4E46] cursor-pointer">45m</button>
+            <button type="button" data-timer-mins="60" class="timer-preset-btn px-2.5 py-1.5 rounded-lg border border-zinc-300 bg-white text-xs font-semibold text-zinc-700 hover:border-[#1F4E46] cursor-pointer">60m</button>
+            <button type="button" id="timerStartPauseBtn" class="px-3.5 py-1.5 rounded-lg bg-[#1F4E46] text-white text-xs font-semibold hover:bg-[#173c36] cursor-pointer">Start</button>
+            <button type="button" id="timerResetBtn" class="px-3 py-1.5 rounded-lg border border-zinc-300 bg-white text-zinc-700 text-xs font-semibold hover:bg-zinc-100 cursor-pointer">Reset</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tracker" class="space-y-5">
+      <div class="max-w-3xl space-y-1.5">
+        <span class="text-xs font-bold uppercase tracking-widest text-[#1F4E46]">04 &bull; Syllabus &amp; Chapter Tracker</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-zinc-900">Track Your UT-1 Base &amp; Remaining Chapters</h2>
+        <p class="text-zinc-600 text-sm leading-relaxed">
+          Your UT-1 chapters are pre-filled as your starting base (~75%). Move the sliders as you finish new chapters, rate your confidence, or add specific topics you want to track.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <div class="lg:col-span-7 surface-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+              <h3 class="font-display font-bold text-zinc-900 text-base">Coverage vs. Confidence by Subject</h3>
+              <span class="text-[11px] px-2.5 py-0.5 rounded bg-zinc-100 text-zinc-700 font-semibold">Updated Live</span>
+            </div>
+            <p class="text-xs text-zinc-500 mb-4">
+              Compares average chapter completion (%) against your confidence level (%) in each subject.
+            </p>
+          </div>
+          <div class="chart-container">
+            <canvas id="readinessGapChart"></canvas>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 surface-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <h3 class="font-display font-bold text-zinc-900 text-base">Where You Stand Right Now</h3>
+            <p class="text-xs text-zinc-500 leading-relaxed">
+              Everything saves automatically in your browser. You can reset to 0% anytime if you want to fill every chapter fresh.
+            </p>
+            <div class="grid grid-cols-2 gap-3 pt-1">
+              <div class="p-3.5 rounded-xl bg-[#F8F8F6] border border-zinc-200/80">
+                <div class="text-[11px] font-medium text-zinc-500">Avg. Coverage</div>
+                <div class="font-display text-2xl font-bold text-[#1F4E46] mt-0.5" id="kpiAvgKnowledge">0%</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-[#F8F8F6] border border-zinc-200/80">
+                <div class="text-[11px] font-medium text-zinc-500">Avg. Confidence</div>
+                <div class="font-display text-2xl font-bold text-slate-700 mt-0.5" id="kpiAvgConfidence">0%</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-[#F8F8F6] border border-zinc-200/80">
+                <div class="text-[11px] font-medium text-zinc-500">Chapters &ge; 70%</div>
+                <div class="font-display text-xl font-bold text-zinc-900 mt-0.5" id="kpiReadyCount">0 / 0</div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-[#F8F8F6] border border-zinc-200/80">
+                <div class="text-[11px] font-medium text-zinc-500">Post UT-1 Left</div>
+                <div class="font-display text-xl font-bold text-amber-700 mt-0.5" id="kpiGapCount">0</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2 pt-3 border-t border-zinc-100">
+            <button type="button" id="clearForInputBtn" class="w-full py-2.5 px-4 rounded-lg bg-zinc-900 text-white text-xs font-semibold hover:bg-zinc-800 transition cursor-pointer">
+              Reset All Chapters to 0% (Blank Slate)
+            </button>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" id="restoreBaselineBtn" class="py-2 px-3 rounded-lg border border-zinc-300 text-zinc-700 text-xs font-semibold hover:bg-zinc-50 transition cursor-pointer">
+                Restore UT-1 Base
+              </button>
+              <button type="button" id="copySummaryBtn" class="py-2 px-3 rounded-lg border border-[#1F4E46] text-[#1F4E46] text-xs font-semibold hover:bg-emerald-50/60 transition cursor-pointer">
+                Copy Progress Summary
+              </button>
+            </div>
+            <div id="copyFeedback" class="text-xs text-center text-[#1F4E46] font-medium h-4"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="surface-card rounded-2xl p-5 sm:p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-zinc-100 pb-4">
+          <div class="flex flex-wrap gap-1.5" id="subjectFilterTabs"></div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="statusFilterSelect" class="px-3 py-1.5 rounded-lg border border-zinc-300 bg-white text-xs text-zinc-700 font-medium focus:outline-none focus:border-[#1F4E46]">
+              <option value="all">Filter: All Chapters</option>
+              <option value="postut1">Post UT-1 (To Cover)</option>
+              <option value="ut1">UT-1 Base (Done)</option>
+              <option value="low">Needs Revision (Low)</option>
+            </select>
+            <button type="button" id="toggleAddChapterBtn" class="px-3 py-1.5 rounded-lg bg-[#1F4E46] text-white text-xs font-semibold hover:bg-[#173c36] transition cursor-pointer">
+              + Add Chapter
+            </button>
+            <button type="button" id="editSubjectNamesBtn" class="px-3 py-1.5 rounded-lg border border-zinc-300 text-xs font-semibold text-zinc-700 hover:border-[#1F4E46] hover:text-[#1F4E46] transition cursor-pointer">
+              Rename Subjects
+            </button>
+          </div>
+        </div>
+
+        <div id="addChapterDrawer" class="hidden p-4 rounded-xl bg-emerald-50/50 border border-emerald-200/80 space-y-3">
+          <div class="text-xs font-bold text-[#1F4E46]">Add a Specific Chapter or Map Topic:</div>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+            <select id="newChSubject" class="sm:col-span-3 px-2.5 py-1.5 rounded-lg border border-zinc-300 bg-white text-xs text-zinc-800"></select>
+            <input type="text" id="newChUnit" placeholder="Book / Unit (e.g., Map Work)" class="sm:col-span-3 px-2.5 py-1.5 rounded-lg border border-zinc-300 bg-white text-xs text-zinc-800">
+            <input type="text" id="newChTitle" placeholder="Chapter or topic name" class="sm:col-span-4 px-2.5 py-1.5 rounded-lg border border-zinc-300 bg-white text-xs text-zinc-800">
+            <button type="button" id="saveNewChapterBtn" class="sm:col-span-2 px-3 py-1.5 rounded-lg bg-[#1F4E46] text-white text-xs font-semibold cursor-pointer">Add</button>
+          </div>
+        </div>
+
+        <div id="renameSubjectsDrawer" class="hidden p-4 rounded-xl bg-[#F8F8F6] border border-zinc-200 space-y-3">
+          <div class="text-xs font-semibold text-zinc-700">Edit Subject Labels:</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5" id="renameInputsGrid"></div>
+          <div class="flex justify-end">
+            <button type="button" id="saveSubjectNamesBtn" class="px-4 py-1.5 rounded-lg bg-[#1F4E46] text-white text-xs font-semibold cursor-pointer">Save Names</button>
+          </div>
+        </div>
+
+        <div class="space-y-2.5 max-h-[540px] overflow-y-auto pr-1" id="chapterListContainer"></div>
+
+        <div class="pt-4 border-t border-zinc-100 space-y-2">
+          <div class="flex items-center justify-between">
+            <label for="quickScratchpad" class="text-xs font-bold uppercase tracking-wider text-zinc-600">Quick Revision Notes &amp; Map Reminders</label>
+            <span id="scratchpadSavedStatus" class="text-[11px] text-zinc-400">Saved automatically</span>
+          </div>
+          <textarea id="quickScratchpad" rows="3" placeholder="Jot down tricky map points, History dates, or chapters you want to revise one last time before the exam..." class="w-full p-3 rounded-xl bg-[#F8F8F6] border border-zinc-200 text-xs sm:text-sm text-zinc-800 focus:outline-none focus:border-[#1F4E46]"></textarea>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'yash_class12_study_planner_v4';
+
+    const subjectMasterPlans = [
+      {
+        id: 'geo',
+        name: 'Geography (Start Here Daily)',
+        examDate: 'Friday, Jan 8, 2027 (0 Gap Days after Pol Sci)',
+        weightRatio: 0.32,
+        ut1Base: 'Book 1 Ch 1–3 (Human Geography Nature, World Population, Human Development) + Basic Map Work.',
+        studyMethod: 'Read NCERT headings and flowcharts first, draw simple box diagrams for 5-mark answers, and practice 5 map locations every morning.',
+        easyScoreTitle: 'Where 45+ Marks Come Easily (Out of 70 Theory)',
+        easyScorePoints: [
+          'World & India Map Work: 10 straightforward marks (5 + 5) with 45 minutes of focused practice.',
+          'Source & Data-Based Questions: 6–8 marks solved directly from reading the given table or passage.',
+          'Book 1 Main Units (Primary, Secondary & Tertiary Activities): Direct questions with predictable subheadings.'
+        ],
+        preBoardPlan: [
+          'Dec 26 – Dec 28: Finish Book 1 Ch 4 (Primary Activities) & Ch 5 (Secondary Activities) using simple comparison tables.',
+          'Dec 29 – Dec 31: Finish Book 1 Ch 6 (Tertiary/Quaternary) & Book 2 Ch 1–3 (India Population, Settlements, Land Resources).',
+          'Jan 1 – Jan 3: Practice all CBSE World & India Map items + Book 2 Ch 4–5 (Water & Mineral Resources).',
+          'Jan 7 Evening (After Pol Sci): Revise only Map sheets, Book 1 definitions, and Book 2 key tables — no new chapters.'
+        ],
+        boardPlan: [
+          'Jan 10 – Jan 18: Complete Book 1 Ch 7–8 (Transport & International Trade) and Book 2 Ch 6–9 (Planning, Transport, Trade, Geographical Issues).',
+          'Jan 19 – Jan 31: Practice past CBSE Map questions + write 1 neat 5-mark diagram answer daily.',
+          'Feb 1 – Feb 14: Solve 3 full-length CBSE Geography Sample Papers in 3 hours each.'
+        ]
+      },
+      {
+        id: 'hist',
+        name: 'History',
+        examDate: 'Wednesday, Jan 6, 2027 (1 Full Gap Day on Tue, Jan 5)',
+        weightRatio: 0.21,
+        ut1Base: 'Themes Part I Ch 1–3 (Bricks Beads & Bones, Kings Farmers & Towns, Kinship Caste & Class).',
+        studyMethod: 'Do not try to memorize full paragraphs. For each chapter, write a 10-line timeline + 3 bullet points per topic (Causes, Features, Impact).',
+        easyScoreTitle: 'Where 50+ Marks Come Easily (Out of 80 Theory)',
+        easyScorePoints: [
+          'Source-Based Passages (3 Passages x 4 Marks = 12 Marks): Answers come right out of the passage + 1 NCERT line.',
+          'India Map Work (5 Marks): Fixed list of Harappan, Mahajanapada, Ashokan, and 1857 Revolt sites.',
+          'Part III Modern India (Ch 10–12): Easier story flow (1857 Revolt, Mahatma Gandhi, Framing the Constitution).'
+        ],
+        preBoardPlan: [
+          'Dec 26 – Dec 27: Revise UT-1 (Ch 1–3) + finish Part I Ch 4 (Thinkers, Beliefs & Buildings — Buddhism & Jainism).',
+          'Dec 28 – Dec 30: Cover Part III Ch 10 (Rebels and the Raj — 1857) & Ch 11 (Mahatma Gandhi and the Nationalist Movement).',
+          'Dec 31 – Jan 1: Cover Part II Ch 6 (Bhakti-Sufi Traditions) & Ch 7 (An Imperial Capital: Vijayanagara).',
+          'Jan 5 (Full Gap Day): Revise all covered chapters, practice 6 source-based passages, and complete the 5-mark History map.'
+        ],
+        boardPlan: [
+          'Jan 10 – Jan 22: Finish remaining chapters — Ch 5 (Through the Eyes of Travellers), Ch 8 (Peasants & Zamindars), Ch 9 (Colonialism & Countryside), and Ch 12 (Framing the Constitution).',
+          'Jan 23 – Feb 3: Revise 1-page timeline sheets for all 12 chapters + NCERT source boxes.',
+          'Feb 4 – Feb 14: Solve 3 full CBSE History Sample Papers focusing on clean 8-mark subheadings.'
+        ]
+      },
+      {
+        id: 'pol',
+        name: 'Political Science',
+        examDate: 'Thursday, Jan 7, 2027 (0 Gap Days after History)',
+        weightRatio: 0.21,
+        ut1Base: 'Contemporary World Politics Ch 1–2 (End of Bipolarity, Contemporary Centres of Power) + Indian Politics Ch 1 (Challenges of Nation Building).',
+        studyMethod: 'Use NCERT headings as your exact exam subheadings. Pay special attention to NCERT Cartoons, Maps, and Timeline boxes — CBSE picks direct questions from them.',
+        easyScoreTitle: 'Where 52+ Marks Come Easily (Out of 80 Theory)',
+        easyScorePoints: [
+          'Passage, Cartoon & Map Questions (12 Marks): Direct visual/text interpretation from NCERT boxes.',
+          '2-Mark & 4-Mark Short Answers (28 Marks): Crisp 2-point and 4-point answers using NCERT keywords.',
+          'Book 1 Ch 1–4 & Book 2 Ch 1–3: High-weightage chapters with repeated Board questions.'
+        ],
+        preBoardPlan: [
+          'Dec 26 – Dec 28: Cover Book 1 Ch 3 (Contemporary South Asia) & Ch 4 (International Organisations — UN).',
+          'Dec 29 – Dec 31: Cover Book 2 Ch 2 (Era of One-Party Dominance) & Ch 3 (Politics of Planned Development).',
+          'Jan 1: Cover Book 2 Ch 4 (India’s External Relations) + review all NCERT cartoons and maps.',
+          'Jan 6 Evening (After History): Quick bullet revision of Book 1 (Ch 1–4) and Book 2 (Ch 1–4) notes.'
+        ],
+        boardPlan: [
+          'Jan 10 – Jan 22: Finish remaining chapters — Book 1 Ch 5–7 (Security, Environment, Globalisation) & Book 2 Ch 5–8 (Congress System, Democratic Crisis, Regional Aspirations, Recent Developments).',
+          'Jan 23 – Feb 3: Practice every NCERT cartoon, map, and year-wise political timeline.',
+          'Feb 4 – Feb 14: Solve 3 timed CBSE Political Science Sample Papers.'
+        ]
+      },
+      {
+        id: 'eng',
+        name: 'English Core',
+        examDate: 'Monday, Jan 4, 2027 (First Exam — Prep Window Jan 2 & Jan 3)',
+        weightRatio: 0.13,
+        ut1Base: 'Reading Comprehension + Flamingo Prose Ch 1–3 (Last Lesson, Lost Spring, Deep Water) & Poem 1 (My Mother at Sixty-Six).',
+        studyMethod: 'Use your reading speed to lock in the 22-mark Reading section, memorize fixed opening/closing formats for Writing, and learn character/theme summaries for Literature.',
+        easyScoreTitle: 'Where 60+ Marks Come Easily (Out of 80 Theory)',
+        easyScorePoints: [
+          'Reading Section (22 Marks): Strong comprehension gives an immediate 19–21 mark head start.',
+          'Creative Writing Skills (18 Marks): Notice, Invitation/Reply, Job Application/Letter, Article/Report follow fixed templates.',
+          'Extract-Based Literature Questions (16 Marks): Direct stanza/prose comprehension.'
+        ],
+        preBoardPlan: [
+          'Dec 28 & Dec 30 (30 Mins each): Revise exact CBSE formats for Notice, Formal/Informal Invitation, and Letter to Editor / Job Application.',
+          'Jan 2 (Full Focus): Read summaries and themes for Flamingo Prose Ch 4–8 (Rattrap, Indigo, Poets & Pancakes, Interview, Going Places) + all 5 Poems.',
+          'Jan 3 (Full Focus): Read Vistas summaries (Third Level, Tiger King, Journey to End of Earth, The Enemy, On the Face of It, Memories of Childhood) + write 2 timed writing tasks.'
+        ],
+        boardPlan: [
+          'Jan 12 – Jan 28: Read NCERT Flamingo & Vistas chapters thoroughly (2 chapters every 3 days) to catch extract lines and poetic devices.',
+          'Jan 29 – Feb 6: Practice 5-mark comparative questions connecting two chapters.',
+          'Feb 7 – Feb 14: Attempt 2 full 3-hour English Core Sample Papers to lock in pacing.'
+        ]
+      },
+      {
+        id: 'psych',
+        name: 'Psychology (5th Subject)',
+        examDate: 'School Pre-Board Slot (Around Jan 9 / Practical Window)',
+        weightRatio: 0.13,
+        ut1Base: 'Ch 1 (Variations in Psychological Attributes) & Ch 2 (Self and Personality — core concepts).',
+        studyMethod: 'Psychology rewards exact NCERT definitions and clean comparison tables (e.g., Types of Intelligence, Defence Mechanisms, Anxiety vs. Mood Disorders).',
+        easyScoreTitle: 'Where 50+ Marks Come Easily (Out of 70 Theory)',
+        easyScorePoints: [
+          'Case-Study Questions (8 Marks): Easy to answer once you spot symptom or personality keywords.',
+          'Ch 1, Ch 2 & Ch 3: Predictable questions on IQ, Big Five/Freud, and Stress Management techniques.',
+          'Ch 4 & Ch 5 Tables: Direct 3-mark and 4-mark questions from disorder symptoms and therapy steps.'
+        ],
+        preBoardPlan: [
+          'Dec 27 & Dec 29: Revise Ch 1 & Ch 2 definitions + finish Ch 3 (Meeting Life Challenges — Stress & Coping).',
+          'Dec 31 & Jan 1: Cover Ch 4 (Psychological Disorders — Anxiety, OCD, Mood & Schizophrenic disorders summary table).',
+          'Jan 8 Evening / Pre-Exam Day: Review Ch 1–4 definitions, NCERT box examples, and 2-mark/3-mark past questions.'
+        ],
+        boardPlan: [
+          'Jan 11 – Jan 25: Complete Ch 5 (Therapeutic Approaches), Ch 6 (Attitude & Social Cognition), and Ch 7 (Social Influence & Group Processes).',
+          'Jan 26 – Feb 4: Revise all NCERT purple/grey example boxes and glossary terms.',
+          'Feb 5 – Feb 14: Solve 3 full CBSE Psychology Sample Papers.'
+        ]
+      }
+    ];
+
+    const calendarDaysData = [
+      { day: 'Sat, Dec 26', type: 'prep', badge: 'Day 1 • Start', title: 'Geography + Pol Sci + History', splits: [0.35, 0.40, 0.25], labels: ['Geo', 'Pol Sci', 'Hist'], tasks: ['Geo: Book 1 Ch 4 (Primary Activities) + 5 World Map items', 'Pol Sci: Book 1 Ch 3 (Contemporary South Asia)', 'History: Revise UT-1 Ch 1–2 quick bullet summary'] },
+      { day: 'Sun, Dec 27', type: 'prep', badge: 'Day 2', title: 'Geography + History + Psych', splits: [0.35, 0.40, 0.25], labels: ['Geo', 'Hist', 'Psych'], tasks: ['Geo: Book 1 Ch 5 (Secondary Activities)', 'History: Revise UT-1 Ch 3 + start Ch 4 (Buddhism & Jainism)', 'Psychology: Revise Ch 1 & Ch 2 definitions'] },
+      { day: 'Mon, Dec 28', type: 'prep', badge: 'Day 3', title: 'Geography + Pol Sci + Eng Format', splits: [0.35, 0.45, 0.20], labels: ['Geo', 'Pol Sci', 'Eng'], tasks: ['Geo: Book 1 Ch 6 (Tertiary & Quaternary Activities)', 'Pol Sci: Book 1 Ch 4 (International Organisations — UN)', 'English: Notice & Invitation formats'] },
+      { day: 'Tue, Dec 29', type: 'prep', badge: 'Day 4', title: 'Geography + History + Psych', splits: [0.35, 0.40, 0.25], labels: ['Geo', 'Hist', 'Psych'], tasks: ['Geo: Book 2 Ch 1–2 (India Population & Settlements)', 'History: Part III Ch 10 (1857 Revolt — Causes & Impact)', 'Psychology: Ch 3 (Meeting Life Challenges — Stress)'] },
+      { day: 'Wed, Dec 30', type: 'prep', badge: 'Day 5', title: 'Geography + History + Eng Format', splits: [0.35, 0.45, 0.20], labels: ['Geo', 'Hist', 'Eng'], tasks: ['Geo: Book 2 Ch 3 (Land Resources & Agriculture)', 'History: Part III Ch 11 (Mahatma Gandhi & National Movement)', 'English: Job Application & Article/Report format'] },
+      { day: 'Thu, Dec 31', type: 'prep', badge: 'Day 6', title: 'Geography + Pol Sci + Psych', splits: [0.35, 0.40, 0.25], labels: ['Geo', 'Pol Sci', 'Psych'], tasks: ['Geo: Book 2 Ch 4 (Water Resources) + India Map practice', 'Pol Sci: Book 2 Ch 2 & Ch 3 (One-Party & Planned Dev)', 'Psychology: Ch 4 (Psychological Disorders summary table)'] },
+      { day: 'Fri, Jan 01', type: 'prep', badge: 'Day 7', title: 'Maps + Pol Sci + History Consolidation', splits: [0.30, 0.35, 0.35], labels: ['Geo Maps', 'Pol Sci', 'Hist'], tasks: ['Geo: Complete all CBSE World & India Map items', 'Pol Sci: Book 2 Ch 4 (India’s External Relations) + Cartoons', 'History: Part II Ch 6 & Ch 7 (Bhakti-Sufi & Vijayanagara)'] },
+      { day: 'Sat, Jan 02', type: 'prep', badge: 'Day 8 • Eng Focus', title: 'English Core Literature & Reading', splits: [0.55, 0.30, 0.15], labels: ['Flamingo', 'Poems', 'Reading'], tasks: ['English: Flamingo Prose Ch 1–8 summaries & key themes', 'English: All 5 Flamingo Poems (poetic devices & central idea)', 'Practice 1 Unseen Comprehension Passage'] },
+      { day: 'Sun, Jan 03', type: 'prep', badge: 'Day 9 • Pre-Exam', title: 'English Core Final Revision', splits: [0.50, 0.35, 0.15], labels: ['Vistas', 'Writing', 'Hist Scan'], tasks: ['English: Vistas all 6 chapters summaries & character traits', 'English: Revise all 4 Writing formats + word limits', 'Light scan of History Ch 1–4 timeline before sleep'] },
+      { day: 'Mon, Jan 04', type: 'exam', badge: 'EXAM 1', title: 'English Core Pre-Board Exam', splits: [1.0], labels: ['Evening: History Part I'], tasks: ['Morning: Attempt English paper calmly using your reading speed', 'Afternoon: Rest for 2 hours after school', 'Evening Revision: Start History Part I (Ch 1–4)'] },
+      { day: 'Tue, Jan 05', type: 'exam', badge: 'GAP DAY', title: 'Full Gap Day — History Revision', splits: [0.50, 0.35, 0.15], labels: ['Hist Pt II/III', 'Maps/Sources', 'Pol Sci'], tasks: ['Morning: History Part II (Ch 6–7) & Part III (Ch 10–11)', 'Afternoon: History 5-Mark Map + 6 Source-Based Passages', 'Evening: Quick summary preview of Pol Sci Book 1'] },
+      { day: 'Wed, Jan 06', type: 'exam', badge: 'EXAM 2', title: 'History Exam → Pol Sci Revision', splits: [1.0], labels: ['Evening: Pol Sci Bk 1 & 2'], tasks: ['Morning: History Pre-Board Exam', 'Afternoon: Rest & reset (2 hours)', 'Evening Revision: Pol Sci Book 1 (Ch 1–4) & Book 2 (Ch 1–4) notes + Cartoons'] },
+      { day: 'Thu, Jan 07', type: 'exam', badge: 'EXAM 3', title: 'Pol Science Exam → Geo Revision', splits: [1.0], labels: ['Evening: Geo Maps & Tables'], tasks: ['Morning: Political Science Pre-Board Exam', 'Afternoon: Rest & reset (2 hours)', 'Evening Revision: Geography Map Sheets + Book 1 & Book 2 key tables'] },
+      { day: 'Fri, Jan 08', type: 'exam', badge: 'EXAM 4', title: 'Geography Pre-Board Exam', splits: [1.0], labels: ['Evening: Psych Ch 1–4'], tasks: ['Morning: Geography Pre-Board Exam (draw neat box diagrams)', 'Afternoon: Relax and recharge', 'Evening Revision: Light review of Psychology Ch 1–4 definitions'] },
+      { day: 'Sat, Jan 09', type: 'exam', badge: 'WRAP-UP', title: 'Psychology Slot & Board Shift', splits: [1.0], labels: ['Wrap-up & Tracker'], tasks: ['Complete school Psychology exam/practical work', 'Update your chapter tracker based on how Pre-Board 2 went', 'Get ready for the Jan 10 full syllabus completion stretch'] }
+    ];
+
+    const defaultSubjects = [
+      { id: 'geo', name: 'Geography', color: '#1F4E46' },
+      { id: 'hist', name: 'History', color: '#6D28D9' },
+      { id: 'pol', name: 'Political Science', color: '#B45309' },
+      { id: 'eng', name: 'English Core', color: '#0369A1' },
+      { id: 'psych', name: 'Psychology', color: '#334155' }
+    ];
+
+    const defaultChapters = [
+      { id: 'g1', subject: 'geo', unit: 'Book 1: Human Geo', title: 'Ch 1: Human Geography Nature and Scope', knowledge: 80, confidence: 'High', ut1: true },
+      { id: 'g2', subject: 'geo', unit: 'Book 1: Human Geo', title: 'Ch 2: The World Population Distribution, Density & Growth', knowledge: 75, confidence: 'High', ut1: true },
+      { id: 'g3', subject: 'geo', unit: 'Book 1: Human Geo', title: 'Ch 3: Human Development', knowledge: 75, confidence: 'Medium', ut1: true },
+      { id: 'g4', subject: 'geo', unit: 'Book 1: Human Geo', title: 'Ch 4: Primary Activities', knowledge: 30, confidence: 'Low', ut1: false },
+      { id: 'g5', subject: 'geo', unit: 'Book 1: Human Geo', title: 'Ch 5: Secondary Activities', knowledge: 25, confidence: 'Low', ut1: false },
+      { id: 'g6', subject: 'geo', unit: 'Book 1: Human Geo', title: 'Ch 6: Tertiary and Quaternary Activities', knowledge: 25, confidence: 'Low', ut1: false },
+      { id: 'g7', subject: 'geo', unit: 'Book 1: Human Geo', title: 'Ch 7: Transport and Communication', knowledge: 20, confidence: 'Unassessed', ut1: false },
+      { id: 'g8', subject: 'geo', unit: 'Book 1: Human Geo', title: 'Ch 8: International Trade', knowledge: 20, confidence: 'Unassessed', ut1: false },
+      { id: 'g9', subject: 'geo', unit: 'Book 2: India People', title: 'Ch 1–3: Population, Human Settlements & Land Resources', knowledge: 30, confidence: 'Low', ut1: false },
+      { id: 'g10', subject: 'geo', unit: 'Book 2: India People', title: 'Ch 4–6: Water, Minerals & Planning in Indian Context', knowledge: 20, confidence: 'Unassessed', ut1: false },
+      { id: 'g11', subject: 'geo', unit: 'Book 2: India People', title: 'Ch 7–9: Transport, International Trade, Issues & Map Work', knowledge: 35, confidence: 'Medium', ut1: false },
+
+      { id: 'h1', subject: 'hist', unit: 'Themes Part I', title: 'Ch 1–3: Harappan, Kings & Towns, Kinship Caste & Class', knowledge: 75, confidence: 'Medium', ut1: true },
+      { id: 'h2', subject: 'hist', unit: 'Themes Part I', title: 'Ch 4: Thinkers, Beliefs and Buildings (Buddhism & Jainism)', knowledge: 25, confidence: 'Low', ut1: false },
+      { id: 'h3', subject: 'hist', unit: 'Themes Part II', title: 'Ch 5–6: Through the Eyes of Travellers & Bhakti-Sufi Traditions', knowledge: 20, confidence: 'Low', ut1: false },
+      { id: 'h4', subject: 'hist', unit: 'Themes Part II', title: 'Ch 7–8: Vijayanagara Empire & Peasants, Zamindars and State', knowledge: 20, confidence: 'Unassessed', ut1: false },
+      { id: 'h5', subject: 'hist', unit: 'Themes Part III', title: 'Ch 9–10: Colonialism & Countryside; Rebels and the Raj (1857)', knowledge: 25, confidence: 'Low', ut1: false },
+      { id: 'h6', subject: 'hist', unit: 'Themes Part III', title: 'Ch 11–12: Mahatma Gandhi & Framing the Constitution', knowledge: 25, confidence: 'Low', ut1: false },
+
+      { id: 'ps1', subject: 'pol', unit: 'World Politics', title: 'Ch 1–2: The End of Bipolarity & Contemporary Centres of Power', knowledge: 75, confidence: 'Medium', ut1: true },
+      { id: 'ps2', subject: 'pol', unit: 'World Politics', title: 'Ch 3–4: Contemporary South Asia & International Organisations', knowledge: 25, confidence: 'Low', ut1: false },
+      { id: 'ps3', subject: 'pol', unit: 'World Politics', title: 'Ch 5–7: Security, Environment & Globalisation', knowledge: 20, confidence: 'Unassessed', ut1: false },
+      { id: 'ps4', subject: 'pol', unit: 'Indian Politics', title: 'Ch 1: Challenges of Nation Building', knowledge: 75, confidence: 'Medium', ut1: true },
+      { id: 'ps5', subject: 'pol', unit: 'Indian Politics', title: 'Ch 2–4: One-Party Dominance, Planned Dev & External Relations', knowledge: 25, confidence: 'Low', ut1: false },
+      { id: 'ps6', subject: 'pol', unit: 'Indian Politics', title: 'Ch 5–8: Congress System, Democratic Crisis, Regional & Recent Dev', knowledge: 15, confidence: 'Unassessed', ut1: false },
+
+      { id: 'e1', subject: 'eng', unit: 'Reading & Writing', title: 'Reading Comprehension & Case-Based Passages (22 Marks)', knowledge: 85, confidence: 'High', ut1: true },
+      { id: 'e2', subject: 'eng', unit: 'Reading & Writing', title: 'Writing Formats: Notice, Invitation, Letter, Article/Report', knowledge: 65, confidence: 'Medium', ut1: true },
+      { id: 'e3', subject: 'eng', unit: 'Flamingo', title: 'Prose Ch 1–3: Last Lesson, Lost Spring, Deep Water', knowledge: 75, confidence: 'Medium', ut1: true },
+      { id: 'e4', subject: 'eng', unit: 'Flamingo', title: 'Prose Ch 4–8: Rattrap, Indigo, Poets & Pancakes, Interview, Going Places', knowledge: 30, confidence: 'Low', ut1: false },
+      { id: 'e5', subject: 'eng', unit: 'Flamingo', title: 'All 5 Poems (My Mother at Sixty-Six to Aunt Jennifer’s Tigers)', knowledge: 40, confidence: 'Medium', ut1: false },
+      { id: 'e6', subject: 'eng', unit: 'Vistas', title: 'All 6 Chapters (Third Level to Memories of Childhood)', knowledge: 25, confidence: 'Low', ut1: false },
+
+      { id: 'p1', subject: 'psych', unit: 'Psychology XII', title: 'Ch 1: Variations in Psychological Attributes', knowledge: 75, confidence: 'Medium', ut1: true },
+      { id: 'p2', subject: 'psych', unit: 'Psychology XII', title: 'Ch 2: Self and Personality', knowledge: 70, confidence: 'Medium', ut1: true },
+      { id: 'p3', subject: 'psych', unit: 'Psychology XII', title: 'Ch 3: Meeting Life Challenges (Stress & Coping)', knowledge: 30, confidence: 'Low', ut1: false },
+      { id: 'p4', subject: 'psych', unit: 'Psychology XII', title: 'Ch 4: Psychological Disorders', knowledge: 20, confidence: 'Low', ut1: false },
+      { id: 'p5', subject: 'psych', unit: 'Psychology XII', title: 'Ch 5: Therapeutic Approaches', knowledge: 15, confidence: 'Unassessed', ut1: false },
+      { id: 'p6', subject: 'psych', unit: 'Psychology XII', title: 'Ch 6–7: Attitude, Social Cognition & Group Processes', knowledge: 15, confidence: 'Unassessed', ut1: false }
+    ];
+
+    let appState = {
+      selectedPlanSubject: 'geo',
+      calendarFilter: 'all',
+      completedDays: [],
+      dailyHours: 5.5,
+      rhythm: 'preboardPrep',
+      selectedSubject: 'all',
+      statusFilter: 'all',
+      scratchpad: '',
+      subjects: JSON.parse(JSON.stringify(defaultSubjects)),
+      chapters: JSON.parse(JSON.stringify(defaultChapters))
+    };
+
+    let timerState = {
+      presetSeconds: 45 * 60,
+      remainingSeconds: 45 * 60,
+      running: false,
+      intervalId: null
+    };
+
+    function formatHours(hrs) {
+      const totalMins = Math.round(hrs * 60);
+      const h = Math.floor(totalMins / 60);
+      const m = totalMins % 60;
+      if (h === 0) return `${m}m`;
+      if (m === 0) return `${h}h`;
+      return `${h}h ${m}m`;
+    }
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && Array.isArray(parsed.chapters) && Array.isArray(parsed.subjects)) {
+            appState.subjects = parsed.subjects;
+            appState.chapters = parsed.chapters;
+          }
+          if (parsed && Array.isArray(parsed.completedDays)) {
+            appState.completedDays = parsed.completedDays;
+          }
+          if (parsed && typeof parsed.dailyHours === 'number' && parsed.dailyHours >= 3 && parsed.dailyHours <= 9) {
+            appState.dailyHours = parsed.dailyHours;
+          }
+          if (parsed && typeof parsed.scratchpad === 'string') {
+            appState.scratchpad = parsed.scratchpad;
+          }
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          subjects: appState.subjects,
+          chapters: appState.chapters,
+          completedDays: appState.completedDays,
+          dailyHours: appState.dailyHours,
+          scratchpad: appState.scratchpad
+        }));
+      } catch (e) {}
+    }
+
+    function wrapLabel(label) {
+      if (!label || label.length <= 16) return label;
+      const words = label.split(' ');
+      const lines = [];
+      let current = '';
+      words.forEach(word => {
+        if ((current + ' ' + word).trim().length <= 16) {
+          current = (current + ' ' + word).trim();
+        } else {
+          if (current) lines.push(current);
+          current = word;
+        }
+      });
+      if (current) lines.push(current);
+      return lines;
+    }
+
+    function syncAllHoursUI() {
+      const hrs = appState.dailyHours;
+      document.getElementById('navHoursBadge').textContent = `${hrs.toFixed(1)} hrs/day`;
+      document.getElementById('heroDailyHrsText').textContent = `${hrs.toFixed(1)} hrs/day`;
+      document.getElementById('prepWeekTotalHrs').textContent = `${(hrs * 7).toFixed(1)} hrs`;
+      document.getElementById('calSliderSyncLabel').textContent = `${hrs.toFixed(1)} hrs/day`;
+      document.getElementById('dailyHoursValueDisplay').textContent = `${hrs.toFixed(1)} hrs / day`;
+      document.getElementById('chartSubCaption').textContent = `Exact split of your ${hrs.toFixed(1)} hrs/day target.`;
+      const slider = document.getElementById('dailyHoursSlider');
+      if (slider) slider.value = hrs;
+
+      renderSubjectPlanDetail();
+      renderCalendar();
+      renderSchedule();
+    }
+
+    function renderSubjectPlanTabs() {
+      const container = document.getElementById('subjectPlanTabs');
+      container.innerHTML = subjectMasterPlans.map(sp => `
+        <button type="button" data-plan-sub="${sp.id}" class="plan-sub-btn ${appState.selectedPlanSubject === sp.id ? 'tab-active' : 'tab-inactive'} px-4 py-2 rounded-lg border text-xs sm:text-sm font-semibold transition cursor-pointer">
+          ${sp.name}
+        </button>
+      `).join('');
+
+      container.querySelectorAll('.plan-sub-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          appState.selectedPlanSubject = btn.getAttribute('data-plan-sub');
+          renderSubjectPlanTabs();
+          renderSubjectPlanDetail();
+        });
+      });
+    }
+
+    function renderSubjectPlanDetail() {
+      const sp = subjectMasterPlans.find(s => s.id === appState.selectedPlanSubject) || subjectMasterPlans[0];
+      const weeklyHrs = (appState.dailyHours * 7 * sp.weightRatio).toFixed(1);
+      const container = document.getElementById('subjectPlanDetail');
+      container.innerHTML = `
+        <div class="space-y-6">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-zinc-100 pb-4">
+            <div>
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-zinc-900">${sp.name}</h3>
+              <p class="text-xs sm:text-sm font-semibold text-[#1F4E46] mt-1">Pre-Board 2 Slot: ${sp.examDate}</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="inline-block px-3 py-1.5 rounded-lg bg-[#F8F8F6] border border-zinc-200 text-xs font-medium text-zinc-700">
+                Base: UT-1 Done
+              </span>
+              <span class="inline-block px-3 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-xs font-semibold text-[#1F4E46]">
+                ~${weeklyHrs} hrs / week at ${appState.dailyHours.toFixed(1)}h pace
+              </span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl bg-[#F8F8F6] border border-zinc-200/80 space-y-1.5">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Current UT-1 Base</div>
+              <p class="text-xs sm:text-sm text-zinc-800 leading-relaxed">${sp.ut1Base}</p>
+            </div>
+            <div class="p-4 rounded-xl bg-emerald-50/50 border border-emerald-200/80 space-y-1.5">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-[#1F4E46]">How to Study It</div>
+              <p class="text-xs sm:text-sm text-zinc-800 leading-relaxed">${sp.studyMethod}</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div class="p-5 rounded-xl bg-[#F8F8F6] border border-zinc-200/90 space-y-3">
+              <div class="flex items-center justify-between">
+                <h4 class="font-display font-bold text-zinc-900 text-sm sm:text-base">Before Pre-Board 2 (Dec 26 &ndash; Jan 8)</h4>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-amber-100 text-amber-900">Phase 1</span>
+              </div>
+              <ul class="space-y-2.5 text-xs sm:text-sm text-zinc-700">
+                ${sp.preBoardPlan.map(item => `
+                  <li class="flex items-start gap-2.5">
+                    <span class="inline-block w-1.5 h-1.5 rounded-full bg-[#B45309] mt-2 shrink-0"></span>
+                    <span>${item}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+
+            <div class="p-5 rounded-xl bg-[#F8F8F6] border border-zinc-200/90 space-y-3">
+              <div class="flex items-center justify-between">
+                <h4 class="font-display font-bold text-zinc-900 text-sm sm:text-base">For Final Boards (Jan 10 &ndash; Feb 14)</h4>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-100 text-emerald-900">Phase 2</span>
+              </div>
+              <ul class="space-y-2.5 text-xs sm:text-sm text-zinc-700">
+                ${sp.boardPlan.map(item => `
+                  <li class="flex items-start gap-2.5">
+                    <span class="inline-block w-1.5 h-1.5 rounded-full bg-[#1F4E46] mt-2 shrink-0"></span>
+                    <span>${item}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+          </div>
+
+          <div class="p-4 sm:p-5 rounded-xl bg-white border border-zinc-200 space-y-2">
+            <h4 class="font-display font-bold text-zinc-900 text-sm">${sp.easyScoreTitle}</h4>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
+              ${sp.easyScorePoints.map(pt => `
+                <div class="p-3 rounded-lg bg-[#F8F8F6] border border-zinc-200/70 text-xs text-zinc-700 leading-relaxed">
+                  ${pt}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCalendar() {
+      const grid = document.getElementById('calendarCardsGrid');
+      const filtered = calendarDaysData.filter(d => {
+        if (appState.calendarFilter === 'all') return true;
+        return d.type === appState.calendarFilter;
+      });
+
+      document.getElementById('calendarProgressLabel').textContent = `${appState.completedDays.length} / ${calendarDaysData.length} Days Completed`;
+
+      grid.innerHTML = filtered.map(d => {
+        const isDone = appState.completedDays.includes(d.day);
+        const badgeStyle = d.type === 'exam'
+          ? 'bg-amber-100 text-amber-900 border-amber-300'
+          : 'bg-emerald-50 text-[#1F4E46] border-emerald-200';
+
+        const effectiveHrs = (d.type === 'exam' && d.day !== 'Tue, Jan 05')
+          ? Math.max(1.5, Number((appState.dailyHours * 0.55).toFixed(2)))
+          : appState.dailyHours;
+
+        const splitPills = d.splits.map((ratio, idx) => {
+          const hrsForPart = effectiveHrs * ratio;
+          return `${d.labels[idx]}: ${formatHours(hrsForPart)}`;
+        }).join(' • ');
+
+        return `
+          <div class="p-4 rounded-xl border transition ${isDone ? 'bg-emerald-50/40 border-emerald-300' : 'bg-[#F8F8F6] border-zinc-200/90'} flex flex-col justify-between space-y-3">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-display font-bold text-xs text-zinc-900">${d.day}</span>
+                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded border ${badgeStyle}">${d.badge}</span>
+              </div>
+              <h4 class="font-display font-bold text-sm text-zinc-900">${d.title}</h4>
+              <div class="text-[11px] font-semibold text-[#1F4E46] bg-white px-2.5 py-1 rounded border border-zinc-200/80">
+                ${splitPills}
+              </div>
+              <ul class="space-y-1.5 text-xs text-zinc-600">
+                ${d.tasks.map(t => `
+                  <li class="flex items-start gap-2">
+                    <span class="inline-block w-1.5 h-1.5 rounded-full bg-zinc-400 mt-1.5 shrink-0"></span>
+                    <span>${t}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+            <button type="button" data-toggle-day="${d.day}" class="w-full py-1.5 px-3 rounded-lg border text-xs font-semibold transition cursor-pointer ${isDone ? 'bg-[#1F4E46] text-white border-[#1F4E46]' : 'bg-white text-zinc-700 border-zinc-300 hover:border-[#1F4E46]'}">
+              ${isDone ? 'Done' : 'Mark Day Done'}
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('[data-toggle-day]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const dayKey = btn.getAttribute('data-toggle-day');
+          if (appState.completedDays.includes(dayKey)) {
+            appState.completedDays = appState.completedDays.filter(x => x !== dayKey);
+          } else {
+            appState.completedDays.push(dayKey);
+          }
+          saveState();
+          renderCalendar();
+        });
+      });
+    }
+
+    let dailySplitChartInstance = null;
+
+    function getScheduleConfig() {
+      const total = appState.dailyHours;
+      const geoHrs = Number((Math.round(total * 0.32 * 4) / 4).toFixed(2));
+      const coreHrs = Number((Math.round(total * 0.41 * 4) / 4).toFixed(2));
+      const boosterHrs = Number(Math.max(0.5, total - geoHrs - coreHrs).toFixed(2));
+      const examEveHrs = Number(Math.max(1.5, Math.round(total * 0.55 * 4) / 4).toFixed(2));
+
+      const configsByRhythm = {
+        preboardPrep: {
+          chartData: [geoHrs, coreHrs, boosterHrs],
+          chartLabels: ['Geography (First Slot)', 'History & Pol Science', 'Psychology & English'],
+          blocks: [
+            {
+              time: 'Morning Slot',
+              duration: `${formatHours(geoHrs)} (${geoHrs}h)`,
+              tag: 'Slot 1 &bull; Start Here',
+              title: 'Geography (New Chapters + 5 Map Points)',
+              desc: 'Open your study day with Geography (Book 1 Ch 4–6 & Book 2 Ch 1–4) plus 5 map locations while your mind is freshest.',
+              accent: 'border-l-4 border-l-[#1F4E46]'
+            },
+            {
+              time: 'Afternoon Slot',
+              duration: `${formatHours(coreHrs)} (${coreHrs}h)`,
+              tag: 'Slot 2 &bull; Main Theory',
+              title: 'History & Political Science (Alternating Days)',
+              desc: 'Use the 60-minute chapter method on high-weightage History & Pol Sci chapters so Jan 6 and Jan 7 exams are covered well before Jan 4.',
+              accent: 'border-l-4 border-l-[#B45309]'
+            },
+            {
+              time: 'Evening Slot',
+              duration: `${formatHours(boosterHrs)} (${boosterHrs}h)`,
+              tag: 'Slot 3 &bull; Light & Scoring',
+              title: 'Psychology Tables & English Writing Formats',
+              desc: 'Cover Psychology Ch 3–4 summary tables and English Core writing formats (Notice, Invitation, Letter, Article) in short sittings.',
+              accent: 'border-l-4 border-l-[#334155]'
+            }
+          ]
+        },
+        examWeek: {
+          chartData: [3.0, 2.0, examEveHrs],
+          chartLabels: ['School Exam Paper', 'Afternoon Rest', 'Next-Day Revision'],
+          blocks: [
+            {
+              time: 'Morning',
+              duration: '3h 0m (3.0h)',
+              tag: 'Slot 1 &bull; School Exam',
+              title: '2nd Pre-Board Exam Paper',
+              desc: 'Use the 15-minute reading window to pick the easiest internal options, underline keywords, and draw neat diagrams in Geography/Pol Sci.',
+              accent: 'border-l-4 border-l-[#1F4E46]'
+            },
+            {
+              time: 'Afternoon',
+              duration: '2h 0m (2.0h)',
+              tag: 'Slot 2 &bull; Break',
+              title: 'Lunch & Complete Mental Rest',
+              desc: 'Take a proper 2-hour break after getting back from school so you are not drained for evening revision.',
+              accent: 'border-l-4 border-l-zinc-400'
+            },
+            {
+              time: 'Evening',
+              duration: `${formatHours(examEveHrs)} (${examEveHrs}h)`,
+              tag: 'Slot 3 &bull; Next-Day Scan',
+              title: 'Bullet Notes, Maps & Timeline Revision',
+              desc: 'Revise only your prepared bullet points, NCERT boxes, and maps for the next morning’s exam — no heavy new reading.',
+              accent: 'border-l-4 border-l-[#B45309]'
+            }
+          ]
+        },
+        boardPrep: {
+          chartData: [geoHrs, coreHrs, boosterHrs],
+          chartLabels: ['Geography (First Slot)', 'History & Pol Science', 'Psychology & English'],
+          blocks: [
+            {
+              time: 'Morning Slot',
+              duration: `${formatHours(geoHrs)} (${geoHrs}h)`,
+              tag: 'Slot 1 &bull; First Subject',
+              title: 'Geography (Remaining Chapters + Sample Papers)',
+              desc: 'Finish Book 1 Ch 7–8 and Book 2 Ch 6–9, followed by timed 3-hour CBSE sample papers.',
+              accent: 'border-l-4 border-l-[#1F4E46]'
+            },
+            {
+              time: 'Afternoon Slot',
+              duration: `${formatHours(coreHrs)} (${coreHrs}h)`,
+              tag: 'Slot 2 &bull; Full Syllabus',
+              title: 'History & Political Science (Remaining Units)',
+              desc: 'Finish all post-UT-1 chapters steadily (1 chapter every 1.5 days) + NCERT cartoons and source passages.',
+              accent: 'border-l-4 border-l-[#B45309]'
+            },
+            {
+              time: 'Evening Slot',
+              duration: `${formatHours(boosterHrs)} (${boosterHrs}h)`,
+              tag: 'Slot 3 &bull; Psych & English',
+              title: 'Psychology (Ch 5–7) & English Literature',
+              desc: 'Alternate between Psychology chapters and thorough NCERT Flamingo/Vistas reading.',
+              accent: 'border-l-4 border-l-[#334155]'
+            }
+          ]
+        }
+      };
+
+      return configsByRhythm[appState.rhythm];
+    }
+
+    function renderSchedule() {
+      const cfg = getScheduleConfig();
+      const container = document.getElementById('scheduleBlocksContainer');
+      container.innerHTML = cfg.blocks.map(b => `
+        <div class="p-4 rounded-xl bg-[#F8F8F6] border border-zinc-200/80 ${b.accent} space-y-1">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[#1F4E46]">${b.tag}</span>
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded bg-white border border-zinc-200 text-zinc-700">${b.time} &bull; ${b.duration}</span>
+          </div>
+          <h4 class="font-display font-bold text-zinc-900 text-sm sm:text-base">${b.title}</h4>
+          <p class="text-xs sm:text-sm text-zinc-600 leading-relaxed">${b.desc}</p>
+        </div>
+      `).join('');
+
+      if (dailySplitChartInstance) {
+        dailySplitChartInstance.data.labels = cfg.chartLabels.map(l => wrapLabel(l));
+        dailySplitChartInstance.data.datasets[0].data = cfg.chartData;
+        dailySplitChartInstance.update();
+      }
+    }
+
+    let readinessChartInstance = null;
+
+    function confidenceToScore(conf) {
+      if (conf === 'High') return 90;
+      if (conf === 'Medium') return 60;
+      if (conf === 'Low') return 25;
+      return 0;
+    }
+
+    function computeSubjectStats() {
+      return appState.subjects.map(sub => {
+        const list = appState.chapters.filter(c => c.subject === sub.id);
+        if (!list.length) return { ...sub, avgKnowledge: 0, avgConfidence: 0 };
+        const sumK = list.reduce((acc, c) => acc + Number(c.knowledge || 0), 0);
+        const sumC = list.reduce((acc, c) => acc + confidenceToScore(c.confidence), 0);
+        return {
+          ...sub,
+          avgKnowledge: Math.round(sumK / list.length),
+          avgConfidence: Math.round(sumC / list.length)
+        };
+      });
+    }
+
+    function updateKPIsAndChart() {
+      const totalCh = appState.chapters.length;
+      const avgK = totalCh ? Math.round(appState.chapters.reduce((a, c) => a + Number(c.knowledge || 0), 0) / totalCh) : 0;
+      const avgC = totalCh ? Math.round(appState.chapters.reduce((a, c) => a + confidenceToScore(c.confidence), 0) / totalCh) : 0;
+      const readyCount = appState.chapters.filter(c => Number(c.knowledge) >= 70).length;
+      const postUt1Pending = appState.chapters.filter(c => !c.ut1 && Number(c.knowledge) < 70).length;
+
+      document.getElementById('kpiAvgKnowledge').textContent = `${avgK}%`;
+      document.getElementById('kpiAvgConfidence').textContent = `${avgC}%`;
+      document.getElementById('kpiReadyCount').textContent = `${readyCount} / ${totalCh}`;
+      document.getElementById('kpiGapCount').textContent = `${postUt1Pending}`;
+
+      const stats = computeSubjectStats();
+      if (readinessChartInstance) {
+        readinessChartInstance.data.labels = stats.map(s => wrapLabel(s.name));
+        readinessChartInstance.data.datasets[0].data = stats.map(s => s.avgKnowledge);
+        readinessChartInstance.data.datasets[1].data = stats.map(s => s.avgConfidence);
+        readinessChartInstance.update();
+      }
+    }
+
+    function renderSubjectTabs() {
+      const container = document.getElementById('subjectFilterTabs');
+      const tabs = [{ id: 'all', name: 'All Subjects' }, ...appState.subjects];
+      container.innerHTML = tabs.map(t => `
+        <button type="button" data-sub="${t.id}" class="sub-tab-btn ${appState.selectedSubject === t.id ? 'tab-active' : 'tab-inactive'} px-3 py-1.5 rounded-lg border text-xs font-semibold transition cursor-pointer">
+          ${t.name}
+        </button>
+      `).join('');
+
+      container.querySelectorAll('.sub-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          appState.selectedSubject = btn.getAttribute('data-sub');
+          renderSubjectTabs();
+          renderChapterList();
+        });
+      });
+
+      const newChSel = document.getElementById('newChSubject');
+      if (newChSel) {
+        newChSel.innerHTML = appState.subjects.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+      }
+    }
+
+    function renderRenameDrawer() {
+      const grid = document.getElementById('renameInputsGrid');
+      grid.innerHTML = appState.subjects.map(s => `
+        <div>
+          <label class="block text-[11px] font-semibold text-zinc-500 mb-1">${s.id.toUpperCase()}</label>
+          <input type="text" data-sub-id="${s.id}" value="${s.name}" class="rename-sub-input w-full px-2.5 py-1.5 rounded-lg border border-zinc-300 bg-white text-xs text-zinc-800">
+        </div>
+      `).join('');
+    }
+
+    function renderChapterList() {
+      const container = document.getElementById('chapterListContainer');
+      const subjectMap = {};
+      appState.subjects.forEach(s => { subjectMap[s.id] = s.name; });
+
+      const filtered = appState.chapters.filter(ch => {
+        if (appState.selectedSubject !== 'all' && ch.subject !== appState.selectedSubject) return false;
+        if (appState.statusFilter === 'postut1' && ch.ut1) return false;
+        if (appState.statusFilter === 'ut1' && !ch.ut1) return false;
+        if (appState.statusFilter === 'low' && ch.confidence !== 'Low' && ch.confidence !== 'Unassessed') return false;
+        return true;
+      });
+
+      if (!filtered.length) {
+        container.innerHTML = `
+          <div class="p-8 text-center text-sm text-zinc-500 bg-[#F8F8F6] rounded-xl border border-dashed border-zinc-300">
+            No chapters under this filter. Switch filters above to see all chapters.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(ch => {
+        const confBadgeClass =
+          ch.confidence === 'High' ? 'bg-emerald-50 text-emerald-800 border-emerald-200' :
+          ch.confidence === 'Medium' ? 'bg-amber-50 text-amber-800 border-amber-200' :
+          ch.confidence === 'Low' ? 'bg-rose-50 text-rose-800 border-rose-200' :
+          'bg-zinc-100 text-zinc-600 border-zinc-200';
+
+        return `
+          <div class="p-3.5 sm:p-4 rounded-xl bg-[#F8F8F6] border border-zinc-200/80 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+            <div class="space-y-1 max-w-xl">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-white border border-zinc-200 text-zinc-700">${subjectMap[ch.subject] || ch.subject}</span>
+                <span class="text-[11px] text-zinc-500 font-medium">${ch.unit}</span>
+                <button type="button" data-toggle-ut1="${ch.id}" class="text-[11px] px-2 py-0.5 rounded border cursor-pointer transition ${ch.ut1 ? 'bg-emerald-100/80 border-emerald-300 text-emerald-900 font-semibold' : 'bg-amber-50 border-amber-200 text-amber-800 font-medium'}">
+                  ${ch.ut1 ? 'UT-1 Base Done' : 'Post UT-1'}
+                </button>
+              </div>
+              <div class="font-semibold text-zinc-900 text-xs sm:text-sm">${ch.title}</div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+              <div class="flex items-center gap-2 min-w-[165px]">
+                <label class="text-[11px] font-semibold text-zinc-500 whitespace-nowrap">Done:</label>
+                <input type="range" min="0" max="100" step="5" value="${ch.knowledge}" data-know-id="${ch.id}" class="know-slider w-24 accent-[#1F4E46] cursor-pointer">
+                <span class="text-xs font-bold text-[#1F4E46] w-9 text-right" id="know-val-${ch.id}">${ch.knowledge}%</span>
+              </div>
+
+              <div class="flex items-center gap-1.5">
+                <span class="text-[11px] font-semibold text-zinc-500">Confidence:</span>
+                <select data-conf-id="${ch.id}" class="conf-select px-2.5 py-1 rounded-lg border text-xs font-semibold cursor-pointer focus:outline-none ${confBadgeClass}">
+                  <option value="Unassessed" ${ch.confidence === 'Unassessed' ? 'selected' : ''}>Unassessed</option>
+                  <option value="Low" ${ch.confidence === 'Low' ? 'selected' : ''}>Low</option>
+                  <option value="Medium" ${ch.confidence === 'Medium' ? 'selected' : ''}>Medium</option>
+                  <option value="High" ${ch.confidence === 'High' ? 'selected' : ''}>High</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.know-slider').forEach(slider => {
+        slider.addEventListener('input', e => {
+          const id = e.target.getAttribute('data-know-id');
+          const val = Number(e.target.value);
+          const item = appState.chapters.find(c => c.id === id);
+          if (item) {
+            item.knowledge = val;
+            const label = document.getElementById(`know-val-${id}`);
+            if (label) label.textContent = `${val}%`;
+            saveState();
+            updateKPIsAndChart();
+          }
+        });
+      });
+
+      container.querySelectorAll('.conf-select').forEach(sel => {
+        sel.addEventListener('change', e => {
+          const id = e.target.getAttribute('data-conf-id');
+          const item = appState.chapters.find(c => c.id === id);
+          if (item) {
+            item.confidence = e.target.value;
+            saveState();
+            updateKPIsAndChart();
+            renderChapterList();
+          }
+        });
+      });
+
+      container.querySelectorAll('[data-toggle-ut1]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-toggle-ut1');
+          const item = appState.chapters.find(c => c.id === id);
+          if (item) {
+            item.ut1 = !item.ut1;
+            saveState();
+            updateKPIsAndChart();
+            renderChapterList();
+          }
+        });
+      });
+    }
+
+    function initCharts() {
+      const cfg = getScheduleConfig();
+      const ctx2 = document.getElementById('dailySplitChart').getContext('2d');
+      dailySplitChartInstance = new Chart(ctx2, {
+        type: 'doughnut',
+        data: {
+          labels: cfg.chartLabels.map(l => wrapLabel(l)),
+          datasets: [{
+            data: cfg.chartData,
+            backgroundColor: ['#1F4E46', '#B45309', '#334155'],
+            borderWidth: 2,
+            borderColor: '#F8F8F6'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '64%',
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { boxWidth: 11, font: { size: 11 }, padding: 12, color: '#3F3F46' }
+            },
+            tooltip: {
+              callbacks: {
+                label: ctx => ` ${Array.isArray(ctx.label) ? ctx.label.join(' ') : ctx.label}: ${formatHours(ctx.parsed)} (${ctx.parsed} hrs)`
+              }
+            }
+          }
+        }
+      });
+
+      const stats = computeSubjectStats();
+      const ctx3 = document.getElementById('readinessGapChart').getContext('2d');
+      readinessChartInstance = new Chart(ctx3, {
+        type: 'bar',
+        data: {
+          labels: stats.map(s => wrapLabel(s.name)),
+          datasets: [
+            {
+              label: 'Coverage (%)',
+              data: stats.map(s => s.avgKnowledge),
+              backgroundColor: '#1F4E46',
+              borderRadius: 5
+            },
+            {
+              label: 'Confidence (%)',
+              data: stats.map(s => s.avgConfidence),
+              backgroundColor: '#94A3B8',
+              borderRadius: 5
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'top',
+              labels: { boxWidth: 11, font: { size: 11 }, color: '#3F3F46' }
+            },
+            tooltip: {
+              callbacks: {
+                label: ctx => ` ${ctx.dataset.label}: ${ctx.parsed.y}%`
+              }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              max: 100,
+              grid: { color: '#F4F4F5' },
+              ticks: { font: { size: 11 }, color: '#52525B' }
+            },
+            x: {
+              grid: { display: false },
+              ticks: { font: { size: 11, weight: '600' }, color: '#27272A' }
+            }
+          }
+        }
+      });
+    }
+
+    function updateTimerDisplay() {
+      const m = Math.floor(timerState.remainingSeconds / 60);
+      const s = timerState.remainingSeconds % 60;
+      document.getElementById('timerDisplay').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function copyTextToClipboard(text, callback) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(callback).catch(() => {
+          fallbackCopy(text, callback);
+        });
+      } else {
+        fallbackCopy(text, callback);
+      }
+    }
+
+    function fallbackCopy(text, callback) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        callback();
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function bindEvents() {
+      document.querySelectorAll('.cal-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          appState.calendarFilter = btn.getAttribute('data-cal-filter');
+          document.querySelectorAll('.cal-filter-btn').forEach(b => {
+            b.classList.remove('tab-active');
+            b.classList.add('tab-inactive');
+          });
+          btn.classList.remove('tab-inactive');
+          btn.classList.add('tab-active');
+          renderCalendar();
+        });
+      });
+
+      const hoursSlider = document.getElementById('dailyHoursSlider');
+      hoursSlider.addEventListener('input', e => {
+        appState.dailyHours = Number(e.target.value);
+        saveState();
+        syncAllHoursUI();
+      });
+
+      document.querySelectorAll('.rhythm-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          appState.rhythm = btn.getAttribute('data-rhythm');
+          document.querySelectorAll('.rhythm-btn').forEach(b => {
+            b.classList.remove('tab-active');
+            b.classList.add('tab-inactive');
+          });
+          btn.classList.remove('tab-inactive');
+          btn.classList.add('tab-active');
+          renderSchedule();
+        });
+      });
+
+      document.querySelectorAll('.timer-preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (timerState.intervalId) clearInterval(timerState.intervalId);
+          timerState.running = false;
+          const mins = Number(btn.getAttribute('data-timer-mins'));
+          timerState.presetSeconds = mins * 60;
+          timerState.remainingSeconds = mins * 60;
+          document.getElementById('timerStartPauseBtn').textContent = 'Start';
+          updateTimerDisplay();
+        });
+      });
+
+      document.getElementById('timerStartPauseBtn').addEventListener('click', () => {
+        const btn = document.getElementById('timerStartPauseBtn');
+        if (timerState.running) {
+          clearInterval(timerState.intervalId);
+          timerState.running = false;
+          btn.textContent = 'Resume';
+        } else {
+          timerState.running = true;
+          btn.textContent = 'Pause';
+          timerState.intervalId = setInterval(() => {
+            if (timerState.remainingSeconds > 0) {
+              timerState.remainingSeconds -= 1;
+              updateTimerDisplay();
+            } else {
+              clearInterval(timerState.intervalId);
+              timerState.running = false;
+              btn.textContent = 'Done';
+            }
+          }, 1000);
+        }
+      });
+
+      document.getElementById('timerResetBtn').addEventListener('click', () => {
+        if (timerState.intervalId) clearInterval(timerState.intervalId);
+        timerState.running = false;
+        timerState.remainingSeconds = timerState.presetSeconds;
+        document.getElementById('timerStartPauseBtn').textContent = 'Start';
+        updateTimerDisplay();
+      });
+
+      document.getElementById('statusFilterSelect').addEventListener('change', e => {
+        appState.statusFilter = e.target.value;
+        renderChapterList();
+      });
+
+      document.getElementById('toggleAddChapterBtn').addEventListener('click', () => {
+        document.getElementById('addChapterDrawer').classList.toggle('hidden');
+      });
+
+      document.getElementById('saveNewChapterBtn').addEventListener('click', () => {
+        const subId = document.getElementById('newChSubject').value;
+        const unitVal = document.getElementById('newChUnit').value.trim() || 'Custom Topic';
+        const titleVal = document.getElementById('newChTitle').value.trim();
+        if (!titleVal) return;
+
+        appState.chapters.push({
+          id: 'custom_' + Date.now(),
+          subject: subId,
+          unit: unitVal,
+          title: titleVal,
+          knowledge: 0,
+          confidence: 'Unassessed',
+          ut1: false
+        });
+        document.getElementById('newChUnit').value = '';
+        document.getElementById('newChTitle').value = '';
+        saveState();
+        renderChapterList();
+        updateKPIsAndChart();
+      });
+
+      document.getElementById('editSubjectNamesBtn').addEventListener('click', () => {
+        const drawer = document.getElementById('renameSubjectsDrawer');
+        drawer.classList.toggle('hidden');
+        renderRenameDrawer();
+      });
+
+      document.getElementById('saveSubjectNamesBtn').addEventListener('click', () => {
+        document.querySelectorAll('.rename-sub-input').forEach(inp => {
+          const id = inp.getAttribute('data-sub-id');
+          const sub = appState.subjects.find(s => s.id === id);
+          if (sub && inp.value.trim()) {
+            sub.name = inp.value.trim();
+          }
+        });
+        saveState();
+        renderSubjectTabs();
+        renderChapterList();
+        updateKPIsAndChart();
+        document.getElementById('renameSubjectsDrawer').classList.add('hidden');
+      });
+
+      document.getElementById('clearForInputBtn').addEventListener('click', () => {
+        appState.chapters.forEach(c => {
+          c.knowledge = 0;
+          c.confidence = 'Unassessed';
+          c.ut1 = false;
+        });
+        saveState();
+        renderChapterList();
+        updateKPIsAndChart();
+      });
+
+      document.getElementById('restoreBaselineBtn').addEventListener('click', () => {
+        appState.subjects = JSON.parse(JSON.stringify(defaultSubjects));
+        appState.chapters = JSON.parse(JSON.stringify(defaultChapters));
+        saveState();
+        renderSubjectTabs();
+        renderChapterList();
+        updateKPIsAndChart();
+      });
+
+      document.getElementById('copySummaryBtn').addEventListener('click', () => {
+        const stats = computeSubjectStats();
+        const lines = [
+          'Class 12 Pre-Board 2 & Boards Progress Summary:',
+          ...stats.map(s => `- ${s.name}: Coverage ${s.avgKnowledge}% | Confidence ${s.avgConfidence}%`),
+          `Daily Study Target: ${appState.dailyHours.toFixed(1)} hrs/day (Geography First)`
+        ];
+        copyTextToClipboard(lines.join('\n'), () => {
+          const fb = document.getElementById('copyFeedback');
+          fb.textContent = 'Copied to clipboard.';
+          setTimeout(() => { fb.textContent = ''; }, 3000);
+        });
+      });
+
+      const pad = document.getElementById('quickScratchpad');
+      pad.value = appState.scratchpad;
+      pad.addEventListener('input', e => {
+        appState.scratchpad = e.target.value;
+        saveState();
+        const st = document.getElementById('scratchpadSavedStatus');
+        st.textContent = 'Saved';
+      });
+    }
+
+    loadState();
+    renderSubjectPlanTabs();
+    initCharts();
+    syncAllHoursUI();
+    renderSubjectTabs();
+    renderChapterList();
+    updateKPIsAndChart();
+    bindEvents();
+  </script>
+</body>
+</html>
