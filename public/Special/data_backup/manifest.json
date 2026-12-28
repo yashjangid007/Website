@@ -1,0 +1,4602 @@
+{
+  "generated_at": "2026-12-23 14:39:58 IST",
+  "media_base": "https://raw.githubusercontent.com/yashjangid007/Media/main",
+  "overview": {
+    "total_archive_messages": 205341,
+    "whatsapp_messages": 23619,
+    "instagram_messages": 181722,
+    "chapter_messages": 205341,
+    "unassigned_messages": 0,
+    "total_chapters": 22,
+    "total_highlights": 205
+  },
+  "unassigned": {
+    "file": "data/unassigned.json",
+    "count": 0,
+    "date_range": "None"
+  },
+  "soundtrack": [
+    {
+      "title": "Tera Fitoor — Piano Cover (Nov 30)",
+      "artist": "Yash · Entry 04 Keepsake",
+      "url": "https://raw.githubusercontent.com/yashjangid007/Media/main/audio/757646864011975.mp4",
+      "source": "archive"
+    },
+    {
+      "title": "Tera Fitoor",
+      "artist": "Keepsake Collection",
+      "url": "../Audios/Tera%20Fitoor.m4a",
+      "source": "local"
+    },
+    {
+      "title": "Lag Ja Gale",
+      "artist": "Keepsake Collection",
+      "url": "../Audios/Lag%20Ja%20Gale.m4a",
+      "source": "local"
+    },
+    {
+      "title": "Janam Janam",
+      "artist": "Keepsake Collection",
+      "url": "../Audios/Janam%20Janam%20VOCAL.m4a",
+      "source": "local"
+    },
+    {
+      "title": "Yeh Fitoor Mera",
+      "artist": "Keepsake Collection",
+      "url": "../Audios/Yeh%20Fitoor%20Mera%20V3.m4a",
+      "source": "local"
+    },
+    {
+      "title": "Sun Saathiya",
+      "artist": "Keepsake Collection",
+      "url": "../Audios/Sun%20Saathiya.m4a",
+      "source": "local"
+    },
+    {
+      "title": "Tu Chahiye",
+      "artist": "Keepsake Collection",
+      "url": "../Audios/Tu%20Chahiye%20Vocal.m4a",
+      "source": "local"
+    },
+    {
+      "title": "Aashayein",
+      "artist": "Keepsake Collection",
+      "url": "../Audios/Aashayein%20sung%20by%20YASH.wav",
+      "source": "local"
+    }
+  ],
+  "chapters": [
+    {
+      "id": 1,
+      "entry": "01",
+      "title": "Delegate of Chile",
+      "featured": false,
+      "date_label": "Nov 13 - 14, 2025",
+      "start": "2025-11-12",
+      "end": "2025-11-14",
+      "crux": "It started strictly formal on WhatsApp—Delegate of Chile proposing a bloc with Argentina, Egypt, and Norway before dropping the formality and realizing you were Vidyadhar Nagar neighbours.",
+      "file": "data/ch_01.json",
+      "stats": {
+        "total": 666,
+        "whatsapp": 666,
+        "instagram": 0,
+        "media": 0
+      },
+      "digest": {
+        "peak_day": "14 Nov 2025",
+        "peak_day_count": 389,
+        "late_night_count": 0,
+        "late_night_pct": 0,
+        "yash_count": 402,
+        "tanvi_count": 264,
+        "voice_notes": 0,
+        "top_topics": [
+          "aree",
+          "atchi",
+          "committee",
+          "bloc",
+          "sure",
+          "school"
+        ],
+        "daily_counts": [
+          {
+            "date": "2025-11-13",
+            "label": "13 Nov 2025",
+            "count": 277
+          },
+          {
+            "date": "2025-11-14",
+            "label": "14 Nov 2025",
+            "count": 389
+          }
+        ],
+        "anchors": [
+          {
+            "idx": 0,
+            "label": "Delegate of Chile Opening",
+            "cat": "milestone",
+            "main": true,
+            "date": "2025-11-13",
+            "date_pretty": "13 Nov 2025",
+            "time": "12:25 PM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "whatsapp",
+            "snippet": "Hello Delegate... This is the Delegate of Chile, Can we make a Formal Bloc for Lobbying in the committee?? Our Countries relations a..."
+          },
+          {
+            "idx": 1,
+            "label": "No Need To Be Formal",
+            "cat": "milestone",
+            "main": true,
+            "date": "2025-11-13",
+            "date_pretty": "13 Nov 2025",
+            "time": "02:18 PM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "whatsapp",
+            "snippet": "Informal lobbying, formation of bloc, anything like that is not allowed"
+          },
+          {
+            "idx": 121,
+            "label": "VDN Neighbours?",
+            "cat": "fun",
+            "main": false,
+            "date": "2025-11-13",
+            "date_pretty": "13 Nov 2025",
+            "time": "04:09 PM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "whatsapp",
+            "snippet": "You live in VDN?"
+          },
+          {
+            "idx": 497,
+            "label": "VDN Connection",
+            "cat": "love",
+            "main": false,
+            "date": "2025-11-14",
+            "date_pretty": "14 Nov 2025",
+            "time": "06:26 PM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "whatsapp",
+            "snippet": "Kabhi if you come VDN.. jaaroor bata.. sir se baate karenge... <This message was edited>"
+          }
+        ],
+        "special_indices": {
+          "0": {
+            "label": "Delegate of Chile Opening",
+            "cat": "milestone",
+            "main": true
+          },
+          "1": {
+            "label": "No Need To Be Formal",
+            "cat": "milestone",
+            "main": true
+          }
+        }
+      }
+    },
+    {
+      "id": 2,
+      "entry": "02",
+      "title": "Prayaas MUN",
+      "featured": false,
+      "date_label": "Nov 15 - 18, 2025",
+      "start": "2025-11-15",
+      "end": "2025-11-18",
+      "crux": "Committee weekend brought the first real-life spark, post-session 'do chaar sanki log chahiye' banter, the jump to Instagram DMs on Nov 17, and plotting JECRC MUN together.",
+      "file": "data/ch_02.json",
+      "stats": {
+        "total": 291,
+        "whatsapp": 282,
+        "instagram": 9,
+        "media": 1
+      },
+      "digest": {
+        "peak_day": "15 Nov 2025",
+        "peak_day_count": 113,
+        "late_night_count": 0,
+        "late_night_pct": 0,
+        "yash_count": 177,
+        "tanvi_count": 114,
+        "voice_notes": 0,
+        "top_topics": [
+          "aree",
+          "diva",
+          "wanna",
+          "jecrc",
+          "where",
+          "meet"
+        ],
+        "daily_counts": [
+          {
+            "date": "2025-11-15",
+            "label": "15 Nov 2025",
+            "count": 113
+          },
+          {
+            "date": "2025-11-16",
+            "label": "16 Nov 2025",
+            "count": 13
+          },
+          {
+            "date": "2025-11-17",
+            "label": "17 Nov 2025",
+            "count": 82
+          },
+          {
+            "date": "2025-11-18",
+            "label": "18 Nov 2025",
+            "count": 83
+          }
+        ],
+        "anchors": [
+          {
+            "idx": 15,
+            "label": "Sanki Log",
+            "cat": "fun",
+            "main": true,
+            "date": "2025-11-15",
+            "date_pretty": "15 Nov 2025",
+            "time": "06:49 PM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "whatsapp",
+            "snippet": "Bhai, do chaar sanki log chahiye <This message was edited>"
+          },
+          {
+            "idx": 132,
+            "label": "First Instagram DM",
+            "cat": "milestone",
+            "main": true,
+            "date": "2025-11-17",
+            "date_pretty": "17 Nov 2025",
+            "time": "06:55 PM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "Vedios👀"
+          },
+          {
+            "idx": 36,
+            "label": "More Sanki Stuff",
+            "cat": "fun",
+            "main": false,
+            "date": "2025-11-15",
+            "date_pretty": "15 Nov 2025",
+            "time": "07:06 PM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "whatsapp",
+            "snippet": "Tu ? Sanki nahi hai?"
+          },
+          {
+            "idx": 219,
+            "label": "JECRC MUN Hunt",
+            "cat": "milestone",
+            "main": false,
+            "date": "2025-11-18",
+            "date_pretty": "18 Nov 2025",
+            "time": "08:51 PM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "whatsapp",
+            "snippet": "JECRC toh Final hogaya"
+          },
+          {
+            "idx": 227,
+            "label": "Zero Hour Summit",
+            "cat": "fun",
+            "main": false,
+            "date": "2025-11-18",
+            "date_pretty": "18 Nov 2025",
+            "time": "08:53 PM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "whatsapp",
+            "snippet": "Zero hour summit in jecrc, vo to aaj hi thi"
+          }
+        ],
+        "special_indices": {
+          "15": {
+            "label": "Sanki Log",
+            "cat": "fun",
+            "main": true
+          },
+          "132": {
+            "label": "First Instagram DM",
+            "cat": "milestone",
+            "main": true
+          }
+        }
+      }
+    },
+    {
+      "id": 3,
+      "entry": "03",
+      "title": "Lag Ja Gale",
+      "featured": false,
+      "date_label": "Nov 19 - 25, 2025",
+      "start": "2025-11-19",
+      "end": "2025-11-25",
+      "crux": "JECRC UNSC prep (UK vs. India) turned into music and inside jokes—the Lag Ja Gale reaction on Nov 20, 'suck-sess' coaching, and the Charcha Talk Show Episode 7 win on Nov 25.",
+      "file": "data/ch_03.json",
+      "stats": {
+        "total": 558,
+        "whatsapp": 435,
+        "instagram": 123,
+        "media": 1
+      },
+      "digest": {
+        "peak_day": "20 Nov 2025",
+        "peak_day_count": 271,
+        "late_night_count": 0,
+        "late_night_pct": 0,
+        "yash_count": 333,
+        "tanvi_count": 225,
+        "voice_notes": 1,
+        "top_topics": [
+          "aree",
+          "india",
+          "atchaa",
+          "speech",
+          "diya",
+          "bata"
+        ],
+        "daily_counts": [
+          {
+            "date": "2025-11-19",
+            "label": "19 Nov 2025",
+            "count": 100
+          },
+          {
+            "date": "2025-11-20",
+            "label": "20 Nov 2025",
+            "count": 271
+          },
+          {
+            "date": "2025-11-21",
+            "label": "21 Nov 2025",
+            "count": 26
+          },
+          {
+            "date": "2025-11-23",
+            "label": "23 Nov 2025",
+            "count": 104
+          },
+          {
+            "date": "2025-11-24",
+            "label": "24 Nov 2025",
+            "count": 44
+          },
+          {
+            "date": "2025-11-25",
+            "label": "25 Nov 2025",
+            "count": 13
+          }
+        ],
+        "anchors": [
+          {
+            "idx": 315,
+            "label": "Lag Ja Gale Reaction",
+            "cat": "music",
+            "main": true,
+            "date": "2025-11-20",
+            "date_pretty": "20 Nov 2025",
+            "time": "07:30 PM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "whatsapp",
+            "snippet": "aree.. i though ki you just Heard Lag Ja Gale and uss mein hi itana bol diya"
+          },
+          {
+            "idx": 104,
+            "label": "UNSC Prep: UK or India",
+            "cat": "milestone",
+            "main": false,
+            "date": "2025-11-20",
+            "date_pretty": "20 Nov 2025",
+            "time": "03:37 PM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "whatsapp",
+            "snippet": "What should i take in UNSC in the JECRC according to u??? UK or India?"
+          },
+          {
+            "idx": 397,
+            "label": "Are You In Charcha?",
+            "cat": "fun",
+            "main": false,
+            "date": "2025-11-23",
+            "date_pretty": "23 Nov 2025",
+            "time": "08:40 PM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "whatsapp",
+            "snippet": "Are you in charcha?"
+          },
+          {
+            "idx": 501,
+            "label": "Suck-Sess Coaching",
+            "cat": "fun",
+            "main": false,
+            "date": "2025-11-24",
+            "date_pretty": "24 Nov 2025",
+            "time": "08:01 PM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "Padhlo abh \"Suck-Sess\" Coaching se.... Exams Aarahe hai and PYQ of LKG Super important...."
+          },
+          {
+            "idx": 508,
+            "label": "Voice Note Compliment",
+            "cat": "love",
+            "main": false,
+            "date": "2025-11-24",
+            "date_pretty": "24 Nov 2025",
+            "time": "08:03 PM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "so good reasoning"
+          },
+          {
+            "idx": 550,
+            "label": "Charcha Episode 7 Win",
+            "cat": "milestone",
+            "main": false,
+            "date": "2025-11-25",
+            "date_pretty": "25 Nov 2025",
+            "time": "07:07 PM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "whatsapp",
+            "snippet": "Good evening, everyone, Thank you for participating in Charcha Talk Show – Episode 7 🎙️✨ We are pleased to announce the winners 🏆: G..."
+          }
+        ],
+        "special_indices": {
+          "315": {
+            "label": "Lag Ja Gale Reaction",
+            "cat": "music",
+            "main": true
+          }
+        }
+      }
+    },
+    {
+      "id": 4,
+      "entry": "04",
+      "title": "TDS & Tera Fitoor",
+      "featured": false,
+      "date_label": "Nov 26 - Dec 02, 2025",
+      "start": "2025-11-26",
+      "end": "2025-12-02",
+      "crux": "The real shift from casual friends to 2 AM confidants. After 'stop multitasking for 10 mins', 4-level TDS rules, the female EB dare, and Canva showcases came the unforgettable Nov 30 Tera Fitoor piano recording.",
+      "file": "data/ch_04.json",
+      "stats": {
+        "total": 4567,
+        "whatsapp": 1125,
+        "instagram": 3442,
+        "media": 192
+      },
+      "digest": {
+        "peak_day": "02 Dec 2025",
+        "peak_day_count": 1488,
+        "late_night_count": 455,
+        "late_night_pct": 10,
+        "yash_count": 2661,
+        "tanvi_count": 1906,
+        "voice_notes": 138,
+        "top_topics": [
+          "aree",
+          "when",
+          "school",
+          "wanna",
+          "bata",
+          "phir"
+        ],
+        "daily_counts": [
+          {
+            "date": "2025-11-26",
+            "label": "26 Nov 2025",
+            "count": 34
+          },
+          {
+            "date": "2025-11-28",
+            "label": "28 Nov 2025",
+            "count": 273
+          },
+          {
+            "date": "2025-11-29",
+            "label": "29 Nov 2025",
+            "count": 699
+          },
+          {
+            "date": "2025-11-30",
+            "label": "30 Nov 2025",
+            "count": 1283
+          },
+          {
+            "date": "2025-12-01",
+            "label": "01 Dec 2025",
+            "count": 790
+          },
+          {
+            "date": "2025-12-02",
+            "label": "02 Dec 2025",
+            "count": 1488
+          }
+        ],
+        "anchors": [
+          {
+            "idx": 2170,
+            "label": "Tera Fitoor — Piano Cover Audio",
+            "cat": "music",
+            "main": true,
+            "date": "2025-11-30",
+            "date_pretty": "30 Nov 2025",
+            "time": "08:52 PM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "Tera Fitoor — Piano Cover Audio (Nov 30, 09:33 PM IST)",
+            "audio_url": "https://raw.githubusercontent.com/yashjangid007/Media/main/audio/757646864011975.mp4"
+          },
+          {
+            "idx": 25,
+            "label": "Setting Up the Piano Tone",
+            "cat": "music",
+            "main": false,
+            "date": "2025-11-26",
+            "date_pretty": "26 Nov 2025",
+            "time": "09:07 PM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "THE TICKETS ARE FINALLY LIVE! 🎟🔥 Jaipur, get ready for a night that’s louder than your playlist and crazier than your weekends! ⚡ EA..."
+          },
+          {
+            "idx": 253,
+            "label": "Stop Multitasking for 10 Mins",
+            "cat": "fun",
+            "main": false,
+            "date": "2025-11-28",
+            "date_pretty": "28 Nov 2025",
+            "time": "11:14 PM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "whatsapp",
+            "snippet": "We can play TDS too"
+          },
+          {
+            "idx": 566,
+            "label": "Family Pressure & Expectations",
+            "cat": "deep",
+            "main": false,
+            "date": "2025-11-29",
+            "date_pretty": "29 Nov 2025",
+            "time": "09:02 PM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "whatsapp",
+            "snippet": "Ye to family convo me eavesdropping ho gayii🤣🤣"
+          },
+          {
+            "idx": 600,
+            "label": "Radhalal on the Piano",
+            "cat": "music",
+            "main": false,
+            "date": "2025-11-29",
+            "date_pretty": "29 Nov 2025",
+            "time": "09:15 PM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "whatsapp",
+            "snippet": "tabh tak i am Playimg piano and doing other stuff"
+          },
+          {
+            "idx": 676,
+            "label": "Propose a Female EB Dare",
+            "cat": "fun",
+            "main": false,
+            "date": "2025-11-29",
+            "date_pretty": "29 Nov 2025",
+            "time": "10:59 PM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "Dare kaise hoga yr?"
+          },
+          {
+            "idx": 809,
+            "label": "First Honest Answer",
+            "cat": "deep",
+            "main": false,
+            "date": "2025-11-29",
+            "date_pretty": "29 Nov 2025",
+            "time": "11:24 PM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "Hm...honestly, doesnt even depend who they are First instinct would be to step aside,,, if nothing changes, id turn around and give..."
+          },
+          {
+            "idx": 1388,
+            "label": "Better People Ahead (1:11 AM)",
+            "cat": "deep",
+            "main": false,
+            "date": "2025-11-30",
+            "date_pretty": "30 Nov 2025",
+            "time": "01:11 AM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "You jnow when god re.oces people from your life, even tough it hurts, it means he is planning to introduce better people that will t..."
+          },
+          {
+            "idx": 2172,
+            "label": "You've Heard of Tera Fitoor?",
+            "cat": "music",
+            "main": false,
+            "date": "2025-11-30",
+            "date_pretty": "30 Nov 2025",
+            "time": "08:53 PM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "Youve heard of tera fitoor?"
+          },
+          {
+            "idx": 2181,
+            "label": "Piano Before Sleep",
+            "cat": "music",
+            "main": false,
+            "date": "2025-11-30",
+            "date_pretty": "30 Nov 2025",
+            "time": "08:53 PM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "i am playing piano right now vaise bhi"
+          },
+          {
+            "idx": 2230,
+            "label": "Me Not Liked It, Me Love It",
+            "cat": "love",
+            "main": false,
+            "date": "2025-11-30",
+            "date_pretty": "30 Nov 2025",
+            "time": "09:33 PM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "whatsapp",
+            "snippet": "Me not liked it"
+          }
+        ],
+        "special_indices": {
+          "2170": {
+            "label": "Tera Fitoor — Piano Cover Audio",
+            "cat": "music",
+            "main": true
+          }
+        }
+      }
+    },
+    {
+      "id": 5,
+      "entry": "05",
+      "title": "Almost Confessions",
+      "featured": false,
+      "date_label": "Dec 03 - 06, 2025",
+      "start": "2025-12-03",
+      "end": "2025-12-06",
+      "crux": "Tanvi explained her low social battery while admitting you had become her 'kuchi puchi friend'. Four nights of 'Almost Confessions', deep 'TALK' talk, and Dec 6 coaching banter.",
+      "file": "data/ch_05.json",
+      "stats": {
+        "total": 2836,
+        "whatsapp": 199,
+        "instagram": 2637,
+        "media": 126
+      },
+      "digest": {
+        "peak_day": "06 Dec 2025",
+        "peak_day_count": 1010,
+        "late_night_count": 76,
+        "late_night_pct": 3,
+        "yash_count": 1631,
+        "tanvi_count": 1205,
+        "voice_notes": 79,
+        "top_topics": [
+          "aree",
+          "when",
+          "yash",
+          "school",
+          "talk",
+          "wahh"
+        ],
+        "daily_counts": [
+          {
+            "date": "2025-12-03",
+            "label": "03 Dec 2025",
+            "count": 440
+          },
+          {
+            "date": "2025-12-04",
+            "label": "04 Dec 2025",
+            "count": 838
+          },
+          {
+            "date": "2025-12-05",
+            "label": "05 Dec 2025",
+            "count": 548
+          },
+          {
+            "date": "2025-12-06",
+            "label": "06 Dec 2025",
+            "count": 1010
+          }
+        ],
+        "anchors": [
+          {
+            "idx": 82,
+            "label": "Kuchi Puchi Friend",
+            "cat": "love",
+            "main": true,
+            "date": "2025-12-03",
+            "date_pretty": "03 Dec 2025",
+            "time": "03:16 PM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "But i didnt mean that, i meant ki...i didnt mean it that way, i really appreciate that we talk so much and youve become such a kuchi..."
+          },
+          {
+            "idx": 935,
+            "label": "Almost Confessions Game",
+            "cat": "milestone",
+            "main": true,
+            "date": "2025-12-04",
+            "date_pretty": "04 Dec 2025",
+            "time": "09:45 PM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "1)Almost Confessions Both players have to reveal 50% of the truth, and the other can guess the rest. Example: “There’s one moment wi..."
+          },
+          {
+            "idx": 15,
+            "label": "Social Battery Confession",
+            "cat": "deep",
+            "main": false,
+            "date": "2025-12-03",
+            "date_pretty": "03 Dec 2025",
+            "time": "12:47 PM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "Soo,,, i have a social battery, a limit to which i can handle all these things"
+          },
+          {
+            "idx": 16,
+            "label": "Deep 'TALK' Talk",
+            "cat": "deep",
+            "main": false,
+            "date": "2025-12-03",
+            "date_pretty": "03 Dec 2025",
+            "time": "12:47 PM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "So, 1. like i cant talk many people at one time 2. I cant talk to one person all the time (Only person i call daily whenever im free..."
+          },
+          {
+            "idx": 186,
+            "label": "Secret Late-Night Song Recording",
+            "cat": "music",
+            "main": false,
+            "date": "2025-12-03",
+            "date_pretty": "03 Dec 2025",
+            "time": "08:03 PM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "I will send it Late then... surprise for you ofc... Abhi ghar wale sochenge ki kyu record kar raha hai song..."
+          },
+          {
+            "idx": 906,
+            "label": "Social Psychology & Human Behavior",
+            "cat": "deep",
+            "main": false,
+            "date": "2025-12-04",
+            "date_pretty": "04 Dec 2025",
+            "time": "08:59 PM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "Subah wala human behavior batati hu tujhe mast concept h"
+          },
+          {
+            "idx": 1040,
+            "label": "Unfiltered Prayaas Debrief",
+            "cat": "fun",
+            "main": false,
+            "date": "2025-12-04",
+            "date_pretty": "04 Dec 2025",
+            "time": "10:05 PM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "For me, i sometimes like to learn about social psychology, human behaviour, dark side of these stuff and all, it just...guves me the..."
+          },
+          {
+            "idx": 1202,
+            "label": "No Need to Become 'Normal'",
+            "cat": "deep",
+            "main": false,
+            "date": "2025-12-04",
+            "date_pretty": "04 Dec 2025",
+            "time": "10:36 PM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "Hm, you need to identify whats happening, whats bothering you, and then no need to try to resolve it and become \"normal\" cauze those..."
+          },
+          {
+            "idx": 1922,
+            "label": "Dec 6 Late-Night Jokes",
+            "cat": "fun",
+            "main": false,
+            "date": "2025-12-06",
+            "date_pretty": "06 Dec 2025",
+            "time": "10:40 AM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "This is me... when trying to impose displine as the DHB in the lower classes... 😅😅😅🤣🤣"
+          }
+        ],
+        "special_indices": {
+          "82": {
+            "label": "Kuchi Puchi Friend",
+            "cat": "love",
+            "main": true
+          },
+          "935": {
+            "label": "Almost Confessions Game",
+            "cat": "milestone",
+            "main": true
+          }
+        }
+      }
+    },
+    {
+      "id": 6,
+      "entry": "06",
+      "title": "Life Path 11 & Safe Space",
+      "featured": false,
+      "date_label": "Dec 07 - 14, 2025",
+      "start": "2025-12-07",
+      "end": "2025-12-14",
+      "crux": "From '1st Impression to Current Status' ('not my usual type... too chatty') to Pisces-Aries & Life Path 11 numerology on Dec 11, a 3 AM safe-space rant, the 'bad boy' x Shatter Me mix-up, and the terrace lockout.",
+      "file": "data/ch_06.json",
+      "stats": {
+        "total": 5691,
+        "whatsapp": 149,
+        "instagram": 5542,
+        "media": 269
+      },
+      "digest": {
+        "peak_day": "11 Dec 2025",
+        "peak_day_count": 1422,
+        "late_night_count": 1142,
+        "late_night_pct": 20,
+        "yash_count": 3137,
+        "tanvi_count": 2554,
+        "voice_notes": 165,
+        "top_topics": [
+          "yash",
+          "aree",
+          "love",
+          "things",
+          "when",
+          "explore"
+        ],
+        "daily_counts": [
+          {
+            "date": "2025-12-07",
+            "label": "07 Dec 2025",
+            "count": 632
+          },
+          {
+            "date": "2025-12-08",
+            "label": "08 Dec 2025",
+            "count": 677
+          },
+          {
+            "date": "2025-12-09",
+            "label": "09 Dec 2025",
+            "count": 706
+          },
+          {
+            "date": "2025-12-10",
+            "label": "10 Dec 2025",
+            "count": 187
+          },
+          {
+            "date": "2025-12-11",
+            "label": "11 Dec 2025",
+            "count": 1422
+          },
+          {
+            "date": "2025-12-12",
+            "label": "12 Dec 2025",
+            "count": 492
+          },
+          {
+            "date": "2025-12-13",
+            "label": "13 Dec 2025",
+            "count": 1220
+          },
+          {
+            "date": "2025-12-14",
+            "label": "14 Dec 2025",
+            "count": 355
+          }
+        ],
+        "anchors": [
+          {
+            "idx": 903,
+            "label": "1st Impression to Current Status",
+            "cat": "milestone",
+            "main": true,
+            "date": "2025-12-08",
+            "date_pretty": "08 Dec 2025",
+            "time": "08:37 PM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "1st impression...i thought you were too chatty cause remember how you wanted me to know that personn....um kya naam tha yaad nahi ....."
+          },
+          {
+            "idx": 904,
+            "label": "3 AM Safe Space Rant",
+            "cat": "deep",
+            "main": true,
+            "date": "2025-12-08",
+            "date_pretty": "08 Dec 2025",
+            "time": "08:40 PM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "Current status: Youve become a very imp part of my life. Like i basically talk to you all the time, and its fun and well...theres so..."
+          },
+          {
+            "idx": 2316,
+            "label": "Life Path 11 Numerology",
+            "cat": "milestone",
+            "main": true,
+            "date": "2025-12-11",
+            "date_pretty": "11 Dec 2025",
+            "time": "01:19 AM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "Mine is Aries"
+          },
+          {
+            "idx": 902,
+            "label": "1st Impression: Too Chatty",
+            "cat": "fun",
+            "main": false,
+            "date": "2025-12-08",
+            "date_pretty": "08 Dec 2025",
+            "time": "08:33 PM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "1st Impression to Current Status.... after all that BIG PARA... What do you think about me ki why i don;t have a bandi in currently..."
+          },
+          {
+            "idx": 962,
+            "label": "Random Piano Demo",
+            "cat": "music",
+            "main": false,
+            "date": "2025-12-08",
+            "date_pretty": "08 Dec 2025",
+            "time": "08:57 PM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "Tune hi nola thaa,, batane ko"
+          },
+          {
+            "idx": 1003,
+            "label": "Super Close Friends Gratitude",
+            "cat": "love",
+            "main": false,
+            "date": "2025-12-08",
+            "date_pretty": "08 Dec 2025",
+            "time": "09:07 PM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "and now. currently.. we have become SUPER CLOSE FRIENDS"
+          },
+          {
+            "idx": 1107,
+            "label": "Kishore Kumar & AR Rahman Playlist",
+            "cat": "music",
+            "main": false,
+            "date": "2025-12-08",
+            "date_pretty": "08 Dec 2025",
+            "time": "09:34 PM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "1) Old Songs:- Kishore Kumar, AR Raheman, Lata Ji, RD Burman and Much More [Romantic Songs on TOP... emotional and depressong next....."
+          },
+          {
+            "idx": 4515,
+            "label": "Terrace Lockout",
+            "cat": "fun",
+            "main": false,
+            "date": "2025-12-13",
+            "date_pretty": "13 Dec 2025",
+            "time": "08:29 PM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "Terrace"
+          },
+          {
+            "idx": 4954,
+            "label": "Bad Boy x Shatter Me Mix-Up",
+            "cat": "fun",
+            "main": false,
+            "date": "2025-12-13",
+            "date_pretty": "13 Dec 2025",
+            "time": "10:49 PM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "am i a bad boy according to you?"
+          }
+        ],
+        "special_indices": {
+          "903": {
+            "label": "1st Impression to Current Status",
+            "cat": "milestone",
+            "main": true
+          },
+          "2316": {
+            "label": "Life Path 11 Numerology",
+            "cat": "milestone",
+            "main": true
+          },
+          "904": {
+            "label": "3 AM Safe Space Rant",
+            "cat": "deep",
+            "main": true
+          }
+        }
+      }
+    },
+    {
+      "id": 7,
+      "entry": "07",
+      "title": "The 0.1% Fear",
+      "featured": false,
+      "date_label": "Dec 15 - 18, 2025",
+      "start": "2025-12-15",
+      "end": "2025-12-18",
+      "crux": "The quiet, high-stakes pause right before jumping. A 1 AM philosophy talk on 'loving who they are vs. what they do', 'Partner FOREVER', 'hazaro sawal', and facing the 0.1% fear of falling.",
+      "file": "data/ch_07.json",
+      "stats": {
+        "total": 3991,
+        "whatsapp": 88,
+        "instagram": 3903,
+        "media": 152
+      },
+      "digest": {
+        "peak_day": "17 Dec 2025",
+        "peak_day_count": 1535,
+        "late_night_count": 1029,
+        "late_night_pct": 26,
+        "yash_count": 2384,
+        "tanvi_count": 1607,
+        "voice_notes": 64,
+        "top_topics": [
+          "when",
+          "yash",
+          "love",
+          "bata",
+          "yeahh",
+          "talk"
+        ],
+        "daily_counts": [
+          {
+            "date": "2025-12-15",
+            "label": "15 Dec 2025",
+            "count": 657
+          },
+          {
+            "date": "2025-12-16",
+            "label": "16 Dec 2025",
+            "count": 549
+          },
+          {
+            "date": "2025-12-17",
+            "label": "17 Dec 2025",
+            "count": 1535
+          },
+          {
+            "date": "2025-12-18",
+            "label": "18 Dec 2025",
+            "count": 1250
+          }
+        ],
+        "anchors": [
+          {
+            "idx": 110,
+            "label": "Loving Who They Are vs What They Do",
+            "cat": "deep",
+            "main": true,
+            "date": "2025-12-15",
+            "date_pretty": "15 Dec 2025",
+            "time": "01:08 AM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "What if you were everrr in a situation where you realised that you didnt actually like someome for them but for what they did for yo..."
+          },
+          {
+            "idx": 1161,
+            "label": "Partner FOREVER",
+            "cat": "love",
+            "main": true,
+            "date": "2025-12-16",
+            "date_pretty": "16 Dec 2025",
+            "time": "11:44 PM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "I wanna be your Partner in this world which still hold a great amount of troves for us.... FOREVER AND EVER"
+          },
+          {
+            "idx": 3444,
+            "label": "The 0.1% Fear of Falling",
+            "cat": "milestone",
+            "main": true,
+            "date": "2025-12-18",
+            "date_pretty": "18 Dec 2025",
+            "time": "10:25 PM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "You see like ive told you before about my ex and that guy that made fake ids, soo liek they are in my class again, together this tim..."
+          },
+          {
+            "idx": 593,
+            "label": "Late-Night Music Exchange",
+            "cat": "music",
+            "main": false,
+            "date": "2025-12-15",
+            "date_pretty": "15 Dec 2025",
+            "time": "09:52 PM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "Like any bullying, disrespect to teachers, abusing, anything, wrute repetatuce behaviour"
+          },
+          {
+            "idx": 1330,
+            "label": "1 AM Philosophy Talk",
+            "cat": "deep",
+            "main": false,
+            "date": "2025-12-17",
+            "date_pretty": "17 Dec 2025",
+            "time": "12:10 AM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "meri dedication.. loyalty and my STUBBORN NESSS"
+          },
+          {
+            "idx": 1665,
+            "label": "Hazaro Sawal",
+            "cat": "deep",
+            "main": false,
+            "date": "2025-12-17",
+            "date_pretty": "17 Dec 2025",
+            "time": "01:14 AM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "(Dekh ek baat bata deti hu, mai itni aasani se official nahi kar paungi, hazaro sawal hai, hazaro baate hai, jab tak mujhe secure fe..."
+          }
+        ],
+        "special_indices": {
+          "110": {
+            "label": "Loving Who They Are vs What They Do",
+            "cat": "deep",
+            "main": true
+          },
+          "1161": {
+            "label": "Partner FOREVER",
+            "cat": "love",
+            "main": true
+          },
+          "3444": {
+            "label": "The 0.1% Fear of Falling",
+            "cat": "milestone",
+            "main": true
+          }
+        }
+      }
+    },
+    {
+      "id": 8,
+      "entry": "08",
+      "title": "1:11 AM",
+      "featured": true,
+      "date_label": "Dec 19 - 20, 2025",
+      "start": "2025-12-19",
+      "end": "2025-12-20",
+      "crux": "Before saying yes, you laid down real ground rules on December 19—then at 1:11 AM on December 20, 'I' officially became 'Us', followed by Pehli Nazar Mein, Aa Chal Ke Tujhe, introducing Manan, and live piano.",
+      "file": "data/ch_08.json",
+      "stats": {
+        "total": 2555,
+        "whatsapp": 468,
+        "instagram": 2087,
+        "media": 76
+      },
+      "digest": {
+        "peak_day": "20 Dec 2025",
+        "peak_day_count": 1393,
+        "late_night_count": 759,
+        "late_night_pct": 30,
+        "yash_count": 1509,
+        "tanvi_count": 1046,
+        "voice_notes": 36,
+        "top_topics": [
+          "yeahh",
+          "love",
+          "aree",
+          "bata",
+          "when",
+          "yash"
+        ],
+        "daily_counts": [
+          {
+            "date": "2025-12-19",
+            "label": "19 Dec 2025",
+            "count": 1162
+          },
+          {
+            "date": "2025-12-20",
+            "label": "20 Dec 2025",
+            "count": 1393
+          }
+        ],
+        "anchors": [
+          {
+            "idx": 830,
+            "label": "Ground Rules: Grow Together",
+            "cat": "milestone",
+            "main": true,
+            "date": "2025-12-19",
+            "date_pretty": "19 Dec 2025",
+            "time": "10:30 PM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "(For us) 1. I need us to grow together, i dont hold u back, u dont hold me back, instead we grow and push each other towards our goa..."
+          },
+          {
+            "idx": 1418,
+            "label": "1:11 AM — 'I' Became 'Us'",
+            "cat": "milestone",
+            "main": true,
+            "date": "2025-12-20",
+            "date_pretty": "20 Dec 2025",
+            "time": "01:11 AM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "You started a video chat"
+          },
+          {
+            "idx": 2113,
+            "label": "First 'Meri Jaan' Exchange",
+            "cat": "love",
+            "main": true,
+            "date": "2025-12-20",
+            "date_pretty": "20 Dec 2025",
+            "time": "09:38 PM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "theek hai meri jaan?"
+          },
+          {
+            "idx": 15,
+            "label": "Mind Processing Every Possibility",
+            "cat": "deep",
+            "main": false,
+            "date": "2025-12-19",
+            "date_pretty": "19 Dec 2025",
+            "time": "12:03 AM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "i am a certifies overthinker u know"
+          },
+          {
+            "idx": 109,
+            "label": "Nickname: Khaman Dhoklaa",
+            "cat": "fun",
+            "main": false,
+            "date": "2025-12-19",
+            "date_pretty": "19 Dec 2025",
+            "time": "12:21 AM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "as your Khaman Dhokla..."
+          },
+          {
+            "idx": 592,
+            "label": "Live PC + Piano Recording",
+            "cat": "music",
+            "main": false,
+            "date": "2025-12-19",
+            "date_pretty": "19 Dec 2025",
+            "time": "09:17 PM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "Tommorow, ill go to school half day for farewell preps (me incharge) and then to an open mic with my friends and mam ig will be ther..."
+          },
+          {
+            "idx": 757,
+            "label": "Introducing You to Manan",
+            "cat": "milestone",
+            "main": false,
+            "date": "2025-12-19",
+            "date_pretty": "19 Dec 2025",
+            "time": "09:56 PM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "Like palak and manan and jiya and liza,,, everyone is just suffering and even im clearing up messes still....youre such a good perso..."
+          },
+          {
+            "idx": 807,
+            "label": "Real World & Mutual Expectations",
+            "cat": "deep",
+            "main": false,
+            "date": "2025-12-19",
+            "date_pretty": "19 Dec 2025",
+            "time": "10:16 PM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "But what about his expectations or NEEDS ? What r YOUR needs n expected from a relationship"
+          },
+          {
+            "idx": 850,
+            "label": "Always Be Frank with Me",
+            "cat": "deep",
+            "main": false,
+            "date": "2025-12-19",
+            "date_pretty": "19 Dec 2025",
+            "time": "10:38 PM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "improve ka toh pata nahi but... 1) Always be Frank with me.. if you see me wrong... JUST TELL ME TO MY FACE.. [ i never take anyone..."
+          },
+          {
+            "idx": 1384,
+            "label": "Pehli Nazar Mein",
+            "cat": "music",
+            "main": false,
+            "date": "2025-12-20",
+            "date_pretty": "20 Dec 2025",
+            "time": "12:58 AM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "Pehli nazar mein hi tumne kuch aisa jaadu kar diya, jaise background mein “Pehli Nazar Mein” dheere se bajne laga ho aur meri duniya..."
+          },
+          {
+            "idx": 1395,
+            "label": "Aa Chal Ke Tujhe Feeling",
+            "cat": "music",
+            "main": false,
+            "date": "2025-12-20",
+            "date_pretty": "20 Dec 2025",
+            "time": "01:06 AM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "Aap meri \"aa chal ke tujhe mai leke chalu ek aise gagan ke tale...jaha gam bhi na ho, aasu bhi na hoo...bas pyaar hi pyaar pale....\"..."
+          }
+        ],
+        "special_indices": {
+          "1418": {
+            "label": "1:11 AM — 'I' Became 'Us'",
+            "cat": "milestone",
+            "main": true
+          },
+          "830": {
+            "label": "Ground Rules: Grow Together",
+            "cat": "milestone",
+            "main": true
+          },
+          "2113": {
+            "label": "First 'Meri Jaan' Exchange",
+            "cat": "love",
+            "main": true
+          }
+        }
+      }
+    },
+    {
+      "id": 9,
+      "entry": "09",
+      "title": "Mujhe Prem Hai Tujhse",
+      "featured": false,
+      "date_label": "Dec 21 - 25, 2025",
+      "start": "2025-12-21",
+      "end": "2025-12-25",
+      "crux": "The first real week together peaked on the winter solstice. After breaking down how heavy it feels to always be 'the strong one', Tanvi dropped her unfiltered confession: 'ki mujhe PREM HAI TUJHSE... today I fell in love with you'.",
+      "file": "data/ch_09.json",
+      "stats": {
+        "total": 8514,
+        "whatsapp": 1028,
+        "instagram": 7486,
+        "media": 305
+      },
+      "digest": {
+        "peak_day": "25 Dec 2025",
+        "peak_day_count": 2726,
+        "late_night_count": 1156,
+        "late_night_pct": 14,
+        "yash_count": 5216,
+        "tanvi_count": 3298,
+        "voice_notes": 102,
+        "top_topics": [
+          "love",
+          "when",
+          "yash",
+          "talk",
+          "right",
+          "bata"
+        ],
+        "daily_counts": [
+          {
+            "date": "2025-12-21",
+            "label": "21 Dec 2025",
+            "count": 1177
+          },
+          {
+            "date": "2025-12-22",
+            "label": "22 Dec 2025",
+            "count": 1437
+          },
+          {
+            "date": "2025-12-23",
+            "label": "23 Dec 2025",
+            "count": 2152
+          },
+          {
+            "date": "2025-12-24",
+            "label": "24 Dec 2025",
+            "count": 1022
+          },
+          {
+            "date": "2025-12-25",
+            "label": "25 Dec 2025",
+            "count": 2726
+          }
+        ],
+        "anchors": [
+          {
+            "idx": 2236,
+            "label": "I Promise to Stay",
+            "cat": "love",
+            "main": true,
+            "date": "2025-12-22",
+            "date_pretty": "22 Dec 2025",
+            "time": "09:38 PM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "I promise to stay...even uf you make mistakes...ill correct them (to an enxtent, as far as my self respect us intact) and alwaysss b..."
+          },
+          {
+            "idx": 3305,
+            "label": "Mujhe PREM HAI TUJHSE",
+            "cat": "love",
+            "main": true,
+            "date": "2025-12-23",
+            "date_pretty": "23 Dec 2025",
+            "time": "03:03 AM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "ki mujhe PREM HAI TUJHSE"
+          },
+          {
+            "idx": 31,
+            "label": "Hello Ooo Mere Khaman Dhokle",
+            "cat": "fun",
+            "main": false,
+            "date": "2025-12-21",
+            "date_pretty": "21 Dec 2025",
+            "time": "09:16 AM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "Good morning mere khaman dhoklee😘😘🥰🥰😘🥰😘❤️💖✨️✨️💖❤️❤️"
+          },
+          {
+            "idx": 68,
+            "label": "Longest Night of the Year",
+            "cat": "milestone",
+            "main": false,
+            "date": "2025-12-21",
+            "date_pretty": "21 Dec 2025",
+            "time": "10:31 AM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "Its gonna be the longest night of the year today (edited)"
+          },
+          {
+            "idx": 1192,
+            "label": "I Feel Lucky With You",
+            "cat": "love",
+            "main": false,
+            "date": "2025-12-22",
+            "date_pretty": "22 Dec 2025",
+            "time": "01:16 AM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "Thats whyyy I love you sooooooooo much...honestly I feel lucky, any issue, anything im uncomfortable with...I say it and it never he..."
+          },
+          {
+            "idx": 1197,
+            "label": "Janam Janam Song Recording",
+            "cat": "music",
+            "main": false,
+            "date": "2025-12-22",
+            "date_pretty": "22 Dec 2025",
+            "time": "03:24 AM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "Janam janam me audio kab add karega?"
+          },
+          {
+            "idx": 1337,
+            "label": "Finding the Torch of Light",
+            "cat": "deep",
+            "main": false,
+            "date": "2025-12-22",
+            "date_pretty": "22 Dec 2025",
+            "time": "07:50 AM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "like.. it means ki... Beacuse it is the longest night... we find new begining.. and u know.. finding the torch of light in this crue..."
+          },
+          {
+            "idx": 1347,
+            "label": "Don't Forget Your Bestie Palak",
+            "cat": "deep",
+            "main": false,
+            "date": "2025-12-22",
+            "date_pretty": "22 Dec 2025",
+            "time": "07:51 AM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "Kahe ke, mere shoes palak ke ghar pe hai"
+          },
+          {
+            "idx": 1437,
+            "label": "Prayaas Throwback Confession",
+            "cat": "milestone",
+            "main": false,
+            "date": "2025-12-22",
+            "date_pretty": "22 Dec 2025",
+            "time": "08:02 AM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "First time.."
+          },
+          {
+            "idx": 2245,
+            "label": "Letting Go of Being 'The Strong One'",
+            "cat": "deep",
+            "main": false,
+            "date": "2025-12-22",
+            "date_pretty": "22 Dec 2025",
+            "time": "09:39 PM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "and always be"
+          },
+          {
+            "idx": 3241,
+            "label": "Thank You For Standing By Me",
+            "cat": "love",
+            "main": false,
+            "date": "2025-12-23",
+            "date_pretty": "23 Dec 2025",
+            "time": "02:56 AM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "Thank you for never making me feel like that"
+          }
+        ],
+        "special_indices": {
+          "2236": {
+            "label": "I Promise to Stay",
+            "cat": "love",
+            "main": true
+          },
+          "3305": {
+            "label": "Mujhe PREM HAI TUJHSE",
+            "cat": "love",
+            "main": true
+          }
+        }
+      }
+    },
+    {
+      "id": 10,
+      "entry": "10",
+      "title": "Khaman Dhokla & First Storms",
+      "featured": false,
+      "date_label": "Dec 26 - 29, 2025",
+      "start": "2025-12-26",
+      "end": "2025-12-29",
+      "crux": "Your first real stress tests as a couple—and as a team. Coordinating support for Kannu, navigating first misunderstandings ('harkat', 'Bina Bole Chale Jaana'), story boundaries, and the Dinesh sir coaching incident.",
+      "file": "data/ch_10.json",
+      "stats": {
+        "total": 7039,
+        "whatsapp": 280,
+        "instagram": 6759,
+        "media": 260
+      },
+      "digest": {
+        "peak_day": "28 Dec 2025",
+        "peak_day_count": 2650,
+        "late_night_count": 1427,
+        "late_night_pct": 20,
+        "yash_count": 4308,
+        "tanvi_count": 2731,
+        "voice_notes": 76,
+        "top_topics": [
+          "love",
+          "babe",
+          "giphy",
+          "lkpti",
+          "nawzzx",
+          "dpzklkjmn"
+        ],
+        "daily_counts": [
+          {
+            "date": "2025-12-26",
+            "label": "26 Dec 2025",
+            "count": 1027
+          },
+          {
+            "date": "2025-12-27",
+            "label": "27 Dec 2025",
+            "count": 1522
+          },
+          {
+            "date": "2025-12-28",
+            "label": "28 Dec 2025",
+            "count": 2650
+          },
+          {
+            "date": "2025-12-29",
+            "label": "29 Dec 2025",
+            "count": 1840
+          }
+        ],
+        "anchors": [
+          {
+            "idx": 1743,
+            "label": "No-Filter Wali Queen Poem",
+            "cat": "love",
+            "main": true,
+            "date": "2025-12-27",
+            "date_pretty": "27 Dec 2025",
+            "time": "02:33 AM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "Tu girti hai, phir bhi sabse cute lagti hai, Ek smile mein meri saari duniya simat jaati hai. Frank hai tu, no-filter wali queen, Me..."
+          },
+          {
+            "idx": 3153,
+            "label": "Protect My Own Mental Peace",
+            "cat": "deep",
+            "main": true,
+            "date": "2025-12-28",
+            "date_pretty": "28 Dec 2025",
+            "time": "04:34 PM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "mein koi harkat nahi karta"
+          },
+          {
+            "idx": 54,
+            "label": "Tere Sang Yaara Lyrics",
+            "cat": "music",
+            "main": false,
+            "date": "2025-12-26",
+            "date_pretty": "26 Dec 2025",
+            "time": "10:44 AM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "Yeh Kadam Jo badaya hai... Yeh tujse paaya hai... Tere Sang mein jee ke toh... jeena aaya hai... O teresang yaaraaaaa..."
+          },
+          {
+            "idx": 133,
+            "label": "Late-Night Overthinking & Honesty",
+            "cat": "deep",
+            "main": false,
+            "date": "2025-12-26",
+            "date_pretty": "26 Dec 2025",
+            "time": "11:09 AM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "Manan Less angry at people No idea...was a process i think Yes Understanding and empathy Helping me when I was overthinking (for the..."
+          },
+          {
+            "idx": 748,
+            "label": "Kannu & Dinesh Sir Coaching Support",
+            "cat": "milestone",
+            "main": false,
+            "date": "2025-12-26",
+            "date_pretty": "26 Dec 2025",
+            "time": "09:37 PM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "take kannu"
+          },
+          {
+            "idx": 840,
+            "label": "Symbolising Our Commitment",
+            "cat": "love",
+            "main": false,
+            "date": "2025-12-26",
+            "date_pretty": "26 Dec 2025",
+            "time": "11:11 PM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "WE WILL BE TOGETHER IN THIS FOREVER BOND"
+          },
+          {
+            "idx": 2616,
+            "label": "Never About Anyone Else",
+            "cat": "love",
+            "main": false,
+            "date": "2025-12-28",
+            "date_pretty": "28 Dec 2025",
+            "time": "01:04 PM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "If your family is comin...no If only you are coming...yes, I need to ask"
+          },
+          {
+            "idx": 2624,
+            "label": "10 Questions Just to Go on Terrace",
+            "cat": "fun",
+            "main": false,
+            "date": "2025-12-28",
+            "date_pretty": "28 Dec 2025",
+            "time": "01:07 PM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "You know i even have to answer 10 question to go on terrace, ki why you are going and stay here, kis se baat kar rahi thi and all"
+          },
+          {
+            "idx": 2779,
+            "label": "Kuchi Puchi Khaman Dhokla",
+            "cat": "fun",
+            "main": false,
+            "date": "2025-12-28",
+            "date_pretty": "28 Dec 2025",
+            "time": "02:53 PM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "Kuchi puchi sa......"
+          },
+          {
+            "idx": 3896,
+            "label": "Respect Is a 2-Way Street",
+            "cat": "deep",
+            "main": false,
+            "date": "2025-12-28",
+            "date_pretty": "28 Dec 2025",
+            "time": "08:37 PM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "honestly.. respect is a 2 way street"
+          },
+          {
+            "idx": 3913,
+            "label": "Grateful for a Gem of a Friend",
+            "cat": "love",
+            "main": false,
+            "date": "2025-12-28",
+            "date_pretty": "28 Dec 2025",
+            "time": "08:38 PM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "Without judgement,"
+          }
+        ],
+        "special_indices": {
+          "1743": {
+            "label": "No-Filter Wali Queen Poem",
+            "cat": "love",
+            "main": true
+          },
+          "3153": {
+            "label": "Protect My Own Mental Peace",
+            "cat": "deep",
+            "main": true
+          }
+        }
+      }
+    },
+    {
+      "id": 11,
+      "entry": "11",
+      "title": "Saath Chalne Ka Wada",
+      "featured": false,
+      "date_label": "Dec 30 - Jan 10, 2026",
+      "start": "2025-12-30",
+      "end": "2026-01-10",
+      "crux": "Stepping into 2026 with Shakespearean 2 AM banter, a midnight New Year's promise, a full Prayaas-to-now origin recap, farewell orchestra prep under 10 minutes, and bucket-list 'stardust' nights.",
+      "file": "data/ch_11.json",
+      "stats": {
+        "total": 15466,
+        "whatsapp": 147,
+        "instagram": 15319,
+        "media": 372
+      },
+      "digest": {
+        "peak_day": "31 Dec 2025",
+        "peak_day_count": 3163,
+        "late_night_count": 5873,
+        "late_night_pct": 38,
+        "yash_count": 9518,
+        "tanvi_count": 5948,
+        "voice_notes": 137,
+        "top_topics": [
+          "babe",
+          "love",
+          "yash",
+          "when",
+          "things",
+          "talk"
+        ],
+        "daily_counts": [
+          {
+            "date": "2025-12-30",
+            "label": "30 Dec 2025",
+            "count": 2639
+          },
+          {
+            "date": "2025-12-31",
+            "label": "31 Dec 2025",
+            "count": 3163
+          },
+          {
+            "date": "2026-01-01",
+            "label": "01 Jan 2026",
+            "count": 1460
+          },
+          {
+            "date": "2026-01-02",
+            "label": "02 Jan 2026",
+            "count": 1255
+          },
+          {
+            "date": "2026-01-03",
+            "label": "03 Jan 2026",
+            "count": 652
+          },
+          {
+            "date": "2026-01-04",
+            "label": "04 Jan 2026",
+            "count": 1952
+          },
+          {
+            "date": "2026-01-05",
+            "label": "05 Jan 2026",
+            "count": 854
+          },
+          {
+            "date": "2026-01-06",
+            "label": "06 Jan 2026",
+            "count": 459
+          },
+          {
+            "date": "2026-01-07",
+            "label": "07 Jan 2026",
+            "count": 1537
+          },
+          {
+            "date": "2026-01-08",
+            "label": "08 Jan 2026",
+            "count": 533
+          },
+          {
+            "date": "2026-01-09",
+            "label": "09 Jan 2026",
+            "count": 389
+          },
+          {
+            "date": "2026-01-10",
+            "label": "10 Jan 2026",
+            "count": 573
+          }
+        ],
+        "anchors": [
+          {
+            "idx": 25,
+            "label": "Shakespearean 2 AM Love",
+            "cat": "fun",
+            "main": true,
+            "date": "2025-12-30",
+            "date_pretty": "30 Dec 2025",
+            "time": "12:10 AM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "Even though papa is drubk..."
+          },
+          {
+            "idx": 2095,
+            "label": "Saath Chalne Ka Wada",
+            "cat": "love",
+            "main": true,
+            "date": "2025-12-30",
+            "date_pretty": "30 Dec 2025",
+            "time": "06:09 PM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "Ring on left hand's ring finger....it signifies a committed relationship (Traditionally marriage but nowadays relationships too)"
+          },
+          {
+            "idx": 5802,
+            "label": "2026 Midnight Promise",
+            "cat": "milestone",
+            "main": true,
+            "date": "2026-01-01",
+            "date_pretty": "01 Jan 2026",
+            "time": "12:01 AM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "Is saal maine yeh samjha ki mohabbat sirf paane ka naam nahi hota, saath chalne ka wada hota hai. Naya saal, nayi umeedein… par meri..."
+          },
+          {
+            "idx": 154,
+            "label": "First 'I Love You' Without Hesitation",
+            "cat": "love",
+            "main": false,
+            "date": "2025-12-30",
+            "date_pretty": "30 Dec 2025",
+            "time": "02:35 AM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "I understand u like my company...i love yours"
+          },
+          {
+            "idx": 205,
+            "label": "Ring on Left Hand Meaning",
+            "cat": "milestone",
+            "main": false,
+            "date": "2025-12-30",
+            "date_pretty": "30 Dec 2025",
+            "time": "02:49 AM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "Please...share with me your feelings...and know that opening up and sharing your thoughts and problems does not make you ant weaker..."
+          },
+          {
+            "idx": 262,
+            "label": "Prayaas-to-Now Origin Recap",
+            "cat": "milestone",
+            "main": false,
+            "date": "2025-12-30",
+            "date_pretty": "30 Dec 2025",
+            "time": "03:00 AM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "You started a video chat"
+          },
+          {
+            "idx": 368,
+            "label": "I Genuinely Believe in You",
+            "cat": "love",
+            "main": false,
+            "date": "2025-12-30",
+            "date_pretty": "30 Dec 2025",
+            "time": "03:14 AM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "And i believe in you"
+          },
+          {
+            "idx": 1094,
+            "label": "Safe Space Both Ways",
+            "cat": "love",
+            "main": false,
+            "date": "2025-12-30",
+            "date_pretty": "30 Dec 2025",
+            "time": "04:34 AM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "Sooo for me...paramenters in this sense is touch (after an extent) us something i avoid cus 1. Me uncomfortable 2. Me insecure That..."
+          },
+          {
+            "idx": 1320,
+            "label": "Relationship Pros Breakdown",
+            "cat": "deep",
+            "main": false,
+            "date": "2025-12-30",
+            "date_pretty": "30 Dec 2025",
+            "time": "05:01 AM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "well i can give info on both sides pros and cons"
+          },
+          {
+            "idx": 1445,
+            "label": "Never Gonna Leave You Alone",
+            "cat": "love",
+            "main": false,
+            "date": "2025-12-30",
+            "date_pretty": "30 Dec 2025",
+            "time": "10:03 AM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "But yash all this aside... I genuinely believe in you Your marks and studies and everything...you are genuinely doing great Let peop..."
+          },
+          {
+            "idx": 1744,
+            "label": "Farewell Orchestra Under 10 Mins",
+            "cat": "music",
+            "main": false,
+            "date": "2025-12-30",
+            "date_pretty": "30 Dec 2025",
+            "time": "02:10 PM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "me comming back in 10 min"
+          },
+          {
+            "idx": 3204,
+            "label": "Future Plan / Starry Night",
+            "cat": "love",
+            "main": false,
+            "date": "2025-12-31",
+            "date_pretty": "31 Dec 2025",
+            "time": "01:35 AM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "1) it was a reel joke to be entertained 2) it was a LONG FUTURE TENSE JOKE 3) i know it... i also know ki it has only been 11 days m..."
+          },
+          {
+            "idx": 4610,
+            "label": "Liza & My Core People",
+            "cat": "deep",
+            "main": false,
+            "date": "2025-12-31",
+            "date_pretty": "31 Dec 2025",
+            "time": "04:12 AM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "TALK TO YOUR BESTIE SE BAAT KAR"
+          },
+          {
+            "idx": 11069,
+            "label": "Bucket List: Paragliding & World Tour",
+            "cat": "fun",
+            "main": false,
+            "date": "2026-01-04",
+            "date_pretty": "04 Jan 2026",
+            "time": "11:48 PM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "U know we'll do it as soon as we find a chance, cause its literally the only thing on my bucket list"
+          }
+        ],
+        "special_indices": {
+          "2095": {
+            "label": "Saath Chalne Ka Wada",
+            "cat": "love",
+            "main": true
+          },
+          "25": {
+            "label": "Shakespearean 2 AM Love",
+            "cat": "fun",
+            "main": true
+          },
+          "5802": {
+            "label": "2026 Midnight Promise",
+            "cat": "milestone",
+            "main": true
+          }
+        }
+      }
+    },
+    {
+      "id": 12,
+      "entry": "12",
+      "title": "The Jigsaw Promise",
+      "featured": false,
+      "date_label": "Jan 11 - 15, 2026",
+      "start": "2026-01-11",
+      "end": "2026-01-15",
+      "crux": "The deepest emotional storm of month one. After 'MY LOVE IS NOT CONDITIONAL', Tanvi's 3-point anxiety breakdown and phone/PC scare led to 'establish a code', Jab Koi Baat Bigad Jaaye, and the Jigsaw Puzzle philosophy.",
+      "file": "data/ch_12.json",
+      "stats": {
+        "total": 8247,
+        "whatsapp": 281,
+        "instagram": 7966,
+        "media": 234
+      },
+      "digest": {
+        "peak_day": "14 Jan 2026",
+        "peak_day_count": 2556,
+        "late_night_count": 2144,
+        "late_night_pct": 26,
+        "yash_count": 4914,
+        "tanvi_count": 3333,
+        "voice_notes": 64,
+        "top_topics": [
+          "babe",
+          "love",
+          "yash",
+          "talk",
+          "when",
+          "cause"
+        ],
+        "daily_counts": [
+          {
+            "date": "2026-01-11",
+            "label": "11 Jan 2026",
+            "count": 727
+          },
+          {
+            "date": "2026-01-12",
+            "label": "12 Jan 2026",
+            "count": 378
+          },
+          {
+            "date": "2026-01-13",
+            "label": "13 Jan 2026",
+            "count": 2453
+          },
+          {
+            "date": "2026-01-14",
+            "label": "14 Jan 2026",
+            "count": 2556
+          },
+          {
+            "date": "2026-01-15",
+            "label": "15 Jan 2026",
+            "count": 2133
+          }
+        ],
+        "anchors": [
+          {
+            "idx": 7,
+            "label": "The Jigsaw Puzzle Philosophy",
+            "cat": "deep",
+            "main": true,
+            "date": "2026-01-11",
+            "date_pretty": "11 Jan 2026",
+            "time": "07:19 AM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "why is she broken"
+          },
+          {
+            "idx": 3906,
+            "label": "Establish a Code",
+            "cat": "milestone",
+            "main": true,
+            "date": "2026-01-14",
+            "date_pretty": "14 Jan 2026",
+            "time": "11:26 AM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "Infact..lets establish a code"
+          },
+          {
+            "idx": 4109,
+            "label": "My Love Is Not Conditional",
+            "cat": "love",
+            "main": true,
+            "date": "2026-01-14",
+            "date_pretty": "14 Jan 2026",
+            "time": "11:45 AM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "And ill alwaysss choose you, no matter what"
+          },
+          {
+            "idx": 312,
+            "label": "Reassurance Completely Human",
+            "cat": "deep",
+            "main": false,
+            "date": "2026-01-11",
+            "date_pretty": "11 Jan 2026",
+            "time": "03:22 PM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "Clingy? I never thought that... Its okay babe, we all look for reassurance, even i do...soo...completely human Im happy ki you can e..."
+          },
+          {
+            "idx": 1130,
+            "label": "Circle of Life Lyrics",
+            "cat": "music",
+            "main": false,
+            "date": "2026-01-13",
+            "date_pretty": "13 Jan 2026",
+            "time": "12:15 AM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "From the day we arrive On this planet And blinking, step into the sun There is more to see Than can ever be seen.... More to do Than..."
+          },
+          {
+            "idx": 3881,
+            "label": "Waiting for You, Never Alone",
+            "cat": "love",
+            "main": false,
+            "date": "2026-01-14",
+            "date_pretty": "14 Jan 2026",
+            "time": "11:24 AM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "Im always here for you yaar...i love you"
+          },
+          {
+            "idx": 4194,
+            "label": "Jab Koi Baat Bigad Jaaye",
+            "cat": "music",
+            "main": false,
+            "date": "2026-01-14",
+            "date_pretty": "14 Jan 2026",
+            "time": "11:51 AM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "Jab koi baat bigad jaye"
+          }
+        ],
+        "special_indices": {
+          "4109": {
+            "label": "My Love Is Not Conditional",
+            "cat": "love",
+            "main": true
+          },
+          "3906": {
+            "label": "Establish a Code",
+            "cat": "milestone",
+            "main": true
+          },
+          "7": {
+            "label": "The Jigsaw Puzzle Philosophy",
+            "cat": "deep",
+            "main": true
+          }
+        }
+      }
+    },
+    {
+      "id": 13,
+      "entry": "13",
+      "title": "The Surprise & The Brahmastra",
+      "featured": false,
+      "date_label": "Jan 16 - 19, 2026",
+      "start": "2026-01-16",
+      "end": "2026-01-19",
+      "crux": "Wild tonal whiplash across nearly 14,000 messages in four days—the Murtikar poem, TIS logo & certificates, the Brahmastra / self-harm promise, an emotional surprise reaction, 'wireless vs wired' laughs, and a 4,923-message peak on Jan 18.",
+      "file": "data/ch_13.json",
+      "stats": {
+        "total": 13597,
+        "whatsapp": 1123,
+        "instagram": 12474,
+        "media": 380
+      },
+      "digest": {
+        "peak_day": "18 Jan 2026",
+        "peak_day_count": 4923,
+        "late_night_count": 4807,
+        "late_night_pct": 35,
+        "yash_count": 7882,
+        "tanvi_count": 5715,
+        "voice_notes": 41,
+        "top_topics": [
+          "babe",
+          "love",
+          "jaan",
+          "giphy",
+          "lkpti",
+          "nawzzx"
+        ],
+        "daily_counts": [
+          {
+            "date": "2026-01-16",
+            "label": "16 Jan 2026",
+            "count": 1873
+          },
+          {
+            "date": "2026-01-17",
+            "label": "17 Jan 2026",
+            "count": 4167
+          },
+          {
+            "date": "2026-01-18",
+            "label": "18 Jan 2026",
+            "count": 4923
+          },
+          {
+            "date": "2026-01-19",
+            "label": "19 Jan 2026",
+            "count": 2634
+          }
+        ],
+        "anchors": [
+          {
+            "idx": 1003,
+            "label": "The Murtikar Poem",
+            "cat": "love",
+            "main": true,
+            "date": "2026-01-16",
+            "date_pretty": "16 Jan 2026",
+            "time": "08:05 PM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "Jaise koi murtikar Murti tarashta hai Vause hi shayad insaan banane wale ne use tarasha hoga Ek ek hissa uska bade hi prem se Sajaya..."
+          },
+          {
+            "idx": 5120,
+            "label": "Coping With Everything Alone",
+            "cat": "deep",
+            "main": true,
+            "date": "2026-01-17",
+            "date_pretty": "17 Jan 2026",
+            "time": "08:59 PM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "NOOO SELF HARM"
+          },
+          {
+            "idx": 421,
+            "label": "Thank You for Staying Even When...",
+            "cat": "love",
+            "main": false,
+            "date": "2026-01-16",
+            "date_pretty": "16 Jan 2026",
+            "time": "12:41 AM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "Even when i shut the world out"
+          },
+          {
+            "idx": 617,
+            "label": "Gratitude Note",
+            "cat": "love",
+            "main": false,
+            "date": "2026-01-16",
+            "date_pretty": "16 Jan 2026",
+            "time": "03:03 PM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "whatsapp",
+            "snippet": "Awwwwwwwwwwwwwwwwiiiieeeeee🥹🥹🥹🥹🥹🥹🥹🥹🥹🥹 Thank you soooooooooo much yaawwrrr For being with me, even especially when I didnt understand..."
+          },
+          {
+            "idx": 774,
+            "label": "We Built the Logo & Certificates",
+            "cat": "milestone",
+            "main": false,
+            "date": "2026-01-16",
+            "date_pretty": "16 Jan 2026",
+            "time": "03:33 PM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "Chotisi baat pe mummy chad gyi"
+          },
+          {
+            "idx": 994,
+            "label": "Thank You For Both Songs",
+            "cat": "music",
+            "main": false,
+            "date": "2026-01-16",
+            "date_pretty": "16 Jan 2026",
+            "time": "07:59 PM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "This is the Farewell dance song"
+          },
+          {
+            "idx": 4595,
+            "label": "Writing Something Special for You",
+            "cat": "love",
+            "main": false,
+            "date": "2026-01-17",
+            "date_pretty": "17 Jan 2026",
+            "time": "07:25 PM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "Babe...tell me that surprise later when i can ve here properly, i dont want it ruined cause i have to go suddenly anytime"
+          },
+          {
+            "idx": 4819,
+            "label": "Softness & Intention at 2:30 AM",
+            "cat": "deep",
+            "main": false,
+            "date": "2026-01-17",
+            "date_pretty": "17 Jan 2026",
+            "time": "08:03 PM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "Unintentional but yes"
+          },
+          {
+            "idx": 5927,
+            "label": "Singing Quality Check",
+            "cat": "music",
+            "main": false,
+            "date": "2026-01-17",
+            "date_pretty": "17 Jan 2026",
+            "time": "11:25 PM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "Kyunki my phone on charge so i cant connect the wireless earphones"
+          }
+        ],
+        "special_indices": {
+          "1003": {
+            "label": "The Murtikar Poem",
+            "cat": "love",
+            "main": true
+          },
+          "5120": {
+            "label": "Coping With Everything Alone",
+            "cat": "deep",
+            "main": true
+          }
+        }
+      }
+    },
+    {
+      "id": 14,
+      "entry": "14",
+      "title": "Month One",
+      "featured": false,
+      "date_label": "Jan 20 - 23, 2026",
+      "start": "2026-01-20",
+      "end": "2026-01-23",
+      "crux": "Crossing the first full month at midnight on January 20 with heartfelt anniversary paragraphs, '10 years later — GROW together', goofy video calls, and the 'To, Mera Khaman Dhokla' midnight letter on Jan 23.",
+      "file": "data/ch_14.json",
+      "stats": {
+        "total": 10141,
+        "whatsapp": 2000,
+        "instagram": 8141,
+        "media": 107
+      },
+      "digest": {
+        "peak_day": "20 Jan 2026",
+        "peak_day_count": 3940,
+        "late_night_count": 4053,
+        "late_night_pct": 40,
+        "yash_count": 5728,
+        "tanvi_count": 4413,
+        "voice_notes": 27,
+        "top_topics": [
+          "babe",
+          "baby",
+          "love",
+          "jaan",
+          "wanna",
+          "talk"
+        ],
+        "daily_counts": [
+          {
+            "date": "2026-01-20",
+            "label": "20 Jan 2026",
+            "count": 3940
+          },
+          {
+            "date": "2026-01-21",
+            "label": "21 Jan 2026",
+            "count": 2708
+          },
+          {
+            "date": "2026-01-22",
+            "label": "22 Jan 2026",
+            "count": 1428
+          },
+          {
+            "date": "2026-01-23",
+            "label": "23 Jan 2026",
+            "count": 2065
+          }
+        ],
+        "anchors": [
+          {
+            "idx": 4,
+            "label": "Happy 1-Month Anniversary",
+            "cat": "milestone",
+            "main": true,
+            "date": "2026-01-20",
+            "date_pretty": "20 Jan 2026",
+            "time": "12:00 AM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "Happy 1 Month Anniversary meri jaan, meri Tanvi! 💖🌙 Jab se tum meri zindagi mein ayi ho, har chhota sa pal ek nayi roshni se jagmaga..."
+          },
+          {
+            "idx": 7624,
+            "label": "10 Years Later — GROW Together",
+            "cat": "milestone",
+            "main": true,
+            "date": "2026-01-22",
+            "date_pretty": "22 Jan 2026",
+            "time": "10:13 PM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "whatsapp",
+            "snippet": "GROW TOGETHER"
+          },
+          {
+            "idx": 8210,
+            "label": "Khaman Dhokla Midnight Letter",
+            "cat": "love",
+            "main": true,
+            "date": "2026-01-23",
+            "date_pretty": "23 Jan 2026",
+            "time": "12:16 AM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "whatsapp",
+            "snippet": "To, Mera Khaman Dhokla... You are my first and the the last thought of the day. Each day, I wake up, and even before I open my eyes,..."
+          },
+          {
+            "idx": 1,
+            "label": "No Overthinking, Only Clarity",
+            "cat": "love",
+            "main": false,
+            "date": "2026-01-20",
+            "date_pretty": "20 Jan 2026",
+            "time": "12:00 AM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "No overthinking jab hum saath hooo, sirf clarity, trust, aur pyar. Hum khule dil se baate kare, chhoti si missunderstandings ko pyaa..."
+          },
+          {
+            "idx": 1245,
+            "label": "Want to Stay My Entire Life",
+            "cat": "love",
+            "main": false,
+            "date": "2026-01-20",
+            "date_pretty": "20 Jan 2026",
+            "time": "02:53 AM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "3) I need to hold back my thoughts on every topic.. time is left.. entire life with u"
+          },
+          {
+            "idx": 1256,
+            "label": "Self-Growth Checklist",
+            "cat": "deep",
+            "main": false,
+            "date": "2026-01-20",
+            "date_pretty": "20 Jan 2026",
+            "time": "02:55 AM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "i will improve"
+          },
+          {
+            "idx": 1463,
+            "label": "Just Wanted You Healthy & Safe",
+            "cat": "love",
+            "main": false,
+            "date": "2026-01-20",
+            "date_pretty": "20 Jan 2026",
+            "time": "03:23 AM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "Take care"
+          },
+          {
+            "idx": 1901,
+            "label": "Morning Calm Voice Note",
+            "cat": "music",
+            "main": false,
+            "date": "2026-01-20",
+            "date_pretty": "20 Jan 2026",
+            "time": "08:11 AM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "i am telling u in the voice note ki I am not stressed right now... no overthibking.. bad thoughts... or any bad or wrong emotions..."
+          },
+          {
+            "idx": 4061,
+            "label": "Coming Out of the Screen",
+            "cat": "love",
+            "main": false,
+            "date": "2026-01-21",
+            "date_pretty": "21 Jan 2026",
+            "time": "12:16 AM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "i wanna hug you"
+          },
+          {
+            "idx": 4545,
+            "label": "Goofy Video Call Laughs",
+            "cat": "fun",
+            "main": false,
+            "date": "2026-01-21",
+            "date_pretty": "21 Jan 2026",
+            "time": "01:17 AM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "wanna do.. video call?"
+          }
+        ],
+        "special_indices": {
+          "4": {
+            "label": "Happy 1-Month Anniversary",
+            "cat": "milestone",
+            "main": true
+          },
+          "7624": {
+            "label": "10 Years Later — GROW Together",
+            "cat": "milestone",
+            "main": true
+          },
+          "8210": {
+            "label": "Khaman Dhokla Midnight Letter",
+            "cat": "love",
+            "main": true
+          }
+        }
+      }
+    },
+    {
+      "id": 15,
+      "entry": "15",
+      "title": "The MNIT Walk",
+      "featured": false,
+      "date_label": "Jan 24 - 30, 2026",
+      "start": "2026-01-24",
+      "end": "2026-01-30",
+      "crux": "Three dream-like hours together at MNIT on January 24-25 (Dean Gate walk, helicopter photo, McDonald's), Dagabaaz Re spam, a Python rainbow 'I Love You', and the raw Jan 26 honesty reset (4,418 msgs).",
+      "file": "data/ch_15.json",
+      "stats": {
+        "total": 19534,
+        "whatsapp": 3227,
+        "instagram": 16307,
+        "media": 428
+      },
+      "digest": {
+        "peak_day": "26 Jan 2026",
+        "peak_day_count": 4418,
+        "late_night_count": 5347,
+        "late_night_pct": 27,
+        "yash_count": 11594,
+        "tanvi_count": 7940,
+        "voice_notes": 174,
+        "top_topics": [
+          "love",
+          "baby",
+          "giphy",
+          "lkpti",
+          "nawzzx",
+          "dpzklkjmn"
+        ],
+        "daily_counts": [
+          {
+            "date": "2026-01-24",
+            "label": "24 Jan 2026",
+            "count": 599
+          },
+          {
+            "date": "2026-01-25",
+            "label": "25 Jan 2026",
+            "count": 3067
+          },
+          {
+            "date": "2026-01-26",
+            "label": "26 Jan 2026",
+            "count": 4418
+          },
+          {
+            "date": "2026-01-27",
+            "label": "27 Jan 2026",
+            "count": 3326
+          },
+          {
+            "date": "2026-01-28",
+            "label": "28 Jan 2026",
+            "count": 2530
+          },
+          {
+            "date": "2026-01-29",
+            "label": "29 Jan 2026",
+            "count": 3416
+          },
+          {
+            "date": "2026-01-30",
+            "label": "30 Jan 2026",
+            "count": 2178
+          }
+        ],
+        "anchors": [
+          {
+            "idx": 164,
+            "label": "3 Dream Hours at MNIT",
+            "cat": "milestone",
+            "main": true,
+            "date": "2026-01-24",
+            "date_pretty": "24 Jan 2026",
+            "time": "01:18 AM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "whatsapp",
+            "snippet": "sweet dreams"
+          },
+          {
+            "idx": 620,
+            "label": "Dean Gate & Helicopter Walk",
+            "cat": "milestone",
+            "main": true,
+            "date": "2026-01-25",
+            "date_pretty": "25 Jan 2026",
+            "time": "12:14 AM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "Dean Gate tak ka walk, photo near that helicoper..✨, tumhara smile, woh peaceful sa feel… sab kuch ekdum pure tha. Aur phir McDonald..."
+          },
+          {
+            "idx": 667,
+            "label": "Remembering to Talk Like Friends",
+            "cat": "deep",
+            "main": true,
+            "date": "2026-01-25",
+            "date_pretty": "25 Jan 2026",
+            "time": "09:36 AM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "Best friends for life"
+          },
+          {
+            "idx": 479,
+            "label": "Forever Boundaries & Respect",
+            "cat": "deep",
+            "main": false,
+            "date": "2026-01-24",
+            "date_pretty": "24 Jan 2026",
+            "time": "11:12 PM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "FOREVER"
+          },
+          {
+            "idx": 1015,
+            "label": "Promise to Be 100% Unfiltered",
+            "cat": "deep",
+            "main": false,
+            "date": "2026-01-25",
+            "date_pretty": "25 Jan 2026",
+            "time": "10:17 AM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "1) I will do it... starting from school... soo yheaa.. i will improve.. 100% 2) but still.. u got uncomfy.. right??"
+          },
+          {
+            "idx": 1056,
+            "label": "Already Feel So Loved & Seen",
+            "cat": "love",
+            "main": false,
+            "date": "2026-01-25",
+            "date_pretty": "25 Jan 2026",
+            "time": "11:52 AM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "whatsapp",
+            "snippet": "(kya hua... seen kyu ho rahe hai message with NOO RESPONSE)"
+          },
+          {
+            "idx": 2963,
+            "label": "Dagabaaz Re Song Spam",
+            "cat": "music",
+            "main": false,
+            "date": "2026-01-25",
+            "date_pretty": "25 Jan 2026",
+            "time": "10:04 PM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "whatsapp",
+            "snippet": "dagabaaz re haye dagabaaz re tore naina bade dagabaaz re ho tore naina haye naina naina naina haye dagabaaz re haye dagabaaz re tore..."
+          },
+          {
+            "idx": 4809,
+            "label": "First Time Hearing 'I'm Proud of You'",
+            "cat": "deep",
+            "main": false,
+            "date": "2026-01-26",
+            "date_pretty": "26 Jan 2026",
+            "time": "09:33 AM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "i am proud of you (as always)"
+          },
+          {
+            "idx": 4810,
+            "label": "Honest Talk After MNIT",
+            "cat": "deep",
+            "main": false,
+            "date": "2026-01-26",
+            "date_pretty": "26 Jan 2026",
+            "time": "09:33 AM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "and Tanvi... i appriciate u telling me everything and being honest"
+          },
+          {
+            "idx": 6678,
+            "label": "Python Rainbow 'I Love You' Code",
+            "cat": "fun",
+            "main": false,
+            "date": "2026-01-26",
+            "date_pretty": "26 Jan 2026",
+            "time": "06:21 PM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "whatsapp",
+            "snippet": "those programs"
+          },
+          {
+            "idx": 6685,
+            "label": "You Will Never Be Left Alone",
+            "cat": "love",
+            "main": false,
+            "date": "2026-01-26",
+            "date_pretty": "26 Jan 2026",
+            "time": "06:21 PM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "whatsapp",
+            "snippet": "4. Babe...dont take that to heart...she saud it..im pissed at her...but the thing is...you will never be left alone...ill always be..."
+          }
+        ],
+        "special_indices": {
+          "164": {
+            "label": "3 Dream Hours at MNIT",
+            "cat": "milestone",
+            "main": true
+          },
+          "620": {
+            "label": "Dean Gate & Helicopter Walk",
+            "cat": "milestone",
+            "main": true
+          },
+          "667": {
+            "label": "Remembering to Talk Like Friends",
+            "cat": "deep",
+            "main": true
+          }
+        }
+      }
+    },
+    {
+      "id": 16,
+      "entry": "16",
+      "title": "MUN Days & Late-Night Dreams",
+      "featured": false,
+      "date_label": "Jan 31 - Feb 05, 2026",
+      "start": "2026-01-31",
+      "end": "2026-02-05",
+      "crux": "Balancing MUN weekend schedules and bus routes with some of your softest late-night talks—'tum sirf meri girlfriend nahi, tum meri aadat ho', forehead kisses at 2:15 AM, and the Feb 5 mobile data cut-off.",
+      "file": "data/ch_16.json",
+      "stats": {
+        "total": 11560,
+        "whatsapp": 1980,
+        "instagram": 9580,
+        "media": 306
+      },
+      "digest": {
+        "peak_day": "03 Feb 2026",
+        "peak_day_count": 3735,
+        "late_night_count": 4016,
+        "late_night_pct": 35,
+        "yash_count": 7514,
+        "tanvi_count": 4046,
+        "voice_notes": 118,
+        "top_topics": [
+          "love",
+          "baby",
+          "sleep",
+          "giphy",
+          "lkpti",
+          "nawzzx"
+        ],
+        "daily_counts": [
+          {
+            "date": "2026-01-31",
+            "label": "31 Jan 2026",
+            "count": 939
+          },
+          {
+            "date": "2026-02-01",
+            "label": "01 Feb 2026",
+            "count": 1806
+          },
+          {
+            "date": "2026-02-02",
+            "label": "02 Feb 2026",
+            "count": 1455
+          },
+          {
+            "date": "2026-02-03",
+            "label": "03 Feb 2026",
+            "count": 3735
+          },
+          {
+            "date": "2026-02-04",
+            "label": "04 Feb 2026",
+            "count": 949
+          },
+          {
+            "date": "2026-02-05",
+            "label": "05 Feb 2026",
+            "count": 2676
+          }
+        ],
+        "anchors": [
+          {
+            "idx": 3884,
+            "label": "Tum Meri Aadat Ho",
+            "cat": "love",
+            "main": true,
+            "date": "2026-02-02",
+            "date_pretty": "02 Feb 2026",
+            "time": "11:24 PM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "Tumhari ek muskaan, meri saari thakaan utaar deti hai. Tumhara naam jab bhi dil se nikle, duniya thodi aur khoobsurat lagti hai. Tum..."
+          },
+          {
+            "idx": 11412,
+            "label": "Data Cut Off ('AND HE SAID NO')",
+            "cat": "milestone",
+            "main": true,
+            "date": "2026-02-05",
+            "date_pretty": "05 Feb 2026",
+            "time": "11:20 PM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "Mobile data on"
+          },
+          {
+            "idx": 133,
+            "label": "MUN Bus Route From Central Spine",
+            "cat": "fun",
+            "main": false,
+            "date": "2026-01-31",
+            "date_pretty": "31 Jan 2026",
+            "time": "12:39 AM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "i plan to sleep on ur legs in the bus tomorrow"
+          },
+          {
+            "idx": 721,
+            "label": "Amazing Lyrics & Melody",
+            "cat": "music",
+            "main": false,
+            "date": "2026-01-31",
+            "date_pretty": "31 Jan 2026",
+            "time": "10:02 PM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "listen to songs"
+          },
+          {
+            "idx": 2448,
+            "label": "Best Part of MUN — Seeing You",
+            "cat": "love",
+            "main": false,
+            "date": "2026-02-01",
+            "date_pretty": "01 Feb 2026",
+            "time": "04:52 PM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "whatsapp",
+            "snippet": "Had a very great experience with you guys in this MUN.Looking forward to meet many of you again in further MUN's Also a friendly adv..."
+          },
+          {
+            "idx": 3696,
+            "label": "Kissing on Screen",
+            "cat": "love",
+            "main": false,
+            "date": "2026-02-02",
+            "date_pretty": "02 Feb 2026",
+            "time": "10:52 PM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "Ill be on screen na"
+          },
+          {
+            "idx": 4120,
+            "label": "Forehead Kisses at 2:15 AM",
+            "cat": "love",
+            "main": false,
+            "date": "2026-02-02",
+            "date_pretty": "02 Feb 2026",
+            "time": "11:45 PM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "let me kiss ur hands"
+          },
+          {
+            "idx": 5656,
+            "label": "Never Think I Will Judge You",
+            "cat": "deep",
+            "main": false,
+            "date": "2026-02-03",
+            "date_pretty": "03 Feb 2026",
+            "time": "02:22 AM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "never think ki i will judge you never think ki i will be upset at you never think ki you will do something which is going to be bad..."
+          }
+        ],
+        "special_indices": {
+          "3884": {
+            "label": "Tum Meri Aadat Ho",
+            "cat": "love",
+            "main": true
+          },
+          "11412": {
+            "label": "Data Cut Off ('AND HE SAID NO')",
+            "cat": "milestone",
+            "main": true
+          }
+        }
+      }
+    },
+    {
+      "id": 17,
+      "entry": "17",
+      "title": "64 kbps & Valentine's Website",
+      "featured": false,
+      "date_label": "Feb 06 - 18, 2026",
+      "start": "2026-02-06",
+      "end": "2026-02-18",
+      "crux": "Starting on throttled 64 kbps data and rolling straight into your first full Valentine's Week—Propose Day, Teddy Day, Promise Day, the handmade Valentine's midnight website drop, and WTP/mall plans.",
+      "file": "data/ch_17.json",
+      "stats": {
+        "total": 26782,
+        "whatsapp": 3834,
+        "instagram": 22948,
+        "media": 781
+      },
+      "digest": {
+        "peak_day": "17 Feb 2026",
+        "peak_day_count": 3466,
+        "late_night_count": 4288,
+        "late_night_pct": 16,
+        "yash_count": 15817,
+        "tanvi_count": 10965,
+        "voice_notes": 438,
+        "top_topics": [
+          "love",
+          "baby",
+          "babe",
+          "wanna",
+          "jaan",
+          "when"
+        ],
+        "daily_counts": [
+          {
+            "date": "2026-02-06",
+            "label": "06 Feb 2026",
+            "count": 1931
+          },
+          {
+            "date": "2026-02-07",
+            "label": "07 Feb 2026",
+            "count": 1607
+          },
+          {
+            "date": "2026-02-08",
+            "label": "08 Feb 2026",
+            "count": 2071
+          },
+          {
+            "date": "2026-02-09",
+            "label": "09 Feb 2026",
+            "count": 1023
+          },
+          {
+            "date": "2026-02-10",
+            "label": "10 Feb 2026",
+            "count": 2429
+          },
+          {
+            "date": "2026-02-11",
+            "label": "11 Feb 2026",
+            "count": 1397
+          },
+          {
+            "date": "2026-02-12",
+            "label": "12 Feb 2026",
+            "count": 1358
+          },
+          {
+            "date": "2026-02-13",
+            "label": "13 Feb 2026",
+            "count": 1406
+          },
+          {
+            "date": "2026-02-14",
+            "label": "14 Feb 2026",
+            "count": 3153
+          },
+          {
+            "date": "2026-02-15",
+            "label": "15 Feb 2026",
+            "count": 2607
+          },
+          {
+            "date": "2026-02-16",
+            "label": "16 Feb 2026",
+            "count": 1981
+          },
+          {
+            "date": "2026-02-17",
+            "label": "17 Feb 2026",
+            "count": 3466
+          },
+          {
+            "date": "2026-02-18",
+            "label": "18 Feb 2026",
+            "count": 2353
+          }
+        ],
+        "anchors": [
+          {
+            "idx": 0,
+            "label": "Handmade Valentine's Website",
+            "cat": "milestone",
+            "main": true,
+            "date": "2026-02-06",
+            "date_pretty": "06 Feb 2026",
+            "time": "12:00 AM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "whatsapp",
+            "snippet": "Vo link data ki vajah se aa nhi paa raha"
+          },
+          {
+            "idx": 34,
+            "label": "64 kbps Love",
+            "cat": "fun",
+            "main": true,
+            "date": "2026-02-06",
+            "date_pretty": "06 Feb 2026",
+            "time": "12:10 AM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "whatsapp",
+            "snippet": "64 kbps"
+          },
+          {
+            "idx": 13230,
+            "label": "Valentine's Midnight Drop",
+            "cat": "milestone",
+            "main": true,
+            "date": "2026-02-14",
+            "date_pretty": "14 Feb 2026",
+            "time": "12:00 AM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "Happy valentine day baby"
+          },
+          {
+            "idx": 106,
+            "label": "Amygdala, Memory & Emotion",
+            "cat": "deep",
+            "main": false,
+            "date": "2026-02-06",
+            "date_pretty": "06 Feb 2026",
+            "time": "12:17 AM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "Memory and emotion are deeply connected in the brain. The amygdala, a center for emotional processing, works closely with the hippoc..."
+          },
+          {
+            "idx": 722,
+            "label": "Promise Day Vows",
+            "cat": "milestone",
+            "main": false,
+            "date": "2026-02-06",
+            "date_pretty": "06 Feb 2026",
+            "time": "02:48 PM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "I promise"
+          },
+          {
+            "idx": 1824,
+            "label": "Together Through Every Phase",
+            "cat": "love",
+            "main": false,
+            "date": "2026-02-06",
+            "date_pretty": "06 Feb 2026",
+            "time": "11:35 PM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "lets sleep together"
+          },
+          {
+            "idx": 1903,
+            "label": "Love That Survives Tough Days",
+            "cat": "deep",
+            "main": false,
+            "date": "2026-02-06",
+            "date_pretty": "06 Feb 2026",
+            "time": "11:52 PM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "I cant survive niw"
+          },
+          {
+            "idx": 3554,
+            "label": "Propose Day Surprise",
+            "cat": "love",
+            "main": false,
+            "date": "2026-02-08",
+            "date_pretty": "08 Feb 2026",
+            "time": "01:13 AM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "on the momentus occasion of \"PROPOSE DAY\""
+          },
+          {
+            "idx": 3556,
+            "label": "Aadat Nahi, Zarurat Ho",
+            "cat": "love",
+            "main": false,
+            "date": "2026-02-08",
+            "date_pretty": "08 Feb 2026",
+            "time": "01:16 AM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "2 months ho gaye humein saath, Aur sach bolun? Tum meri aadat nahi bani ho… Tum meri zaroorat ban chuki ho... my love meri jaan, mer..."
+          },
+          {
+            "idx": 4869,
+            "label": "Jaan Ho Beat Drop & Melting Reaction",
+            "cat": "music",
+            "main": false,
+            "date": "2026-02-08",
+            "date_pretty": "08 Feb 2026",
+            "time": "03:44 PM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "Tum meri jaan ho"
+          },
+          {
+            "idx": 6633,
+            "label": "Happy Teddy Day Baby",
+            "cat": "love",
+            "main": false,
+            "date": "2026-02-10",
+            "date_pretty": "10 Feb 2026",
+            "time": "12:09 AM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "Happy teddy day baby💖🎀 Baby, you are the teddy of my life honestly...✨️🎀🧸 You've been soft and kind and sweet to me when nobody was✨..."
+          },
+          {
+            "idx": 11136,
+            "label": "Why I Change Lyrics When Singing",
+            "cat": "music",
+            "main": false,
+            "date": "2026-02-12",
+            "date_pretty": "12 Feb 2026",
+            "time": "06:29 PM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "whatsapp",
+            "snippet": "i was simple singing"
+          },
+          {
+            "idx": 11391,
+            "label": "Mom Almost Heard 'Babe'",
+            "cat": "fun",
+            "main": false,
+            "date": "2026-02-12",
+            "date_pretty": "12 Feb 2026",
+            "time": "08:38 PM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "Starting with babe and Mom came.. just soch ki agar mom sunleti toh... 😅😅😁😁🤣🤣🥲🥲🥲 [ i love when moms yahh dadi Marwadi mein aise type..."
+          },
+          {
+            "idx": 13239,
+            "label": "Meri Tanvi Ke Naam",
+            "cat": "love",
+            "main": false,
+            "date": "2026-02-14",
+            "date_pretty": "14 Feb 2026",
+            "time": "12:01 AM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "iN JECRC, Tum Lok Sabha mein. Main UNSC mein. Subah main bus ke peeche bhaag raha tha… haath hilaya… bus ruk gayi… aur jaise hi chad..."
+          }
+        ],
+        "special_indices": {
+          "34": {
+            "label": "64 kbps Love",
+            "cat": "fun",
+            "main": true
+          },
+          "13230": {
+            "label": "Valentine's Midnight Drop",
+            "cat": "milestone",
+            "main": true
+          },
+          "0": {
+            "label": "Handmade Valentine's Website",
+            "cat": "milestone",
+            "main": true
+          }
+        }
+      }
+    },
+    {
+      "id": 18,
+      "entry": "18",
+      "title": "Month Two & First Kiss",
+      "featured": false,
+      "date_label": "Feb 19 - Mar 01, 2026",
+      "start": "2026-02-19",
+      "end": "2026-03-01",
+      "crux": "Celebrating Month Two on February 20 ('2 months feel like 2 years'), the unforgettable First Kiss & Kurta moment (Feb 22-24), honest future boundaries, '11:11 whisper' vows, and imagining a royal wedding.",
+      "file": "data/ch_18.json",
+      "stats": {
+        "total": 29259,
+        "whatsapp": 3210,
+        "instagram": 26049,
+        "media": 432
+      },
+      "digest": {
+        "peak_day": "24 Feb 2026",
+        "peak_day_count": 4640,
+        "late_night_count": 5839,
+        "late_night_pct": 20,
+        "yash_count": 17392,
+        "tanvi_count": 11867,
+        "voice_notes": 157,
+        "top_topics": [
+          "love",
+          "baby",
+          "when",
+          "jaan",
+          "sooo",
+          "wanna"
+        ],
+        "daily_counts": [
+          {
+            "date": "2026-02-19",
+            "label": "19 Feb 2026",
+            "count": 2579
+          },
+          {
+            "date": "2026-02-20",
+            "label": "20 Feb 2026",
+            "count": 1651
+          },
+          {
+            "date": "2026-02-21",
+            "label": "21 Feb 2026",
+            "count": 1938
+          },
+          {
+            "date": "2026-02-22",
+            "label": "22 Feb 2026",
+            "count": 2201
+          },
+          {
+            "date": "2026-02-23",
+            "label": "23 Feb 2026",
+            "count": 2958
+          },
+          {
+            "date": "2026-02-24",
+            "label": "24 Feb 2026",
+            "count": 4640
+          },
+          {
+            "date": "2026-02-25",
+            "label": "25 Feb 2026",
+            "count": 3122
+          },
+          {
+            "date": "2026-02-26",
+            "label": "26 Feb 2026",
+            "count": 2788
+          },
+          {
+            "date": "2026-02-27",
+            "label": "27 Feb 2026",
+            "count": 2816
+          },
+          {
+            "date": "2026-02-28",
+            "label": "28 Feb 2026",
+            "count": 1659
+          },
+          {
+            "date": "2026-03-01",
+            "label": "01 Mar 2026",
+            "count": 2907
+          }
+        ],
+        "anchors": [
+          {
+            "idx": 59,
+            "label": "11:11 Whisper Vow",
+            "cat": "love",
+            "main": true,
+            "date": "2026-02-19",
+            "date_pretty": "19 Feb 2026",
+            "time": "12:06 AM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "as u wish"
+          },
+          {
+            "idx": 118,
+            "label": "Our First Kiss",
+            "cat": "milestone",
+            "main": true,
+            "date": "2026-02-19",
+            "date_pretty": "19 Feb 2026",
+            "time": "12:18 AM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "i ment during the kiss"
+          },
+          {
+            "idx": 2584,
+            "label": "2-Month Anniversary",
+            "cat": "milestone",
+            "main": true,
+            "date": "2026-02-20",
+            "date_pretty": "20 Feb 2026",
+            "time": "12:00 AM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "HAPPY 2 MONTH ANNIVERSARY MERI JAAN🎀💫💫💖💘💘🥹🥹🥹 2 months feel like 2 years with you. You are my life my jaan. Thank you so so soooooo m..."
+          },
+          {
+            "idx": 2785,
+            "label": "Touchwood, Nazar Na Lage",
+            "cat": "love",
+            "main": true,
+            "date": "2026-02-20",
+            "date_pretty": "20 Feb 2026",
+            "time": "12:31 AM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "Thank you for choosing me every single day. Thank you for loving me the way you do. Touchwood 🧿, jo humare paas hai na, woh rare hai..."
+          },
+          {
+            "idx": 122,
+            "label": "Why Every Hug Felt Too Short",
+            "cat": "love",
+            "main": false,
+            "date": "2026-02-19",
+            "date_pretty": "19 Feb 2026",
+            "time": "12:19 AM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "I WANT TO HUG YOU SO THAT YOU FEEL CALM"
+          },
+          {
+            "idx": 299,
+            "label": "So Proud of How You Stood Strong",
+            "cat": "love",
+            "main": false,
+            "date": "2026-02-19",
+            "date_pretty": "19 Feb 2026",
+            "time": "12:53 AM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "Tanvi meri jaan… Aaj tumne jo handle kiya na… I’m honestly so proud of you. Stress, emotions, sab ke baad bhi you stood strong. Tum..."
+          },
+          {
+            "idx": 608,
+            "label": "Let Me Be Your Safe Space",
+            "cat": "deep",
+            "main": false,
+            "date": "2026-02-19",
+            "date_pretty": "19 Feb 2026",
+            "time": "03:08 AM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "Baby...meri jaan...my love Thank you so muxh for writing so many laragraphs baby... They really gave me so muxh strength and motivat..."
+          },
+          {
+            "idx": 611,
+            "label": "Person of Solitude & Peace",
+            "cat": "deep",
+            "main": false,
+            "date": "2026-02-19",
+            "date_pretty": "19 Feb 2026",
+            "time": "03:09 AM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "Meri jaan, now you sleep peacefully, i am fine, i am happy, i am protected Now i hope that you are able to sleep like a baby"
+          },
+          {
+            "idx": 2781,
+            "label": "JECRC & MNIT First Date Recap",
+            "cat": "milestone",
+            "main": false,
+            "date": "2026-02-20",
+            "date_pretty": "20 Feb 2026",
+            "time": "12:25 AM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "JECRC MUN mein saath jaana, MNIT ke White Party Program mein woh “officially unofficial” first date… us din tum itni khoobsurat lag..."
+          },
+          {
+            "idx": 2783,
+            "label": "Forever & Shaadi Plan",
+            "cat": "love",
+            "main": false,
+            "date": "2026-02-20",
+            "date_pretty": "20 Feb 2026",
+            "time": "12:28 AM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "Humne shaadi tak ka plan banaya hai… matlab FOREVER. Aur mujhe pata hai yeh duniya kitani bhi cruel ho, log bolenge, situations test..."
+          },
+          {
+            "idx": 6428,
+            "label": "Imagining Our Royal Wedding",
+            "cat": "milestone",
+            "main": false,
+            "date": "2026-02-22",
+            "date_pretty": "22 Feb 2026",
+            "time": "11:56 AM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "whatsapp",
+            "snippet": "I am leaving in 30 min from Chomu Reach jaipur by 1 PM and 1 30 PM we can be at Triton baby"
+          },
+          {
+            "idx": 8272,
+            "label": "Never Want to Lose Our Connection",
+            "cat": "deep",
+            "main": false,
+            "date": "2026-02-22",
+            "date_pretty": "22 Feb 2026",
+            "time": "11:49 PM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "That last kisss...my god...i seriously went all in like there no stoppomg now...my god our lips united.....iur bodues sooo close...m..."
+          },
+          {
+            "idx": 16025,
+            "label": "Pehli Nazar Mein Callback",
+            "cat": "music",
+            "main": false,
+            "date": "2026-02-25",
+            "date_pretty": "25 Feb 2026",
+            "time": "12:18 AM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "Pehli nazar mein hi tumne kuch aisa jaadu kar diya, jaise background mein “Pehli Nazar Mein” dheere se bajne laga ho aur meri duniya..."
+          }
+        ],
+        "special_indices": {
+          "2584": {
+            "label": "2-Month Anniversary",
+            "cat": "milestone",
+            "main": true
+          },
+          "118": {
+            "label": "Our First Kiss",
+            "cat": "milestone",
+            "main": true
+          },
+          "2785": {
+            "label": "Touchwood, Nazar Na Lage",
+            "cat": "love",
+            "main": true
+          },
+          "59": {
+            "label": "11:11 Whisper Vow",
+            "cat": "love",
+            "main": true
+          }
+        }
+      }
+    },
+    {
+      "id": 19,
+      "entry": "19",
+      "title": "5th March: Birthday Queen",
+      "featured": false,
+      "date_label": "Mar 02 - 10, 2026",
+      "start": "2026-03-02",
+      "end": "2026-03-10",
+      "crux": "1:11 AM and 11:11 AM countdowns building through a 3,055-message Mar 4 eve, the 5th March 'Birthday Queen' midnight drop, blue high-slit kurta memories, and Elegante MUN check-ins.",
+      "file": "data/ch_19.json",
+      "stats": {
+        "total": 16319,
+        "whatsapp": 1499,
+        "instagram": 14820,
+        "media": 221
+      },
+      "digest": {
+        "peak_day": "03 Mar 2026",
+        "peak_day_count": 3055,
+        "late_night_count": 3696,
+        "late_night_pct": 23,
+        "yash_count": 9631,
+        "tanvi_count": 6688,
+        "voice_notes": 38,
+        "top_topics": [
+          "love",
+          "baby",
+          "babe",
+          "when",
+          "jaan",
+          "giphy"
+        ],
+        "daily_counts": [
+          {
+            "date": "2026-03-02",
+            "label": "02 Mar 2026",
+            "count": 2633
+          },
+          {
+            "date": "2026-03-03",
+            "label": "03 Mar 2026",
+            "count": 3055
+          },
+          {
+            "date": "2026-03-04",
+            "label": "04 Mar 2026",
+            "count": 2347
+          },
+          {
+            "date": "2026-03-05",
+            "label": "05 Mar 2026",
+            "count": 921
+          },
+          {
+            "date": "2026-03-06",
+            "label": "06 Mar 2026",
+            "count": 1671
+          },
+          {
+            "date": "2026-03-07",
+            "label": "07 Mar 2026",
+            "count": 1359
+          },
+          {
+            "date": "2026-03-08",
+            "label": "08 Mar 2026",
+            "count": 1893
+          },
+          {
+            "date": "2026-03-09",
+            "label": "09 Mar 2026",
+            "count": 1227
+          },
+          {
+            "date": "2026-03-10",
+            "label": "10 Mar 2026",
+            "count": 1213
+          }
+        ],
+        "anchors": [
+          {
+            "idx": 5690,
+            "label": "4th March Birthday Eve Note",
+            "cat": "milestone",
+            "main": true,
+            "date": "2026-03-04",
+            "date_pretty": "04 Mar 2026",
+            "time": "12:00 AM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "EVE"
+          },
+          {
+            "idx": 8045,
+            "label": "5th March: Happy Birthday!",
+            "cat": "milestone",
+            "main": true,
+            "date": "2026-03-05",
+            "date_pretty": "05 Mar 2026",
+            "time": "12:00 AM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "BIRTHDAY"
+          },
+          {
+            "idx": 8097,
+            "label": "Birthday Queen Drop",
+            "cat": "milestone",
+            "main": true,
+            "date": "2026-03-05",
+            "date_pretty": "05 Mar 2026",
+            "time": "12:05 AM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "And now… mic-drop closer for my birthday queen... Aaj 5th March hai. Aaj duniya celebrate kar rahi hai ki tum paida hui thi. Aur mai..."
+          },
+          {
+            "idx": 124,
+            "label": "2:30 AM Realisation Confession",
+            "cat": "deep",
+            "main": false,
+            "date": "2026-03-02",
+            "date_pretty": "02 Mar 2026",
+            "time": "12:42 AM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "i sleepy"
+          },
+          {
+            "idx": 292,
+            "label": "1:11 AM Countdown",
+            "cat": "milestone",
+            "main": false,
+            "date": "2026-03-02",
+            "date_pretty": "02 Mar 2026",
+            "time": "01:12 AM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "whatsapp",
+            "snippet": "1:11 pe kiya tha"
+          },
+          {
+            "idx": 1655,
+            "label": "How Soft Your Heart Actually Is",
+            "cat": "love",
+            "main": false,
+            "date": "2026-03-02",
+            "date_pretty": "02 Mar 2026",
+            "time": "05:18 PM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "1) Yes 2) yeh hi toh nahi pata 3) Thank god... once again.. so sorry ki i caused it.. maafi 4) whatever u wanna say... expereince +..."
+          },
+          {
+            "idx": 2937,
+            "label": "Thank You For Listening to My Tantrums",
+            "cat": "love",
+            "main": false,
+            "date": "2026-03-03",
+            "date_pretty": "03 Mar 2026",
+            "time": "01:14 AM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "Me throwing tantrum"
+          },
+          {
+            "idx": 3399,
+            "label": "Elegante MUN Check-In",
+            "cat": "milestone",
+            "main": false,
+            "date": "2026-03-03",
+            "date_pretty": "03 Mar 2026",
+            "time": "11:24 AM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "whatsapp",
+            "snippet": "Elegante"
+          },
+          {
+            "idx": 4274,
+            "label": "Come on Call & Listen to Me Singing",
+            "cat": "music",
+            "main": false,
+            "date": "2026-03-03",
+            "date_pretty": "03 Mar 2026",
+            "time": "03:49 PM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "u ddont wanna come on call??"
+          },
+          {
+            "idx": 4576,
+            "label": "Blue High-Slit Kurta Memory",
+            "cat": "love",
+            "main": false,
+            "date": "2026-03-03",
+            "date_pretty": "03 Mar 2026",
+            "time": "04:57 PM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "1) Yaawr.. that High Slit Kurta.. [ Blue Wala.. ] on 22nd Feb 2026 2) Your Pyaari Sound Effects, your pyaara sa Chehera... and just..."
+          }
+        ],
+        "special_indices": {
+          "5690": {
+            "label": "4th March Birthday Eve Note",
+            "cat": "milestone",
+            "main": true
+          },
+          "8045": {
+            "label": "5th March: Happy Birthday!",
+            "cat": "milestone",
+            "main": true
+          },
+          "8097": {
+            "label": "Birthday Queen Drop",
+            "cat": "milestone",
+            "main": true
+          }
+        }
+      }
+    },
+    {
+      "id": 20,
+      "entry": "20",
+      "title": "\"I Am Healthy, Are You?\"",
+      "featured": false,
+      "date_label": "Mar 11 - 14, 2026",
+      "start": "2026-03-11",
+      "end": "2026-03-14",
+      "crux": "The sudden turning point that ended the WhatsApp era. Amid a 4,418-message March 14 crisis under home surveillance, 'those 4 hugs' gave pure sukoon before Tanvi changed the secret code to 'I am healthy, are you?'.",
+      "file": "data/ch_20.json",
+      "stats": {
+        "total": 11711,
+        "whatsapp": 1598,
+        "instagram": 10113,
+        "media": 144
+      },
+      "digest": {
+        "peak_day": "14 Mar 2026",
+        "peak_day_count": 4418,
+        "late_night_count": 1843,
+        "late_night_pct": 16,
+        "yash_count": 6904,
+        "tanvi_count": 4807,
+        "voice_notes": 54,
+        "top_topics": [
+          "love",
+          "baby",
+          "when",
+          "babe",
+          "cause",
+          "jaan"
+        ],
+        "daily_counts": [
+          {
+            "date": "2026-03-11",
+            "label": "11 Mar 2026",
+            "count": 2195
+          },
+          {
+            "date": "2026-03-12",
+            "label": "12 Mar 2026",
+            "count": 2711
+          },
+          {
+            "date": "2026-03-13",
+            "label": "13 Mar 2026",
+            "count": 2387
+          },
+          {
+            "date": "2026-03-14",
+            "label": "14 Mar 2026",
+            "count": 4418
+          }
+        ],
+        "anchors": [
+          {
+            "idx": 5230,
+            "label": "Kismat & Zimmedari Vow",
+            "cat": "love",
+            "main": true,
+            "date": "2026-03-13",
+            "date_pretty": "13 Mar 2026",
+            "time": "12:49 AM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "it is my responsibility ki aisi nobat hi nahi aaye"
+          },
+          {
+            "idx": 5391,
+            "label": "Those 4 Hugs — Pure Sukoon",
+            "cat": "love",
+            "main": true,
+            "date": "2026-03-13",
+            "date_pretty": "13 Mar 2026",
+            "time": "02:22 AM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "Aur woh 4 hugs… Main sach bolu toh un hugs ko main shayad kabhi words mein explain hi nahi kar paunga. Jab tum mujhe hug karti ho na..."
+          },
+          {
+            "idx": 7507,
+            "label": "Home Surveillance Crisis",
+            "cat": "milestone",
+            "main": true,
+            "date": "2026-03-14",
+            "date_pretty": "14 Mar 2026",
+            "time": "12:29 AM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "I had to ckme to washroom kyunki papa almost awake"
+          },
+          {
+            "idx": 9715,
+            "label": "New Secret Code: 'I Am Healthy, Are You?'",
+            "cat": "milestone",
+            "main": true,
+            "date": "2026-03-14",
+            "date_pretty": "14 Mar 2026",
+            "time": "05:03 PM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "5. We need to change the code. The code is now \"i am healthy, are you?\""
+          },
+          {
+            "idx": 175,
+            "label": "ID Card / Login Code Check",
+            "cat": "deep",
+            "main": false,
+            "date": "2026-03-11",
+            "date_pretty": "11 Mar 2026",
+            "time": "10:09 AM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "whatsapp",
+            "snippet": "love u where is urID card"
+          },
+          {
+            "idx": 1438,
+            "label": "Deep Conversation Philosophy",
+            "cat": "deep",
+            "main": false,
+            "date": "2026-03-11",
+            "date_pretty": "11 Mar 2026",
+            "time": "09:10 PM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "real life mein aise mat hit karna apne breasts ko"
+          },
+          {
+            "idx": 1858,
+            "label": "Safety First: Not Even 1% Danger",
+            "cat": "deep",
+            "main": false,
+            "date": "2026-03-11",
+            "date_pretty": "11 Mar 2026",
+            "time": "11:02 PM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "So dont risk looking \"try hard\""
+          },
+          {
+            "idx": 3449,
+            "label": "Lag Ja Gale Callback",
+            "cat": "music",
+            "main": false,
+            "date": "2026-03-12",
+            "date_pretty": "12 Mar 2026",
+            "time": "03:07 PM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "Lag ja gale😉"
+          },
+          {
+            "idx": 4267,
+            "label": "Coming on Such Short Notice",
+            "cat": "love",
+            "main": false,
+            "date": "2026-03-12",
+            "date_pretty": "12 Mar 2026",
+            "time": "10:25 PM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "Thank you sooo much to u too baby...for coming on such short notice too"
+          },
+          {
+            "idx": 8197,
+            "label": "Always Protect & Respect You",
+            "cat": "love",
+            "main": false,
+            "date": "2026-03-14",
+            "date_pretty": "14 Mar 2026",
+            "time": "02:17 AM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "babbbyyy hamesha ek sath reheneka plan hai jaanuu.. you are my wife.. i cann't see you hurt.. EVER i would always protect you.. alwa..."
+          },
+          {
+            "idx": 11682,
+            "label": "Kal Tujhko Dekha Tha",
+            "cat": "music",
+            "main": false,
+            "date": "2026-03-14",
+            "date_pretty": "14 Mar 2026",
+            "time": "11:55 PM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "Kal tujhko dekhaa tha maine apne aangan mein Jaise keh rahee thi tum \"mujhe baandh lo bandhan mein\" Ye kaisaa rishtaa hai? ye kaise..."
+          }
+        ],
+        "special_indices": {
+          "5230": {
+            "label": "Kismat & Zimmedari Vow",
+            "cat": "love",
+            "main": true
+          },
+          "5391": {
+            "label": "Those 4 Hugs — Pure Sukoon",
+            "cat": "love",
+            "main": true
+          },
+          "7507": {
+            "label": "Home Surveillance Crisis",
+            "cat": "milestone",
+            "main": true
+          },
+          "9715": {
+            "label": "New Secret Code: 'I Am Healthy, Are You?'",
+            "cat": "milestone",
+            "main": true
+          }
+        }
+      }
+    },
+    {
+      "id": 21,
+      "entry": "21",
+      "title": "Stolen Check-Ins & 27th March",
+      "featured": false,
+      "date_label": "Mar 15 - Apr 05, 2026",
+      "start": "2026-03-15",
+      "end": "2026-04-05",
+      "crux": "Life strictly on Instagram under watch—dropping from thousands of daily texts to precious stolen check-ins, the 3-Month spike (Mar 20-21), numerology 5 & 9 throwback, Yash's 17th birthday on March 27, and the 1:11 PM Gangor check-in.",
+      "file": "data/ch_21.json",
+      "stats": {
+        "total": 5685,
+        "whatsapp": 0,
+        "instagram": 5685,
+        "media": 119
+      },
+      "digest": {
+        "peak_day": "15 Mar 2026",
+        "peak_day_count": 1954,
+        "late_night_count": 741,
+        "late_night_pct": 13,
+        "yash_count": 3619,
+        "tanvi_count": 2066,
+        "voice_notes": 7,
+        "top_topics": [
+          "love",
+          "when",
+          "babe",
+          "yash",
+          "text",
+          "cause"
+        ],
+        "daily_counts": [
+          {
+            "date": "2026-03-15",
+            "label": "15 Mar 2026",
+            "count": 1954
+          },
+          {
+            "date": "2026-03-16",
+            "label": "16 Mar 2026",
+            "count": 242
+          },
+          {
+            "date": "2026-03-17",
+            "label": "17 Mar 2026",
+            "count": 147
+          },
+          {
+            "date": "2026-03-19",
+            "label": "19 Mar 2026",
+            "count": 139
+          },
+          {
+            "date": "2026-03-20",
+            "label": "20 Mar 2026",
+            "count": 578
+          },
+          {
+            "date": "2026-03-21",
+            "label": "21 Mar 2026",
+            "count": 1596
+          },
+          {
+            "date": "2026-03-22",
+            "label": "22 Mar 2026",
+            "count": 20
+          },
+          {
+            "date": "2026-03-23",
+            "label": "23 Mar 2026",
+            "count": 16
+          },
+          {
+            "date": "2026-03-24",
+            "label": "24 Mar 2026",
+            "count": 57
+          },
+          {
+            "date": "2026-03-25",
+            "label": "25 Mar 2026",
+            "count": 237
+          },
+          {
+            "date": "2026-03-26",
+            "label": "26 Mar 2026",
+            "count": 314
+          },
+          {
+            "date": "2026-03-27",
+            "label": "27 Mar 2026",
+            "count": 85
+          },
+          {
+            "date": "2026-03-28",
+            "label": "28 Mar 2026",
+            "count": 5
+          },
+          {
+            "date": "2026-04-03",
+            "label": "03 Apr 2026",
+            "count": 295
+          }
+        ],
+        "anchors": [
+          {
+            "idx": 2431,
+            "label": "Happy 17th Birthday Yash!",
+            "cat": "milestone",
+            "main": true,
+            "date": "2026-03-19",
+            "date_pretty": "19 Mar 2026",
+            "time": "06:18 PM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "Audio call ended Duration: 17 minutes"
+          },
+          {
+            "idx": 2502,
+            "label": "3-Month Anniversary Check-In",
+            "cat": "milestone",
+            "main": true,
+            "date": "2026-03-20",
+            "date_pretty": "20 Mar 2026",
+            "time": "02:36 PM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "1st month anniversary paras"
+          },
+          {
+            "idx": 3291,
+            "label": "1:11 PM Gangor Check-In",
+            "cat": "milestone",
+            "main": true,
+            "date": "2026-03-21",
+            "date_pretty": "21 Mar 2026",
+            "time": "10:41 AM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "Gangaur pujne jana hai"
+          },
+          {
+            "idx": 91,
+            "label": "Scared Stolen Check-In",
+            "cat": "deep",
+            "main": false,
+            "date": "2026-03-15",
+            "date_pretty": "15 Mar 2026",
+            "time": "12:15 AM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "WHY U SOOO NO CAREFULLLLLL"
+          },
+          {
+            "idx": 141,
+            "label": "Meri Rasmalai (First Quiet Night)",
+            "cat": "love",
+            "main": false,
+            "date": "2026-03-15",
+            "date_pretty": "15 Mar 2026",
+            "time": "12:19 AM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "Meri rasmalaiiii hayeeee khaaaa jauuuuuuuuuu"
+          },
+          {
+            "idx": 225,
+            "label": "5 & 9 Numerology Match",
+            "cat": "fun",
+            "main": false,
+            "date": "2026-03-15",
+            "date_pretty": "15 Mar 2026",
+            "time": "12:27 AM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "kikicat https://media3.giphy.com/media/v1.Y2lkPTI2MmQ0YzRlY3V0aWdoZzRlOGRlNTVwaWhjdDI5MzRreHVkMDV5eXAzMW84YTVoaCZlcD12MV9naWZzX2dpZk..."
+          },
+          {
+            "idx": 519,
+            "label": "One Platform For All Our Memories",
+            "cat": "deep",
+            "main": false,
+            "date": "2026-03-15",
+            "date_pretty": "15 Mar 2026",
+            "time": "11:56 AM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "Remember this pls"
+          },
+          {
+            "idx": 875,
+            "label": "Thank You For Being My Strength",
+            "cat": "love",
+            "main": false,
+            "date": "2026-03-15",
+            "date_pretty": "15 Mar 2026",
+            "time": "02:28 PM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "thank you me tooo"
+          },
+          {
+            "idx": 4454,
+            "label": "You Are My Only Safe Place",
+            "cat": "love",
+            "main": false,
+            "date": "2026-03-21",
+            "date_pretty": "21 Mar 2026",
+            "time": "07:15 PM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "THANK U FOR BEING MY SAFE SPACE"
+          },
+          {
+            "idx": 5645,
+            "label": "Skyfall — We Will Stand Tall",
+            "cat": "music",
+            "main": false,
+            "date": "2026-04-03",
+            "date_pretty": "03 Apr 2026",
+            "time": "12:01 PM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "Let the sky fall (let the sky fall) When it crumbles (when it crumbles) We will stand tall (we will stand tall) Face it all together..."
+          }
+        ],
+        "special_indices": {
+          "2502": {
+            "label": "3-Month Anniversary Check-In",
+            "cat": "milestone",
+            "main": true
+          },
+          "2431": {
+            "label": "Happy 17th Birthday Yash!",
+            "cat": "milestone",
+            "main": true
+          },
+          "3291": {
+            "label": "1:11 PM Gangor Check-In",
+            "cat": "milestone",
+            "main": true
+          }
+        }
+      }
+    },
+    {
+      "id": 22,
+      "entry": "22",
+      "title": "Four Months & Epilogue",
+      "featured": false,
+      "date_label": "Apr 06 - 22, 2026",
+      "start": "2026-04-06",
+      "end": "2026-04-26",
+      "crux": "The quietest, most guarded stretch of the archive—tiny single-digit check-ins under surveillance, culminating in the April 20 Four-Month Anniversary 225-message reunion burst before Volume One closes on April 22.",
+      "file": "data/ch_22.json",
+      "stats": {
+        "total": 332,
+        "whatsapp": 0,
+        "instagram": 332,
+        "media": 20
+      },
+      "digest": {
+        "peak_day": "20 Apr 2026",
+        "peak_day_count": 225,
+        "late_night_count": 9,
+        "late_night_pct": 3,
+        "yash_count": 237,
+        "tanvi_count": 95,
+        "voice_notes": 6,
+        "top_topics": [
+          "stories",
+          "tanvi",
+          "love",
+          "itzzz",
+          "ofmusic",
+          "heyy"
+        ],
+        "daily_counts": [
+          {
+            "date": "2026-04-10",
+            "label": "10 Apr 2026",
+            "count": 22
+          },
+          {
+            "date": "2026-04-12",
+            "label": "12 Apr 2026",
+            "count": 71
+          },
+          {
+            "date": "2026-04-15",
+            "label": "15 Apr 2026",
+            "count": 1
+          },
+          {
+            "date": "2026-04-16",
+            "label": "16 Apr 2026",
+            "count": 6
+          },
+          {
+            "date": "2026-04-19",
+            "label": "19 Apr 2026",
+            "count": 3
+          },
+          {
+            "date": "2026-04-20",
+            "label": "20 Apr 2026",
+            "count": 225
+          },
+          {
+            "date": "2026-04-22",
+            "label": "22 Apr 2026",
+            "count": 4
+          }
+        ],
+        "anchors": [
+          {
+            "idx": 110,
+            "label": "4-Month Reunion Voice Note",
+            "cat": "music",
+            "main": true,
+            "date": "2026-04-20",
+            "date_pretty": "20 Apr 2026",
+            "time": "02:56 PM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "Click for audio",
+            "audio_url": "https://raw.githubusercontent.com/yashjangid007/Media/main/audio/1680604796444776.mp4"
+          },
+          {
+            "idx": 247,
+            "label": "Four Months — Meant to Be Together",
+            "cat": "milestone",
+            "main": true,
+            "date": "2026-04-20",
+            "date_pretty": "20 Apr 2026",
+            "time": "03:55 PM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "I love you too"
+          },
+          {
+            "idx": 0,
+            "label": "Mid-April Check-In (Apr 10)",
+            "cat": "love",
+            "main": false,
+            "date": "2026-04-10",
+            "date_pretty": "10 Apr 2026",
+            "time": "05:15 PM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "I love you too baby"
+          },
+          {
+            "idx": 22,
+            "label": "Apr 12 Quiet Check-In",
+            "cat": "love",
+            "main": false,
+            "date": "2026-04-12",
+            "date_pretty": "12 Apr 2026",
+            "time": "10:00 PM",
+            "sender": "Yash",
+            "side": "yash",
+            "platform": "instagram",
+            "snippet": "🔥 https://www.instagram.com/stories/itzzz_tanvi251/3873673516973992447"
+          },
+          {
+            "idx": 179,
+            "label": "We Shall Sort It Out",
+            "cat": "deep",
+            "main": false,
+            "date": "2026-04-20",
+            "date_pretty": "20 Apr 2026",
+            "time": "03:51 PM",
+            "sender": "Tanvi",
+            "side": "her",
+            "platform": "instagram",
+            "snippet": "Ok we sort it out 5 30"
+          }
+        ],
+        "special_indices": {
+          "110": {
+            "label": "4-Month Reunion Voice Note",
+            "cat": "music",
+            "main": true
+          },
+          "247": {
+            "label": "Four Months — Meant to Be Together",
+            "cat": "milestone",
+            "main": true
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1a0715" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/jpeg" href="../yash.jpg" />
+  <title>The First Five Months — 5-Module Living Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #160613;
+      --rose-bright: #ff8fb8;
+      --rose-blush: #ffc2d9;
+      --peach-warm: #ffb898;
+      --sky-blue: #9cd6ff;
+      --gold: #f0b857;
+      --gold-soft: #ffe2a4;
+      --ivory: #fff7f0;
+      --text-main: #fceee6;
+      --text-muted: #d8b8c8;
+      --text-dim: #a88398;
+      --border-rose: rgba(255, 165, 202, 0.24);
+      --border-gold: rgba(240, 184, 87, 0.44);
+      --border-soft: rgba(255, 214, 230, 0.14);
+      --header-h: 64px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; overflow-x: clip; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(ellipse 80% 48% at 50% -8%, rgba(218, 68, 132, 0.24), transparent),
+        radial-gradient(ellipse 65% 45% at 88% 18%, rgba(240, 184, 87, 0.14), transparent),
+        radial-gradient(ellipse 60% 45% at 12% 92%, rgba(156, 214, 255, 0.1), transparent);
+      color: var(--text-main);
+      min-height: 100vh;
+      min-height: 100dvh;
+      line-height: 1.58;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    .hidden { display: none !important; }
+
+    /* Sticky Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      background: rgba(24, 8, 21, 0.88);
+      border-bottom: 1px solid var(--border-rose);
+      box-shadow: 0 8px 28px rgba(10, 2, 10, 0.42);
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-seal {
+      width: 36px; height: 36px; border-radius: 50%;
+      border: 1.5px solid var(--gold-soft);
+      background: radial-gradient(circle at 30% 25%, rgba(255, 214, 150, 0.44), rgba(168, 38, 98, 0.92));
+      display: grid; place-items: center;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 700; font-size: 1.05rem; color: var(--ivory);
+      box-shadow: 0 0 20px rgba(255, 143, 184, 0.34);
+      flex-shrink: 0;
+    }
+    .brand-text small {
+      display: block; font-family: 'JetBrains Mono', monospace;
+      font-size: 0.58rem; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--gold-soft);
+    }
+    .brand-text strong {
+      display: block; font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.24rem; font-weight: 700; color: var(--ivory); line-height: 1.12;
+    }
+
+    .nav-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .pill-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 14px; min-height: 36px; border-radius: 999px;
+      border: 1px solid var(--border-rose); background: rgba(54, 18, 44, 0.78);
+      color: var(--ivory); font-size: 0.77rem; font-weight: 600;
+      transition: all 0.2s ease; white-space: nowrap;
+    }
+    .pill-btn:hover {
+      border-color: var(--gold-soft); background: rgba(90, 28, 70, 0.9);
+      transform: translateY(-1px); box-shadow: 0 5px 18px rgba(255, 143, 184, 0.22);
+    }
+    .pill-btn.warm {
+      border-color: rgba(255, 224, 158, 0.72);
+      background: linear-gradient(135deg, rgba(196, 52, 114, 0.94), rgba(140, 34, 86, 0.95));
+      color: var(--ivory); box-shadow: 0 6px 20px rgba(219, 64, 129, 0.3);
+    }
+    .pill-btn.gold {
+      border-color: rgba(255, 224, 158, 0.78);
+      background: linear-gradient(135deg, rgba(240, 184, 87, 0.26), rgba(180, 48, 108, 0.86));
+      color: var(--gold-soft);
+    }
+
+    /* Soundtrack Mini-Pill */
+    .music-pill-wrap {
+      position: relative; display: inline-flex; align-items: center;
+      border-radius: 999px; border: 1px solid rgba(255, 206, 146, 0.52);
+      background: linear-gradient(135deg, rgba(96, 26, 72, 0.9), rgba(58, 18, 48, 0.94));
+      padding: 2px 5px; gap: 2px; box-shadow: 0 4px 16px rgba(255, 143, 184, 0.2);
+    }
+    .music-ctrl {
+      width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+      color: var(--gold-soft); font-size: 0.78rem; flex-shrink: 0;
+    }
+    .music-ctrl:hover { background: rgba(255, 224, 158, 0.18); }
+    .music-track-trigger {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px 4px 4px;
+      font-size: 0.75rem; font-weight: 600; color: var(--ivory); max-width: 170px;
+    }
+    .music-track-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .eq-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 11px; flex-shrink: 0; }
+    .eq-bars span { width: 2.5px; height: 4px; background: var(--rose-bright); border-radius: 2px; }
+    .music-playing .eq-bars span:nth-child(1) { animation: eq 0.85s infinite ease-in-out; }
+    .music-playing .eq-bars span:nth-child(2) { animation: eq 0.65s infinite ease-in-out 0.18s; background: var(--gold-soft); }
+    .music-playing .eq-bars span:nth-child(3) { animation: eq 1.0s infinite ease-in-out 0.32s; }
+    @keyframes eq { 0%, 100% { height: 3px; } 50% { height: 11px; } }
+
+    .soundtrack-popover {
+      position: fixed; top: calc(var(--header-h) + 8px); right: 16px; z-index: 130;
+      width: min(360px, calc(100vw - 24px));
+      background: linear-gradient(160deg, rgba(48, 16, 40, 0.98), rgba(24, 7, 20, 0.99));
+      border: 1.5px solid var(--border-gold); border-radius: 18px; padding: 14px;
+      box-shadow: 0 24px 60px rgba(8, 1, 8, 0.72);
+    }
+    .st-pop-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--border-soft); }
+    .st-pop-head h4 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.28rem; color: var(--gold-soft); }
+    .st-vol-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; color: var(--text-muted); }
+    .st-vol-row input[type="range"] { flex: 1; accent-color: var(--rose-bright); }
+    .st-list { display: flex; flex-direction: column; gap: 5px; max-height: 250px; overflow-y: auto; }
+    .st-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 9px 11px; border-radius: 11px; border: 1px solid transparent;
+      background: rgba(255, 255, 255, 0.03); text-align: left;
+    }
+    .st-item:hover { background: rgba(255, 143, 184, 0.12); border-color: var(--border-rose); }
+    .st-item.active { background: linear-gradient(135deg, rgba(196, 52, 114, 0.34), rgba(240, 184, 87, 0.16)); border-color: var(--gold-soft); }
+    .st-item-title { font-size: 0.82rem; font-weight: 600; color: var(--ivory); display: block; }
+    .st-item-sub { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; color: var(--text-muted); }
+
+    /* Page Container */
+    .hub-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 34px 18px 80px;
+    }
+
+    .hero-card {
+      text-align: center;
+      padding: 40px 26px 34px;
+      border-radius: 28px;
+      border: 1.5px solid rgba(255, 194, 217, 0.34);
+      background:
+        radial-gradient(circle at 85% 14%, rgba(255, 206, 146, 0.2), transparent 46%),
+        radial-gradient(circle at 14% 88%, rgba(255, 120, 174, 0.2), transparent 48%),
+        linear-gradient(155deg, rgba(64, 20, 52, 0.86), rgba(26, 8, 22, 0.94));
+      box-shadow: 0 28px 72px rgba(8, 2, 8, 0.56);
+      margin-bottom: 30px;
+    }
+    .kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+      margin-bottom: 10px;
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.3rem, 6vw, 4rem);
+      font-weight: 700;
+      line-height: 1.06;
+      color: var(--ivory);
+      margin-bottom: 12px;
+    }
+    .hero-title em {
+      background: linear-gradient(120deg, #ffe2a4, #ff9bc2);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-style: italic;
+    }
+    .hero-sub {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(1.15rem, 2.5vw, 1.45rem);
+      color: var(--text-muted);
+      max-width: 660px;
+      margin: 0 auto 22px;
+      line-height: 1.5;
+    }
+    .stats-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+    .meta-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(20, 6, 17, 0.68);
+      border: 1px solid var(--border-rose);
+      color: var(--ivory);
+    }
+    .meta-pill strong { color: var(--gold-soft); }
+
+    /* 5-Module Showcase Grid */
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 20px;
+    }
+
+    .mod-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 26px 24px 22px;
+      border-radius: 22px;
+      border: 1.5px solid rgba(255, 194, 217, 0.28);
+      background: linear-gradient(160deg, rgba(52, 18, 44, 0.86), rgba(22, 7, 19, 0.94));
+      box-shadow: 0 18px 48px rgba(8, 2, 8, 0.48);
+      transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+    }
+    .mod-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold-soft);
+      box-shadow: 0 24px 60px rgba(8, 2, 8, 0.64), 0 0 32px rgba(240, 184, 87, 0.16);
+    }
+    .mod-card.is-soon {
+      border-style: dashed;
+      border-color: rgba(255, 194, 217, 0.22);
+      background: linear-gradient(160deg, rgba(36, 12, 31, 0.64), rgba(18, 6, 16, 0.78));
+    }
+
+    .mc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .mc-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+    }
+    .mc-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ffe09e, #ffb3ce);
+      color: #2b0a1f;
+    }
+    .mod-card.is-soon .mc-badge {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 194, 217, 0.26);
+      color: var(--text-muted);
+    }
+
+    .mc-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--ivory);
+      line-height: 1.14;
+      margin-bottom: 8px;
+    }
+    .mc-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+    .mc-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .mc-chip {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.63rem;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: rgba(16, 5, 14, 0.65);
+      border: 1px solid rgba(255, 194, 217, 0.18);
+      color: var(--rose-blush);
+    }
+
+    .mc-foot {
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 214, 230, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .mc-foot .pill-btn { width: 100%; min-height: 40px; }
+
+    /* Coming Soon Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 140;
+      background: rgba(12, 3, 10, 0.82); backdrop-filter: blur(9px);
+      display: flex; align-items: center; justify-content: center; padding: 14px;
+    }
+    .modal-card.compact {
+      width: min(460px, 94vw); padding: 26px 22px; text-align: center;
+      border-radius: 22px; background: linear-gradient(162deg, #2b0d24, #1b0716);
+      border: 1.5px solid var(--border-gold);
+      display: flex; flex-direction: column; gap: 12px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72);
+    }
+
+    @media (max-width: 680px) {
+      .topbar-inner { padding: 8px 12px; flex-direction: column; align-items: stretch; }
+      .nav-right { width: 100%; justify-content: space-between; }
+      .music-pill-wrap { flex: 1; justify-content: space-between; }
+      .hub-container { padding: 20px 12px 60px; }
+      .hero-card { padding: 28px 16px 24px; border-radius: 20px; }
+      .modules-grid { grid-template-columns: 1fr; gap: 14px; }
+      .mod-card:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="topbar-inner">
+      <a class="brand" href="anniversary_1st.html" title="Back to Chapter One Hub">
+        <div class="brand-seal">V</div>
+        <div class="brand-text">
+          <small>NOV 13, 2025 — APR 22, 2026</small>
+          <strong>The First Five Months</strong>
+        </div>
+      </a>
+
+      <div class="nav-right">
+        <a class="pill-btn" href="anniversary_1st.html">← Chapter One Hub</a>
+        <a class="pill-btn gold" href="201226.html">✦ 20 / 12 / 26</a>
+
+        <div class="music-pill-wrap" id="musicPillWrap">
+          <button class="music-ctrl" id="musicPrevBtn" title="Previous song">⏮</button>
+          <button class="music-ctrl" id="musicPlayBtn" title="Play / Pause soundtrack">▶</button>
+          <button class="music-ctrl" id="musicNextBtn" title="Next song">⏭</button>
+          <button class="music-track-trigger" id="musicListToggleBtn" title="Choose a keepsake song">
+            <span class="eq-bars"><span></span><span></span><span></span></span>
+            <span class="music-track-name" id="musicTrackName">Soundtrack</span>
+            <span style="font-size:0.65rem;opacity:0.75;">▾</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="soundtrack-popover hidden" id="soundtrackPopover">
+    <div class="st-pop-head">
+      <h4>♪ Keepsake Soundtrack</h4>
+      <button class="pill-btn" style="padding:4px 10px;min-height:28px;font-size:0.7rem;" id="closeSoundtrackBtn">✕</button>
+    </div>
+    <div class="st-vol-row">
+      <span>VOL</span>
+      <input type="range" id="soundtrackVol" min="0" max="1" step="0.05" value="0.5" />
+      <span id="soundtrackStatusTag">Ready</span>
+    </div>
+    <div class="st-list" id="soundtrackList"></div>
+  </div>
+
+  <main class="hub-container">
+    <section class="hero-card">
+      <div class="kicker">5-MODULE LIVING ARCHIVE · VOLUME I</div>
+      <h1 class="hero-title">The <em>First Five Months</em></h1>
+      <p class="hero-sub">
+        Every WhatsApp message, Instagram DM, late-night piano recording, milestone promise, and statistical memory from November 13, 2025 to April 22, 2026—crafted into five interactive experiences.
+      </p>
+      <div class="stats-strip">
+        <span class="meta-pill"><strong>2,05,341</strong> Total Messages</span>
+        <span class="meta-pill"><strong>22</strong> Chronological Chapters</span>
+        <span class="meta-pill"><strong>205</strong> Pinned Highlights</span>
+        <span class="meta-pill"><strong>54</strong> Verbatim Story Scenes</span>
+        <span class="meta-pill"><strong>8</strong> Keepsake Songs ♪</span>
+      </div>
+    </section>
+
+    <section class="modules-grid">
+      <!-- MODULE 01 -->
+      <article class="mod-card">
+        <div>
+          <div class="mc-top">
+            <span class="mc-num">MODULE 01</span>
+            <span class="mc-badge">Active · Full Archive</span>
+          </div>
+          <h2 class="mc-title">The First Five Months</h2>
+          <p class="mc-desc">
+            Read all 205,341 WhatsApp and Instagram messages stitched together in exact IST chronological order across 22 chapters, with instant Global Search, starred bookmarks, and inline media.
+          </p>
+          <div class="mc-highlights">
+            <span class="mc-chip">22 Entries</span>
+            <span class="mc-chip">205 Pinned Moments</span>
+            <span class="mc-chip">Global Search</span>
+            <span class="mc-chip">Tera Fitoor Piano ♪</span>
+          </div>
+        </div>
+        <div class="mc-foot">
+          <a class="pill-btn warm" href="first_five_months.html">Open Module 01 · Full Archive →</a>
+        </div>
+      </article>
+
+      <!-- MODULE 02 -->
+      <article class="mod-card">
+        <div>
+          <div class="mc-top">
+            <span class="mc-num">MODULE 02</span>
+            <span class="mc-badge">Active · Analytics</span>
+          </div>
+          <h2 class="mc-title">205K Wrapped</h2>
+          <p class="mc-desc">
+            An 11-slide interactive Story Deck plus a full analytics dashboard—featuring our 110-day streak, 1:11 &amp; 11:11 clock magic, 6,69,798 words typed, Moon &amp; Back distance, and activity heatmaps.
+          </p>
+          <div class="mc-highlights">
+            <span class="mc-chip">11-Slide Story Deck</span>
+            <span class="mc-chip">110-Day Streak</span>
+            <span class="mc-chip">998 Magic Timestamps</span>
+            <span class="mc-chip">Full Dashboard</span>
+          </div>
+        </div>
+        <div class="mc-foot">
+          <a class="pill-btn warm" href="wrapped.html">Open Module 02 · 205K Wrapped →</a>
+        </div>
+      </article>
+
+      <!-- MODULE 03 -->
+      <article class="mod-card">
+        <div>
+          <div class="mc-top">
+            <span class="mc-num">MODULE 03</span>
+            <span class="mc-badge">Active · Director's Cut</span>
+          </div>
+          <h2 class="mc-title">Story Mode</h2>
+          <p class="mc-desc">
+            Our entire five-month journey distilled into 5 Emotional Acts and 54 verbatim scenes—with expandable keepsake letters, waveform voice notes, generative backgrounds, and <em>Aaram Se</em> auto-drift.
+          </p>
+          <div class="mc-highlights">
+            <span class="mc-chip">5 Emotional Acts</span>
+            <span class="mc-chip">54 Verbatim Scenes</span>
+            <span class="mc-chip">16 Keepsake Letters</span>
+            <span class="mc-chip">✦ Aaram Se Drift</span>
+          </div>
+        </div>
+        <div class="mc-foot">
+          <a class="pill-btn warm" href="story_mode.html">Open Module 03 · Story Mode →</a>
+        </div>
+      </article>
+
+      <!-- MODULE 04 -->
+      <article class="mod-card is-soon">
+        <div>
+          <div class="mc-top">
+            <span class="mc-num">MODULE 04</span>
+            <span class="mc-badge">In Progress</span>
+          </div>
+          <h2 class="mc-title">Milestones &amp; Vault</h2>
+          <p class="mc-desc">
+            Every monthly anniversary, 1:11 AM vow, birthday drop, song cover, and secret code word organized into a dedicated keepsake vault and timeline gallery.
+          </p>
+          <div class="mc-highlights">
+            <span class="mc-chip">Anniversary Drops</span>
+            <span class="mc-chip">Song Covers</span>
+            <span class="mc-chip">Secret Codes</span>
+          </div>
+        </div>
+        <div class="mc-foot">
+          <button type="button" class="pill-btn" data-soon-num="04" data-soon-title="Milestones &amp; Vault" data-soon-desc="Every anniversary, 1:11 AM promise, birthday drop, song cover, and secret code preserved in one gallery.">Preview Module 04 →</button>
+        </div>
+      </article>
+
+      <!-- MODULE 05 -->
+      <article class="mod-card is-soon">
+        <div>
+          <div class="mc-top">
+            <span class="mc-num">MODULE 05</span>
+            <span class="mc-badge">In Progress</span>
+          </div>
+          <h2 class="mc-title">Time Capsule</h2>
+          <p class="mc-desc">
+            Letters, future dreams, and sealed promises waiting to be opened on upcoming anniversaries and milestones ahead.
+          </p>
+          <div class="mc-highlights">
+            <span class="mc-chip">Future Letters</span>
+            <span class="mc-chip">Sealed Promises</span>
+            <span class="mc-chip">Year Two &amp; Beyond</span>
+          </div>
+        </div>
+        <div class="mc-foot">
+          <button type="button" class="pill-btn" data-soon-num="05" data-soon-title="Time Capsule" data-soon-desc="Letters, future promises, and sealed keepsakes waiting for upcoming anniversaries.">Preview Module 05 →</button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- Coming Soon Modal -->
+  <div class="modal-backdrop hidden" id="moduleSoonModal">
+    <div class="modal-card compact">
+      <div class="brand-seal" style="margin:0 auto;width:48px;height:48px;font-size:1.35rem;" id="soonModNum">04</div>
+      <small class="kicker" style="margin:0;">MODULE IN PROGRESS</small>
+      <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.85rem;color:var(--ivory);" id="soonModTitle">Milestones</h3>
+      <p style="font-size:0.88rem;color:var(--text-muted);line-height:1.58;" id="soonModDesc"></p>
+      <div style="display:flex;justify-content:center;gap:8px;margin-top:6px;">
+        <button class="pill-btn warm" id="closeSoonModalBtn">Back to 5-Module Hub ♥</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const $ = (id) => document.getElementById(id);
+      const audio = new Audio();
+      audio.preload = "metadata";
+      audio.volume = 0.5;
+      let tracks = [];
+      let idx = Number(localStorage.getItem("special_mod1_track_idx_v2") || 0) || 0;
+
+      function syncHeaderHeight() {
+        const hdr = $("siteHeader");
+        if (hdr) document.documentElement.style.setProperty("--header-h", `${Math.ceil(hdr.getBoundingClientRect().height)}px`);
+      }
+      window.addEventListener("resize", syncHeaderHeight, { passive: true });
+      syncHeaderHeight();
+
+      function syncMusicUI() {
+        const playing = !audio.paused && !audio.ended;
+        $("musicPillWrap").classList.toggle("music-playing", playing);
+        $("musicPlayBtn").textContent = playing ? "⏸" : "▶";
+        $("soundtrackStatusTag").textContent = playing ? "Playing ♪" : "Paused";
+        if (tracks.length) {
+          $("musicTrackName").textContent = (tracks[idx] || tracks[0]).title;
+        }
+        $("soundtrackList").querySelectorAll(".st-item").forEach((el, i) => {
+          el.classList.toggle("active", i === idx);
+        });
+      }
+
+      function selectTrack(newIdx, autoPlay = true) {
+        if (!tracks.length) return;
+        idx = ((newIdx % tracks.length) + tracks.length) % tracks.length;
+        try { localStorage.setItem("special_mod1_track_idx_v2", String(idx)); } catch {}
+        audio.src = tracks[idx].url;
+        audio.load();
+        if (autoPlay) {
+          audio.play().then(syncMusicUI).catch(syncMusicUI);
+        } else {
+          syncMusicUI();
+        }
+      }
+
+      $("musicPlayBtn").onclick = () => {
+        if (!tracks.length) return;
+        if (!audio.src) { selectTrack(idx, true); return; }
+        if (audio.paused) audio.play().then(syncMusicUI).catch(() => selectTrack(idx + 1, true));
+        else { audio.pause(); syncMusicUI(); }
+      };
+      $("musicPrevBtn").onclick = () => selectTrack(idx - 1, true);
+      $("musicNextBtn").onclick = () => selectTrack(idx + 1, true);
+      $("musicListToggleBtn").onclick = (e) => {
+        e.stopPropagation();
+        syncHeaderHeight();
+        $("soundtrackPopover").classList.toggle("hidden");
+      };
+      $("closeSoundtrackBtn").onclick = () => $("soundtrackPopover").classList.add("hidden");
+      $("soundtrackVol").addEventListener("input", (e) => { audio.volume = Number(e.target.value); });
+      audio.addEventListener("ended", () => selectTrack(idx + 1, true));
+
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest("#soundtrackPopover") && !e.target.closest("#musicPillWrap")) {
+          $("soundtrackPopover").classList.add("hidden");
+        }
+      });
+
+      document.querySelectorAll("[data-soon-num]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          $("soonModNum").textContent = btn.dataset.soonNum;
+          $("soonModTitle").innerHTML = btn.dataset.soonTitle;
+          $("soonModDesc").textContent = btn.dataset.soonDesc;
+          $("moduleSoonModal").classList.remove("hidden");
+        });
+      });
+      $("closeSoonModalBtn").onclick = () => $("moduleSoonModal").classList.add("hidden");
+      $("moduleSoonModal").addEventListener("click", (e) => {
+        if (e.target === $("moduleSoonModal")) $("moduleSoonModal").classList.add("hidden");
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          $("moduleSoonModal").classList.add("hidden");
+          $("soundtrackPopover").classList.add("hidden");
+        }
+      });
+
+      fetch("data/manifest.json", { cache: "no-cache" })
+        .then(r => r.json())
+        .then(manifest => {
+          tracks = manifest.soundtrack || [];
+          if (idx >= tracks.length) idx = 0;
+          const box = $("soundtrackList");
+          box.innerHTML = tracks.map((t, i) => `
+            <button class="st-item ${i === idx ? "active" : ""}" data-track-i="${i}">
+              <div style="min-width:0;">
+                <span class="st-item-title">${t.title}</span>
+                <span class="st-item-sub">${t.artist || "Keepsake"}</span>
+              </div>
+              <span style="color:var(--gold-soft);font-size:0.78rem;">${i === idx ? "♪" : "▶"}</span>
+            </button>
+          `).join("");
+          box.querySelectorAll(".st-item").forEach(btn => {
+            btn.addEventListener("click", () => selectTrack(Number(btn.dataset.trackI), true));
+          });
+          if (tracks.length) audio.src = tracks[idx].url;
+          syncMusicUI();
+        })
+        .catch(() => {});
+    })();
+  </script>
+</body>
+</html>

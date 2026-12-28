@@ -2057,6 +2057,103 @@
       .nav-actions-group .pill-btn { padding: 6px 8px; font-size: 0.69rem; }
       .msg-row { max-width: 94%; }
     }
+
+    /* Sticky Header Module Switcher Dropdown */
+    .mod-switch-wrap { position: relative; display: inline-flex; align-items: center; }
+    .mod-switch-menu {
+      position: absolute;
+      top: calc(100% + 9px);
+      left: 0;
+      z-index: 145;
+      width: 300px;
+      background: linear-gradient(162deg, rgba(48, 16, 40, 0.98), rgba(22, 6, 18, 0.99));
+      border: 1.5px solid var(--border-gold);
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: 0 24px 60px rgba(8, 1, 8, 0.78);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .msm-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 6px 8px;
+      margin-bottom: 3px;
+      border-bottom: 1px solid var(--border-soft);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.63rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+    }
+    .msm-head a {
+      color: var(--rose-blush);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .msm-head a:hover { color: var(--gold-soft); }
+    .msm-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: rgba(255, 255, 255, 0.03);
+      text-align: left;
+      width: 100%;
+      transition: all 0.18s ease;
+    }
+    .msm-item:hover {
+      background: rgba(255, 143, 184, 0.14);
+      border-color: var(--border-rose);
+    }
+    .msm-item.active {
+      background: linear-gradient(135deg, rgba(196, 52, 114, 0.36), rgba(240, 184, 87, 0.18));
+      border-color: var(--gold-soft);
+    }
+    .msm-item.soon { opacity: 0.84; }
+    .msm-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--gold-soft);
+      background: rgba(255, 224, 158, 0.12);
+      border: 1px solid rgba(255, 224, 158, 0.28);
+      padding: 3px 7px;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+    .msm-item.active .msm-num {
+      background: linear-gradient(135deg, #ffe09e, #ffb3ce);
+      color: #2b0a1f;
+      border-color: transparent;
+    }
+    .msm-info { display: flex; flex-direction: column; min-width: 0; }
+    .msm-info strong {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ivory);
+      line-height: 1.2;
+    }
+    .msm-info small {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.6rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    @media (max-width: 680px) {
+      .mod-switch-menu {
+        position: fixed;
+        top: calc(var(--header-h) + 8px);
+        left: 10px;
+        right: 10px;
+        width: auto;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -2102,6 +2199,35 @@
       <div class="nav-right">
         <div class="nav-actions-group">
           <a class="pill-btn" href="anniversary_1st.html">← Hub</a>
+          <div class="mod-switch-wrap" id="modSwitchWrap">
+            <button type="button" class="pill-btn" id="modSwitchBtn" title="Switch Module" aria-expanded="false">Modules ▾</button>
+            <div class="mod-switch-menu hidden" id="modSwitchMenu" role="menu">
+              <div class="msm-head">
+                <span>5-Module Archive</span>
+                <a href="five_months_hub.html">All 5 Overview →</a>
+              </div>
+              <button type="button" class="msm-item active" data-mod-id="1" data-mod-href="first_five_months.html">
+                <span class="msm-num">01</span>
+                <span class="msm-info"><strong>First Five Months</strong><small>205,341 messages · 22 chapters</small></span>
+              </button>
+              <button type="button" class="msm-item" data-mod-id="2" data-mod-href="wrapped.html">
+                <span class="msm-num">02</span>
+                <span class="msm-info"><strong>205K Wrapped</strong><small>11-slide story deck & stats</small></span>
+              </button>
+              <button type="button" class="msm-item" data-mod-id="3" data-mod-href="story_mode.html">
+                <span class="msm-num">03</span>
+                <span class="msm-info"><strong>Story Mode</strong><small>5 Acts · 54 verbatim scenes</small></span>
+              </button>
+              <button type="button" class="msm-item soon" data-mod-id="4" data-mod-href="milestones.html" data-mod-title="Milestones & Vault" data-mod-desc="Every anniversary, 1:11 AM promise, birthday drop, song cover, and secret code preserved in one gallery.">
+                <span class="msm-num">04</span>
+                <span class="msm-info"><strong>Milestones & Vault</strong><small>Anniversaries, songs & codes</small></span>
+              </button>
+              <button type="button" class="msm-item soon" data-mod-id="5" data-mod-href="time_capsule.html" data-mod-title="Time Capsule" data-mod-desc="Letters, future promises, and sealed keepsakes waiting for upcoming anniversaries.">
+                <span class="msm-num">05</span>
+                <span class="msm-info"><strong>Time Capsule</strong><small>Sealed letters & future vows</small></span>
+              </button>
+            </div>
+          </div>
           <button class="pill-btn" id="allChaptersBtn">22 Chapters</button>
           <button class="pill-btn" id="openGlobalSearchBtn" title="Search all messages">🔍 <span class="btn-label-desktop">Search</span></button>
           <button class="pill-btn" id="openBookmarksBtn" title="Starred messages">♥ <span class="badge-count" id="bookmarkCountBadge">0</span></button>
@@ -3623,15 +3749,32 @@
       }
 
       function wireModuleSwitcher() {
-        document.querySelectorAll(".mod-tab").forEach(tab => {
+        const btn = $("modSwitchBtn");
+        const menu = $("modSwitchMenu");
+        if (btn && menu) {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            if ($("soundtrackPopover")) $("soundtrackPopover").classList.add("hidden");
+            const isOpen = !menu.classList.toggle("hidden");
+            btn.setAttribute("aria-expanded", String(isOpen));
+          });
+          document.addEventListener("click", (e) => {
+            if (!e.target.closest("#modSwitchWrap")) {
+              menu.classList.add("hidden");
+              btn.setAttribute("aria-expanded", "false");
+            }
+          });
+        }
+        document.querySelectorAll(".mod-tab, .msm-item").forEach(tab => {
           tab.addEventListener("click", async () => {
+            if (menu) menu.classList.add("hidden");
             const id = tab.dataset.modId;
             if (id === "1") {
               showIndexView();
               return;
             }
             const href = tab.dataset.modHref;
-            if (id === "2") {
+            if (id === "2" || id === "3") {
               window.location.href = href;
               return;
             }
@@ -3785,7 +3928,7 @@
 
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape") {
-          ["highlightsDrawer", "bookmarksDrawer", "globalSearchModal", "moduleSoonModal", "lightboxModal", "soundtrackPopover"].forEach(id =>
+          ["highlightsDrawer", "bookmarksDrawer", "globalSearchModal", "moduleSoonModal", "lightboxModal", "soundtrackPopover", "modSwitchMenu"].forEach(id =>
             $(id).classList.add("hidden")
           );
         }

@@ -158,6 +158,63 @@
         .feat-arrow { color: var(--gold-soft); font-weight: 600; transition: transform 0.22s; }
         .featured-anniv-card:hover .feat-arrow { transform: translateX(5px); }
 
+
+        /* FEATURED 1x3 FULL-WIDTH CARD: THE FIRST FIVE MONTHS (5-MODULE ARCHIVE) */
+        .featured-archive-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            text-decoration: none;
+            color: var(--text);
+            margin-bottom: 28px;
+            padding: 28px 30px 24px;
+            border-radius: 18px;
+            overflow: hidden;
+            background:
+                radial-gradient(ellipse 80% 70% at 90% 12%, rgba(255, 143, 184, 0.16), transparent 62%),
+                radial-gradient(ellipse 75% 65% at 10% 88%, rgba(212, 175, 55, 0.13), transparent 62%),
+                linear-gradient(150deg, #1b0e18 0%, #140b11 58%, #110a0d 100%);
+            border: 1px solid rgba(255, 175, 204, 0.36);
+            border-left: 4px solid #ff9bc2;
+            box-shadow: 0 20px 54px rgba(0, 0, 0, 0.6), 0 0 36px rgba(255, 143, 184, 0.09);
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s, box-shadow 0.25s;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .featured-archive-card:hover {
+            transform: translateY(-4px);
+            border-color: #ffd0e2;
+            box-shadow: 0 26px 66px rgba(0, 0, 0, 0.72), 0 0 48px rgba(255, 155, 194, 0.18);
+        }
+        .arch-badge {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; letter-spacing: 0.1em;
+            text-transform: uppercase; color: #240916; font-weight: 600;
+            background: linear-gradient(135deg, #ffe09e, #ffb3ce);
+            padding: 4px 11px; border-radius: 999px;
+        }
+        .arch-title {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: clamp(1.85rem, 4.2vw, 2.5rem); font-weight: 600; line-height: 1.14;
+            background: linear-gradient(135deg, #fffdf8 0%, #ffd2e3 52%, #f5db98 100%);
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+            margin-bottom: 6px;
+        }
+        .arch-pills {
+            display: flex; flex-wrap: wrap; gap: 7px; margin-top: 4px;
+        }
+        .arch-mini-pill {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.66rem;
+            padding: 4px 10px; border-radius: 999px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 194, 217, 0.22);
+            color: #e6d4d8;
+        }
+        .featured-archive-card:hover .feat-arrow { transform: translateX(5px); }
+        @media (max-width: 640px) {
+            .featured-archive-card { padding: 22px 20px 20px; }
+            .featured-archive-card:hover { transform: none; }
+        }
+
         /* Countdown & Keepsake Grid */
         .chapters-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
         .chapter-card {
@@ -294,6 +351,31 @@
             </div>
         </a>
 
+        <!-- SHOWN SECOND: 1x3 FULL-WIDTH BANNER FOR THE FIRST FIVE MONTHS (5-MODULE ARCHIVE) -->
+        <a href="five_months_hub.html" class="featured-archive-card">
+            <div class="feat-top">
+                <span class="feat-kicker">✦ Nov 13, 2025 — Apr 22, 2026 · 2,05,341 Messages</span>
+                <span class="arch-badge">5-Module Living Archive</span>
+            </div>
+            <div>
+                <h2 class="arch-title">The First Five Months — Interactive Anthology</h2>
+                <p class="feat-desc">
+                    Explore all 205,341 WhatsApp &amp; Instagram messages across five dedicated modules—22 Chapters, 205K Wrapped stats, Story Mode Director's Cut, Milestones, and Time Capsule.
+                </p>
+                <div class="arch-pills">
+                    <span class="arch-mini-pill">01 · 22 Chapters</span>
+                    <span class="arch-mini-pill">02 · 205K Wrapped</span>
+                    <span class="arch-mini-pill">03 · Story Mode</span>
+                    <span class="arch-mini-pill">04 · Milestones</span>
+                    <span class="arch-mini-pill">05 · Time Capsule</span>
+                </div>
+            </div>
+            <div class="feat-foot">
+                <span>22 Chapters · 205 Highlights · 54 Story Scenes · 8 Songs</span>
+                <span class="feat-arrow">Open 5-Module Archive →</span>
+            </div>
+        </a>
+
         <!-- THEN THE DATES 13/12/26 TO 19/12/26 (+ 11:11:11:11 SANCTUARY) -->
         <section id="chapters-grid" class="chapters-grid"></section>
     </main>
@@ -375,22 +457,6 @@
                 title: "11:11:11:11",
                 desc: "Our midnight sanctuary, dates log, and quiet assurances.",
                 href: "1111_special.html"
-            },
-            {
-                num: "09",
-                date: "NOV 25 — APR 26",
-                tag: "Module 01",
-                title: "The First Five Months — 205K Archive",
-                desc: "All 205,341 WhatsApp & Instagram messages across 22 chapters, 205 pinned moments, and our keepsake soundtrack.",
-                href: "first_five_months.html"
-            },
-            {
-                num: "10",
-                date: "205K STATS",
-                tag: "Module 02",
-                title: "205K Wrapped — To the Moon & Back",
-                desc: "Swipeable story deck, 110-day streak, 1:11 & 11:11 magic counters, activity heatmap, and her 5 keepsakes.",
-                href: "wrapped.html"
             }
         ];
 
