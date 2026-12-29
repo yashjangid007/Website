@@ -2,8 +2,14 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Certifications &amp; Credentials — Yash Jangid</title>
+    <meta name="description" content="Verified technical certifications, internships, Trinity College London Grade 4 Music, IIT Madras C.O.D.E., and competition credentials of Yash Jangid.">
+    <meta property="og:title" content="Certifications & Credentials — Yash Jangid">
+    <meta property="og:description" content="Verified technical certifications, internships, music grades, and competition recognitions.">
+    <meta property="og:image" content="https://yash-jangid.web.app/yash.jpg">
+    <meta property="og:url" content="https://yash-jangid.web.app/certifications.html">
+    <meta property="og:type" content="website">
     <link rel="icon" type="image/jpeg" href="yash.jpg">
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#070b12">
@@ -131,7 +137,39 @@
             font-size: 0.9rem;
         }
 
+        .pdf-lightbox-shell {
+            width: min(92vw, 980px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+        .pdf-frame {
+            width: 100%;
+            height: 78vh;
+            height: 78dvh;
+            border: 1px solid var(--border-hairline);
+            border-radius: 10px;
+            background: #0d1421;
+        }
+        .pdf-status-card {
+            width: min(92vw, 520px);
+            padding: 28px 24px;
+            border-radius: 12px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            text-align: center;
+            color: var(--text-secondary);
+        }
+        .pdf-actions-bar {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
         @media (max-width: 768px) {
+            .pdf-frame { height: 68dvh; }
             .cert-folder-pill { flex-shrink: 0; }
             .cert-card:hover { transform: none; }
         }
@@ -179,7 +217,7 @@
     <script type="module" src="palette.js"></script>
     <script type="module">
         import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getFirestore, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import { getFirestore, collection, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
         const firebaseConfig = { apiKey: "AIzaSyCrR6sGSwG4i8GD3yVi0S7XIVIFA5O3C-8", authDomain: "yash-jangid.firebaseapp.com", projectId: "yash-jangid", storageBucket: "yash-jangid.firebasestorage.app", messagingSenderId: "413356747209", appId: "1:413356747209:web:5b7332a06e3865f6e5a018", measurementId: "G-BR856TNGE8" };
         const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
@@ -188,14 +226,22 @@
         const PREF_FOLDERS = ["Certificates", "certificates", "Certifications", "certifications", ""];
         const DOC_SVG = `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>`;
 
+        let configuredCategories = ["Technical & Coding", "Internships", "MUN & Leadership", "Music & Arts", "Academic & Competitions"];
         let allCerts = [];
         let activeCategory = "ALL";
+        let activePdfBlobUrl = null;
 
         function escapeHTML(str) {
             return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m]);
         }
         function isPDF(item) {
             return item.type === 'pdf' || /\.pdf$/i.test((item.url || '').split('?')[0]);
+        }
+        function revokeActivePdfBlob() {
+            if (activePdfBlobUrl) {
+                try { URL.revokeObjectURL(activePdfBlobUrl); } catch (e) {}
+                activePdfBlobUrl = null;
+            }
         }
 
         async function waitForSiteAssets() {
@@ -207,27 +253,101 @@
             return window.SiteAssets;
         }
 
-        window.openLightbox = function(cands, pdfMode, caption) {
+        window.openLightbox = async function(cands, pdfMode, caption) {
             const container = document.getElementById('lightbox-content-container');
+            revokeActivePdfBlob();
             const first = escapeHTML(cands[0] || '');
             const enc = escapeHTML(JSON.stringify(cands));
             const capHTML = caption ? `<div class="lb-caption">${escapeHTML(caption)}</div>` : '';
-            if (pdfMode) {
-                container.innerHTML = `
-                    <iframe src="${first}" style="width:90vw; height:80vh; border:1px solid var(--border-hairline); border-radius:8px; background:#fff;"></iframe>
-                    <div style="margin-top:12px; display:flex; gap:12px; align-items:center; flex-wrap:wrap; justify-content:center;">
-                        ${capHTML}
-                        <a href="${first}" target="_blank" rel="noopener" style="text-decoration:none;"><button style="padding:8px 16px !important;">Open Full PDF ↗</button></a>
-                    </div>
-                `;
-            } else {
+
+            if (!pdfMode) {
                 container.innerHTML = `<img src="${first}" data-cands="${enc}" data-cidx="0" onerror="window.SiteAssets && window.SiteAssets.stepFallback(this)" style="max-width:92vw; max-height:84vh; object-fit:contain; border-radius:8px;">${capHTML}`;
+                document.getElementById('lightbox').style.display = 'flex';
+                return;
             }
+
+            container.innerHTML = `
+                <div class="pdf-status-card" onclick="event.stopPropagation()">
+                    <div class="mono-accent" style="margin-bottom:8px;">LOADING CREDENTIAL</div>
+                    <p style="font-size:0.92rem; color:var(--text-primary);">Fetching verified PDF document...</p>
+                </div>
+            `;
             document.getElementById('lightbox').style.display = 'flex';
+
+            const isMobileView = window.innerWidth <= 768 || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+            if (location.protocol === 'file:') {
+                container.innerHTML = `
+                    <div class="pdf-lightbox-shell" onclick="event.stopPropagation()">
+                        <iframe class="pdf-frame" src="${first}#view=FitH" title="${escapeHTML(caption || 'Certificate PDF')}"></iframe>
+                        <div class="pdf-actions-bar">
+                            ${capHTML}
+                            <a href="${first}" target="_blank" rel="noopener" style="text-decoration:none;"><button style="padding:8px 16px !important;">Open Full PDF ↗</button></a>
+                        </div>
+                    </div>`;
+                return;
+            }
+
+            // Try same-origin paths first, then GitHub Raw candidates, verifying %PDF magic bytes
+            const ordered = [...new Set([
+                ...cands.filter(u => !/^https?:\/\//i.test(u)),
+                ...cands.filter(u => /^https?:\/\//i.test(u))
+            ])];
+
+            let matchedUrl = null;
+            let pdfBuffer = null;
+            for (const url of ordered) {
+                try {
+                    const res = await fetch(url, { cache: 'no-cache' });
+                    if (!res.ok) continue;
+                    const buf = await res.arrayBuffer();
+                    if (buf.byteLength < 5) continue;
+                    const h = new Uint8Array(buf, 0, 4);
+                    if (h[0] === 0x25 && h[1] === 0x50 && h[2] === 0x44 && h[3] === 0x46) {
+                        matchedUrl = url;
+                        pdfBuffer = buf;
+                        break;
+                    }
+                } catch (e) {}
+            }
+
+            if (document.getElementById('lightbox').style.display !== 'flex') return;
+
+            if (!pdfBuffer) {
+                container.innerHTML = `
+                    <div class="pdf-status-card" onclick="event.stopPropagation()">
+                        <h3 style="color:var(--text-primary); margin-bottom:8px;">Could Not Preview PDF Inline</h3>
+                        <p style="font-size:0.86rem; margin-bottom:14px;">The file may be hosted externally or still syncing.</p>
+                        <div class="pdf-actions-bar">
+                            <a href="${first}" target="_blank" rel="noopener" style="text-decoration:none;"><button style="padding:8px 16px !important;">Open Direct Link ↗</button></a>
+                            <button type="button" class="secondary-btn" onclick="window.closeLightbox()">Close</button>
+                        </div>
+                    </div>`;
+                return;
+            }
+
+            const pdfBlob = new Blob([pdfBuffer], { type: 'application/pdf' });
+            activePdfBlobUrl = URL.createObjectURL(pdfBlob);
+            const absPublic = /^https?:\/\//i.test(matchedUrl) ? matchedUrl : new URL(matchedUrl, window.location.href).href;
+            const iframeSrc = isMobileView
+                ? `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(absPublic)}`
+                : `${activePdfBlobUrl}#view=FitH`;
+            const safeFileName = (caption || 'Certificate').replace(/[^a-z0-9_-]+/gi, '_').slice(0, 60) + '.pdf';
+
+            container.innerHTML = `
+                <div class="pdf-lightbox-shell" onclick="event.stopPropagation()">
+                    <iframe class="pdf-frame" src="${escapeHTML(iframeSrc)}" title="${escapeHTML(caption || 'Certificate PDF')}"></iframe>
+                    <div class="pdf-actions-bar">
+                        ${capHTML}
+                        <a href="${escapeHTML(isMobileView ? absPublic : activePdfBlobUrl)}" target="_blank" rel="noopener" style="text-decoration:none;"><button style="padding:8px 16px !important;">Open Full PDF ↗</button></a>
+                        <a href="${escapeHTML(activePdfBlobUrl)}" download="${escapeHTML(safeFileName)}" style="text-decoration:none;"><button class="secondary-btn" style="padding:8px 16px !important;">Download PDF</button></a>
+                    </div>
+                </div>
+            `;
         };
 
         window.closeLightbox = function(e) {
-            if (e && e.target && ['IFRAME', 'BUTTON', 'A'].includes(e.target.tagName)) return;
+            if (e && e.target && e.target.closest && e.target.closest('.pdf-lightbox-shell, .pdf-status-card, iframe, button, a')) return;
+            revokeActivePdfBlob();
             document.getElementById('lightbox-content-container').innerHTML = '';
             document.getElementById('lightbox').style.display = 'none';
         };
@@ -245,14 +365,22 @@
                 const cat = c.category || 'General';
                 counts[cat] = (counts[cat] || 0) + 1;
             });
-            const cats = Object.keys(counts);
+            const orderedCats = [];
+            configuredCategories.forEach(c => { if (counts[c]) orderedCats.push(c); });
+            Object.keys(counts).forEach(c => { if (!orderedCats.includes(c)) orderedCats.push(c); });
+
             const bar = document.getElementById('cert-filters');
-            if (cats.length <= 1) { bar.innerHTML = ""; return; }
-            let html = `<div class="cert-folder-pill ${activeCategory === 'ALL' ? 'active' : ''}" onclick="window.setCertFilter('ALL')">All <span class="cert-count-badge">${allCerts.length}</span></div>`;
-            cats.forEach(cat => {
-                html += `<div class="cert-folder-pill ${activeCategory === cat ? 'active' : ''}" onclick="window.setCertFilter('${escapeHTML(cat)}')">${escapeHTML(cat)} <span class="cert-count-badge">${counts[cat]}</span></div>`;
+            if (orderedCats.length <= 1) { bar.innerHTML = ""; return; }
+            if (activeCategory !== 'ALL' && !counts[activeCategory]) activeCategory = 'ALL';
+
+            let html = `<div class="cert-folder-pill ${activeCategory === 'ALL' ? 'active' : ''}" data-cat="ALL">All <span class="cert-count-badge">${allCerts.length}</span></div>`;
+            orderedCats.forEach(cat => {
+                html += `<div class="cert-folder-pill ${activeCategory === cat ? 'active' : ''}" data-cat="${escapeHTML(cat)}">${escapeHTML(cat)} <span class="cert-count-badge">${counts[cat]}</span></div>`;
             });
             bar.innerHTML = html;
+            bar.querySelectorAll('.cert-folder-pill[data-cat]').forEach(el => {
+                el.addEventListener('click', () => window.setCertFilter(el.dataset.cat));
+            });
         }
 
         function renderGrid() {
@@ -278,7 +406,7 @@
 
                 const mediaHTML = pdf
                     ? `<div class="pdf-preview-tile">${DOC_SVG}<span class="pdf-doc-badge">PDF CREDENTIAL</span></div>`
-                    : `<img loading="lazy" src="${escapeHTML(thumb)}" data-cands="${enc}" data-cidx="${startIdx}" onerror="window.SiteAssets && window.SiteAssets.stepFallback(this)" alt="${cap}">`;
+                    : `<img loading="lazy" decoding="async" src="${escapeHTML(thumb)}" data-cands="${enc}" data-cidx="${startIdx}" onerror="window.SiteAssets && window.SiteAssets.stepFallback(this)" alt="${cap}">`;
 
                 return `
                     <div class="cert-card" data-idx="${idx}">
@@ -303,6 +431,12 @@
 
         async function init() {
             await waitForSiteAssets();
+            onSnapshot(doc(db, "site_config", "cert_categories"), (snap) => {
+                if (snap.exists() && Array.isArray(snap.data().list) && snap.data().list.length > 0) {
+                    configuredCategories = snap.data().list;
+                    renderFilters();
+                }
+            }, () => {});
             onSnapshot(collection(db, "certifications"), (snap) => {
                 allCerts = [];
                 snap.forEach(d => allCerts.push({ id: d.id, ...d.data() }));

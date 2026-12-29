@@ -4,11 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Projects &amp; Engineering Lab — Yash Jangid</title>
+    <meta name="description" content="Applied Python data analytics (SetuLedger WebAssembly shell), Arduino dual-DHT22 thermal telemetry (1st Prize STEM), and full-stack web engineering by Yash Jangid.">
+    <meta property="og:title" content="Projects & Engineering Lab — Yash Jangid">
+    <meta property="og:description" content="Interactive SetuLedger Python 3.13 WebAssembly shell, Arduino DHT22 thermal telemetry, and QR-verified MUN marksheet architecture.">
+    <meta property="og:image" content="https://yash-jangid.web.app/yash.jpg">
+    <meta property="og:url" content="https://yash-jangid.web.app/projects.html">
+    <meta property="og:type" content="website">
     <link rel="icon" type="image/jpeg" href="yash.jpg">
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#070b12">
     <link rel="stylesheet" href="public.css?v=1.0">
-    <script src="https://cdn.jsdelivr.net/pyodide/v0.25.0/full/pyodide.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/pyodide/v0.25.0/full/pyodide.js"></script>
     <style>
         .case-studies-grid {
             display: flex;
@@ -296,7 +302,7 @@
                     </div>
 
                     <div class="stem-photo-frame" onclick="window.openStemPhotoLightbox()">
-                        <img id="stem-photo-img" src="Mps%20Kalwar%20Road%20team%2025.png" alt="Cooling Using Buildings prototype with Arduino and live telemetry laptop" loading="lazy">
+                        <img id="stem-photo-img" src="Mps%20Kalwar%20Road%20team%2025.png" alt="Cooling Using Buildings prototype with Arduino and live telemetry laptop" loading="lazy" decoding="async">
                         <div class="stem-photo-cap">Inter-School Setup: Architectural model wired to Arduino Uno &amp; dual DHT22 sensors streaming live temperature/humidity curves.</div>
                     </div>
                 </div>
@@ -349,7 +355,7 @@ void loop() {
             <!-- PROJECT 3: FULL-STACK PLATFORM -->
             <article class="case-card">
                 <span class="case-kicker">Production Web Architecture · Live Deployment</span>
-                <h2 class="case-title">YashJangid.com &amp; QR-Verified MUN Marksheet Engine</h2>
+                <h2 class="case-title">yash-jangid.web.app &amp; QR-Verified MUN Marksheet Engine</h2>
                 <p class="case-desc">
                     Built without heavy frontend frameworks as a multi-page cloud application handling real-time Firestore synchronization, Excel spreadsheet ingestion, and verifiable delegate scorecards.
                 </p>
@@ -847,9 +853,19 @@ void loop() {
             });
         }
 
+        async function waitForPyodideLoader() {
+            const start = Date.now();
+            while (typeof window.loadPyodide !== 'function' && Date.now() - start < 15000) {
+                await new Promise(r => setTimeout(r, 80));
+            }
+            if (typeof window.loadPyodide !== 'function') throw new Error("Pyodide CDN did not load.");
+            return window.loadPyodide;
+        }
+
         async function bootPython() {
             try {
-                pyodideInstance = await loadPyodide();
+                const loader = await waitForPyodideLoader();
+                pyodideInstance = await loader();
                 bootStatus.innerText = "[2/3] Loading pandas, numpy, matplotlib...";
                 await pyodideInstance.loadPackage(['pandas', 'matplotlib', 'numpy']);
                 bootStatus.innerText = "[3/3] Mounting SetuLedger & jaipur_contracts.csv...";
@@ -1184,7 +1200,11 @@ asyncio.ensure_future(main())
                 bootStatus.innerText = "Error: WebAssembly engine failed to initialize.";
             }
         }
-        bootPython();
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', () => setTimeout(bootPython, 60));
+        } else {
+            setTimeout(bootPython, 60);
+        }
     </script>
 </body>
 </html>

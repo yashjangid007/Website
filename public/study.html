@@ -749,23 +749,214 @@
         .st-toast.ok { border-left-color: var(--st-break); }
         .st-toast.err { border-left-color: var(--st-backlog); }
 
+        /* Help chip fix (overrides public.css global button background) */
+        .help-chip-btn {
+            background: var(--bg-surface) !important;
+            color: var(--text-secondary) !important;
+            border: 1px solid var(--border-hairline) !important;
+            padding: 5px 10px !important;
+            border-radius: 7px !important;
+            font-family: 'JetBrains Mono', monospace !important;
+            font-size: 0.73rem !important;
+            font-weight: 700 !important;
+            line-height: 1.2 !important;
+            box-shadow: none !important;
+            transform: none !important;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .help-chip-btn:hover { color: var(--accent-hover) !important; border-color: var(--border-hover) !important; background: var(--bg-surface-hover) !important; }
+
+        /* Ended-Slot Collapse Toggle */
+        .tl-slot.is-collapsed-ended { display: none !important; }
+        .ended-summary-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 9px;
+            padding: 6px 11px !important;
+            border-radius: 8px !important;
+            background: #080d16 !important;
+            border: 1px dashed rgba(148, 163, 184, 0.28) !important;
+            color: var(--text-secondary) !important;
+            font-family: 'JetBrains Mono', monospace !important;
+            font-size: 0.72rem !important;
+            font-weight: 500 !important;
+            cursor: pointer;
+            box-shadow: none !important;
+            transform: none !important;
+            width: 100%;
+            justify-content: space-between;
+        }
+        .ended-summary-pill:hover { border-color: var(--border-hover) !important; color: var(--text-primary) !important; }
+
+        /* Mobile Bottom App Dock & Floating Mini-Timer (Hidden on Desktop > 960px) */
+        .mob-study-dock {
+            display: none;
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 1200;
+            background: #070b12;
+            border-top: 1px solid var(--border-hairline);
+            padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px)) 4px;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 2px;
+        }
+        .mob-dock-btn {
+            background: transparent !important;
+            border: none !important;
+            border-radius: 8px !important;
+            padding: 6px 2px !important;
+            color: var(--text-secondary) !important;
+            display: flex !important;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            font-size: 0.65rem !important;
+            font-weight: 600 !important;
+            cursor: pointer;
+            box-shadow: none !important;
+            transform: none !important;
+            position: relative;
+        }
+        .mob-dock-btn.active {
+            color: var(--accent-hover) !important;
+            background: rgba(56, 189, 248, 0.12) !important;
+        }
+        .mob-dock-badge {
+            position: absolute;
+            top: 2px;
+            right: calc(50% - 18px);
+            min-width: 15px;
+            height: 15px;
+            padding: 0 4px;
+            border-radius: 99px;
+            background: var(--st-backlog);
+            color: #fff;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.6rem;
+            font-weight: 700;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+        .mob-dock-badge.show { display: inline-flex; }
+
+        .mob-mini-timer {
+            display: none;
+            position: fixed;
+            right: 12px;
+            bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+            z-index: 1150;
+            background: #0f1d32;
+            border: 1px solid var(--accent);
+            border-radius: 99px;
+            padding: 6px 12px;
+            align-items: center;
+            gap: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.76rem;
+            color: var(--text-primary);
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.75);
+            cursor: pointer;
+        }
+        .mob-mini-timer.running { display: inline-flex; }
+
+        .topbar-title-short { display: none; }
+        .qa-short { display: none; }
+
         @media (max-width: 960px) {
+            body { padding-bottom: calc(78px + env(safe-area-inset-bottom, 0px)); overflow-x: clip; }
+            .study-topbar { padding: 8px 12px; }
+            .study-topbar-inner { gap: 0; }
+            .study-tabs { display: none !important; }
+            .mob-study-dock { display: grid; }
+            .topbar-title-full { display: none; }
+            .topbar-title-short { display: inline; }
+            #today-delta-chip, #backlog-count-chip { display: none; }
+
             .today-grid, .two-col-equal { grid-template-columns: 1fr; }
+            /* Clean App-Style View Switcher on Mobile: Timeline vs Tools (No Infinite Scrolling!) */
+            #panel-today:not(.mob-sub-tools) #today-right-col { display: none; }
+            #panel-today.mob-sub-tools #today-left-col { display: none; }
+
             .syl-summary-grid { grid-template-columns: repeat(2, 1fr); }
             .sched-row { grid-template-columns: 1fr; gap: 8px; }
+            #st-toast-wrap { bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
         }
         @media (max-width: 640px) {
-            .study-main { padding: 0 11px; margin-top: 12px; }
-            .study-topbar { padding: 9px 11px; }
-            .topbar-title { font-size: 0.9rem; }
-            .metric-chip { padding: 4px 8px; font-size: 0.69rem; }
-            .st-card { padding: 14px 12px; }
-            .form-grid { grid-template-columns: 1fr; }
-            .countdown-ribbon { grid-template-columns: repeat(7, 124px); }
-            .tl-top { flex-direction: column; gap: 8px; }
+            .study-main { padding: 0 10px; margin-top: 8px; margin-bottom: 18px; }
+            .topbar-home-link { padding: 4px 8px; font-size: 0.7rem; }
+            .topbar-title { font-size: 0.88rem; }
+            .metric-chip { padding: 4px 8px; font-size: 0.68rem; }
+            .help-chip-btn { padding: 4px 8px !important; font-size: 0.7rem !important; }
+
+            /* Ultra-Slim Horizontal Countdown Ticker on Mobile (~36px tall instead of 85px!) */
+            .countdown-ribbon {
+                display: flex;
+                gap: 6px;
+                margin-bottom: 10px;
+                padding-bottom: 2px;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+            .cd-card {
+                flex: 0 0 auto;
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                padding: 5px 10px;
+                border-radius: 8px;
+            }
+            .cd-label { font-size: 0.68rem; }
+            .cd-days { font-size: 0.78rem; margin: 0; }
+            .cd-date { display: none; }
+
+            .st-card { padding: 12px 11px; margin-bottom: 12px; border-radius: 10px; }
+            .date-nav-bar { margin-bottom: 9px; gap: 8px; }
+            #active-date-heading { font-size: 1.06rem !important; }
+            .phase-badge { font-size: 0.61rem; padding: 2px 6px; }
+            .date-nav-controls { width: 100%; justify-content: space-between; }
+            .date-nav-controls .compact-in { flex: 1; min-width: 115px; }
+
+            /* Single-Row Compact Quick Actions on Mobile (No 3-Row Stack!) */
+            .quick-action-strip {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 5px;
+                padding: 6px;
+                margin-bottom: 9px;
+            }
+            .quick-action-strip .icon-btn {
+                justify-content: center;
+                padding: 7px 4px !important;
+                font-size: 0.69rem !important;
+                min-width: 0;
+            }
+            #undo-ripple-btn { grid-column: 1 / -1; }
+            .qa-full { display: none; }
+            .qa-short { display: inline; }
+
+            .drawer-box { margin-bottom: 10px; }
+            .drawer-head { padding: 8px 10px !important; font-size: 0.72rem !important; }
+
+            .linear-rail-wrap { padding-left: 14px; margin-top: 6px; }
+            .linear-rail-line { left: 4px; }
+            .tl-slot { padding: 9px 10px; margin-bottom: 7px; }
+            .tl-slot::before { left: -14px; top: 14px; width: 8px; height: 8px; }
+            .tl-title { font-size: 0.85rem; }
+            .tl-desc { font-size: 0.77rem; }
+            .tl-top { flex-direction: column; gap: 7px; }
             .tl-actions { width: 100%; justify-content: flex-start; padding-left: 28px; }
             .tl-slot:hover, .sched-row:hover, .cd-card:hover { transform: none; }
-            #st-toast-wrap { left: 11px; right: 11px; bottom: 14px; max-width: none; }
+
+            .form-grid { grid-template-columns: 1fr; }
+            #st-toast-wrap { left: 10px; right: 10px; bottom: calc(70px + env(safe-area-inset-bottom, 0px)); max-width: none; }
         }
     </style>
 </head>
@@ -782,14 +973,14 @@
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"></polyline></svg>
                         <span>Site</span>
                     </a>
-                    <span class="topbar-title">Study Command // 93-Day Sprint</span>
+                    <span class="topbar-title"><span class="topbar-title-full">Study Command // 93-Day Sprint</span><span class="topbar-title-short">Study Sprint</span></span>
                 </div>
                 <div class="topbar-metrics">
                     <span id="sync-chip" class="metric-chip clickable" onclick="window.forceCloudSync()" title="Click to force sync or inspect status"><span id="sync-dot" class="sync-dot"></span><span id="sync-label">SYNCING</span></span>
                     <span id="today-delta-chip" class="metric-chip clickable" onclick="window.openLedgerModal()" title="View Time Bank Ledger">Today: <strong>0m</strong></span>
                     <span id="cum-balance-chip" class="metric-chip clickable" onclick="window.openLedgerModal()" title="Total Cumulative Deficit/Surplus (Click for Breakdown)">Bank: <strong>0m</strong></span>
                     <span id="backlog-count-chip" class="metric-chip">Queue: <strong>0</strong></span>
-                    <button type="button" class="metric-chip clickable" onclick="window.openHelpModal()" title="How Auto-Cascade, Deficit & Features Work" style="padding:5px 9px !important; box-shadow:none !important; transform:none !important;">?</button>
+                    <button type="button" class="help-chip-btn" onclick="window.openHelpModal()" title="How Auto-Cascade, Deficit & Features Work">?</button>
                 </div>
             </div>
 
@@ -837,7 +1028,7 @@
         <section id="panel-today" class="study-panel active">
             <div class="today-grid">
                 <!-- LEFT: LINEAR DAY TIMELINE -->
-                <div>
+                <div id="today-left-col">
                     <div class="st-card">
                         <div class="date-nav-bar">
                             <div>
@@ -859,10 +1050,10 @@
 
                         <!-- QUICK ACTION BAR -->
                         <div class="quick-action-strip">
-                            <button type="button" class="icon-btn accent-outline" onclick="window.openExtraModal()">+ Extra / Late Night</button>
-                            <button type="button" class="icon-btn success-outline" onclick="window.openPullModal()">Pull Future Block</button>
-                            <button type="button" class="icon-btn danger-outline" onclick="window.openHomeworkModal()">+ Distraction / Home Work</button>
-                            <button type="button" class="icon-btn" onclick="window.openSlotModal(null)">+ Custom Slot</button>
+                            <button type="button" class="icon-btn accent-outline" onclick="window.openExtraModal()"><span class="qa-full">+ Extra / Late Night</span><span class="qa-short">+ Extra</span></button>
+                            <button type="button" class="icon-btn success-outline" onclick="window.openPullModal()"><span class="qa-full">Pull Future Block</span><span class="qa-short">Pull</span></button>
+                            <button type="button" class="icon-btn danger-outline" onclick="window.openHomeworkModal()"><span class="qa-full">+ Distraction / Home Work</span><span class="qa-short">+ Distract</span></button>
+                            <button type="button" class="icon-btn" onclick="window.openSlotModal(null)"><span class="qa-full">+ Custom Slot</span><span class="qa-short">+ Slot</span></button>
                             <button type="button" id="undo-ripple-btn" class="icon-btn warn-outline" style="display:none;" onclick="window.undoLastRipple()">Undo Ripple</button>
                         </div>
 
@@ -920,12 +1111,16 @@
                         <div id="pinned-backlog-strip" class="alert-strip backlog-strip" style="display:none;"></div>
 
                         <!-- TIMELINE HEADER -->
-                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin: 10px 0 6px 0;">
-                            <div style="display:flex; align-items:center; gap:9px; flex-wrap:wrap;">
-                                <span class="st-card-title" style="font-size:0.92rem;">Linear Timeline</span>
+                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin: 8px 0 6px 0;">
+                            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                                <span class="st-card-title" style="font-size:0.9rem;">Timeline</span>
                                 <span id="live-ist-clock" class="mono-accent">--:-- IST</span>
                             </div>
-                            <button type="button" class="tl-mini-btn" onclick="window.resetDayOverrides()" title="Reset custom edits on this date">Reset Day</button>
+                            <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
+                                <button type="button" id="jump-live-btn" class="tl-mini-btn cyan" style="display:none;" onclick="window.scrollToLiveSlot()">Live &darr;</button>
+                                <button type="button" id="toggle-ended-btn" class="tl-mini-btn" style="display:none;" onclick="window.toggleHideEnded()">Hide Ended</button>
+                                <button type="button" class="tl-mini-btn" onclick="window.resetDayOverrides()" title="Reset custom edits on this date">Reset Day</button>
+                            </div>
                         </div>
 
                         <!-- PROPORTIONAL LINEAR RAIL -->
@@ -957,7 +1152,7 @@
                 </div>
 
                 <!-- RIGHT COLUMN: TIME BANK, TIMER, BACKLOG, CHANGE LOG -->
-                <div>
+                <div id="today-right-col">
                     <!-- CUMULATIVE DEFICIT / SURPLUS TIME BANK -->
                     <div class="st-card">
                         <div class="st-card-head">
@@ -1169,6 +1364,38 @@
             </div>
         </section>
     </main>
+
+    <!-- MOBILE FLOATING MINI-TIMER (VISIBLE WHEN TIMER RUNS ON ANOTHER TAB) -->
+    <div id="mob-mini-timer" class="mob-mini-timer" onclick="window.switchMobileDock('tools')">
+        <span class="sync-dot saving"></span>
+        <span id="mob-mini-timer-txt">50:00</span>
+        <span style="color:var(--accent); font-size:0.68rem;">TOOLS &rarr;</span>
+    </div>
+
+    <!-- NATIVE-STYLE MOBILE BOTTOM NAVIGATION BAR (<= 960px ONLY) -->
+    <nav class="mob-study-dock" aria-label="Mobile Study Navigation">
+        <button type="button" class="mob-dock-btn active" data-dock="timeline" onclick="window.switchMobileDock('timeline')">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            <span>Timeline</span>
+        </button>
+        <button type="button" class="mob-dock-btn" data-dock="tools" onclick="window.switchMobileDock('tools')">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+            <span>Tools</span>
+            <span id="mob-dock-queue-badge" class="mob-dock-badge">0</span>
+        </button>
+        <button type="button" class="mob-dock-btn" data-dock="schedule" onclick="window.switchMobileDock('schedule')">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+            <span>93-Day</span>
+        </button>
+        <button type="button" class="mob-dock-btn" data-dock="syllabus" onclick="window.switchMobileDock('syllabus')">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+            <span>Syllabus</span>
+        </button>
+        <button type="button" class="mob-dock-btn" data-dock="mocks" onclick="window.switchMobileDock('mocks')">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+            <span>Config</span>
+        </button>
+    </nav>
 
     <!-- MODAL 1: EDIT / ADD SLOT (WITH AUTO-CASCADE TO FOLLOWING SLOTS) -->
     <div id="slot-modal" class="st-modal-overlay" onclick="window.closeSlotModal()">
@@ -2010,6 +2237,8 @@
 
         let activeDate = getInitialActiveDate();
         let activeTab = "today";
+        let activeMobileSub = "timeline";
+        let hideEndedSlots = window.innerWidth <= 768;
         let activeSchedFilter = "ALL";
         let activeSylSubj = "physics";
 
@@ -2525,6 +2754,11 @@
             const blChip = document.getElementById("backlog-count-chip");
             blChip.className = "metric-chip" + (state.backlog.length > 0 ? " deficit" : " surplus");
             blChip.innerHTML = `Queue: <strong>${state.backlog.length}</strong>`;
+            const mobQ = document.getElementById("mob-dock-queue-badge");
+            if (mobQ) {
+                mobQ.textContent = String(state.backlog.length);
+                mobQ.classList.toggle("show", state.backlog.length > 0);
+            }
 
             document.getElementById("global-outing-select").value = String(state.settings.outingDay || 3);
 
@@ -2730,13 +2964,15 @@
                 if (isDef) extraBadges.push(`<span class="tl-tag neg-tag">DEFERRED</span>`);
                 if (s.badge) extraBadges.push(`<span class="tl-tag pos-tag">${escapeHTML(s.badge)}</span>`);
 
+                const canCollapse = isPastEnded && !isNow;
                 const stateClasses = [
                     `type-${s.type}`,
                     isNow ? "is-now" : "",
                     isDone ? "is-done" : "",
                     isDef ? "is-deferred" : "",
                     (isPastEnded && !isDone && !isDef) ? "is-past-ended" : "",
-                    isPastUnmarked ? "is-past-unmarked" : ""
+                    isPastUnmarked ? "is-past-unmarked" : "",
+                    (canCollapse && hideEndedSlots) ? "is-collapsed-ended" : ""
                 ].filter(Boolean).join(" ");
 
                 return `
@@ -2760,6 +2996,32 @@
                         ${isNow ? `<div class="tl-progress-track"><div class="tl-progress-fill" style="width:${nowPct}%;"></div></div>` : ""}
                     </div>`;
             }).join("");
+
+            // Update Hide Ended summary banner & Jump-to-Live button
+            const endedCount = built.slots.filter(s => {
+                const isStudy = isTrackableStudy(s.type);
+                const isDone = Boolean(prog.completed && prog.completed[s.id]);
+                const isDef = Boolean(prog.deferred && prog.deferred[s.id]);
+                const isNow = s.id === liveSlotId;
+                const isElapsed = !isNow && (isPastDate || (isRealToday && nowMins >= s.end));
+                return isElapsed && (!isStudy || isDone || isDef);
+            }).length;
+
+            const hideBtn = document.getElementById("toggle-ended-btn");
+            if (hideBtn) {
+                hideBtn.style.display = endedCount > 0 ? "inline-flex" : "none";
+                hideBtn.textContent = hideEndedSlots ? `Show Ended (${endedCount})` : `Hide Ended (${endedCount})`;
+            }
+            if (hideEndedSlots && endedCount > 0) {
+                const mountEl = document.getElementById("linear-timeline-mount");
+                mountEl.insertAdjacentHTML("afterbegin", `
+                    <button type="button" class="ended-summary-pill" onclick="window.toggleHideEnded()">
+                        <span>${endedCount} earlier slot${endedCount > 1 ? "s" : ""} finished &amp; hidden</span>
+                        <span style="color:var(--accent);">Show &darr;</span>
+                    </button>`);
+            }
+            const liveBtn = document.getElementById("jump-live-btn");
+            if (liveBtn) liveBtn.style.display = liveSlotId ? "inline-flex" : "none";
 
             // Right-Hand Balance Card
             const st = calcDayStats(activeDate);
@@ -3009,15 +3271,56 @@
         // =========================================================================
         // 8. INTERACTIVE ACTIONS (SHRINK-DEFICIT, HOMEWORK, EARLY, OUTING, EXTRA, PULL/RIPPLE)
         // =========================================================================
+        function syncMobileDockUI() {
+            const targetDock = activeTab === "today" ? activeMobileSub : activeTab;
+            document.querySelectorAll(".mob-dock-btn").forEach(b => {
+                b.classList.toggle("active", b.dataset.dock === targetDock);
+            });
+            const todayPanel = document.getElementById("panel-today");
+            if (todayPanel) todayPanel.classList.toggle("mob-sub-tools", activeTab === "today" && activeMobileSub === "tools");
+            updateMiniTimerVisibility();
+        }
+
         window.switchStudyTab = function(tab, btn) {
             activeTab = tab;
+            if (tab === "today") activeMobileSub = "timeline";
             document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
             if (btn) btn.classList.add("active");
+            else {
+                const match = document.querySelector(`.tab-btn[data-tab="${tab}"]`);
+                if (match) match.classList.add("active");
+            }
             document.querySelectorAll(".study-panel").forEach(p => p.classList.remove("active"));
             document.getElementById(`panel-${tab}`).classList.add("active");
             if (tab === "schedule") window.renderScheduleTab();
             if (tab === "syllabus") renderSyllabusTab();
             if (tab === "mocks") renderMocksAndFormsTab();
+            syncMobileDockUI();
+        };
+
+        window.switchMobileDock = function(dock) {
+            if (dock === "timeline" || dock === "tools") {
+                activeTab = "today";
+                activeMobileSub = dock;
+                document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === "today"));
+                document.querySelectorAll(".study-panel").forEach(p => p.classList.remove("active"));
+                document.getElementById("panel-today").classList.add("active");
+                syncMobileDockUI();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            } else {
+                window.switchStudyTab(dock, null);
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+        };
+
+        window.toggleHideEnded = function() {
+            hideEndedSlots = !hideEndedSlots;
+            renderTodayTab(true);
+        };
+
+        window.scrollToLiveSlot = function() {
+            const el = document.querySelector(".tl-slot.is-now");
+            if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
         };
 
         window.stepDate = (delta) => {
@@ -4075,11 +4378,22 @@
         // 9. FOCUS & 3-HR BOARD TIMER
         // =========================================================================
         let timerTotalSec = 50 * 60, timerRemSec = 50 * 60, timerInterval = null;
+        function updateMiniTimerVisibility() {
+            const pill = document.getElementById("mob-mini-timer");
+            if (!pill) return;
+            const onTools = activeTab === "today" && activeMobileSub === "tools";
+            pill.classList.toggle("running", Boolean(timerInterval) && !onTools && window.innerWidth <= 960);
+        }
+
         function updateTimerDisplay() {
             const h = Math.floor(timerRemSec / 3600), m = Math.floor((timerRemSec % 3600) / 60), s = timerRemSec % 60;
-            document.getElementById("timer-readout").textContent = h > 0
+            const txt = h > 0
                 ? `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`
                 : `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+            document.getElementById("timer-readout").textContent = txt;
+            const miniTxt = document.getElementById("mob-mini-timer-txt");
+            if (miniTxt) miniTxt.textContent = txt;
+            updateMiniTimerVisibility();
         }
         window.setTimerPreset = (mins, label, btn) => {
             clearInterval(timerInterval); timerInterval = null;
@@ -4092,7 +4406,7 @@
         };
         window.toggleTimer = () => {
             const btn = document.getElementById("timer-start-btn");
-            if (timerInterval) { clearInterval(timerInterval); timerInterval = null; btn.textContent = "Resume"; }
+            if (timerInterval) { clearInterval(timerInterval); timerInterval = null; btn.textContent = "Resume"; updateMiniTimerVisibility(); }
             else {
                 btn.textContent = "Pause";
                 timerInterval = setInterval(() => {
@@ -4104,6 +4418,7 @@
                         showToast(`Timer complete (${minsDone}m)! Pick chapter or save to log.`, "ok");
                     }
                 }, 1000);
+                updateMiniTimerVisibility();
             }
         };
         window.resetTimer = () => { clearInterval(timerInterval); timerInterval = null; timerRemSec = timerTotalSec; document.getElementById("timer-start-btn").textContent = "Start"; updateTimerDisplay(); };
@@ -4146,8 +4461,10 @@
             }
         });
 
+        window.addEventListener("resize", updateMiniTimerVisibility);
         tickClockOnly();
         updateTimerDisplay();
+        syncMobileDockUI();
         renderAll();
     </script>
 </body>

@@ -2,8 +2,14 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Music &amp; Audio Studio — Yash Jangid</title>
+    <meta name="description" content="Trinity College London Grade 4 electric keyboard performances, vocal recordings, and event audio mixes by Yash Jangid.">
+    <meta property="og:title" content="Music & Audio Studio — Yash Jangid">
+    <meta property="og:description" content="Trinity College London Grade 4 electric keyboard performances, vocal recordings, and event mixes.">
+    <meta property="og:image" content="https://yash-jangid.web.app/yash.jpg">
+    <meta property="og:url" content="https://yash-jangid.web.app/music.html">
+    <meta property="og:type" content="website">
     <link rel="icon" type="image/jpeg" href="yash.jpg">
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#070b12">
@@ -287,12 +293,7 @@
             </div>
         </div>
 
-        <div class="track-filters">
-            <button type="button" class="filter-btn active" onclick="window.filterTracks('ALL', this)">All Tracks</button>
-            <button type="button" class="filter-btn" onclick="window.filterTracks('Keyboard & Trinity', this)">Keyboard &amp; Trinity</button>
-            <button type="button" class="filter-btn" onclick="window.filterTracks('Event Mixes', this)">Event Mixes</button>
-            <button type="button" class="filter-btn" onclick="window.filterTracks('Video Performance', this)">Video Performances</button>
-        </div>
+        <div id="track-filters" class="track-filters"></div>
 
         <div id="tracks-container" class="tracks-grid">
             <p style="color: var(--text-secondary);">Loading studio archive...</p>
@@ -303,7 +304,7 @@
     <script type="module" src="palette.js"></script>
     <script type="module">
         import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getFirestore, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import { getFirestore, collection, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
         const firebaseConfig = { apiKey: "AIzaSyCrR6sGSwG4i8GD3yVi0S7XIVIFA5O3C-8", authDomain: "yash-jangid.firebaseapp.com", projectId: "yash-jangid", storageBucket: "yash-jangid.firebasestorage.app", messagingSenderId: "413356747209", appId: "1:413356747209:web:5b7332a06e3865f6e5a018", measurementId: "G-BR856TNGE8" };
         const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
@@ -314,9 +315,10 @@
         const SVG_PAUSE = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>`;
         const SVG_VIDEO = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>`;
 
+        let configuredCategories = ["Keyboard & Trinity", "Event Mixes", "Video Performance"];
         let allTracks = [];
         let filteredTracks = [];
-        let currentIdx = -1;
+        let activeTrackId = null;
         let activeCategory = "ALL";
         let isVideoMode = false;
 
@@ -332,6 +334,10 @@
 
         function getActiveMedia() {
             return isVideoMode ? videoEl : audio;
+        }
+        function getActiveFilteredIndex() {
+            if (!activeTrackId) return -1;
+            return filteredTracks.findIndex(t => t.id === activeTrackId);
         }
 
         function escapeHTML(str) {
@@ -381,9 +387,14 @@
         function drawVisualizer() {
             requestAnimationFrame(drawVisualizer);
             if (document.hidden || isVideoMode) return;
-            waveCanvas.width = waveCanvas.clientWidth;
-            waveCanvas.height = waveCanvas.clientHeight;
+            const cw = waveCanvas.clientWidth;
+            const ch = waveCanvas.clientHeight;
+            if (cw > 0 && ch > 0 && (waveCanvas.width !== cw || waveCanvas.height !== ch)) {
+                waveCanvas.width = cw;
+                waveCanvas.height = ch;
+            }
             const W = waveCanvas.width, H = waveCanvas.height;
+            if (!W || !H) return;
             wCtx.clearRect(0, 0, W, H);
 
             const bars = window.innerWidth < 520 ? 32 : 48;
@@ -431,7 +442,7 @@
             const assets = window.SiteAssets;
             const candidates = assets ? assets.resolveCandidates(track.url, PREF_FOLDERS) : [encodeURI(track.url || '')];
 
-            currentIdx = idx;
+            activeTrackId = track.id;
             candidateQueue = candidates;
             candidateIndex = 0;
 
@@ -459,7 +470,6 @@
                     renderTracks();
                 }).catch(() => {});
 
-                // Smoothly scroll up to the top video deck (only for video)
                 deckEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
             } else {
                 videoEl.pause();
@@ -484,7 +494,7 @@
         };
 
         window.togglePlay = function() {
-            if (currentIdx === -1 && filteredTracks.length > 0) {
+            if (!activeTrackId && filteredTracks.length > 0) {
                 window.playTrackByIndex(0);
                 return;
             }
@@ -499,14 +509,15 @@
 
         window.prevTrack = function() {
             if (filteredTracks.length === 0) return;
-            window.playTrackByIndex(currentIdx > 0 ? currentIdx - 1 : filteredTracks.length - 1);
+            const cur = getActiveFilteredIndex();
+            window.playTrackByIndex(cur > 0 ? cur - 1 : filteredTracks.length - 1);
         };
         window.nextTrack = function() {
             if (filteredTracks.length === 0) return;
-            window.playTrackByIndex((currentIdx + 1) % filteredTracks.length);
+            const cur = getActiveFilteredIndex();
+            window.playTrackByIndex(cur >= 0 ? (cur + 1) % filteredTracks.length : 0);
         };
 
-        // Keep deck buttons & track cards synced with both audio and native video controls
         [audio, videoEl].forEach((mediaEl) => {
             const forVideo = mediaEl === videoEl;
             mediaEl.addEventListener('timeupdate', () => {
@@ -547,13 +558,30 @@
             videoEl.playbackRate = r;
         });
 
-        window.filterTracks = function(cat, btnEl) {
+        window.filterTracks = function(cat) {
             activeCategory = cat;
-            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-            if (btnEl) btnEl.classList.add('active');
-            currentIdx = -1;
+            renderFilters();
             renderTracks();
         };
+
+        function renderFilters() {
+            const bar = document.getElementById('track-filters');
+            const counts = {};
+            allTracks.forEach(t => {
+                const c = t.category || 'Keyboard & Trinity';
+                counts[c] = (counts[c] || 0) + 1;
+            });
+            const ordered = [];
+            configuredCategories.forEach(c => { if (!ordered.includes(c)) ordered.push(c); });
+            Object.keys(counts).forEach(c => { if (!ordered.includes(c)) ordered.push(c); });
+
+            bar.innerHTML = `<button type="button" class="filter-btn ${activeCategory === 'ALL' ? 'active' : ''}" data-cat="ALL">All Tracks (${allTracks.length})</button>` +
+                ordered.map(c => `<button type="button" class="filter-btn ${activeCategory === c ? 'active' : ''}" data-cat="${escapeHTML(c)}">${escapeHTML(c)}${counts[c] ? ` (${counts[c]})` : ''}</button>`).join('');
+
+            bar.querySelectorAll('.filter-btn[data-cat]').forEach(btn => {
+                btn.addEventListener('click', () => window.filterTracks(btn.dataset.cat));
+            });
+        }
 
         function renderTracks() {
             const box = document.getElementById('tracks-container');
@@ -569,7 +597,7 @@
             const activeMedia = getActiveMedia();
 
             box.innerHTML = filteredTracks.map((t, idx) => {
-                const isActive = idx === currentIdx;
+                const isActive = Boolean(activeTrackId && t.id === activeTrackId);
                 const isPlaying = isActive && !activeMedia.paused;
                 const isVid = t.type === 'video' || /\.(mp4|webm|mov)$/i.test(t.url || '');
                 const title = escapeHTML(t.title || t.caption || t.url || 'Untitled Track');
@@ -595,7 +623,8 @@
             box.querySelectorAll('.track-card').forEach(card => {
                 card.addEventListener('click', () => {
                     const idx = parseInt(card.dataset.idx, 10);
-                    if (idx === currentIdx) {
+                    const clicked = filteredTracks[idx];
+                    if (clicked && clicked.id === activeTrackId) {
                         window.togglePlay();
                         if (isVideoMode) deckEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
                     } else {
@@ -607,10 +636,17 @@
 
         async function boot() {
             await waitForSiteAssets();
+            onSnapshot(doc(db, "site_config", "music_categories"), (snap) => {
+                if (snap.exists() && Array.isArray(snap.data().list) && snap.data().list.length > 0) {
+                    configuredCategories = snap.data().list;
+                    renderFilters();
+                }
+            }, () => {});
             onSnapshot(collection(db, "music"), (snap) => {
                 allTracks = [];
                 snap.forEach(d => allTracks.push({ id: d.id, ...d.data() }));
                 allTracks.sort((a, b) => (a.orderIndex || 0) - (b.orderIndex || 0));
+                renderFilters();
                 renderTracks();
             });
         }

@@ -2,8 +2,14 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Resume &amp; MUN CV — Yash Jangid</title>
+    <meta name="description" content="Data Science & Engineering Resume (ATS/PDF-ready) and Official MUN Curriculum Vitae of Yash Jangid, Class 12 PCM & Head Boy at MPS Kalwar Road, Jaipur.">
+    <meta property="og:title" content="Resume & MUN CV — Yash Jangid">
+    <meta property="og:description" content="Print-ready Data Science & Engineering Resume and Official MUN Curriculum Vitae of Yash Jangid.">
+    <meta property="og:image" content="https://yash-jangid.web.app/yash.jpg">
+    <meta property="og:url" content="https://yash-jangid.web.app/cv.html">
+    <meta property="og:type" content="website">
     <link rel="icon" type="image/jpeg" href="yash.jpg">
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#070b12">
@@ -251,7 +257,7 @@
                     </div>
                     <div class="res-entry">
                         <div class="res-entry-top">
-                            <span class="res-entry-title">YashJangid.com &amp; Real-Time QR-Verified MUN Marksheet Platform</span>
+                            <span class="res-entry-title">yash-jangid.web.app &amp; Real-Time QR-Verified MUN Marksheet Platform</span>
                             <span class="res-entry-date">JavaScript ES6, Firebase Firestore, HTML5 Canvas, CI/CD</span>
                         </div>
                         <ul class="res-bullets">
@@ -311,10 +317,9 @@
         <div id="mun-cv-panel" style="display: none;">
             <div class="cv-container">
                 <img id="mun-cv-img" src="your_cv_image.png" alt="Yash Jangid — MUN Curriculum Vitae" class="cv-image" onclick="openLightbox(this.src)">
-                <div style="margin-top: 20px;">
-                    <a id="mun-cv-dl" href="your_cv_image.png" download="Yash_Jangid_MUN_CV.png" style="text-decoration: none;">
-                        <button>Download Official MUN CV (.PNG)</button>
-                    </a>
+                <div style="margin-top: 20px; display:flex; gap:10px; flex-wrap:wrap;">
+                    <button type="button" id="mun-cv-dl-btn" onclick="window.downloadMunCv()">Download Official MUN CV (.PNG)</button>
+                    <a id="mun-cv-open-link" href="your_cv_image.png" target="_blank" rel="noopener" style="text-decoration:none;"><button type="button" class="secondary-btn">Open Full Image ↗</button></a>
                 </div>
             </div>
         </div>
@@ -341,6 +346,32 @@
         }
         document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
 
+        let resolvedCvCandidates = ["your_cv_image.png"];
+
+        window.downloadMunCv = async function() {
+            const btn = document.getElementById('mun-cv-dl-btn');
+            const img = document.getElementById('mun-cv-img');
+            const currentSrc = (img && img.currentSrc) || resolvedCvCandidates[0] || "your_cv_image.png";
+            if (btn) { btn.disabled = true; btn.innerText = "Preparing PNG..."; }
+            try {
+                const res = await fetch(currentSrc, { cache: 'no-cache' });
+                if (!res.ok) throw new Error("Fetch failed");
+                const blob = await res.blob();
+                const blobUrl = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = blobUrl;
+                a.download = "Yash_Jangid_MUN_CV.png";
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                setTimeout(() => URL.revokeObjectURL(blobUrl), 2500);
+            } catch (e) {
+                window.open(currentSrc, '_blank', 'noopener');
+            } finally {
+                if (btn) { btn.disabled = false; btn.innerText = "Download Official MUN CV (.PNG)"; }
+            }
+        };
+
         (async function resolveCvImg() {
             const waitAssets = () => new Promise(res => {
                 if (window.SiteAssets) return res(window.SiteAssets);
@@ -351,14 +382,15 @@
             if (!assets) return;
             await assets.ready();
             const cands = assets.resolveCandidates("your_cv_image.png", [""]);
+            resolvedCvCandidates = cands.length ? cands : ["your_cv_image.png"];
             const img = document.getElementById('mun-cv-img');
-            const dl = document.getElementById('mun-cv-dl');
+            const openLink = document.getElementById('mun-cv-open-link');
             if (img && cands.length > 0) {
                 img.dataset.cands = JSON.stringify(cands);
                 img.dataset.cidx = "0";
                 img.onerror = function() { assets.stepFallback(this); };
                 img.src = cands[0];
-                if (dl) dl.href = cands[0];
+                if (openLink) openLink.href = cands[0];
             }
         })();
     </script>

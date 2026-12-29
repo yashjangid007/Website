@@ -2,14 +2,20 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Official MUN Results — Yash Jangid</title>
+    <meta name="description" content="Official Model United Nations marksheets, cross-conference delegate search, Excel export, and QR-verified PNG scorecards.">
+    <meta property="og:title" content="Official MUN Results — Yash Jangid">
+    <meta property="og:description" content="Search across MUN conferences and download QR-verified official delegate scorecards.">
+    <meta property="og:image" content="https://yash-jangid.web.app/yash.jpg">
+    <meta property="og:url" content="https://yash-jangid.web.app/results.html">
+    <meta property="og:type" content="website">
     <link rel="icon" type="image/jpeg" href="yash.jpg">
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#070b12">
     <link rel="stylesheet" href="public.css?v=1.0">
-    <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
     <style>
         .master-search-box {
             max-width: 680px;
@@ -687,6 +693,7 @@
 
         document.getElementById('global-delegate-search').addEventListener('input', renderTabsAndTable);
 
+        let initialQueryApplied = false;
         onSnapshot(collection(db, "mun_events"), (snap) => {
             publishedEvents = [];
             snap.forEach(d => {
@@ -696,9 +703,12 @@
             publishedEvents.sort((a, b) => (a.orderIndex || 0) - (b.orderIndex || 0));
             if (!activeEventId && publishedEvents.length > 0) activeEventId = publishedEvents[0].id;
 
-            const urlParams = new URLSearchParams(window.location.search);
-            const initialQ = urlParams.get('q');
-            if (initialQ) document.getElementById('global-delegate-search').value = initialQ;
+            if (!initialQueryApplied) {
+                initialQueryApplied = true;
+                const urlParams = new URLSearchParams(window.location.search);
+                const initialQ = urlParams.get('q');
+                if (initialQ) document.getElementById('global-delegate-search').value = initialQ;
+            }
             renderTabsAndTable();
         });
     </script>

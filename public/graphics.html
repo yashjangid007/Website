@@ -2,8 +2,14 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Visual Identity &amp; Graphics — Yash Jangid</title>
+    <meta name="description" content="Graphic design, visual identity, event collateral, placards, and brochures created by Yash Jangid.">
+    <meta property="og:title" content="Visual Identity & Graphics — Yash Jangid">
+    <meta property="og:description" content="Event collateral, placards, brochures, and brand identity systems by Yash Jangid.">
+    <meta property="og:image" content="https://yash-jangid.web.app/yash.jpg">
+    <meta property="og:url" content="https://yash-jangid.web.app/graphics.html">
+    <meta property="og:type" content="website">
     <link rel="icon" type="image/jpeg" href="yash.jpg">
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#070b12">
@@ -247,7 +253,7 @@
 
                 const mediaTag = isVid
                     ? `<video src="${escapeHTML(cands[0] || '')}" data-cands="${enc}" data-cidx="0" onerror="window.SiteAssets && window.SiteAssets.stepFallback(this)" muted loop playsinline onmouseover="this.play()" onmouseout="this.pause()"></video>`
-                    : `<img loading="lazy" src="${escapeHTML(thumb)}" data-cands="${enc}" data-cidx="${startIdx}" onerror="window.SiteAssets && window.SiteAssets.stepFallback(this)" alt="${cap}">`;
+                    : `<img loading="lazy" decoding="async" src="${escapeHTML(thumb)}" data-cands="${enc}" data-cidx="${startIdx}" onerror="window.SiteAssets && window.SiteAssets.stepFallback(this)" alt="${cap}">`;
 
                 return `
                     <div class="gallery-item" data-idx="${idx}">
