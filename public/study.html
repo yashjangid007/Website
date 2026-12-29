@@ -1105,37 +1105,52 @@
                             <button type="button" id="undo-ripple-btn" class="icon-btn warn-outline" style="display:none;" onclick="window.undoLastRipple()">Undo Ripple</button>
                         </div>
 
-                        <!-- COLLAPSIBLE COACHING & PHYSICS CONTROLS -->
+                        <!-- COLLAPSIBLE COACHING & PHYSICS / CHEMISTRY CONTROLS -->
                         <div id="coaching-controls-box" class="drawer-box">
                             <button type="button" class="drawer-head" onclick="document.getElementById('coaching-controls-box').classList.toggle('open')">
-                                <span id="coaching-summary-lbl" class="mono-accent">COACHING: Phy 7:00-8:30 PM (+20m) | Chem 4:30-6:00 PM (+10m)</span>
+                                <span id="coaching-summary-lbl" class="mono-accent">COACHING: Phy 7:15-8:30 PM (+20m) | Chem 4:30-6:00 PM (+10m)</span>
                                 <span class="mono-meta">Adjust &darr;</span>
                             </button>
                             <div class="drawer-body">
                                 <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
-                                    <span class="mono-meta">Physics Presets (20m travel each way):</span>
-                                    <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                                        <button type="button" id="toggle-chem-btn" class="preset-pill active" onclick="window.toggleDayChem()">Chem: ON</button>
-                                        <button type="button" id="toggle-outing-day-btn" class="preset-pill" onclick="window.toggleTodayOuting()">Outing: OFF</button>
-                                    </div>
+                                    <span class="mono-meta">Physics Presets (Default 7:15-8:30 PM &middot; Reflows entire block):</span>
+                                    <button type="button" id="toggle-outing-day-btn" class="preset-pill" onclick="window.toggleTodayOuting()">Outing: OFF</button>
                                 </div>
 
                                 <div class="slot-preset-row" id="phy-preset-row">
-                                    <button type="button" class="preset-pill" data-preset="default" onclick="window.applyPhyPreset('default')">7:00-8:30 PM</button>
-                                    <button type="button" class="preset-pill" data-preset="noon" onclick="window.applyPhyPreset('noon')">12:00-2:00 PM</button>
-                                    <button type="button" class="preset-pill" data-preset="morning" onclick="window.applyPhyPreset('morning')">10:00-12:00 PM</button>
-                                    <button type="button" class="preset-pill" data-preset="early_eve" onclick="window.applyPhyPreset('early_eve')">6:00-7:30 PM</button>
-                                    <button type="button" class="preset-pill" data-preset="none" onclick="window.applyPhyPreset('none')">No Physics</button>
+                                    <button type="button" class="preset-pill" data-preset="default" onclick="window.applyPhyPreset('default')">7:15-8:30 PM</button>
+                                    <button type="button" class="preset-pill" data-preset="noon" onclick="window.applyPhyPreset('noon')">12:30-1:45 PM</button>
+                                    <button type="button" class="preset-pill" data-preset="afternoon" onclick="window.applyPhyPreset('afternoon')">3:00-4:15 PM</button>
+                                    <button type="button" class="preset-pill" data-preset="none" onclick="window.applyPhyPreset('none')">Holiday (Free)</button>
                                 </div>
 
                                 <div class="custom-time-row">
                                     <span>Custom Phy:</span>
-                                    <input type="time" id="phy-custom-start" class="compact-in" value="19:00">
+                                    <input type="time" id="phy-custom-start" class="compact-in" value="19:15">
                                     <span>to</span>
                                     <input type="time" id="phy-custom-end" class="compact-in" value="20:30">
                                     <span>Travel(m):</span>
-                                    <input type="number" id="phy-custom-commute" class="compact-in" value="20" min="0" max="60" style="width:58px;">
+                                    <input type="number" id="phy-custom-commute" class="compact-in" value="20" min="0" max="60" style="width:54px;">
                                     <button type="button" class="icon-btn accent-outline" onclick="window.applyCustomPhyTime()">Apply</button>
+                                </div>
+
+                                <div style="border-top:1px solid var(--border-hairline); padding-top:9px; display:flex; flex-direction:column; gap:8px;">
+                                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+                                        <span class="mono-meta">Chemistry Class (Holiday turns slot into Free / Surplus):</span>
+                                        <div class="slot-preset-row" id="chem-preset-row">
+                                            <button type="button" class="preset-pill" data-chem="default" onclick="window.applyChemPreset('default')">4:30-6:00 PM</button>
+                                            <button type="button" class="preset-pill" data-chem="none" onclick="window.applyChemPreset('none')">Holiday (Free)</button>
+                                        </div>
+                                    </div>
+                                    <div class="custom-time-row">
+                                        <span>Custom Chem:</span>
+                                        <input type="time" id="chem-custom-start" class="compact-in" value="16:30">
+                                        <span>to</span>
+                                        <input type="time" id="chem-custom-end" class="compact-in" value="18:00">
+                                        <span>Travel(m):</span>
+                                        <input type="number" id="chem-custom-commute" class="compact-in" value="10" min="0" max="60" style="width:54px;">
+                                        <button type="button" class="icon-btn accent-outline" onclick="window.applyCustomChemTime()">Apply</button>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -1153,8 +1168,10 @@
                         </div>
 
                         <!-- DYNAMIC ALERTS -->
-                        <div id="overlap-alert" class="alert-strip" style="display:none;"></div>
+                        <div id="recovery-alert" class="alert-strip surplus-strip" style="display:none;"></div>
+                        <div id="morning-checkin-alert" class="alert-strip freed-strip" style="display:none;"></div>
                         <div id="collision-alert" class="alert-strip" style="display:none;"></div>
+                        <div id="overlap-alert" class="alert-strip" style="display:none;"></div>
                         <div id="freed-alert-strip" class="alert-strip freed-strip" style="display:none;"></div>
                         <div id="pinned-backlog-strip" class="alert-strip backlog-strip" style="display:none;"></div>
 
@@ -1405,7 +1422,7 @@
                             </div>
                             <div>
                                 <label class="field-lbl" style="margin-top:0;">Default Phy Start</label>
-                                <input type="time" id="setting-phy-start" value="19:00">
+                                <input type="time" id="setting-phy-start" value="19:15">
                             </div>
                             <div>
                                 <label class="field-lbl" style="margin-top:0;">Default Phy End</label>
@@ -1418,6 +1435,8 @@
                             <input type="file" id="import-study-file" accept=".json" style="display:none;">
                             <button type="button" class="secondary-btn" style="flex:1;" onclick="document.getElementById('import-study-file').click()">Import JSON</button>
                         </div>
+                        <button type="button" class="icon-btn success-outline" style="width:100%; justify-content:center; margin-bottom:9px;" onclick="window.restoreDec29Recovery()">Restore Dec 29 (3:32 PM) Log &amp; -1h 25m Time Bank</button>
+                        <div id="local-snapshots-mount" style="margin-bottom:10px;"></div>
                         <button type="button" class="icon-btn danger-outline" style="width:100%; justify-content:center;" onclick="window.factoryResetStudyData()">Wipe &amp; Fresh Restart (Dec 29, 10:00 AM)</button>
                     </div>
                 </div>
@@ -1988,7 +2007,7 @@
                     chemStart: "16:30",
                     chemEnd: "18:00",
                     chemCommute: 10,
-                    phyStart: "19:00",
+                    phyStart: "19:15",
                     phyEnd: "20:30",
                     phyCommute: 20
                 },
@@ -2027,21 +2046,99 @@
             };
         }
 
-        // Preserved Dec 29 exported snapshot so local edits are never lost across devices
-        const IMPORTED_BACKUP_STATE = {"version":2,"updatedAt":1798520936793,"lastClientId":"cli_hn5372gn_my88pqd2","settings":{"outingDay":3,"coachingEndDate":"2027-02-10","jeeS1Date":"2027-01-20","chemStart":"16:30","chemEnd":"18:00","chemCommute":10,"phyStart":"19:00","phyEnd":"20:30","phyCommute":20},"planMods":{},"lastRippleBackup":null,"dayOverrides":{"2026-12-29":{"slotEdits":{"b1":{"start":640,"end":775,"type":"study","title":"Study Block 1 (10:00 AM Fresh Start)","desc":"Physics Pass-Core 1: Dual Nature, Atoms, Nuclei (12m) + Semiconductors (7m)"},"brk_morn":{"start":775,"end":805,"type":"break","title":"Short Break / Refresh","desc":""},"b2":{"start":805,"end":925,"type":"study","title":"Study Block 2 (Second Subject / PYQs)","desc":"Maths Banked Core: Relations & Functions, Matrices AX=B, Determinants, LPP graphs"},"brk_nap":{"start":925,"end":950,"type":"break","title":"Lunch + 25m Nap + Get Ready","desc":""},"phy_cls":{"start":1155,"end":1230,"type":"coaching","title":"Physics Coaching","desc":"Flexible Daily Slot"},"brk_snk":{"start":1090,"end":1135,"type":"break","title":"Snack + Friends Chat #1","desc":""},"phy_go":{"start":1135,"end":1155,"type":"travel","title":"Commute to Physics","desc":"20m travel"}},"phyPreset":"default","phyStart":"19:15","phyEnd":"20:30","phyCommute":20}},"dayProgress":{},"backlog":[],"avoidanceCounts":{"physics":1,"maths":1},"changeLog":[{"ts":"10:31 AM","date":"2026-12-29","text":"Rescheduled 'Commute to Physics' -> 06:55 PM-07:15 PM"},{"ts":"10:31 AM","date":"2026-12-29","text":"Rescheduled 'Snack + Friends Chat #1' -> 06:10 PM-06:55 PM"},{"ts":"10:31 AM","date":"2026-12-29","text":"Rescheduled 'Physics Coaching' -> 07:15 PM-08:30 PM"},{"ts":"10:30 AM","date":"2026-12-29","text":"Physics slot -> 7:00-8:30 PM"},{"ts":"10:30 AM","date":"2026-12-29","text":"Physics slot -> 12:00-2:00 PM"},{"ts":"10:30 AM","date":"2026-12-29","text":"Physics slot -> 7:00-8:30 PM"},{"ts":"10:29 AM","date":"2026-12-29","text":"Custom Physics 07:15 PM-08:30 PM (+20m)"},{"ts":"10:28 AM","date":"2026-12-29","text":"Rescheduled 'Study Block 2 (Second Subject / PYQs)' -> 01:25 PM-03:25 PM"},{"ts":"10:28 AM","date":"2026-12-29","text":"Rescheduled 'Lunch + 25m Nap + Get Ready' -> 03:25 PM-03:50 PM"},{"ts":"10:27 AM","date":"2026-12-29","text":"Shortened 'Study Block 2 (Second Subject / PYQs)' (01:25 PM-02:45 PM) -> -40m Deficit"},{"ts":"10:27 AM","date":"2026-12-29","text":"Rescheduled 'Short Break / Refresh' -> 12:55 PM-01:25 PM"},{"ts":"10:26 AM","date":"2026-12-29","text":"Rescheduled 'Study Block 1 (10:00 AM Fresh Start)' -> 10:40 AM-12:55 PM"},{"ts":"10:26 AM","date":"2026-12-29","text":"Shortened 'Study Block 1 (10:00 AM Fresh Start)' (10:40 AM-12:15 PM) -> -40m Deficit"}],"syllabus":{"mth_1":2,"mth_3":2,"mth_4":2,"mth_13":1,"phy_12":1,"phy_14":1,"phy_13":1,"phy_10":1,"phy_9":1,"chm_1":1,"chm_2":1,"chm_8":1,"chm_10":1,"chm_4":1,"eng_4":2,"eng_3":2,"eng_2":1,"eng_1":2,"eng_5":1,"ip_1":1,"ip_2":1,"ip_3":1,"ip_4":1},"mocks":[],"forms":[{"id":"jee_s1","name":"JEE Main Session 1 (Jan 2027)","target":"IITs / NITs / IIITs","status":"Applied"},{"id":"jee_s2","name":"JEE Main Session 2 (Apr 2-7, 2027)","target":"MNIT Jaipur / NITs / IIITs","status":"Not Applied"},{"id":"bitsat","name":"BITSAT 2027","target":"BITS Pilani / Goa / Hyd","status":"Not Applied"},{"id":"ugee","name":"IIIT Hyderabad UGEE 2027","target":"IIIT-H Dual Degree","status":"Not Applied"},{"id":"comedk","name":"COMEDK UGET 2027","target":"RV College of Engineering (RVCE)","status":"Not Applied"},{"id":"daiict","name":"Dhirubhai Ambani University (DA-IICT)","target":"B.Tech ICT / MnC","status":"Not Applied"},{"id":"cuet","name":"CUET UG 2027","target":"Central Universities","status":"Not Applied"},{"id":"met","name":"Manipal MET 2027","target":"MIT Manipal CS/AI","status":"Not Applied"},{"id":"mu","name":"Masters' Union Entrance","target":"Tech & Business UG","status":"Not Applied"}]};
+        // Rolling local safety snapshots (last 6 states kept locally before any cloud overwrite!)
+        const SNAPSHOT_KEY = "yash_study_snapshots_v2";
+        function saveSafetySnapshot(reason, obj) {
+            if (!obj || !obj.updatedAt) return;
+            try {
+                const arr = JSON.parse(localStorage.getItem(SNAPSHOT_KEY) || "[]");
+                if (arr.length && arr[0].ts === obj.updatedAt) return;
+                arr.unshift({ savedAt: Date.now(), ts: obj.updatedAt, reason, data: obj });
+                localStorage.setItem(SNAPSHOT_KEY, JSON.stringify(arr.slice(0, 6)));
+            } catch (e) {}
+        }
 
-        let state = mergeState(createDefaultState(), IMPORTED_BACKUP_STATE);
+        // Exact Dec 29 (3:32 PM IST) Recovery Snapshot reconstructed from your verified logs (-1h 25m bank)
+        const DEC29_RECOVERY_SNAPSHOT = {
+            version: 2,
+            migratedV23: true,
+            settings: {
+                outingDay: 3,
+                coachingEndDate: "2027-02-10",
+                jeeS1Date: "2027-01-20",
+                chemStart: "16:30",
+                chemEnd: "18:00",
+                chemCommute: 10,
+                phyStart: "19:15",
+                phyEnd: "20:30",
+                phyCommute: 20
+            },
+            planMods: {},
+            lastRippleBackup: null,
+            dayOverrides: {
+                "2026-12-29": {
+                    phyPreset: "default",
+                    phyConfirmed: true,
+                    deletedIds: ["brk_nap"],
+                    slotEdits: {
+                        b1: { start: 690, end: 730, type: "study", title: "Study Block 1 (10:40 AM Fresh Start)", desc: "Physics Pass-Core 1: Dual Nature, Atoms, Nuclei (12m) + Semiconductors (7m)" },
+                        brk_morn: { start: 810, end: 825, type: "break", title: "Short Break / Refresh", desc: "" },
+                        b2: { start: 825, end: 881, type: "study", title: "Study Bloc 2", desc: "(Second Subject / PYQs): Maths Banked Core: Relations & Functions, Matrices AX=B, Determinants, LPP graphs" },
+                        b3a: { start: 960, end: 980, type: "study", title: "Pre-Coaching Buffer (Formulas)", desc: "20m high-yield formula recall" }
+                    },
+                    customSlots: [
+                        { id: "hw_dec29_1", start: 640, end: 690, type: "homework", title: "DISTRACTION", desc: "Interruption (50m)" },
+                        { id: "hw_dec29_2", start: 730, end: 760, type: "homework", title: "DISTRACTION", desc: "Interruption (30m)" },
+                        { id: "rem_dec29_b1", start: 760, end: 805, type: "study", title: "Study Block 1 (10:40 AM Fresh Start) (Cont.)", desc: "Physics Pass-Core 1: Dual Nature, Atoms, Nuclei (12m) + Semiconductors (7m)" },
+                        { id: "earned_dec29_1", start: 805, end: 810, type: "bonus", title: "Earned Bonus Window (+5m Saved)", desc: "Tick done if you study/burn deficit here for pure +Surplus — or rest guilt-free!" },
+                        { id: "hw_dec29_3", start: 881, end: 945, type: "homework", title: "Distraction / Home Work", desc: "Interruption (1h 4m)" },
+                        { id: "rem_dec29_b2", start: 945, end: 946, type: "study", title: "Study Bloc 2 (Cont.)", desc: "(Second Subject / PYQs): Maths Banked Core: Relations & Functions, Matrices AX=B, Determinants, LPP graphs" },
+                        { id: "earned_dec29_2", start: 946, end: 960, type: "bonus", title: "Earned Bonus Window (+14m Saved)", desc: "Tick done if you study/burn deficit here for pure +Surplus — or rest guilt-free!" }
+                    ]
+                }
+            },
+            dayProgress: {
+                "2026-12-29": {
+                    completed: {
+                        b1: true,
+                        rem_dec29_b1: true,
+                        earned_dec29_1: true,
+                        b2: true,
+                        rem_dec29_b2: true,
+                        earned_dec29_2: true
+                    },
+                    earlyFullCredit: {
+                        rem_dec29_b1: 50,
+                        rem_dec29_b2: 15
+                    },
+                    deferred: {}
+                }
+            },
+            backlog: [
+                { id: "bl_dec29_dual", title: "Dual Nature", mins: 120, tier: "flex", subjKey: "physics", fromDate: "2026-12-29", createdAt: 1798537000000 }
+            ],
+            avoidanceCounts: { physics: 1, maths: 1 },
+            changeLog: [
+                { ts: "03:30 PM", date: "2026-12-29", text: "Finished 'Study Bloc 2 (Cont.)' 14m early (100% credited + Bonus Window)" },
+                { ts: "03:29 PM", date: "2026-12-29", text: "Extended 'Distraction / Home Work' +15m -> 03:45 PM" },
+                { ts: "01:25 PM", date: "2026-12-29", text: "Finished 'Study Block 1 (Cont.)' 5m early (100% credited + Bonus Window)" }
+            ],
+            syllabus: { mth_1:2, mth_3:2, mth_4:2, mth_13:1, phy_12:1, phy_14:1, phy_13:1, phy_10:1, phy_9:1, chm_1:1, chm_2:1, chm_8:1, chm_10:1, chm_4:1, eng_4:2, eng_3:2, eng_2:1, eng_1:2, eng_5:1, ip_1:1, ip_2:1, ip_3:1, ip_4:1 },
+            mocks: [],
+            forms: DEFAULT_ENTRANCE_FORMS.map(x => ({ ...x }))
+        };
+
+        // CLOUD-FIRST BOOT: Never start with a stale hardcoded backup or bump updatedAt on boot!
+        let state = createDefaultState();
+        let bootedFromLocalCache = false;
         try {
             const cached = localStorage.getItem(LOCAL_CACHE_KEY);
             if (cached) {
                 const parsed = mergeState(createDefaultState(), JSON.parse(cached));
-                if ((parsed.updatedAt || 0) >= (state.updatedAt || 0)) {
+                if (parsed.updatedAt > 0) {
                     state = parsed;
-                } else {
-                    localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(state));
+                    bootedFromLocalCache = true;
                 }
-            } else {
-                localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(state));
             }
         } catch (e) {}
 
@@ -2051,6 +2148,7 @@
         let lastSyncError = "";
         let unsubSnapshot = null;
         let reconnectTimer = null;
+        let recoveryBannerDismissed = false;
 
         function setSyncUI(mode, label, detail = "") {
             const dot = document.getElementById("sync-dot");
@@ -2109,30 +2207,68 @@
             else saveTimer = setTimeout(pushCloudNow, 350);
         }
 
+        // Safe non-destructive sanitizer (NEVER touches updatedAt, NEVER triggers blind overwrite!)
+        function sanitizeLegacyState(stObj) {
+            if (!stObj) return false;
+            let changed = false;
+            Object.keys(stObj.dayOverrides || {}).forEach(d => {
+                const ov = stObj.dayOverrides[d];
+                if (ov && Array.isArray(ov.customSlots)) {
+                    const removedIds = ov.customSlots.filter(c => String(c.id || "").startsWith("blclear_")).map(c => c.id);
+                    if (removedIds.length > 0) {
+                        ov.customSlots = ov.customSlots.filter(c => !String(c.id || "").startsWith("blclear_"));
+                        changed = true;
+                        const prog = stObj.dayProgress && stObj.dayProgress[d];
+                        if (prog && prog.completed) {
+                            removedIds.forEach(rid => { delete prog.completed[rid]; });
+                        }
+                    }
+                    ov.customSlots.forEach(c => {
+                        if (c.type === "homework" && /^Carved\s+-/.test(c.desc || "")) {
+                            const dur = Math.max(0, (c.end || 0) - (c.start || 0));
+                            c.desc = `Interruption (${fmtDur(dur)})`;
+                            changed = true;
+                        }
+                    });
+                }
+            });
+            // Upgrade old default 19:00 Physics start to 19:15 cleanly
+            if (stObj.settings && stObj.settings.phyStart === "19:00" && stObj.settings.phyEnd === "20:30") {
+                stObj.settings.phyStart = "19:15";
+            }
+            stObj.migratedV23 = true;
+            return changed;
+        }
+
         function startCloudListener() {
             if (unsubSnapshot) { try { unsubSnapshot(); } catch (e) {} unsubSnapshot = null; }
             setSyncUI("saving", "CONNECTING");
             unsubSnapshot = onSnapshot(STUDY_DOC_REF, (snap) => {
                 lastSyncError = "";
                 if (!snap.exists()) {
-                    pushCloudNow();
+                    if (state.updatedAt > 0) pushCloudNow();
+                    else setSyncUI("ok", "SYNCED", "Ready — first edit will initialize Firebase");
                     return;
                 }
                 const remote = snap.data();
                 const rTs = Number(remote.updatedAt || 0);
                 const lTs = Number(state.updatedAt || 0);
 
-                if (rTs > lTs && !isLocalPending) {
-                    // Remote has newer edits from another device/tab -> pull cleanly
+                if (lTs === 0 || (rTs > lTs && !isLocalPending)) {
+                    if (lTs > 0) saveSafetySnapshot("Before cloud pull", state);
                     state = mergeState(createDefaultState(), remote);
-                    const didClean = sanitizeLegacyState(state);
-                    hasUnsyncedLocal = didClean;
+                    const hadLegacyJunk = sanitizeLegacyState(state);
+                    hasUnsyncedLocal = false;
                     try { localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(state)); } catch (e) {}
                     renderAll(true);
-                    if (didClean) pushCloudNow();
-                    else setSyncUI("ok", "SYNCED", "Updated live from cloud");
-                } else if (lTs > rTs) {
-                    // Local edits are newer (e.g. edited while offline or fresh backup) -> push UP automatically
+                    if (hadLegacyJunk) {
+                        persistState();
+                    } else {
+                        setSyncUI("ok", "SYNCED", "Live synced from Firebase");
+                    }
+                } else if (lTs > rTs && hasUnsyncedLocal) {
+                    pushCloudNow();
+                } else if (lTs > rTs && bootedFromLocalCache && !hasUnsyncedLocal) {
                     pushCloudNow();
                 } else {
                     hasUnsyncedLocal = false;
@@ -2156,38 +2292,39 @@
             }, 12000);
         }
 
-        // Top-level one-time safe sanitizer (runs on boot, cloud pull, force sync & JSON import)
-        function sanitizeLegacyState(stObj) {
-            if (!stObj) return false;
-            let changed = false;
-            Object.keys(stObj.dayOverrides || {}).forEach(d => {
-                const ov = stObj.dayOverrides[d];
-                if (ov && Array.isArray(ov.customSlots)) {
-                    const removedIds = ov.customSlots.filter(c => String(c.id || "").startsWith("blclear_")).map(c => c.id);
-                    if (removedIds.length > 0) {
-                        ov.customSlots = ov.customSlots.filter(c => !String(c.id || "").startsWith("blclear_"));
-                        changed = true;
-                        const prog = stObj.dayProgress && stObj.dayProgress[d];
-                        if (prog && prog.completed) {
-                            removedIds.forEach(rid => { delete prog.completed[rid]; });
-                        }
-                    }
-                    // Sync any stale "Carved -45m..." description on homework slots to true duration
-                    ov.customSlots.forEach(c => {
-                        if (c.type === "homework" && /^Carved\s+-/.test(c.desc || "")) {
-                            const dur = Math.max(0, (c.end || 0) - (c.start || 0));
-                            c.desc = `Interruption (${fmtDur(dur)})`;
-                            changed = true;
-                        }
-                    });
-                }
+        window.restoreDec29Recovery = () => {
+            if (!confirm("Restore your Dec 29 (3:32 PM) timeline, distractions (-50m, -30m, -1h 4m), early finishes, Dual Nature backlog & -1h 25m Time Bank? (Your current state will be saved as a safety snapshot first.)")) return;
+            saveSafetySnapshot("Before Dec 29 Recovery", state);
+            const rec = JSON.parse(JSON.stringify(DEC29_RECOVERY_SNAPSHOT));
+            const merged = mergeState(createDefaultState(), {
+                ...state,
+                settings: { ...state.settings, phyStart: "19:15", phyEnd: "20:30" },
+                dayOverrides: { ...(state.dayOverrides || {}), "2026-12-29": rec.dayOverrides["2026-12-29"] },
+                dayProgress: { ...(state.dayProgress || {}), "2026-12-29": rec.dayProgress["2026-12-29"] },
+                backlog: state.backlog && state.backlog.length > 0 ? state.backlog : rec.backlog,
+                syllabus: Object.keys(state.syllabus || {}).length > 0 ? state.syllabus : rec.syllabus,
+                changeLog: [...rec.changeLog, ...(state.changeLog || [])].slice(0, 60)
             });
-            if (!stObj.migratedV23) {
-                stObj.migratedV23 = true;
-                changed = true;
-            }
-            return changed;
-        }
+            state = merged;
+            recoveryBannerDismissed = true;
+            persistState(true);
+            renderAll();
+            showToast("Restored Dec 29 (3:32 PM) timeline & -1h 25m Time Bank!", "ok");
+        };
+
+        window.restoreSafetySnapshot = (idx) => {
+            try {
+                const arr = JSON.parse(localStorage.getItem(SNAPSHOT_KEY) || "[]");
+                const snap = arr[idx];
+                if (!snap || !snap.data) return;
+                if (!confirm(`Restore local snapshot (${snap.reason})?`)) return;
+                saveSafetySnapshot("Before snapshot restore", state);
+                state = mergeState(createDefaultState(), snap.data);
+                persistState(true);
+                renderAll();
+                showToast("Snapshot restored & synced.", "ok");
+            } catch (e) { showToast("Could not restore snapshot.", "err"); }
+        };
 
         window.forceCloudSync = async function() {
             if (lastSyncError && lastSyncError.includes("firestore.rules")) {
@@ -2203,15 +2340,15 @@
                     const remote = snap.data();
                     const rTs = Number(remote.updatedAt || 0);
                     const lTs = Number(state.updatedAt || 0);
-                    if (lTs > rTs || hasUnsyncedLocal) {
+                    if (lTs > rTs && hasUnsyncedLocal) {
                         const ok = await pushCloudNow();
                         if (ok) showToast("Pushed latest edits to Firebase!", "ok");
-                    } else if (rTs > lTs) {
+                    } else if (rTs > lTs || lTs === 0) {
+                        if (lTs > 0) saveSafetySnapshot("Before force pull", state);
                         state = mergeState(createDefaultState(), remote);
-                        const didClean = sanitizeLegacyState(state);
+                        sanitizeLegacyState(state);
                         try { localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(state)); } catch (e) {}
                         renderAll(true);
-                        if (didClean) await pushCloudNow();
                         setSyncUI("ok", "SYNCED");
                         showToast("Pulled latest updates from Firebase!", "ok");
                     } else {
@@ -2251,12 +2388,6 @@
             if (document.hidden && saveTimer) pushCloudNow();
             if (!document.hidden && (lastSyncError || hasUnsyncedLocal)) startCloudListener();
         });
-
-        if (sanitizeLegacyState(state)) {
-            state.updatedAt = Math.max(Date.now(), (state.updatedAt || 0) + 1);
-            try { localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(state)); } catch (e) {}
-            hasUnsyncedLocal = true;
-        }
 
         startCloudListener();
 
@@ -2400,18 +2531,37 @@
             const ov = state.dayOverrides[dateStr] || {};
             const preset = ov.phyPreset || "default";
             const commute = typeof ov.phyCommute === "number" ? ov.phyCommute : Number(state.settings.phyCommute ?? 20);
-            if (preset === "none") return { enabled: false, preset: "none", start: 0, end: 0, commute };
-            if (preset === "noon") return { enabled: true, preset, start: toStudyMins("12:00"), end: toStudyMins("14:00"), commute };
-            if (preset === "morning") return { enabled: true, preset, start: toStudyMins("10:00"), end: toStudyMins("12:00"), commute };
-            if (preset === "early_eve") return { enabled: true, preset, start: toStudyMins("18:00"), end: toStudyMins("19:30"), commute };
+            if (preset === "none") return { enabled: false, preset: "none", start: toStudyMins("19:15"), end: toStudyMins("20:30"), commute };
+            if (preset === "noon") return { enabled: true, preset, start: toStudyMins("12:30"), end: toStudyMins("13:45"), commute };
+            if (preset === "afternoon") return { enabled: true, preset, start: toStudyMins("15:00"), end: toStudyMins("16:15"), commute };
             if (preset === "custom" && ov.phyStart && ov.phyEnd) {
                 return { enabled: true, preset, start: toStudyMins(ov.phyStart), end: toStudyMins(ov.phyEnd), commute };
+            }
+            const defStart = (state.settings.phyStart && state.settings.phyStart !== "19:00") ? state.settings.phyStart : "19:15";
+            const defEnd = state.settings.phyEnd || "20:30";
+            return { enabled: true, preset: "default", start: toStudyMins(defStart), end: toStudyMins(defEnd), commute };
+        }
+
+        function getChemConfigForDate(dateStr) {
+            const ov = state.dayOverrides[dateStr] || {};
+            const commute = typeof ov.chemCommute === "number" ? ov.chemCommute : Number(state.settings.chemCommute ?? 10);
+            if (ov.chemOff || ov.chemPreset === "none") {
+                return {
+                    enabled: false,
+                    preset: "none",
+                    start: toStudyMins(state.settings.chemStart || "16:30"),
+                    end: toStudyMins(state.settings.chemEnd || "18:00"),
+                    commute
+                };
+            }
+            if (ov.chemPreset === "custom" && ov.chemStart && ov.chemEnd) {
+                return { enabled: true, preset: "custom", start: toStudyMins(ov.chemStart), end: toStudyMins(ov.chemEnd), commute };
             }
             return {
                 enabled: true,
                 preset: "default",
-                start: toStudyMins(state.settings.phyStart || "19:00"),
-                end: toStudyMins(state.settings.phyEnd || "20:30"),
+                start: toStudyMins(state.settings.chemStart || "16:30"),
+                end: toStudyMins(state.settings.chemEnd || "18:00"),
                 commute
             };
         }
@@ -2428,10 +2578,11 @@
             const coachingActive = dateStr <= (state.settings.coachingEndDate || "2027-02-10") && !isSun && day.k !== "pb2_off" && day.k !== "board_exam" && !isJeeS1;
             const mShift = Number(ov.morningShiftMins || 0);
 
-            const chemCommute = Number(state.settings.chemCommute ?? 10);
-            const chemStart = toStudyMins(state.settings.chemStart || "16:30");
-            const chemEnd = toStudyMins(state.settings.chemEnd || "18:00");
-            const chemOn = coachingActive && !ov.chemOff;
+            const chem = coachingActive ? getChemConfigForDate(dateStr) : { enabled: false, preset: "none", start: toStudyMins("16:30"), end: toStudyMins("18:00"), commute: 10 };
+            const chemCommute = chem.commute;
+            const chemStart = chem.start;
+            const chemEnd = chem.end;
+            const chemOn = coachingActive && chem.enabled;
             const phy = coachingActive ? getPhyConfigForDate(dateStr) : { enabled: false, preset: "none", start: 0, end: 0, commute: 20 };
 
             const b1Txt = getEffectivePlanText(dateStr, "b1");
@@ -2463,17 +2614,36 @@
                 slots.push({ id, start, end: finalEnd, origDur: Math.max(0, finalEnd - start), type: finalType, title, desc, planKey, badge, freedReason });
             };
 
+            const directPhyToChem = chemOn && phy.enabled && phy.end <= chemStart && (phy.end + phy.commute > chemStart - chemCommute);
+            const directChemToPhy = chemOn && phy.enabled && chemEnd <= phy.start && (chemEnd + chemCommute > phy.start - phy.commute);
+
             const addChem = () => {
-                if (!chemOn) return;
-                if (chemCommute > 0) add("chem_go", chemStart - chemCommute, chemStart, "travel", "Commute to Chemistry", `${chemCommute}m travel`);
-                add("chem_cls", chemStart, chemEnd, "coaching", "Chemistry Coaching", "Regular Mon-Sat Batch");
-                if (chemCommute > 0) add("chem_back", chemEnd, chemEnd + chemCommute, "travel", "Return from Chemistry", `${chemCommute}m travel`);
+                if (!coachingActive) return;
+                if (!chemOn) {
+                    add("chem_holiday_bonus", chemStart, chemEnd, "bonus", "Chemistry Holiday — Free / Bonus Window", `Chemistry off (${fmtDur(chemEnd - chemStart)}) — study for pure +Surplus or rest guilt-free!`);
+                    return;
+                }
+                if (chemCommute > 0 && !directPhyToChem) add("chem_go", chemStart - chemCommute, chemStart, "travel", "Commute to Chemistry", `${chemCommute}m travel`);
+                add("chem_cls", chemStart, chemEnd, "coaching", "Chemistry Coaching", chem.preset === "custom" ? "Rescheduled Custom Slot" : "Regular Mon-Sat Batch");
+                if (directChemToPhy) {
+                    add("direct_transit", chemEnd, phy.start, "travel", "Direct Transit: Chemistry -> Physics", `${Math.max(0, phy.start - chemEnd)}m direct commute`);
+                } else if (chemCommute > 0) {
+                    add("chem_back", chemEnd, chemEnd + chemCommute, "travel", "Return from Chemistry", `${chemCommute}m travel`);
+                }
             };
             const addPhy = () => {
-                if (!phy.enabled) return;
-                if (phy.commute > 0) add("phy_go", phy.start - phy.commute, phy.start, "travel", "Commute to Physics", `${phy.commute}m travel`);
-                add("phy_cls", phy.start, phy.end, "coaching", "Physics Coaching", "Flexible Daily Slot");
-                if (phy.commute > 0) add("phy_back", phy.end, phy.end + phy.commute, "travel", "Return from Physics", `${phy.commute}m travel`);
+                if (!coachingActive) return;
+                if (!phy.enabled) {
+                    add("phy_holiday_bonus", phy.start, phy.end, "bonus", "Physics Holiday — Free / Bonus Window", `Physics off (${fmtDur(phy.end - phy.start)}) — study for pure +Surplus or rest guilt-free!`);
+                    return;
+                }
+                if (phy.commute > 0 && !directChemToPhy) add("phy_go", phy.start - phy.commute, phy.start, "travel", "Commute to Physics", `${phy.commute}m travel`);
+                add("phy_cls", phy.start, phy.end, "coaching", "Physics Coaching", phy.preset === "custom" ? "Rescheduled Custom Slot" : "Flexible Daily Slot");
+                if (directPhyToChem) {
+                    add("direct_transit", phy.end, chemStart, "travel", "Direct Transit: Physics -> Chemistry", `${Math.max(0, chemStart - phy.end)}m direct commute`);
+                } else if (phy.commute > 0) {
+                    add("phy_back", phy.end, phy.end + phy.commute, "travel", "Return from Physics", `${phy.commute}m travel`);
+                }
             };
 
             // JEE S1
@@ -2565,95 +2735,129 @@
             // COACHING MODE (DEC 29 - FEB 10)
             else if (coachingActive) {
                 modeLabel = dateStr === "2026-12-29" ? "FRESH RESTART (10:00 AM)" : (isOuting ? "COACHING + OUTING" : "COACHING MODE");
-                const phyBlockStart = phy.enabled ? phy.start - phy.commute : -1;
-                const phyBlockEnd = phy.enabled ? phy.end + phy.commute : -1;
+                const phyBlockStart = phy.enabled ? phy.start - phy.commute : phy.start;
+                const phyBlockEnd = phy.enabled ? phy.end + phy.commute : phy.end;
+                const chemBlockStart = chemOn ? chemStart - chemCommute : chemStart;
+                const chemBlockEnd = chemOn ? chemEnd + chemCommute : chemEnd;
+                const preChemStop = chemStart - chemCommute;
 
+                // True conflict checks (ignore clean direct transit!)
                 if (isOuting && phy.enabled && phyBlockStart < toStudyMins("20:30") && phyBlockEnd > toStudyMins("18:15")) {
-                    collision = `Physics (${fmt12(phy.start)}-${fmt12(phy.end)} + travel) collides with Friends Outing (6:15-8:30 PM).`;
+                    collision = `Physics (${fmt12(phy.start)}-${fmt12(phy.end)}) clashes with Friends Outing / Meeting (6:15-8:30 PM).`;
                 }
-                if (chemOn && phy.enabled && phyBlockStart < chemEnd + chemCommute && phyBlockEnd > chemStart - chemCommute) {
+                if (isOuting && chemOn && chemBlockStart < toStudyMins("20:30") && chemBlockEnd > toStudyMins("18:15")) {
+                    collision = `Chemistry (${fmt12(chemStart)}-${fmt12(chemEnd)}) clashes with Friends Outing / Meeting (6:15-8:30 PM).`;
+                }
+                if (chemOn && phy.enabled && !directPhyToChem && !directChemToPhy && phy.start < chemEnd && phy.end > chemStart) {
                     collision = `Physics (${fmt12(phy.start)}-${fmt12(phy.end)}) overlaps Chemistry (${fmt12(chemStart)}-${fmt12(chemEnd)}).`;
                 }
 
-                // Special Day 1 (Tue, Dec 29, 2026): Clean 10:00 AM start as requested
-                if (dateStr === "2026-12-29" && (phy.preset === "default" || phy.preset === "early_eve" || !phy.enabled)) {
+                // Special Day 1 (Tue, Dec 29, 2026): Clean 10:00 AM start (evening default or Physics Holiday)
+                if (dateStr === "2026-12-29" && (phy.preset === "default" || !phy.enabled || (phy.preset === "custom" && phy.start >= toStudyMins("18:00")))) {
                     add("b1", toStudyMins("10:00"), toStudyMins("12:15"), "study", "Study Block 1 (10:00 AM Fresh Start)", b1Txt, "b1");
                     add("brk_morn", toStudyMins("12:15"), toStudyMins("12:45"), "break", "Short Break / Refresh", "");
                     add("b2", toStudyMins("12:45"), toStudyMins("14:45"), "study", "Study Block 2 (Second Subject / PYQs)", b2Txt, "b2");
-                    add("brk_nap", toStudyMins("14:45"), toStudyMins("15:50"), "break", "Lunch + 45m Nap + Get Ready", "");
-                    add("b3a", toStudyMins("15:50"), chemOn ? chemStart - chemCommute : toStudyMins("16:20"), "study", "Pre-Coaching Buffer (Formulas)", "30m high-yield formula recall");
+                    add("brk_nap", toStudyMins("14:45"), Math.min(toStudyMins("15:50"), preChemStop - 30), "break", "Lunch + 45m Nap + Get Ready", "");
+                    add("b3a", Math.min(toStudyMins("15:50"), preChemStop - 30), preChemStop, "study", "Pre-Coaching Buffer (Formulas)", "30m high-yield formula recall");
                     addChem();
-                    if (phy.enabled) {
-                        if (phyBlockStart > chemEnd + chemCommute + 5) add("brk_snk", chemEnd + chemCommute, phyBlockStart, "break", "Snack + Friends Chat #1", "");
-                        addPhy();
-                        add("brk_din", phyBlockEnd, phyBlockEnd + 40, "break", "Dinner + Family Time", "");
-                        add("b3", phyBlockEnd + 40, Math.min(toStudyMins("22:50"), phyBlockEnd + 100), "study", "Study Block 3 (Light Revision / Formulas)", b3Txt, "b3");
-                        add("brk_slp", Math.min(toStudyMins("22:50"), phyBlockEnd + 100), toStudyMins("23:15"), "break", "Friends Call #2 + Sleep Guard (11:15 PM)", "");
-                    } else {
-                        add("brk_snk", toStudyMins("18:10"), toStudyMins("18:45"), "break", "Snack + Friends Chat #1", "");
-                        add("b3", toStudyMins("18:45"), toStudyMins("20:15"), "study", "Study Block 3 (Light Revision / Formulas)", b3Txt, "b3");
-                        add("brk_din", toStudyMins("20:15"), toStudyMins("21:00"), "break", "Dinner + Family Time", "");
-                        add("brk_slp", toStudyMins("22:15"), toStudyMins("23:15"), "break", "Friends Call #2 + Sleep Guard (11:15 PM)", "");
-                    }
+                    if (phyBlockStart > chemBlockEnd + 5) add("brk_snk", chemBlockEnd, phyBlockStart, "break", "Snack + Friends Chat #1", "");
+                    addPhy();
+                    const afterPhy = phy.enabled ? phyBlockEnd : phy.end;
+                    add("brk_din", afterPhy, afterPhy + 40, "break", "Dinner + Family Time", "");
+                    add("b3", afterPhy + 40, Math.min(toStudyMins("22:50"), afterPhy + 100), "study", "Study Block 3 (Light Revision / Formulas)", b3Txt, "b3");
+                    add("brk_slp", Math.min(toStudyMins("22:50"), afterPhy + 100), toStudyMins("23:15"), "break", "Friends Call #2 + Sleep Guard (11:15 PM)", "");
                     return { modeLabel, slots, collision };
                 }
 
                 // Regular Mon-Sat Coaching (Dec 30 - Feb 10)
                 const b1Start = toStudyMins("08:45") + mShift;
-                if (phy.enabled && phy.preset === "morning") {
-                    add("b1a", toStudyMins("08:15") + Math.min(30, mShift), Math.min(toStudyMins("09:35"), phyBlockStart), "study", "Study Block 1A (Morning Focus)", b1Txt, "b1");
-                    addPhy();
-                    add("brk_nap", phyBlockEnd, Math.min(toStudyMins("13:50"), phyBlockEnd + 80), "break", "Lunch + 45m Nap", "");
-                    add("b1b", Math.min(toStudyMins("13:50"), phyBlockEnd + 80), chemOn ? chemStart - chemCommute : toStudyMins("16:15"), "study", "Study Block 1B (Continuation)", b1Txt);
-                    addChem();
-                } else if (phy.enabled && phy.preset === "noon") {
-                    add("b1", b1Start, Math.min(toStudyMins("11:35"), phyBlockStart), "study", "Study Block 1 (Heavy / New Chapter)", b1Txt, "b1");
-                    addPhy();
-                    add("brk_nap", phyBlockEnd, chemOn ? chemStart - chemCommute : toStudyMins("16:15"), "break", "Lunch + 45m Nap + Reset", "");
-                    addChem();
-                } else if (phy.enabled && (phy.preset === "default" || phy.preset === "early_eve" || (phy.preset === "custom" && phy.start >= toStudyMins("18:00")))) {
+                const phyZone = !phy.enabled
+                    ? "holiday"
+                    : (phy.preset === "noon" || (phy.preset === "custom" && phy.start >= toStudyMins("11:30") && phy.start < toStudyMins("14:30")))
+                        ? "noon"
+                        : (phy.preset === "afternoon" || (phy.preset === "custom" && phy.start >= toStudyMins("14:30") && phy.start < toStudyMins("17:45")))
+                            ? "afternoon"
+                            : (phy.preset === "custom" && phy.start < toStudyMins("11:30"))
+                                ? "morning"
+                                : "evening";
+
+                if (phyZone === "evening" || phyZone === "holiday") {
                     add("b1", b1Start, toStudyMins("11:30") + Math.min(30, mShift), "study", "Study Block 1 (Heavy / New Chapter)", b1Txt, "b1");
                     add("brk_morn", toStudyMins("11:30") + Math.min(30, mShift), toStudyMins("12:15") + Math.min(20, mShift), "break", "Short Break / Brunch", "");
-                    add("b2", toStudyMins("12:15") + Math.min(20, mShift), toStudyMins("14:15") + Math.min(20, mShift), "study", "Study Block 2 (Second Subject / PYQs)", b2Txt, "b2");
-                    add("brk_nap", toStudyMins("14:15") + Math.min(20, mShift), toStudyMins("15:40"), "break", "Lunch + 45m Nap + Reset", "");
-                    add("b3a", toStudyMins("15:40"), chemOn ? chemStart - chemCommute : toStudyMins("16:20"), "study", "Pre-Coaching Buffer (Formulas / Backlog)", "35-40m formula recall or backlog");
+                    const b2End = Math.min(toStudyMins("14:15") + Math.min(20, mShift), preChemStop - 75);
+                    add("b2", toStudyMins("12:15") + Math.min(20, mShift), b2End, "study", "Study Block 2 (Second Subject / PYQs)", b2Txt, "b2");
+                    const napEnd = Math.min(toStudyMins("15:40"), preChemStop - 35);
+                    add("brk_nap", b2End, napEnd, "break", "Lunch + 45m Nap + Reset", "");
+                    add("b3a", napEnd, preChemStop, "study", "Pre-Coaching Buffer (Formulas / Backlog)", "High-yield formula recall or backlog");
                     addChem();
                     if (!isOuting) {
-                        if (phyBlockStart > chemEnd + chemCommute + 5) add("brk_snk", chemEnd + chemCommute, phyBlockStart, "break", "Snack + Friends Chat #1", "");
+                        const eveTargetStart = phy.enabled ? phyBlockStart : phy.start;
+                        if (eveTargetStart > chemBlockEnd + 5) add("brk_snk", chemBlockEnd, eveTargetStart, "break", "Snack + Friends Chat #1", "");
                         addPhy();
-                        add("brk_din", phyBlockEnd, phyBlockEnd + 40, "break", "Dinner + Family Time", "");
-                        add("b3", phyBlockEnd + 40, Math.min(toStudyMins("22:50"), phyBlockEnd + 100), "study", "Study Block 3 (Light Revision / Formulas)", b3Txt, "b3");
-                        add("brk_slp", Math.min(toStudyMins("22:50"), phyBlockEnd + 100), toStudyMins("23:15"), "break", "Friends Call #2 + Sleep Guard (11:15 PM)", "");
+                        const afterEve = phy.enabled ? phyBlockEnd : phy.end;
+                        add("brk_din", afterEve, afterEve + 40, "break", "Dinner + Family Time", "");
+                        add("b3", afterEve + 40, Math.min(toStudyMins("22:50"), afterEve + 100), "study", "Study Block 3 (Light Revision / Formulas)", b3Txt, "b3");
+                        add("brk_slp", Math.min(toStudyMins("22:50"), afterEve + 100), toStudyMins("23:15"), "break", "Friends Call #2 + Sleep Guard (11:15 PM)", "");
                     } else {
-                        add("outing", toStudyMins("18:15"), toStudyMins("20:30"), "break", "Friends Outing / Meetup", "Weekly recharge window (Skip/Convert available)");
+                        if (phy.enabled) {
+                            add("outing", toStudyMins("18:15"), toStudyMins("20:30"), "break", "Friends Outing / Meetup (CONFLICT)", "Move Physics to 12:30-1:45 PM or 3:00-4:15 PM above");
+                        } else {
+                            add("outing", toStudyMins("18:15"), toStudyMins("20:30"), "break", "Friends Outing / Meetup", "Weekly recharge window (Skip/Convert available)");
+                        }
                         add("brk_din", toStudyMins("20:30"), toStudyMins("21:15"), "break", "Dinner + Family Time", "");
                         add("b3", toStudyMins("21:15"), toStudyMins("22:15"), "study", "Study Wrap-Up (1 Hr)", b3Txt, "b3");
                         add("brk_slp", toStudyMins("22:15"), toStudyMins("23:15"), "break", "Wind-down + Sleep Guard (11:15 PM)", "");
                     }
                     return { modeLabel, slots, collision };
-                } else {
-                    add("b1", b1Start, toStudyMins("11:30") + Math.min(30, mShift), "study", "Study Block 1 (Heavy / New Chapter)", b1Txt, "b1");
-                    if (phy.enabled) {
-                        addPhy();
-                        add("brk_nap", phyBlockEnd, chemOn ? chemStart - chemCommute : toStudyMins("16:15"), "break", "Lunch + Nap + Reset", "");
-                    } else {
-                        add("brk_nap", toStudyMins("12:00"), toStudyMins("14:00"), "break", "Lunch + 45m Nap", "");
-                        add("b1_extra", toStudyMins("14:00"), chemOn ? chemStart - chemCommute : toStudyMins("16:15"), "bonus", "No-Physics Bonus Study Window", "Clear backlog or pull ahead for pure Surplus");
+                }
+
+                if (phyZone === "noon") {
+                    const b1End = Math.min(toStudyMins("11:30") + Math.min(20, mShift), phyBlockStart - 15);
+                    add("b1", b1Start, b1End, "study", "Study Block 1 (Heavy / New Chapter)", b1Txt, "b1");
+                    add("brk_morn", b1End, phyBlockStart, "break", "Short Break / Brunch", "");
+                    addPhy();
+                    const napEnd = Math.min(toStudyMins("15:40"), preChemStop - 35);
+                    add("brk_nap", phyBlockEnd, Math.max(phyBlockEnd + 30, napEnd), "break", "Lunch + 45m Nap + Reset", "");
+                    if (preChemStop > Math.max(phyBlockEnd + 30, napEnd) + 10) {
+                        add("b3a", Math.max(phyBlockEnd + 30, napEnd), preChemStop, "study", "Pre-Coaching Buffer (Formulas / Backlog)", "High-yield formula recall or backlog");
                     }
+                    addChem();
+                } else if (phyZone === "afternoon") {
+                    add("b1", b1Start, toStudyMins("11:30") + Math.min(20, mShift), "study", "Study Block 1 (Heavy / New Chapter)", b1Txt, "b1");
+                    add("brk_morn", toStudyMins("11:30") + Math.min(20, mShift), toStudyMins("12:10") + Math.min(20, mShift), "break", "Short Break / Brunch", "");
+                    const b2aEnd = Math.max(toStudyMins("12:10") + 45, phyBlockStart - 65);
+                    add("b2a", toStudyMins("12:10") + Math.min(20, mShift), b2aEnd, "study", "Study Block 2A (Second Subject / PYQs)", b2Txt, "b2");
+                    add("brk_nap", b2aEnd, phyBlockStart, "break", "Lunch + Power Nap + Get Ready", "");
+                    addPhy();
+                    addChem();
+                } else {
+                    if (phyBlockStart > toStudyMins("08:30")) {
+                        add("b1a", toStudyMins("08:15"), phyBlockStart, "study", "Study Block 1A (Morning Focus)", b1Txt, "b1");
+                    }
+                    addPhy();
+                    const napEnd = Math.min(phyBlockEnd + 75, preChemStop - 60);
+                    add("brk_nap", phyBlockEnd, napEnd, "break", "Lunch + 45m Nap", "");
+                    add("b1b", napEnd, preChemStop, "study", "Study Block 1B (Continuation)", b1Txt, phyBlockStart <= toStudyMins("08:30") ? "b1" : null);
                     addChem();
                 }
 
+                // Evening portion for Noon / Afternoon / Morning Physics layouts
                 if (isOuting) {
-                    add("outing", toStudyMins("18:15"), toStudyMins("20:30"), "break", "Friends Outing / Meetup", "Weekly recharge window (Skip/Convert available)");
+                    const outStart = Math.max(chemBlockEnd + 5, toStudyMins("18:15"));
+                    add("outing", outStart, toStudyMins("20:30"), "break", "Friends Outing / Meetup", "Weekly recharge window (Skip/Convert available)");
                     add("brk_din", toStudyMins("20:30"), toStudyMins("21:15"), "break", "Dinner + Family Time", "");
-                    add("b3", toStudyMins("21:15"), toStudyMins("22:15"), "study", "Study Wrap-Up (1 Hr)", b3Txt, "b3");
-                    add("brk_slp", toStudyMins("22:15"), toStudyMins("23:15"), "break", "Wind-down + Sleep Guard (11:15 PM)", "");
+                    add("b3", toStudyMins("21:15"), toStudyMins("22:30"), "study", "Study Wrap-Up (1h 15m)", b3Txt, "b3");
+                    add("brk_slp", toStudyMins("22:30"), toStudyMins("23:15"), "break", "Wind-down + Sleep Guard (11:15 PM)", "");
                 } else {
-                    add("brk_snk", chemOn ? chemEnd + chemCommute : toStudyMins("18:00"), toStudyMins("18:45"), "break", "Snack + Friends Chat #1", "");
-                    add("b2", toStudyMins("18:45"), toStudyMins("20:45"), "study", "Study Block 2 (Second Subject / PYQs)", b2Txt, "b2");
-                    add("brk_din", toStudyMins("20:45"), toStudyMins("21:30"), "break", "Dinner + Family Time", "");
-                    add("b3", toStudyMins("21:30"), toStudyMins("22:30"), "study", "Study Block 3 (Light Revision / Formulas)", b3Txt, "b3");
-                    add("brk_slp", toStudyMins("22:30"), toStudyMins("23:15"), "break", "Friends Call #2 + Sleep Guard (11:15 PM)", "");
+                    const snkEnd = Math.max(chemBlockEnd + 35, toStudyMins("18:55"));
+                    add("brk_snk", chemBlockEnd, snkEnd, "break", "Snack + Friends Chat #1", "");
+                    const b2Dur = phyZone === "afternoon" ? 80 : 120;
+                    const b2End = snkEnd + b2Dur;
+                    add("b2", snkEnd, b2End, "study", phyZone === "afternoon" ? "Study Block 2B (PYQs / Practice)" : "Study Block 2 (Second Subject / PYQs)", b2Txt, phyZone === "afternoon" ? null : "b2");
+                    add("brk_din", b2End, b2End + 40, "break", "Dinner + Family Time", "");
+                    const b3End = Math.min(toStudyMins("22:50"), b2End + 40 + (phyZone === "afternoon" ? 75 : 60));
+                    add("b3", b2End + 40, b3End, "study", "Study Block 3 (Light Revision / Formulas)", b3Txt, "b3");
+                    add("brk_slp", b3End, toStudyMins("23:15"), "break", "Friends Call #2 + Sleep Guard (11:15 PM)", "");
                 }
             }
             // PHASE 3 BOARD GAP / ENTRANCE SPRINT
@@ -2702,7 +2906,21 @@
             customs.forEach(c => merged.push({ ...c, isCustom: true }));
             merged.sort((a, b) => (a.start - b.start) || ((a.end - a.start) - (b.end - b.start)));
 
-            return { modeLabel: base.modeLabel, slots: merged, collision: base.collision, baseTarget };
+            let finalCollision = base.collision;
+            if (!finalCollision) {
+                const coachSlots = merged.filter(s => s.type === "coaching");
+                const customMeetings = merged.filter(s => s.isCustom && (s.type === "exam" || /meeting|outing|meetup|event|appointment|function/i.test(`${s.title} ${s.desc}`)));
+                for (const cs of coachSlots) {
+                    for (const mt of customMeetings) {
+                        if (cs.start < mt.end && cs.end > mt.start) {
+                            finalCollision = `${cs.title} (${fmt12(cs.start)}-${fmt12(cs.end)}) conflicts with '${mt.title}' (${fmt12(mt.start)}-${fmt12(mt.end)}).`;
+                            break;
+                        }
+                    }
+                    if (finalCollision) break;
+                }
+            }
+            return { modeLabel: base.modeLabel, slots: merged, collision: finalCollision, baseTarget };
         }
 
         // =========================================================================
@@ -2953,27 +3171,30 @@
 
             document.getElementById("undo-ripple-btn").style.display = state.lastRippleBackup ? "inline-flex" : "none";
 
-            // Coaching drawer
+            // Coaching drawer (Physics + Chemistry)
             const ccBox = document.getElementById("coaching-controls-box");
             ccBox.style.display = coachingActive ? "block" : "none";
             if (coachingActive) {
                 const phyCfg = getPhyConfigForDate(activeDate);
-                const chemOff = Boolean(ov.chemOff);
-                const phyTxt = phyCfg.enabled ? `Phy ${fmt12(phyCfg.start)}-${fmt12(phyCfg.end)} (+${phyCfg.commute}m)` : "Phy OFF";
-                const chemTxt = chemOff ? "Chem OFF" : `Chem 4:30-6:00 PM (+${state.settings.chemCommute}m)`;
+                const chemCfg = getChemConfigForDate(activeDate);
+                const phyTxt = phyCfg.enabled ? `Phy ${fmt12(phyCfg.start)}-${fmt12(phyCfg.end)} (+${phyCfg.commute}m)` : "Phy HOLIDAY (Free)";
+                const chemTxt = chemCfg.enabled ? `Chem ${fmt12(chemCfg.start)}-${fmt12(chemCfg.end)} (+${chemCfg.commute}m)` : "Chem HOLIDAY (Free)";
                 document.getElementById("coaching-summary-lbl").textContent = `COACHING: ${phyTxt} | ${chemTxt}`;
 
                 document.querySelectorAll("#phy-preset-row .preset-pill").forEach(btn => {
                     btn.classList.toggle("active", btn.dataset.preset === phyCfg.preset);
                 });
+                document.querySelectorAll("#chem-preset-row .preset-pill").forEach(btn => {
+                    btn.classList.toggle("active", btn.dataset.chem === chemCfg.preset);
+                });
                 if (!preserveInputs) {
-                    document.getElementById("phy-custom-start").value = phyCfg.enabled ? fromStudyMins(phyCfg.start) : "19:00";
-                    document.getElementById("phy-custom-end").value = phyCfg.enabled ? fromStudyMins(phyCfg.end) : "20:30";
+                    document.getElementById("phy-custom-start").value = fromStudyMins(phyCfg.start);
+                    document.getElementById("phy-custom-end").value = fromStudyMins(phyCfg.end);
                     document.getElementById("phy-custom-commute").value = phyCfg.commute;
+                    document.getElementById("chem-custom-start").value = fromStudyMins(chemCfg.start);
+                    document.getElementById("chem-custom-end").value = fromStudyMins(chemCfg.end);
+                    document.getElementById("chem-custom-commute").value = chemCfg.commute;
                 }
-                const chemBtn = document.getElementById("toggle-chem-btn");
-                chemBtn.classList.toggle("active", !chemOff);
-                chemBtn.textContent = chemOff ? "Chem: OFF" : "Chem: ON";
 
                 const outBtn = document.getElementById("toggle-outing-day-btn");
                 const isOut = isOutingForDate(activeDate);
@@ -2993,18 +3214,51 @@
                     : "Default return 3:00 PM. Adjust if dismissed early to unlock a Bonus Window.";
             }
 
-            // Collision Alert
+            // Dec 29 One-Click Recovery Banner (appears only if Dec 29 has 0 distractions & not dismissed)
+            const recEl = document.getElementById("recovery-alert");
+            const dec29HasDistractions = built.slots.some(s => s.type === "homework");
+            if (activeDate === "2026-12-29" && !dec29HasDistractions && !recoveryBannerDismissed) {
+                recEl.style.display = "flex";
+                recEl.innerHTML = `
+                    <div><strong>Dec 29 Data Recovery Ready:</strong> Restore your 3:32 PM log (distractions, early finishes, Dual Nature queue &amp; <strong>-1h 25m</strong> Time Bank) in 1 tap.</div>
+                    <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                        <button type="button" class="icon-btn success-outline" onclick="window.restoreDec29Recovery()">Restore -1h 25m Log</button>
+                        <button type="button" class="tl-mini-btn" onclick="window.dismissRecoveryBanner()">Dismiss</button>
+                    </div>`;
+            } else recEl.style.display = "none";
+
+            // Conflict Alert (ALWAYS alerts you on days where Physics/Chemistry clashes with a Meeting or Outing!)
             const colEl = document.getElementById("collision-alert");
             if (built.collision) {
                 colEl.style.display = "flex";
                 colEl.innerHTML = `
-                    <div><strong>Collision:</strong> ${escapeHTML(built.collision)}</div>
+                    <div><strong>MEETING / OUTING CONFLICT:</strong> ${escapeHTML(built.collision)}</div>
                     <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                        <button type="button" class="icon-btn accent-outline" onclick="window.applyPhyPreset('noon')">Move Phy to Noon</button>
-                        <button type="button" class="icon-btn" onclick="window.applyPhyPreset('none')">No Phy</button>
+                        <button type="button" class="icon-btn accent-outline" onclick="window.applyPhyPreset('noon')">Phy 12:30-1:45</button>
+                        <button type="button" class="icon-btn accent-outline" onclick="window.applyPhyPreset('afternoon')">Phy 3:00-4:15</button>
+                        <button type="button" class="icon-btn success-outline" onclick="window.applyPhyPreset('none')">Phy Holiday (Free)</button>
+                        <button type="button" class="icon-btn" onclick="window.openCoachingDrawer()">Custom</button>
                         <button type="button" class="icon-btn" onclick="window.toggleTodayOuting()">Toggle Outing</button>
                     </div>`;
             } else colEl.style.display = "none";
+
+            // Daily Morning Physics Check-In (Before 12:00 PM IST on today's coaching day if not confirmed yet)
+            const mcEl = document.getElementById("morning-checkin-alert");
+            const curIstNow = getActiveStudyNow();
+            const isBeforeNoon = curIstNow.mins < toStudyMins("12:00");
+            if (coachingActive && !built.collision && !ov.phyConfirmed && activeDate === curIstNow.ymd && isBeforeNoon) {
+                const phyCfg = getPhyConfigForDate(activeDate);
+                mcEl.style.display = "flex";
+                mcEl.innerHTML = `
+                    <div><strong>Morning Physics Check-In (Confirm by 12 PM):</strong> Set to <strong>${fmt12(phyCfg.start)}-${fmt12(phyCfg.end)}</strong>. Reschedule full block now?</div>
+                    <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                        <button type="button" class="icon-btn success-outline" onclick="window.confirmPhySlot()">Keep 7:15-8:30</button>
+                        <button type="button" class="icon-btn accent-outline" onclick="window.applyPhyPreset('noon')">12:30-1:45 PM</button>
+                        <button type="button" class="icon-btn accent-outline" onclick="window.applyPhyPreset('afternoon')">3:00-4:15 PM</button>
+                        <button type="button" class="icon-btn" onclick="window.applyPhyPreset('none')">Holiday (Free)</button>
+                        <button type="button" class="icon-btn" onclick="window.openCoachingDrawer()">Custom</button>
+                    </div>`;
+            } else mcEl.style.display = "none";
 
             // Freed Slots Alert on this date
             const freedSlots = built.slots.filter(s => s.type === "freed");
@@ -3436,8 +3690,23 @@
             document.getElementById("setting-jee-s1").value = state.settings.jeeS1Date || "2027-01-20";
             document.getElementById("setting-coach-end").value = state.settings.coachingEndDate || "2027-02-10";
             document.getElementById("setting-chem-commute").value = state.settings.chemCommute ?? 10;
-            document.getElementById("setting-phy-start").value = state.settings.phyStart || "19:00";
+            document.getElementById("setting-phy-start").value = state.settings.phyStart || "19:15";
             document.getElementById("setting-phy-end").value = state.settings.phyEnd || "20:30";
+
+            const snapMount = document.getElementById("local-snapshots-mount");
+            if (snapMount) {
+                let snaps = [];
+                try { snaps = JSON.parse(localStorage.getItem(SNAPSHOT_KEY) || "[]"); } catch (e) {}
+                snapMount.innerHTML = snaps.length === 0
+                    ? `<div class="mono-meta" style="padding:4px 0;">Auto-snapshots will appear here before any cloud overwrite.</div>`
+                    : `<div class="mono-meta" style="margin-bottom:5px;">Local Safety Snapshots (1-click rollback):</div>` + snaps.slice(0, 4).map((sn, idx) => {
+                        const dt = new Date(sn.savedAt).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
+                        return `<div style="display:flex; justify-content:space-between; align-items:center; gap:6px; padding:5px 8px; background:var(--st-muted-bg); border:1px solid var(--border-hairline); border-radius:6px; margin-bottom:4px; font-size:0.74rem;">
+                            <span class="mono-meta">${escapeHTML(dt)} &middot; ${escapeHTML(sn.reason)}</span>
+                            <button type="button" class="tl-mini-btn cyan" onclick="window.restoreSafetySnapshot(${idx})">Restore</button>
+                        </div>`;
+                    }).join("");
+            }
 
             document.getElementById("forms-list-mount").innerHTML = state.forms.map(f => {
                 const cls = f.status === "Applied" ? "s1" : (f.status === "Admit Card" || f.status === "Done" ? "s2" : "");
@@ -3541,13 +3810,49 @@
             showToast(`Outing Day: ${names[state.settings.outingDay]}`, "ok");
         });
 
-        window.applyPhyPreset = (preset) => {
-            ensureDayOverride(activeDate).phyPreset = preset;
-            const lbl = { default: "7:00-8:30 PM", noon: "12:00-2:00 PM", morning: "10:00-12:00 PM", early_eve: "6:00-7:30 PM", none: "OFF" }[preset] || preset;
-            appendChangeLog(`Physics slot -> ${lbl}`);
-            persistState(); renderAll();
-            showToast(`Physics: ${lbl}`, "ok");
+        // Reflows uncompleted template + coaching slots cleanly whenever Physics/Chemistry moves (prevents mismatches & overlaps!)
+        function reflowCoachingTemplateSlots(dateStr) {
+            const ov = ensureDayOverride(dateStr);
+            const prog = state.dayProgress[dateStr] || { completed: {} };
+            const doneMap = prog.completed || {};
+            const templateIds = [
+                "phy_go","phy_cls","phy_back","chem_go","chem_cls","chem_back","direct_transit",
+                "phy_holiday_bonus","chem_holiday_bonus","brk_morn","brk_nap","brk_snk","brk_din","brk_slp","outing",
+                "b1","b1a","b1b","b2","b2a","b2b","b3a","b3","b1_extra"
+            ];
+            if (ov.slotEdits) {
+                templateIds.forEach(id => {
+                    if (!doneMap[id]) delete ov.slotEdits[id];
+                });
+            }
+            if (Array.isArray(ov.deletedIds)) {
+                ov.deletedIds = ov.deletedIds.filter(id => !templateIds.includes(id));
+            }
+        }
+
+        window.openCoachingDrawer = () => {
+            const box = document.getElementById("coaching-controls-box");
+            if (box) { box.classList.add("open"); box.scrollIntoView({ behavior: "smooth", block: "center" }); }
         };
+        window.dismissRecoveryBanner = () => { recoveryBannerDismissed = true; renderTodayTab(true); };
+        window.confirmPhySlot = () => {
+            ensureDayOverride(activeDate).phyConfirmed = true;
+            appendChangeLog("Confirmed today's Physics slot (7:15-8:30 PM)");
+            persistState(); renderAll();
+            showToast("Physics confirmed for today.", "ok");
+        };
+
+        window.applyPhyPreset = (preset) => {
+            const ov = ensureDayOverride(activeDate);
+            ov.phyPreset = preset;
+            ov.phyConfirmed = true;
+            reflowCoachingTemplateSlots(activeDate);
+            const lbl = { default: "7:15-8:30 PM", noon: "12:30-1:45 PM", afternoon: "3:00-4:15 PM", none: "Holiday (Free Bonus)" }[preset] || preset;
+            appendChangeLog(`Physics slot -> ${lbl} (reflowed full block)`);
+            persistState(); renderAll();
+            showToast(`Physics: ${lbl} (timeline reflowed cleanly)`, "ok");
+        };
+
         window.applyCustomPhyTime = () => {
             const st = document.getElementById("phy-custom-start").value;
             const en = document.getElementById("phy-custom-end").value;
@@ -3555,20 +3860,46 @@
             if (!st || !en || toStudyMins(en) <= toStudyMins(st)) return showToast("End time must be after Start.", "err");
             const ov = ensureDayOverride(activeDate);
             ov.phyPreset = "custom"; ov.phyStart = st; ov.phyEnd = en; ov.phyCommute = com;
+            ov.phyConfirmed = true;
+            reflowCoachingTemplateSlots(activeDate);
             appendChangeLog(`Custom Physics ${fmt12(toStudyMins(st))}-${fmt12(toStudyMins(en))} (+${com}m)`);
             persistState(); renderAll();
-            showToast("Custom Physics applied.", "ok");
+            showToast("Custom Physics applied & full block reflowed.", "ok");
         };
+
+        window.applyChemPreset = (preset) => {
+            const ov = ensureDayOverride(activeDate);
+            ov.chemPreset = preset;
+            ov.chemOff = (preset === "none");
+            reflowCoachingTemplateSlots(activeDate);
+            const lbl = preset === "none" ? "Holiday (Free Bonus)" : "4:30-6:00 PM (Default)";
+            appendChangeLog(`Chemistry slot -> ${lbl}`);
+            persistState(); renderAll();
+            showToast(`Chemistry: ${lbl}`, "ok");
+        };
+
+        window.applyCustomChemTime = () => {
+            const st = document.getElementById("chem-custom-start").value;
+            const en = document.getElementById("chem-custom-end").value;
+            const com = Math.max(0, Number(document.getElementById("chem-custom-commute").value || 10));
+            if (!st || !en || toStudyMins(en) <= toStudyMins(st)) return showToast("End time must be after Start.", "err");
+            const ov = ensureDayOverride(activeDate);
+            ov.chemPreset = "custom"; ov.chemOff = false; ov.chemStart = st; ov.chemEnd = en; ov.chemCommute = com;
+            reflowCoachingTemplateSlots(activeDate);
+            appendChangeLog(`Custom Chemistry ${fmt12(toStudyMins(st))}-${fmt12(toStudyMins(en))} (+${com}m)`);
+            persistState(); renderAll();
+            showToast("Custom Chemistry applied & timeline reflowed.", "ok");
+        };
+
         window.toggleDayChem = () => {
             const ov = ensureDayOverride(activeDate);
-            ov.chemOff = !ov.chemOff;
-            appendChangeLog(ov.chemOff ? "Chemistry coaching OFF today" : "Chemistry coaching ON (4:30-6:00 PM)");
-            persistState(); renderAll();
+            window.applyChemPreset(ov.chemOff ? "default" : "none");
         };
         window.toggleTodayOuting = () => {
             const ov = ensureDayOverride(activeDate);
             const next = !isOutingForDate(activeDate);
             ov.isOutingOverride = next;
+            reflowCoachingTemplateSlots(activeDate);
             appendChangeLog(next ? "Enabled Friends Outing today" : "Disabled Friends Outing today");
             persistState(); renderAll();
         };
