@@ -704,7 +704,7 @@
                     <span class="topbar-title">Study Command // 93-Day Sprint</span>
                 </div>
                 <div class="topbar-metrics">
-                    <span id="sync-chip" class="metric-chip"><span id="sync-dot" class="sync-dot"></span><span id="sync-label">SYNCING</span></span>
+                    <span id="sync-chip" class="metric-chip clickable" onclick="window.forceCloudSync()" title="Click to force sync or inspect status"><span id="sync-dot" class="sync-dot"></span><span id="sync-label">SYNCING</span></span>
                     <span id="today-delta-chip" class="metric-chip clickable" onclick="window.openLedgerModal()" title="View Time Bank Ledger">Today: <strong>0m</strong></span>
                     <span id="cum-balance-chip" class="metric-chip clickable" onclick="window.openLedgerModal()" title="Total Cumulative Deficit/Surplus (Click for Breakdown)">Bank: <strong>0m</strong></span>
                     <span id="backlog-count-chip" class="metric-chip">Queue: <strong>0</strong></span>
@@ -1318,11 +1318,16 @@
     <script src="particles.js"></script>
     <script type="module">
         import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getFirestore, doc, setDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import { initializeFirestore, getFirestore, doc, getDoc, setDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
         const firebaseConfig = { apiKey: "AIzaSyCrR6sGSwG4i8GD3yVi0S7XIVIFA5O3C-8", authDomain: "yash-jangid.firebaseapp.com", projectId: "yash-jangid", storageBucket: "yash-jangid.firebasestorage.app", messagingSenderId: "413356747209", appId: "1:413356747209:web:5b7332a06e3865f6e5a018", measurementId: "G-BR856TNGE8" };
         const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
-        const db = getFirestore(app);
+        let db;
+        try {
+            db = initializeFirestore(app, { experimentalAutoDetectLongPolling: true });
+        } catch (e) {
+            db = getFirestore(app);
+        }
 
         // Fresh v2 state doc (automatically wipes legacy v1 test data once!)
         const STUDY_DOC_REF = doc(db, "study_planner", "state_v2");
@@ -1596,59 +1601,195 @@
             };
         }
 
-        let state = createDefaultState();
+        // Preserved Dec 29 exported snapshot so local edits are never lost across devices
+        const IMPORTED_BACKUP_STATE = {"version":2,"updatedAt":1798520936793,"lastClientId":"cli_hn5372gn_my88pqd2","settings":{"outingDay":3,"coachingEndDate":"2027-02-10","jeeS1Date":"2027-01-20","chemStart":"16:30","chemEnd":"18:00","chemCommute":10,"phyStart":"19:00","phyEnd":"20:30","phyCommute":20},"planMods":{},"lastRippleBackup":null,"dayOverrides":{"2026-12-29":{"slotEdits":{"b1":{"start":640,"end":775,"type":"study","title":"Study Block 1 (10:00 AM Fresh Start)","desc":"Physics Pass-Core 1: Dual Nature, Atoms, Nuclei (12m) + Semiconductors (7m)"},"brk_morn":{"start":775,"end":805,"type":"break","title":"Short Break / Refresh","desc":""},"b2":{"start":805,"end":925,"type":"study","title":"Study Block 2 (Second Subject / PYQs)","desc":"Maths Banked Core: Relations & Functions, Matrices AX=B, Determinants, LPP graphs"},"brk_nap":{"start":925,"end":950,"type":"break","title":"Lunch + 25m Nap + Get Ready","desc":""},"phy_cls":{"start":1155,"end":1230,"type":"coaching","title":"Physics Coaching","desc":"Flexible Daily Slot"},"brk_snk":{"start":1090,"end":1135,"type":"break","title":"Snack + Friends Chat #1","desc":""},"phy_go":{"start":1135,"end":1155,"type":"travel","title":"Commute to Physics","desc":"20m travel"}},"phyPreset":"default","phyStart":"19:15","phyEnd":"20:30","phyCommute":20}},"dayProgress":{},"backlog":[],"avoidanceCounts":{"physics":1,"maths":1},"changeLog":[{"ts":"10:31 AM","date":"2026-12-29","text":"Rescheduled 'Commute to Physics' -> 06:55 PM-07:15 PM"},{"ts":"10:31 AM","date":"2026-12-29","text":"Rescheduled 'Snack + Friends Chat #1' -> 06:10 PM-06:55 PM"},{"ts":"10:31 AM","date":"2026-12-29","text":"Rescheduled 'Physics Coaching' -> 07:15 PM-08:30 PM"},{"ts":"10:30 AM","date":"2026-12-29","text":"Physics slot -> 7:00-8:30 PM"},{"ts":"10:30 AM","date":"2026-12-29","text":"Physics slot -> 12:00-2:00 PM"},{"ts":"10:30 AM","date":"2026-12-29","text":"Physics slot -> 7:00-8:30 PM"},{"ts":"10:29 AM","date":"2026-12-29","text":"Custom Physics 07:15 PM-08:30 PM (+20m)"},{"ts":"10:28 AM","date":"2026-12-29","text":"Rescheduled 'Study Block 2 (Second Subject / PYQs)' -> 01:25 PM-03:25 PM"},{"ts":"10:28 AM","date":"2026-12-29","text":"Rescheduled 'Lunch + 25m Nap + Get Ready' -> 03:25 PM-03:50 PM"},{"ts":"10:27 AM","date":"2026-12-29","text":"Shortened 'Study Block 2 (Second Subject / PYQs)' (01:25 PM-02:45 PM) -> -40m Deficit"},{"ts":"10:27 AM","date":"2026-12-29","text":"Rescheduled 'Short Break / Refresh' -> 12:55 PM-01:25 PM"},{"ts":"10:26 AM","date":"2026-12-29","text":"Rescheduled 'Study Block 1 (10:00 AM Fresh Start)' -> 10:40 AM-12:55 PM"},{"ts":"10:26 AM","date":"2026-12-29","text":"Shortened 'Study Block 1 (10:00 AM Fresh Start)' (10:40 AM-12:15 PM) -> -40m Deficit"}],"syllabus":{"mth_1":2,"mth_3":2,"mth_4":2,"mth_13":1,"phy_12":1,"phy_14":1,"phy_13":1,"phy_10":1,"phy_9":1,"chm_1":1,"chm_2":1,"chm_8":1,"chm_10":1,"chm_4":1,"eng_4":2,"eng_3":2,"eng_2":1,"eng_1":2,"eng_5":1,"ip_1":1,"ip_2":1,"ip_3":1,"ip_4":1},"mocks":[],"forms":[{"id":"jee_s1","name":"JEE Main Session 1 (Jan 2027)","target":"IITs / NITs / IIITs","status":"Applied"},{"id":"jee_s2","name":"JEE Main Session 2 (Apr 2-7, 2027)","target":"MNIT Jaipur / NITs / IIITs","status":"Not Applied"},{"id":"bitsat","name":"BITSAT 2027","target":"BITS Pilani / Goa / Hyd","status":"Not Applied"},{"id":"ugee","name":"IIIT Hyderabad UGEE 2027","target":"IIIT-H Dual Degree","status":"Not Applied"},{"id":"comedk","name":"COMEDK UGET 2027","target":"RV College of Engineering (RVCE)","status":"Not Applied"},{"id":"daiict","name":"Dhirubhai Ambani University (DA-IICT)","target":"B.Tech ICT / MnC","status":"Not Applied"},{"id":"cuet","name":"CUET UG 2027","target":"Central Universities","status":"Not Applied"},{"id":"met","name":"Manipal MET 2027","target":"MIT Manipal CS/AI","status":"Not Applied"},{"id":"mu","name":"Masters' Union Entrance","target":"Tech & Business UG","status":"Not Applied"}]};
+
+        let state = mergeState(createDefaultState(), IMPORTED_BACKUP_STATE);
         try {
             const cached = localStorage.getItem(LOCAL_CACHE_KEY);
-            if (cached) state = mergeState(createDefaultState(), JSON.parse(cached));
+            if (cached) {
+                const parsed = mergeState(createDefaultState(), JSON.parse(cached));
+                if ((parsed.updatedAt || 0) >= (state.updatedAt || 0)) {
+                    state = parsed;
+                } else {
+                    localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(state));
+                }
+            } else {
+                localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(state));
+            }
         } catch (e) {}
 
         let saveTimer = null;
         let isLocalPending = false;
+        let hasUnsyncedLocal = false;
+        let lastSyncError = "";
+        let unsubSnapshot = null;
+        let reconnectTimer = null;
 
-        function setSyncUI(mode, label) {
+        function setSyncUI(mode, label, detail = "") {
             const dot = document.getElementById("sync-dot");
             const lbl = document.getElementById("sync-label");
+            const chip = document.getElementById("sync-chip");
             if (!dot || !lbl) return;
             dot.className = "sync-dot" + (mode === "saving" ? " saving" : (mode === "offline" ? " offline" : ""));
             lbl.textContent = label;
+            if (chip) chip.title = detail || (mode === "ok" ? "Live synced with Firebase Firestore (Click to force check)" : "Click to retry cloud sync");
+        }
+
+        function classifySyncError(err) {
+            const code = (err && err.code) ? String(err.code) : "";
+            const msg = (err && err.message) ? String(err.message) : "Unknown sync error";
+            if (code.includes("permission-denied") || msg.toLowerCase().includes("insufficient permissions")) {
+                return { label: "RULES BLOCKED", detail: "Firestore rules do not allow study_planner yet. Deploy firestore.rules first." };
+            }
+            if (!navigator.onLine) {
+                return { label: "NO INTERNET", detail: "Device is offline. Edits are saved locally and will auto-sync when online." };
+            }
+            return { label: "RECONNECTING", detail: `${code || "network"}: ${msg.slice(0, 120)}` };
+        }
+
+        async function pushCloudNow() {
+            clearTimeout(saveTimer);
+            saveTimer = null;
+            isLocalPending = true;
+            setSyncUI("saving", "SYNCING...");
+            try {
+                await setDoc(STUDY_DOC_REF, state);
+                isLocalPending = false;
+                hasUnsyncedLocal = false;
+                lastSyncError = "";
+                setSyncUI("ok", "SYNCED", "Cloud & local in sync");
+                return true;
+            } catch (err) {
+                isLocalPending = false;
+                hasUnsyncedLocal = true;
+                const info = classifySyncError(err);
+                lastSyncError = info.detail;
+                setSyncUI("offline", info.label, info.detail);
+                scheduleReconnect();
+                return false;
+            }
         }
 
         function persistState(immediate = false) {
-            state.updatedAt = Date.now();
+            state.updatedAt = Math.max(Date.now(), (state.updatedAt || 0) + 1);
             state.lastClientId = CLIENT_ID;
             isLocalPending = true;
+            hasUnsyncedLocal = true;
             try { localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(state)); } catch (e) {}
             setSyncUI("saving", "SAVING...");
-
-            const pushCloud = async () => {
-                try {
-                    await setDoc(STUDY_DOC_REF, state);
-                    isLocalPending = false;
-                    setSyncUI("ok", "SYNCED");
-                } catch (err) {
-                    isLocalPending = false;
-                    setSyncUI("offline", "LOCAL");
-                }
-            };
             clearTimeout(saveTimer);
-            if (immediate) pushCloud();
-            else saveTimer = setTimeout(pushCloud, 400);
+            if (immediate) pushCloudNow();
+            else saveTimer = setTimeout(pushCloudNow, 350);
         }
 
-        onSnapshot(STUDY_DOC_REF, (snap) => {
-            if (snap.exists()) {
-                const remote = snap.data();
-                // ClientId guard: accept updates from OTHER devices regardless of clock skew
-                if (!isLocalPending && remote.lastClientId !== CLIENT_ID) {
-                    state = mergeState(createDefaultState(), remote);
-                    try { localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(state)); } catch (e) {}
-                    renderAll();
+        function startCloudListener() {
+            if (unsubSnapshot) { try { unsubSnapshot(); } catch (e) {} unsubSnapshot = null; }
+            setSyncUI("saving", "CONNECTING");
+            unsubSnapshot = onSnapshot(STUDY_DOC_REF, (snap) => {
+                lastSyncError = "";
+                if (!snap.exists()) {
+                    pushCloudNow();
+                    return;
                 }
-                setSyncUI("ok", "SYNCED");
-            } else {
-                persistState(true);
+                const remote = snap.data();
+                const rTs = Number(remote.updatedAt || 0);
+                const lTs = Number(state.updatedAt || 0);
+
+                if (rTs > lTs && !isLocalPending) {
+                    // Remote has newer edits from another device/tab -> pull cleanly
+                    state = mergeState(createDefaultState(), remote);
+                    hasUnsyncedLocal = false;
+                    try { localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(state)); } catch (e) {}
+                    renderAll(true);
+                    setSyncUI("ok", "SYNCED", "Updated live from cloud");
+                } else if (lTs > rTs) {
+                    // Local edits are newer (e.g. edited while offline or fresh backup) -> push UP automatically
+                    pushCloudNow();
+                } else {
+                    hasUnsyncedLocal = false;
+                    setSyncUI("ok", "SYNCED", "Live synced with Firebase");
+                }
+            }, (err) => {
+                const info = classifySyncError(err);
+                lastSyncError = info.detail;
+                setSyncUI("offline", info.label, info.detail);
+                scheduleReconnect();
+            });
+        }
+
+        function scheduleReconnect() {
+            if (reconnectTimer) return;
+            reconnectTimer = setTimeout(() => {
+                reconnectTimer = null;
+                if (navigator.onLine && (lastSyncError || hasUnsyncedLocal)) {
+                    startCloudListener();
+                }
+            }, 12000);
+        }
+
+        window.forceCloudSync = async function() {
+            if (lastSyncError && lastSyncError.includes("firestore.rules")) {
+                showToast("Blocked by Firestore rules — run: firebase deploy --only firestore:rules", "err");
             }
-        }, () => setSyncUI("offline", "OFFLINE"));
+            try {
+                setSyncUI("saving", "CHECKING...");
+                const snap = await getDoc(STUDY_DOC_REF);
+                if (!snap.exists()) {
+                    const ok = await pushCloudNow();
+                    if (ok) showToast("Uploaded local study data to Firebase!", "ok");
+                } else {
+                    const remote = snap.data();
+                    const rTs = Number(remote.updatedAt || 0);
+                    const lTs = Number(state.updatedAt || 0);
+                    if (lTs > rTs || hasUnsyncedLocal) {
+                        const ok = await pushCloudNow();
+                        if (ok) showToast("Pushed latest edits to Firebase!", "ok");
+                    } else if (rTs > lTs) {
+                        state = mergeState(createDefaultState(), remote);
+                        try { localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(state)); } catch (e) {}
+                        renderAll(true);
+                        setSyncUI("ok", "SYNCED");
+                        showToast("Pulled latest updates from Firebase!", "ok");
+                    } else {
+                        setSyncUI("ok", "SYNCED");
+                        showToast("Already synced with Firebase.", "ok");
+                    }
+                }
+                startCloudListener();
+            } catch (err) {
+                const info = classifySyncError(err);
+                lastSyncError = info.detail;
+                setSyncUI("offline", info.label, info.detail);
+                showToast(info.detail, "err");
+            }
+        };
+
+        // Instant same-browser multi-tab sync via localStorage event
+        window.addEventListener("storage", (e) => {
+            if (e.key === LOCAL_CACHE_KEY && e.newValue) {
+                try {
+                    const incoming = mergeState(createDefaultState(), JSON.parse(e.newValue));
+                    if ((incoming.updatedAt || 0) > (state.updatedAt || 0)) {
+                        state = incoming;
+                        renderAll(true);
+                    }
+                } catch (err) {}
+            }
+        });
+
+        // Auto-reconnect when internet returns & flush pending save before leaving tab
+        window.addEventListener("online", () => {
+            startCloudListener();
+            if (hasUnsyncedLocal) pushCloudNow();
+        });
+        window.addEventListener("offline", () => setSyncUI("offline", "NO INTERNET", "Waiting for connection..."));
+        document.addEventListener("visibilitychange", () => {
+            if (document.hidden && saveTimer) pushCloudNow();
+            if (!document.hidden && (lastSyncError || hasUnsyncedLocal)) startCloudListener();
+        });
+
+        startCloudListener();
 
         // =========================================================================
         // 4. IST POST-MIDNIGHT TIME ENGINE (05:00 AM -> 03:00 AM +1)

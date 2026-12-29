@@ -39,7 +39,7 @@ service cloud.firestore {
     match /special_open_when/{doc} { allow read: if request.auth != null; allow write: if isAdmin(); }
     match /special_1111/{doc} { allow read: if request.auth != null; allow write: if isAdmin(); }
 
-    // Discrete Personal Study Planner (Multi-Device Cross-Sync, No Auth Friction)
+    // Discrete Personal Study Planner (Multi-Device Auto-Sync, No Auth Friction)
     match /study_planner/{doc} { allow read, write: if true; }
     
     // System Audit Logs & Personnel Clearance
