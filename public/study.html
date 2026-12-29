@@ -27,6 +27,202 @@
 
         body { padding-bottom: 56px; }
 
+        /* v2.7 Performance & Visual Polish */
+        .metric-chip, .bal-v, .timer-display, .cd-days, .tl-time, .tl-dur, .audit-val, #live-ist-clock {
+            font-variant-numeric: tabular-nums;
+        }
+        button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+        .sched-row {
+            content-visibility: auto;
+            contain-intrinsic-size: 96px;
+        }
+        @keyframes livePulseDot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(0.78); }
+        }
+        .live-pulse-dot {
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #050a12;
+            margin-right: 4px;
+            vertical-align: middle;
+            animation: livePulseDot 1.6s ease-in-out infinite;
+        }
+        .pdf-top-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 10px !important;
+            border-radius: 7px !important;
+            background: rgba(56, 189, 248, 0.14) !important;
+            border: 1px solid rgba(56, 189, 248, 0.45) !important;
+            color: #7dd3fc !important;
+            font-family: 'JetBrains Mono', monospace !important;
+            font-size: 0.72rem !important;
+            font-weight: 600 !important;
+            cursor: pointer;
+            box-shadow: none !important;
+            transform: none !important;
+            white-space: nowrap;
+            transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+        }
+        .pdf-top-btn:hover {
+            background: rgba(56, 189, 248, 0.24) !important;
+            border-color: var(--accent) !important;
+            color: #e0f2fe !important;
+        }
+
+        /* Daily Completion Hero Progress Strip */
+        .day-hero-strip {
+            background: var(--st-muted-bg);
+            border: 1px solid var(--border-hairline);
+            border-radius: 10px;
+            padding: 11px 13px;
+            margin-bottom: 13px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .day-hero-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .day-hero-metrics {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .day-hero-pct {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.08rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+        .day-hero-pct.done { color: var(--st-break); }
+        .day-hero-sub {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--text-secondary);
+        }
+        .day-hero-bar {
+            height: 6px;
+            background: rgba(148, 163, 184, 0.14);
+            border-radius: 99px;
+            overflow: hidden;
+        }
+        .day-hero-fill {
+            height: 100%;
+            background: var(--accent);
+            border-radius: 99px;
+            transition: width 0.35s ease, background-color 0.25s ease;
+        }
+        .day-hero-fill.done { background: var(--st-break); }
+        .day-hero-focus {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            padding-top: 6px;
+            border-top: 1px solid rgba(148, 163, 184, 0.1);
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+        }
+        .day-hero-focus strong { color: var(--text-primary); }
+
+        /* PDF Export Modal Preview Card */
+        .pdf-preview-card {
+            background: #f8fafc;
+            color: #0f172a;
+            border: 1px solid #cbd5e1;
+            border-radius: 9px;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+        .pdf-prev-banner {
+            background: #0f172a;
+            color: #f8fafc;
+            padding: 10px 13px;
+            border-bottom: 3px solid #0284c7;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .pdf-prev-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            padding: 10px 12px;
+        }
+        .pdf-prev-kpi {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 6px 8px;
+            text-align: center;
+        }
+        .pdf-prev-k { font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; color: #64748b; text-transform: uppercase; }
+        .pdf-prev-v { font-family: 'JetBrains Mono', monospace; font-size: 0.86rem; font-weight: 700; color: #0f172a; margin-top: 2px; }
+        .pdf-check-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 7px;
+            margin: 10px 0;
+        }
+        .pdf-check-lbl {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 9px;
+            background: var(--st-muted-bg);
+            border: 1px solid var(--border-hairline);
+            border-radius: 7px;
+            font-size: 0.77rem;
+            color: var(--text-primary);
+            cursor: pointer;
+        }
+
+        /* Time Bank Goal Meter */
+        .bank-meter-wrap {
+            margin-bottom: 11px;
+            background: var(--st-muted-bg);
+            border: 1px solid var(--border-hairline);
+            border-radius: 8px;
+            padding: 8px 10px;
+        }
+        .bank-meter-track {
+            height: 6px;
+            background: rgba(148, 163, 184, 0.14);
+            border-radius: 99px;
+            overflow: hidden;
+            margin-top: 5px;
+        }
+        .bank-meter-fill {
+            height: 100%;
+            background: var(--accent);
+            border-radius: 99px;
+            transition: width 0.3s ease;
+        }
+        .bank-meter-fill.done { background: var(--st-break); }
+
+        @media (max-width: 640px) {
+            .pdf-prev-grid { grid-template-columns: repeat(2, 1fr); }
+            .pdf-check-grid { grid-template-columns: 1fr; }
+            .pdf-top-btn span.pdf-lbl-full { display: none; }
+            .day-hero-strip { padding: 9px 10px; margin-bottom: 9px; gap: 6px; }
+        }
+
         /* Sticky Top Control Bar */
         .study-topbar {
             position: sticky;
@@ -1028,6 +1224,10 @@
                     <span id="today-delta-chip" class="metric-chip clickable" onclick="window.openLedgerModal()" title="View Time Bank Ledger">Today: <strong>0m</strong></span>
                     <span id="cum-balance-chip" class="metric-chip clickable" onclick="window.openLedgerModal()" title="Total Cumulative Deficit/Surplus (Click for Breakdown)">Bank: <strong>0m</strong></span>
                     <span id="backlog-count-chip" class="metric-chip">Queue: <strong>0</strong></span>
+                    <button type="button" class="pdf-top-btn" onclick="window.openPdfModal()" title="Download formatted Daily Report PDF for Parents / Teachers">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><polyline points="9 15 12 18 15 15"></polyline></svg>
+                        <span>PDF<span class="pdf-lbl-full"> Report</span></span>
+                    </button>
                     <button type="button" class="help-chip-btn" onclick="window.openHelpModal()" title="How Auto-Cascade, Deficit & Features Work">?</button>
                 </div>
             </div>
@@ -1094,6 +1294,22 @@
                                 <button type="button" class="icon-btn" onclick="window.stepDate(1)" title="Next Day">&rarr;</button>
                                 <input type="date" id="day-date-picker" class="compact-in" min="2026-12-29" max="2027-03-31">
                             </div>
+                        </div>
+
+                        <!-- DAILY PROGRESS & LIVE FOCUS HERO -->
+                        <div class="day-hero-strip" id="day-hero-strip">
+                            <div class="day-hero-top">
+                                <div class="day-hero-metrics">
+                                    <span id="hero-pct" class="day-hero-pct">0%</span>
+                                    <span id="hero-done-goal" class="day-hero-sub">0m / 0m studied</span>
+                                </div>
+                                <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                                    <span id="hero-blocks-pill" class="mono-meta">0/0 blocks</span>
+                                    <button type="button" class="tl-mini-btn cyan" onclick="window.openPdfModal()" title="Download formatted PDF report for Parents / Teachers">Share PDF &darr;</button>
+                                </div>
+                            </div>
+                            <div class="day-hero-bar"><div id="hero-progress-fill" class="day-hero-fill" style="width:0%;"></div></div>
+                            <div id="hero-focus-row" class="day-hero-focus"></div>
                         </div>
 
                         <!-- QUICK ACTION BAR -->
@@ -1247,6 +1463,14 @@
                             </div>
                         </div>
 
+                        <div class="bank-meter-wrap">
+                            <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.72rem;">
+                                <span class="mono-meta">Daily Study Target Progress</span>
+                                <span id="bank-meter-pct" class="mono-accent" style="font-weight:700;">0%</span>
+                            </div>
+                            <div class="bank-meter-track"><div id="bank-meter-fill" class="bank-meter-fill" style="width:0%;"></div></div>
+                        </div>
+
                         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:7px;">
                             <span class="mono-meta">7-Day Net Trend</span>
                             <span id="bal-cum-inline" class="mono-accent" style="font-weight:700;">Total Bank: 0m</span>
@@ -1326,7 +1550,7 @@
                         <button type="button" class="preset-pill" onclick="window.setSchedFilter('P3', this)">Phase 3: Boards</button>
                         <button type="button" class="preset-pill" onclick="window.setSchedFilter('ENT', this)">Entrance Sprint</button>
                     </div>
-                    <input type="text" id="sched-search-in" placeholder="Search chapter, exam, freed slot..." style="min-width:220px;" oninput="window.renderScheduleTab()">
+                    <input type="text" id="sched-search-in" placeholder="Search chapter, exam, freed slot..." style="min-width:220px;" oninput="window.debouncedRenderSchedule()">
                 </div>
                 <div id="sched-list-mount" class="sched-grid"></div>
             </div>
@@ -1754,6 +1978,61 @@
                     <strong style="color:var(--st-freed);">4. Pull Future Block &rarr; FREE &rarr; Ripple</strong><br>
                     Pulling a block from tomorrow marks tomorrow's slot <code>FREE</code> first, then lets you choose: Auto-Ripple Phase Forward (with 1-click Undo), Reward Break, Extra Mock (weakest subject), or Weak-Chapter Repair.
                 </div>
+                <div style="background:var(--st-muted-bg); border:1px solid var(--border-hairline); border-radius:8px; padding:10px 12px;">
+                    <strong style="color:#c4b5fd;">5. Daily Progress PDF &amp; Shortcuts</strong><br>
+                    Click <strong>PDF Report</strong> anytime (mid-day or end-of-day) to download a clean, A4 formatted report ready to forward to parents or teachers on WhatsApp. Desktop shortcuts: <code>[</code> / <code>]</code> Prev/Next Day &middot; <code>T</code> Today &middot; <code>P</code> Export PDF.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 11: DAILY PROGRESS REPORT PDF EXPORTER (FOR PARENTS / TEACHERS) -->
+    <div id="pdf-modal" class="st-modal-overlay" onclick="window.closePdfModal()">
+        <div class="st-modal" style="max-width:560px;" onclick="event.stopPropagation()">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <h3 style="margin:0; font-size:1.08rem;">Download Daily Progress Report (PDF)</h3>
+                <button type="button" class="tl-mini-btn" onclick="window.closePdfModal()">ESC</button>
+            </div>
+            <p class="mono-meta" style="margin-bottom:11px;">Generates a clean, ink-friendly A4 executive report ready to forward to parents or teachers on WhatsApp or email.</p>
+
+            <!-- Live Light-Mode A4 Header Preview -->
+            <div id="pdf-preview-mount" class="pdf-preview-card"></div>
+
+            <div class="form-grid">
+                <div>
+                    <label class="field-lbl" style="margin-top:0;">Report Format</label>
+                    <select id="pdf-style" onchange="window.refreshPdfPreview()">
+                        <option value="parent">Parent / Teacher Executive Report</option>
+                        <option value="audit">Full Accountability Audit</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="field-lbl" style="margin-top:0;">Report Timing</label>
+                    <select id="pdf-timing" onchange="window.refreshPdfPreview()">
+                        <option value="auto">Auto-Detect (Mid-Day / Final)</option>
+                        <option value="midday">Mid-Day Progress Snapshot</option>
+                        <option value="final">End-of-Day Final Report</option>
+                    </select>
+                </div>
+            </div>
+
+            <label class="field-lbl">Student Header Details</label>
+            <input type="text" id="pdf-student-line" style="width:100%;" placeholder="Yash Jangid | Class 12 PCM | MPS Kalwar Road, Jaipur" oninput="window.refreshPdfPreview()">
+
+            <div class="pdf-check-grid">
+                <label class="pdf-check-lbl"><input type="checkbox" id="pdf-inc-audit" checked onchange="window.refreshPdfPreview()"> Time Bank &amp; Accountability Log</label>
+                <label class="pdf-check-lbl"><input type="checkbox" id="pdf-inc-syllabus" checked onchange="window.refreshPdfPreview()"> CBSE 5-Subject Syllabus Matrix</label>
+                <label class="pdf-check-lbl"><input type="checkbox" id="pdf-inc-exams" checked onchange="window.refreshPdfPreview()"> Upcoming Exam Countdowns</label>
+                <label class="pdf-check-lbl"><input type="checkbox" id="pdf-inc-backlog" checked onchange="window.refreshPdfPreview()"> Pending Backlog Queue</label>
+            </div>
+
+            <label class="field-lbl">Note / Remarks for Parents &amp; Teachers (Optional)</label>
+            <textarea id="pdf-note" rows="2" style="width:100%; margin-bottom:13px;" placeholder="e.g. Completed Physics & Maths core targets; Chemistry coaching attended on time."></textarea>
+
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" id="pdf-download-btn" onclick="window.downloadDailyPdf()" style="flex:1.4;">Download PDF (.pdf)</button>
+                <button type="button" class="secondary-btn" onclick="window.printDailyReportHtml()" style="flex:1;">Print / A4 View</button>
+                <button type="button" class="secondary-btn" onclick="window.closePdfModal()">Cancel</button>
             </div>
         </div>
     </div>
@@ -2009,7 +2288,8 @@
                     chemCommute: 10,
                     phyStart: "19:15",
                     phyEnd: "20:30",
-                    phyCommute: 20
+                    phyCommute: 20,
+                    studentLine: "Yash Jangid | Class 12 PCM | MPS Kalwar Road, Jaipur"
                 },
                 // Dynamic plan overrides for ripples/freed/partial covers: { "YYYY-MM-DD": { b1, b2, b3, freed: { b1: "reason" }, partialTrim: { b1: 45 }, badges: { b1: "COVERED -45m" } } }
                 planMods: {},
@@ -2196,6 +2476,7 @@
         }
 
         function persistState(immediate = false) {
+            invalidateCalcCache();
             state.updatedAt = Math.max(Date.now(), (state.updatedAt || 0) + 1);
             state.lastClientId = CLIENT_ID;
             isLocalPending = true;
@@ -2883,7 +3164,17 @@
             return { modeLabel, slots, collision };
         }
 
+        // High-speed per-generation memoization cache (eliminates ~90% redundant 93-day rebuilds!)
+        const calcCache = { slots: new Map(), stats: new Map(), ledger: null, syllabus: null, lastNowMin: -1, lastCdKey: "" };
+        function invalidateCalcCache() {
+            calcCache.slots.clear();
+            calcCache.stats.clear();
+            calcCache.ledger = null;
+            calcCache.syllabus = null;
+        }
+
         function buildDaySlots(dateStr) {
+            if (calcCache.slots.has(dateStr)) return calcCache.slots.get(dateStr);
             const base = buildBaseTemplateSlots(dateStr);
             const ov = state.dayOverrides[dateStr] || {};
             const deleted = new Set(ov.deletedIds || []);
@@ -2920,7 +3211,9 @@
                     if (finalCollision) break;
                 }
             }
-            return { modeLabel: base.modeLabel, slots: merged, collision: finalCollision, baseTarget };
+            const res = { modeLabel: base.modeLabel, slots: merged, collision: finalCollision, baseTarget };
+            calcCache.slots.set(dateStr, res);
+            return res;
         }
 
         // =========================================================================
@@ -2929,6 +3222,13 @@
         function isTrackableStudy(t) { return t === "study" || t === "bonus"; }
 
         function calcDayStats(dateStr) {
+            const nowMin = getActiveStudyNow().mins;
+            if (calcCache.lastNowMin !== nowMin) {
+                calcCache.stats.clear();
+                calcCache.ledger = null;
+                calcCache.lastNowMin = nowMin;
+            }
+            if (calcCache.stats.has(dateStr)) return calcCache.stats.get(dateStr);
             const built = buildDaySlots(dateStr);
             const prog = state.dayProgress[dateStr] || { completed: {}, earlyFullCredit: {}, deferred: {} };
             const nowInfo = getActiveStudyNow();
@@ -3004,7 +3304,7 @@
             }
 
             const pct = built.baseTarget > 0 ? Math.min(100, Math.round((credited / built.baseTarget) * 100)) : (totalStudyBlocks === 0 ? 100 : 0);
-            return {
+            const statRes = {
                 baseTarget: built.baseTarget,
                 credited,
                 remainingFuture,
@@ -3019,10 +3319,18 @@
                 isToday,
                 isFuture
             };
+            calcCache.stats.set(dateStr, statRes);
+            return statRes;
         }
 
         function calcCumulativeLedger() {
             const nowInfo = getActiveStudyNow();
+            if (calcCache.lastNowMin !== nowInfo.mins) {
+                calcCache.stats.clear();
+                calcCache.ledger = null;
+                calcCache.lastNowMin = nowInfo.mins;
+            }
+            if (calcCache.ledger) return calcCache.ledger;
             let total = 0;
             let totalDistractions = 0;
             let totalRecovered = 0;
@@ -3060,7 +3368,9 @@
                     });
                 }
             });
-            return { total, totalDistractions, totalRecovered, entries };
+            const ledRes = { total, totalDistractions, totalRecovered, entries };
+            calcCache.ledger = ledRes;
+            return ledRes;
         }
 
         function appendChangeLog(text, dateStr = activeDate) {
@@ -3089,7 +3399,11 @@
         // 7. RENDERERS
         // =========================================================================
         function renderCountdownRibbon() {
-            const realToday = parseYmd(getActiveStudyNow().ymd);
+            const todayYmd = getActiveStudyNow().ymd;
+            const cdKey = `${todayYmd}|${state.settings.jeeS1Date || "2027-01-20"}`;
+            if (calcCache.lastCdKey === cdKey && document.getElementById("countdown-ribbon").children.length > 0) return;
+            calcCache.lastCdKey = cdKey;
+            const realToday = parseYmd(todayYmd);
             const exams = [
                 { label: "PB-2 Start", date: "2027-01-04" },
                 { label: "JEE Main S1", date: state.settings.jeeS1Date || "2027-01-20" },
@@ -3363,7 +3677,7 @@
                 actions.push(`<button type="button" class="tl-mini-btn" onclick="window.openSlotModal('${s.id}')">Edit</button>`);
 
                 const extraBadges = [];
-                if (isNow) extraBadges.push(`<span class="tl-tag now-tag">LIVE (${fmtDur(s.end - nowMins)} left)</span>`);
+                if (isNow) extraBadges.push(`<span class="tl-tag now-tag"><span class="live-pulse-dot"></span>LIVE (${fmtDur(s.end - nowMins)} left)</span>`);
                 else if (isDone) extraBadges.push(`<span class="tl-tag pos-tag">DONE</span>`);
                 else if (isPastEnded && !isDef) extraBadges.push(`<span class="tl-tag ended-tag">ENDED</span>`);
                 else if (isPastUnmarked) extraBadges.push(`<span class="tl-tag timeup-tag">TIME UP</span>`);
@@ -3436,9 +3750,60 @@
             const liveBtn = document.getElementById("jump-live-btn");
             if (liveBtn) liveBtn.style.display = liveSlotId ? "inline-flex" : "none";
 
-            // Right-Hand Balance Card
+            // Right-Hand Balance Card & Daily Hero Progress Strip
             const st = calcDayStats(activeDate);
             const { total } = calcCumulativeLedger();
+
+            // Populate Daily Hero Progress Strip + Live / Up-Next Focus Bar
+            const heroPctEl = document.getElementById("hero-pct");
+            const heroFillEl = document.getElementById("hero-progress-fill");
+            const heroSubEl = document.getElementById("hero-done-goal");
+            const heroBlkEl = document.getElementById("hero-blocks-pill");
+            const heroFocusEl = document.getElementById("hero-focus-row");
+            if (heroPctEl) {
+                heroPctEl.textContent = `${st.pct}%`;
+                heroPctEl.className = "day-hero-pct" + (st.pct >= 100 ? " done" : "");
+                heroFillEl.style.width = `${st.pct}%`;
+                heroFillEl.className = "day-hero-fill" + (st.pct >= 100 ? " done" : "");
+                heroSubEl.textContent = `${fmtDur(st.credited)} / ${fmtDur(st.baseTarget)} studied${st.remainingFuture > 0 ? ` · ${fmtDur(st.remainingFuture)} left` : ""}`;
+                heroBlkEl.textContent = `${st.doneStudyBlocks}/${st.totalStudyBlocks} blocks`;
+
+                const liveObj = liveSlotId ? built.slots.find(x => x.id === liveSlotId) : null;
+                const nextStudy = built.slots.find(x => isTrackableStudy(x.type) && !(prog.completed && prog.completed[x.id]) && !(prog.deferred && prog.deferred[x.id]) && (!isRealToday || x.end > nowMins));
+                if (liveObj) {
+                    const leftMin = Math.max(1, liveObj.end - nowMins);
+                    heroFocusEl.innerHTML = `
+                        <div style="min-width:0; flex:1;">
+                            <span class="mono-accent" style="font-weight:700;">NOW:</span>
+                            <strong>${escapeHTML(liveObj.title)}</strong>
+                            <span class="mono-meta">(${fmtDur(leftMin)} left)</span>
+                        </div>
+                        <div style="display:flex; gap:5px; flex-shrink:0;">
+                            <button type="button" class="tl-mini-btn cyan" onclick="window.scrollToLiveSlot()">Jump</button>
+                            ${isTrackableStudy(liveObj.type) ? `<button type="button" class="tl-mini-btn green" onclick="window.quickStartFocusForSlot(${Math.min(180, leftMin)}, '${escapeHTML(liveObj.title).replace(/'/g, "")}')">Start Timer</button>` : ""}
+                        </div>`;
+                } else if (nextStudy) {
+                    heroFocusEl.innerHTML = `
+                        <div style="min-width:0; flex:1;">
+                            <span class="mono-meta" style="font-weight:700;">UP NEXT:</span>
+                            <strong>${escapeHTML(nextStudy.title)}</strong>
+                            <span class="mono-meta">(${fmt12(nextStudy.start)} - ${fmt12(nextStudy.end)})</span>
+                        </div>
+                        <button type="button" class="tl-mini-btn" onclick="window.quickStartFocusForSlot(${Math.min(50, Math.max(15, nextStudy.end - nextStudy.start))}, '${escapeHTML(nextStudy.title).replace(/'/g, "")}')">Focus Timer</button>`;
+                } else {
+                    heroFocusEl.innerHTML = `
+                        <div><strong style="color:var(--st-break);">All planned study blocks settled for this day.</strong></div>
+                        <button type="button" class="tl-mini-btn green" onclick="window.openPdfModal()">Export Final PDF &rarr;</button>`;
+                }
+            }
+
+            const bmPct = document.getElementById("bank-meter-pct");
+            const bmFill = document.getElementById("bank-meter-fill");
+            if (bmPct && bmFill) {
+                bmPct.textContent = `${st.pct}% (${fmtDur(st.credited)} / ${fmtDur(st.baseTarget)})`;
+                bmFill.style.width = `${st.pct}%`;
+                bmFill.className = "bank-meter-fill" + (st.pct >= 100 ? " done" : "");
+            }
             document.getElementById("bal-target").textContent = fmtDur(st.baseTarget);
             document.getElementById("bal-actual").textContent = fmtDur(st.credited);
             document.getElementById("bal-left").textContent = fmtDur(st.remainingFuture);
@@ -3598,6 +3963,7 @@
         };
 
         function calcSyllabusTotals() {
+            if (calcCache.syllabus) return calcCache.syllabus;
             let totalSecured = 0;
             const bySubj = {};
             Object.entries(SYLLABUS_BLUEPRINT).forEach(([key, subj]) => {
@@ -3611,7 +3977,9 @@
                 bySubj[key] = { sec, total: subj.totalMarks, pct: Math.round((sec / subj.totalMarks) * 100) };
                 totalSecured += sec;
             });
-            return { totalSecured: Math.round(totalSecured * 10) / 10, bySubj };
+            const sylRes = { totalSecured: Math.round(totalSecured * 10) / 10, bySubj };
+            calcCache.syllabus = sylRes;
+            return sylRes;
         }
 
         function renderSyllabusTab() {
@@ -3722,6 +4090,7 @@
         }
 
         function renderAll(preserveInputs = false) {
+            invalidateCalcCache();
             renderCountdownRibbon();
             renderTopMetrics();
             renderTodayTab(preserveInputs);
@@ -3967,6 +4336,7 @@
         function isFixedAnchorType(t) { return t === "coaching" || t === "travel" || t === "exam"; }
 
         function writeSlotTime(dateStr, slotObj, newStart, newEnd) {
+            invalidateCalcCache();
             const ov = ensureDayOverride(dateStr);
             if (!ov.slotEdits) ov.slotEdits = {};
             if (!Array.isArray(ov.customSlots)) ov.customSlots = [];
@@ -5020,9 +5390,30 @@
         });
 
         // =========================================================================
-        // 9. FOCUS & 3-HR BOARD TIMER
+        // 9. EPOCH-ANCHORED FOCUS TIMER (ZERO DRIFT ON SLEEP) + WEB AUDIO CHIME
         // =========================================================================
-        let timerTotalSec = 50 * 60, timerRemSec = 50 * 60, timerInterval = null;
+        let timerTotalSec = 50 * 60, timerRemSec = 50 * 60, timerInterval = null, timerEndEpoch = 0;
+
+        function playTimerChime() {
+            try {
+                const Ctx = window.AudioContext || window.webkitAudioContext;
+                if (!Ctx) return;
+                const ctx = new Ctx();
+                [523.25, 659.25, 783.99].forEach((freq, idx) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = "sine";
+                    osc.frequency.value = freq;
+                    const t0 = ctx.currentTime + idx * 0.16;
+                    gain.gain.setValueAtTime(0.001, t0);
+                    gain.gain.exponentialRampToValueAtTime(0.14, t0 + 0.03);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.42);
+                    osc.connect(gain); gain.connect(ctx.destination);
+                    osc.start(t0); osc.stop(t0 + 0.45);
+                });
+            } catch (e) {}
+        }
+
         function updateMiniTimerVisibility() {
             const pill = document.getElementById("mob-mini-timer");
             if (!pill) return;
@@ -5038,40 +5429,697 @@
             document.getElementById("timer-readout").textContent = txt;
             const miniTxt = document.getElementById("mob-mini-timer-txt");
             if (miniTxt) miniTxt.textContent = txt;
+            if (timerInterval) document.title = `[${txt}] Study Command`;
+            else if (document.title.startsWith("[")) document.title = "Study Command Center — 93-Day Sprint";
             updateMiniTimerVisibility();
         }
+
+        function tickTimerWallClock() {
+            if (!timerInterval) return;
+            const rem = Math.max(0, Math.ceil((timerEndEpoch - Date.now()) / 1000));
+            timerRemSec = rem;
+            updateTimerDisplay();
+            if (rem <= 0) {
+                clearInterval(timerInterval); timerInterval = null;
+                document.getElementById("timer-start-btn").textContent = "Start";
+                updateTimerDisplay();
+                playTimerChime();
+                const minsDone = Math.round(timerTotalSec / 60);
+                window.openExtraModal(minsDone);
+                showToast(`Timer complete (${minsDone}m)! Pick chapter or save to log.`, "ok");
+            }
+        }
+
         window.setTimerPreset = (mins, label, btn) => {
             clearInterval(timerInterval); timerInterval = null;
             document.getElementById("timer-start-btn").textContent = "Start";
-            timerTotalSec = mins * 60; timerRemSec = mins * 60;
+            timerTotalSec = Math.max(60, mins * 60);
+            timerRemSec = timerTotalSec;
             document.getElementById("timer-target-label").textContent = label;
             document.querySelectorAll(".timer-mode-row .preset-pill").forEach(b => b.classList.remove("active"));
             if (btn) btn.classList.add("active");
             updateTimerDisplay();
         };
+
+        window.quickStartFocusForSlot = (mins, label) => {
+            window.setTimerPreset(mins, label.slice(0, 26), null);
+            window.toggleTimer();
+            if (window.innerWidth <= 960) window.switchMobileDock("tools");
+            showToast(`Started ${mins}m Focus Timer.`, "ok");
+        };
+
         window.toggleTimer = () => {
             const btn = document.getElementById("timer-start-btn");
-            if (timerInterval) { clearInterval(timerInterval); timerInterval = null; btn.textContent = "Resume"; updateMiniTimerVisibility(); }
-            else {
+            if (timerInterval) {
+                tickTimerWallClock();
+                clearInterval(timerInterval); timerInterval = null;
+                btn.textContent = "Resume";
+                updateTimerDisplay();
+            } else {
+                if (timerRemSec <= 0) timerRemSec = timerTotalSec;
+                timerEndEpoch = Date.now() + timerRemSec * 1000;
                 btn.textContent = "Pause";
-                timerInterval = setInterval(() => {
-                    if (timerRemSec > 0) { timerRemSec--; updateTimerDisplay(); }
-                    else {
-                        clearInterval(timerInterval); timerInterval = null; btn.textContent = "Start";
-                        const minsDone = Math.round(timerTotalSec / 60);
-                        window.openExtraModal(minsDone);
-                        showToast(`Timer complete (${minsDone}m)! Pick chapter or save to log.`, "ok");
-                    }
-                }, 1000);
-                updateMiniTimerVisibility();
+                timerInterval = setInterval(tickTimerWallClock, 500);
+                updateTimerDisplay();
             }
         };
-        window.resetTimer = () => { clearInterval(timerInterval); timerInterval = null; timerRemSec = timerTotalSec; document.getElementById("timer-start-btn").textContent = "Start"; updateTimerDisplay(); };
+
+        window.resetTimer = () => {
+            clearInterval(timerInterval); timerInterval = null;
+            timerRemSec = timerTotalSec;
+            document.getElementById("timer-start-btn").textContent = "Start";
+            updateTimerDisplay();
+        };
+
         window.logTimerElapsed = () => {
+            if (timerInterval) tickTimerWallClock();
             const elapsed = Math.floor((timerTotalSec - timerRemSec) / 60);
             if (elapsed < 1) return showToast("Run timer for at least 1 minute first.", "err");
             window.resetTimer();
             window.openExtraModal(elapsed);
+        };
+
+        let schedSearchTimer = null;
+        window.debouncedRenderSchedule = () => {
+            clearTimeout(schedSearchTimer);
+            schedSearchTimer = setTimeout(() => window.renderScheduleTab(), 110);
+        };
+
+        // =========================================================================
+        // 9B. EXECUTIVE DAILY PROGRESS REPORT PDF GENERATOR (PARENTS / TEACHERS)
+        // =========================================================================
+        let jsPdfLoaderPromise = null;
+        function ensureJsPdfLoaded() {
+            if (window.jspdf && window.jspdf.jsPDF) return Promise.resolve(window.jspdf.jsPDF);
+            if (jsPdfLoaderPromise) return jsPdfLoaderPromise;
+            const urls = [
+                "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js",
+                "https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"
+            ];
+            jsPdfLoaderPromise = new Promise((resolve, reject) => {
+                const tryLoad = (idx) => {
+                    if (idx >= urls.length) { jsPdfLoaderPromise = null; return reject(new Error("Offline or PDF engine blocked")); }
+                    const sc = document.createElement("script");
+                    sc.src = urls[idx];
+                    sc.async = true;
+                    sc.onload = () => (window.jspdf && window.jspdf.jsPDF) ? resolve(window.jspdf.jsPDF) : tryLoad(idx + 1);
+                    sc.onerror = () => tryLoad(idx + 1);
+                    document.head.appendChild(sc);
+                };
+                tryLoad(0);
+            });
+            return jsPdfLoaderPromise;
+        }
+
+        function sanitizePdfText(s) {
+            return String(s || "")
+                .replace(/[—–]/g, "-")
+                .replace(/[‘’]/g, "'")
+                .replace(/[“”]/g, '"')
+                .replace(/→/g, "->")
+                .replace(/←/g, "<-")
+                .replace(/·/g, "|")
+                .replace(/\s+/g, " ")
+                .trim();
+        }
+
+        function collectDailyReportData() {
+            const day = DAY_MAP[activeDate] || SCHEDULE_DATA[0];
+            const dtObj = parseYmd(activeDate);
+            const built = buildDaySlots(activeDate);
+            const st = calcDayStats(activeDate);
+            const ledger = calcCumulativeLedger();
+            const syl = calcSyllabusTotals();
+            const ov = state.dayOverrides[activeDate] || {};
+            const prog = state.dayProgress[activeDate] || { completed: {}, earlyFullCredit: {}, deferred: {} };
+            const nowInfo = getActiveStudyNow();
+            const isRealToday = activeDate === nowInfo.ymd;
+
+            const styleMode = document.getElementById("pdf-style").value;
+            const timingChoice = document.getElementById("pdf-timing").value;
+            let reportStatus = "End-of-Day Final Report";
+            let isMidDay = false;
+            if (timingChoice === "midday") {
+                isMidDay = true;
+                reportStatus = `Mid-Day Progress Snapshot (as of ${fmt12(nowInfo.mins)} IST)`;
+            } else if (timingChoice === "auto") {
+                if (isRealToday && st.remainingFuture > 0 && nowInfo.mins < toStudyMins("22:45")) {
+                    isMidDay = true;
+                    reportStatus = `Mid-Day Progress Snapshot (as of ${fmt12(nowInfo.mins)} IST)`;
+                } else if (activeDate > nowInfo.ymd) {
+                    reportStatus = "Planned Schedule Preview";
+                }
+            }
+
+            const studentLine = (document.getElementById("pdf-student-line").value || state.settings.studentLine || "Yash Jangid | Class 12 PCM | MPS Kalwar Road, Jaipur").trim();
+            const customNote = (document.getElementById("pdf-note").value || "").trim();
+            const incAudit = document.getElementById("pdf-inc-audit").checked || styleMode === "audit";
+            const incSyllabus = document.getElementById("pdf-inc-syllabus").checked;
+            const incExams = document.getElementById("pdf-inc-exams").checked;
+            const incBacklog = document.getElementById("pdf-inc-backlog").checked || styleMode === "audit";
+
+            const dateNice = dtObj.toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+            const phaseNames = { P1: "Phase 1: Pre-Board 2 Sprint", P2: "Phase 2: 100% Syllabus Build", P3: "Phase 3: Board Exam Gaps", ENT: "Phase 4: Entrance Sprint" };
+            const realToday = parseYmd(nowInfo.ymd);
+            const exams = [
+                { label: "PB-2 Start", date: "2027-01-04" },
+                { label: "JEE Main S1", date: state.settings.jeeS1Date || "2027-01-20" },
+                { label: "Physics Board", date: "2027-02-16" },
+                { label: "Chem Board", date: "2027-02-27" },
+                { label: "English Board", date: "2027-03-05" },
+                { label: "Maths Board", date: "2027-03-09" },
+                { label: "IP Board", date: "2027-03-31" }
+            ].map(ex => {
+                const diff = Math.round((parseYmd(ex.date) - realToday) / 86400000);
+                return { label: ex.label, days: diff < 0 ? "DONE" : (diff === 0 ? "TODAY" : `${diff}d`) };
+            });
+
+            const rows = built.slots.filter(s => s.type !== "travel").map(s => {
+                const dur = Math.max(0, s.end - s.start);
+                const isDone = Boolean(prog.completed && prog.completed[s.id]);
+                const isDef = Boolean(prog.deferred && prog.deferred[s.id]);
+                const isLive = isRealToday && nowInfo.mins >= s.start && nowInfo.mins < s.end;
+                const isElapsed = !isLive && (activeDate < nowInfo.ymd || (isRealToday && nowInfo.mins >= s.end));
+                let status = "SCHEDULED";
+                let tone = "slate";
+                if (isDone) {
+                    const earlyCred = prog.earlyFullCredit && prog.earlyFullCredit[s.id];
+                    status = (earlyCred && earlyCred > dur) ? "DONE (EARLY)" : "COMPLETED";
+                    tone = "green";
+                } else if (isDef) {
+                    status = "DEFERRED";
+                    tone = "red";
+                } else if (s.type === "homework") {
+                    status = "INTERRUPTION";
+                    tone = "red";
+                } else if (isLive) {
+                    status = "IN PROGRESS";
+                    tone = "blue";
+                } else if (isTrackableStudy(s.type) && isElapsed) {
+                    status = "UNCHECKED";
+                    tone = "amber";
+                } else if (s.type === "coaching") {
+                    status = isElapsed ? "ATTENDED" : "COACHING";
+                    tone = "purple";
+                } else if (s.type === "exam") {
+                    status = isElapsed ? "COMPLETED" : "EXAM";
+                    tone = "amber";
+                } else if (s.type === "freed") {
+                    status = "FREE SLOT";
+                    tone = "teal";
+                } else if (s.type === "break") {
+                    status = isElapsed ? "TAKEN" : "BREAK";
+                    tone = "slate";
+                }
+                const credMins = (isDone && prog.earlyFullCredit && prog.earlyFullCredit[s.id]) ? prog.earlyFullCredit[s.id] : dur;
+                return {
+                    time: dur === 0 && isDone ? `${fmt12(s.start)} (Ahead)` : `${fmt12(s.start)} - ${fmt12(s.end)}`,
+                    dur: fmtDur(credMins),
+                    type: s.type.toUpperCase(),
+                    title: s.title,
+                    desc: s.desc || "",
+                    status,
+                    tone
+                };
+            });
+
+            return {
+                dateStr: activeDate,
+                dateNice,
+                dayNum: day.dayNum,
+                phaseLabel: phaseNames[day.p] || day.p,
+                modeLabel: built.modeLabel,
+                reportStatus,
+                isMidDay,
+                styleMode,
+                studentLine,
+                customNote,
+                incAudit,
+                incSyllabus,
+                incExams,
+                incBacklog,
+                st,
+                ledger,
+                syl,
+                exams,
+                rows,
+                generatedAt: `${nowInfo.ymd} at ${fmt12(nowInfo.mins)} IST`
+            };
+        }
+
+        window.openPdfModal = () => {
+            const ov = state.dayOverrides[activeDate] || {};
+            document.getElementById("pdf-student-line").value = state.settings.studentLine || "Yash Jangid | Class 12 PCM | MPS Kalwar Road, Jaipur";
+            document.getElementById("pdf-note").value = ov.note || "";
+            document.getElementById("pdf-timing").value = "auto";
+            window.refreshPdfPreview();
+            document.getElementById("pdf-modal").classList.add("open");
+        };
+        window.closePdfModal = () => document.getElementById("pdf-modal").classList.remove("open");
+
+        window.refreshPdfPreview = () => {
+            const d = collectDailyReportData();
+            const mount = document.getElementById("pdf-preview-mount");
+            if (!mount) return;
+            const netColor = d.st.dayDelta > 0 ? "#15803d" : (d.st.dayDelta < 0 ? "#b91c1c" : "#0f172a");
+            mount.innerHTML = `
+                <div class="pdf-prev-banner">
+                    <div>
+                        <div style="font-size:0.62rem; font-family:'JetBrains Mono',monospace; color:#38bdf8; letter-spacing:0.06em;">DAILY ACADEMIC PROGRESS REPORT &middot; DAY ${d.dayNum}/93</div>
+                        <div style="font-size:0.9rem; font-weight:700; margin-top:2px;">${escapeHTML(d.dateNice)}</div>
+                        <div style="font-size:0.68rem; color:#cbd5e1; margin-top:1px;">${escapeHTML(d.studentLine)}</div>
+                    </div>
+                    <span style="font-family:'JetBrains Mono',monospace; font-size:0.62rem; padding:3px 7px; border-radius:4px; background:${d.isMidDay ? "#0369a1" : "#15803d"}; color:#fff;">${d.isMidDay ? "MID-DAY" : "FINAL"}</span>
+                </div>
+                <div class="pdf-prev-grid">
+                    <div class="pdf-prev-kpi"><div class="pdf-prev-k">Study Goal</div><div class="pdf-prev-v">${fmtDur(d.st.baseTarget)}</div></div>
+                    <div class="pdf-prev-kpi"><div class="pdf-prev-k">Completed</div><div class="pdf-prev-v" style="color:#0369a1;">${fmtDur(d.st.credited)}</div></div>
+                    <div class="pdf-prev-kpi"><div class="pdf-prev-k">Completion</div><div class="pdf-prev-v" style="color:#15803d;">${d.st.pct}%</div></div>
+                    <div class="pdf-prev-kpi"><div class="pdf-prev-k">Day Net</div><div class="pdf-prev-v" style="color:${netColor};">${d.st.dayDelta >= 0 ? "+" : ""}${fmtDur(d.st.dayDelta)}</div></div>
+                </div>`;
+        };
+
+        window.downloadDailyPdf = async () => {
+            const btn = document.getElementById("pdf-download-btn");
+            const prevTxt = btn.textContent;
+            btn.textContent = "Building A4 PDF...";
+            btn.disabled = true;
+
+            try {
+                const d = collectDailyReportData();
+                if (d.studentLine && d.studentLine !== state.settings.studentLine) {
+                    state.settings.studentLine = d.studentLine;
+                    persistState();
+                }
+
+                const jsPDF = await ensureJsPdfLoaded();
+                const docPdf = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4", compress: true });
+                const W = 210, H = 297, M = 14, CW = W - M * 2;
+                let y = 0;
+
+                const toneRGB = {
+                    green:  { bg: [220, 252, 231], fg: [21, 128, 61] },
+                    red:    { bg: [254, 226, 226], fg: [185, 28, 28] },
+                    blue:   { bg: [224, 242, 254], fg: [3, 105, 161] },
+                    amber:  { bg: [254, 243, 199], fg: [180, 83, 9] },
+                    purple: { bg: [243, 232, 255], fg: [109, 40, 217] },
+                    teal:   { bg: [204, 251, 241], fg: [15, 118, 110] },
+                    slate:  { bg: [241, 245, 249], fg: [71, 85, 105] }
+                };
+
+                const checkPage = (needH) => {
+                    if (y + needH > H - 18) {
+                        docPdf.addPage();
+                        y = 16;
+                        return true;
+                    }
+                    return false;
+                };
+
+                // --- 1. DEEP NAVY EXECUTIVE HEADER BANNER ---
+                docPdf.setFillColor(15, 23, 42);
+                docPdf.rect(0, 0, W, 36, "F");
+                docPdf.setFillColor(2, 132, 199);
+                docPdf.rect(0, 36, W, 1.6, "F");
+
+                docPdf.setFont("helvetica", "bold");
+                docPdf.setFontSize(8);
+                docPdf.setTextColor(56, 189, 248);
+                docPdf.text(sanitizePdfText(`DAILY ACADEMIC PROGRESS REPORT  |  DAY ${d.dayNum} OF 93  |  ${d.phaseLabel.toUpperCase()}`), M, 10.5);
+
+                docPdf.setFontSize(16.5);
+                docPdf.setTextColor(255, 255, 255);
+                docPdf.text(sanitizePdfText(d.dateNice), M, 19.5);
+
+                docPdf.setFont("helvetica", "normal");
+                docPdf.setFontSize(9.2);
+                docPdf.setTextColor(203, 213, 225);
+                docPdf.text(sanitizePdfText(d.studentLine), M, 26.5);
+
+                docPdf.setFontSize(8);
+                docPdf.setTextColor(148, 163, 184);
+                docPdf.text(sanitizePdfText(`${d.reportStatus}  |  Mode: ${d.modeLabel}`), M, 32);
+
+                // Status badge pill on top right
+                const pillTxt = d.isMidDay ? "MID-DAY SNAPSHOT" : "END-OF-DAY FINAL";
+                docPdf.setFont("helvetica", "bold");
+                docPdf.setFontSize(7.5);
+                const pillW = docPdf.getTextWidth(pillTxt) + 8;
+                docPdf.setFillColor(d.isMidDay ? 3 : 21, d.isMidDay ? 105 : 128, d.isMidDay ? 161 : 61);
+                docPdf.roundedRect(W - M - pillW, 11, pillW, 6.5, 1.5, 1.5, "F");
+                docPdf.setTextColor(255, 255, 255);
+                docPdf.text(pillTxt, W - M - pillW + 4, 15.4);
+
+                y = 43.5;
+
+                // --- 2. FOUR EXECUTIVE KPI CARDS ---
+                const kpiW = (CW - 9) / 4;
+                const kpis = [
+                    { k: "DAILY STUDY GOAL", v: fmtDur(d.st.baseTarget), sub: `${d.st.totalStudyBlocks} planned blocks`, c: [15, 23, 42] },
+                    { k: "STUDY COMPLETED", v: fmtDur(d.st.credited), sub: `${d.st.doneStudyBlocks} blocks done`, c: [3, 105, 161] },
+                    { k: "COMPLETION RATE", v: `${d.st.pct}%`, sub: d.st.remainingFuture > 0 ? `${fmtDur(d.st.remainingFuture)} remaining` : "All slots settled", c: d.st.pct >= 85 ? [21, 128, 61] : [180, 83, 9] },
+                    { k: "DAY NET / BANK", v: `${d.st.dayDelta >= 0 ? "+" : ""}${fmtDur(d.st.dayDelta)}`, sub: `Bank: ${d.ledger.total >= 0 ? "+" : ""}${fmtDur(d.ledger.total)}`, c: d.st.dayDelta < 0 ? [185, 28, 28] : [21, 128, 61] }
+                ];
+                kpis.forEach((kp, idx) => {
+                    const x = M + idx * (kpiW + 3);
+                    docPdf.setFillColor(248, 250, 252);
+                    docPdf.setDrawColor(226, 232, 240);
+                    docPdf.roundedRect(x, y, kpiW, 19, 2, 2, "FD");
+                    docPdf.setFont("helvetica", "bold");
+                    docPdf.setFontSize(6.6);
+                    docPdf.setTextColor(100, 116, 139);
+                    docPdf.text(kp.k, x + 3.5, y + 5.2);
+                    docPdf.setFontSize(12.5);
+                    docPdf.setTextColor(...kp.c);
+                    docPdf.text(kp.v, x + 3.5, y + 12.2);
+                    docPdf.setFont("helvetica", "normal");
+                    docPdf.setFontSize(6.8);
+                    docPdf.setTextColor(100, 116, 139);
+                    docPdf.text(sanitizePdfText(kp.sub), x + 3.5, y + 16.8);
+                });
+                y += 22.5;
+
+                // Visual Horizontal Progress Bar
+                docPdf.setFillColor(226, 232, 240);
+                docPdf.roundedRect(M, y, CW, 3, 1.2, 1.2, "F");
+                const fillW = Math.max(0, Math.min(CW, (d.st.pct / 100) * CW));
+                if (fillW > 0) {
+                    docPdf.setFillColor(d.st.pct >= 100 ? 22 : 2, d.st.pct >= 100 ? 163 : 132, d.st.pct >= 100 ? 74 : 199);
+                    docPdf.roundedRect(M, y, fillW, 3, 1.2, 1.2, "F");
+                }
+                y += 7;
+
+                // --- 3. UPCOMING EXAM COUNTDOWNS STRIP ---
+                if (d.incExams) {
+                    const exW = (CW - 12) / 7;
+                    d.exams.forEach((ex, i) => {
+                        const x = M + i * (exW + 2);
+                        docPdf.setFillColor(255, 255, 255);
+                        docPdf.setDrawColor(226, 232, 240);
+                        docPdf.roundedRect(x, y, exW, 11, 1.5, 1.5, "FD");
+                        docPdf.setFont("helvetica", "normal");
+                        docPdf.setFontSize(6);
+                        docPdf.setTextColor(100, 116, 139);
+                        docPdf.text(ex.label, x + exW / 2, y + 4.2, { align: "center" });
+                        docPdf.setFont("helvetica", "bold");
+                        docPdf.setFontSize(8.2);
+                        docPdf.setTextColor(ex.days === "DONE" ? 21 : 15, ex.days === "DONE" ? 128 : 23, ex.days === "DONE" ? 61 : 42);
+                        docPdf.text(ex.days, x + exW / 2, y + 9, { align: "center" });
+                    });
+                    y += 15.5;
+                }
+
+                // Helper for section heading
+                const drawSectionTitle = (title, rightMeta = "") => {
+                    checkPage(14);
+                    docPdf.setFont("helvetica", "bold");
+                    docPdf.setFontSize(9.5);
+                    docPdf.setTextColor(15, 23, 42);
+                    docPdf.text(title, M, y);
+                    if (rightMeta) {
+                        docPdf.setFont("helvetica", "normal");
+                        docPdf.setFontSize(7.5);
+                        docPdf.setTextColor(100, 116, 139);
+                        docPdf.text(sanitizePdfText(rightMeta), W - M, y, { align: "right" });
+                    }
+                    docPdf.setDrawColor(203, 213, 225);
+                    docPdf.line(M, y + 1.8, W - M, y + 1.8);
+                    y += 5.5;
+                };
+
+                // --- 4. CHRONOLOGICAL DAILY TIMELINE TABLE ---
+                const drawTimelineHeader = () => {
+                    docPdf.setFillColor(15, 23, 42);
+                    docPdf.rect(M, y, CW, 6.8, "F");
+                    docPdf.setFont("helvetica", "bold");
+                    docPdf.setFontSize(7);
+                    docPdf.setTextColor(248, 250, 252);
+                    docPdf.text("TIME WINDOW", M + 2.5, y + 4.6);
+                    docPdf.text("DUR", M + 41, y + 4.6);
+                    docPdf.text("ACTIVITY & CHAPTER DETAILS", M + 55, y + 4.6);
+                    docPdf.text("STATUS", W - M - 2.5, y + 4.6, { align: "right" });
+                    y += 6.8;
+                };
+
+                drawSectionTitle("CHRONOLOGICAL DAILY EXECUTION LOG", `${d.rows.length} scheduled blocks`);
+                drawTimelineHeader();
+
+                d.rows.forEach((r, idx) => {
+                    const titleLines = docPdf.splitTextToSize(sanitizePdfText(r.title), 96);
+                    const descLines = r.desc ? docPdf.splitTextToSize(sanitizePdfText(r.desc), 96) : [];
+                    const rowH = Math.max(8.2, 3.2 + titleLines.length * 3.8 + (descLines.length ? descLines.length * 3.3 + 0.8 : 0));
+
+                    if (checkPage(rowH + 4)) {
+                        drawTimelineHeader();
+                    }
+
+                    if (idx % 2 === 1) {
+                        docPdf.setFillColor(248, 250, 252);
+                        docPdf.rect(M, y, CW, rowH, "F");
+                    }
+                    docPdf.setDrawColor(226, 232, 240);
+                    docPdf.line(M, y + rowH, W - M, y + rowH);
+
+                    // Time & Duration
+                    docPdf.setFont("helvetica", "bold");
+                    docPdf.setFontSize(7.4);
+                    docPdf.setTextColor(30, 41, 59);
+                    docPdf.text(sanitizePdfText(r.time), M + 2.5, y + 4.8);
+                    docPdf.setFont("helvetica", "normal");
+                    docPdf.setTextColor(71, 85, 105);
+                    docPdf.text(sanitizePdfText(r.dur), M + 41, y + 4.8);
+
+                    // Title & Description
+                    docPdf.setFont("helvetica", "bold");
+                    docPdf.setFontSize(8);
+                    docPdf.setTextColor(15, 23, 42);
+                    docPdf.text(titleLines, M + 55, y + 4.6);
+                    if (descLines.length) {
+                        docPdf.setFont("helvetica", "normal");
+                        docPdf.setFontSize(7);
+                        docPdf.setTextColor(100, 116, 139);
+                        docPdf.text(descLines, M + 55, y + 4.6 + titleLines.length * 3.8 + 0.4);
+                    }
+
+                    // Status Pill
+                    const pal = toneRGB[r.tone] || toneRGB.slate;
+                    docPdf.setFont("helvetica", "bold");
+                    docPdf.setFontSize(6.5);
+                    const sW = Math.max(19, docPdf.getTextWidth(r.status) + 4.5);
+                    docPdf.setFillColor(...pal.bg);
+                    docPdf.roundedRect(W - M - sW - 1.5, y + 1.8, sW, 4.8, 1.2, 1.2, "F");
+                    docPdf.setTextColor(...pal.fg);
+                    docPdf.text(r.status, W - M - sW / 2 - 1.5, y + 5.1, { align: "center" });
+
+                    y += rowH;
+                });
+
+                y += 6.5;
+
+                // --- 5. TIME BANK & ACCOUNTABILITY BREAKDOWN ---
+                if (d.incAudit) {
+                    drawSectionTitle("TIME BANK & ACCOUNTABILITY BREAKDOWN", `Cumulative Bank: ${d.ledger.total >= 0 ? "+" : ""}${fmtDur(d.ledger.total)}`);
+                    if (!d.st.auditItems || d.st.auditItems.length === 0) {
+                        docPdf.setFont("helvetica", "normal");
+                        docPdf.setFontSize(8.2);
+                        docPdf.setTextColor(21, 128, 61);
+                        docPdf.text("On Track - Zero distractions or missed study blocks recorded on this day.", M + 2, y + 2);
+                        y += 8;
+                    } else {
+                        d.st.auditItems.forEach((it, idx) => {
+                            checkPage(7);
+                            if (idx % 2 === 1) {
+                                docPdf.setFillColor(248, 250, 252);
+                                docPdf.rect(M, y, CW, 6.2, "F");
+                            }
+                            docPdf.setFont("helvetica", "normal");
+                            docPdf.setFontSize(7.6);
+                            docPdf.setTextColor(100, 116, 139);
+                            docPdf.text(sanitizePdfText(it.time), M + 2.5, y + 4.3);
+                            docPdf.setTextColor(15, 23, 42);
+                            docPdf.text(sanitizePdfText(it.label).slice(0, 72), M + 42, y + 4.3);
+                            docPdf.setFont("helvetica", "bold");
+                            docPdf.setTextColor(it.mins < 0 ? 185 : (it.mins > 0 ? 21 : 71), it.mins < 0 ? 28 : (it.mins > 0 ? 128 : 85), it.mins < 0 ? 28 : (it.mins > 0 ? 61 : 105));
+                            docPdf.text(`${it.mins >= 0 ? "+" : ""}${fmtDur(it.mins)}`, W - M - 2.5, y + 4.3, { align: "right" });
+                            y += 6.2;
+                        });
+                        docPdf.setFillColor(241, 245, 249);
+                        docPdf.rect(M, y, CW, 6.8, "F");
+                        docPdf.setFont("helvetica", "bold");
+                        docPdf.setFontSize(8);
+                        docPdf.setTextColor(15, 23, 42);
+                        docPdf.text("Reconciled Net for Day", M + 2.5, y + 4.6);
+                        docPdf.setTextColor(d.st.dayDelta < 0 ? 185 : 21, d.st.dayDelta < 0 ? 28 : 128, d.st.dayDelta < 0 ? 28 : 61);
+                        docPdf.text(`${d.st.dayDelta >= 0 ? "+" : ""}${fmtDur(d.st.dayDelta)}`, W - M - 2.5, y + 4.6, { align: "right" });
+                        y += 11;
+                    }
+                }
+
+                // --- 6. CBSE 5-SUBJECT SYLLABUS READINESS MATRIX ---
+                if (d.incSyllabus) {
+                    const totPct = Math.round((d.syl.totalSecured / 370) * 100);
+                    drawSectionTitle("CBSE CLASS 12 SYLLABUS READINESS (THEORY MARKS)", `Total Secured: ${d.syl.totalSecured} / 370 Marks (${totPct}%)`);
+                    const subKeys = Object.keys(SYLLABUS_BLUEPRINT);
+                    const boxW = (CW - 8) / 5;
+                    checkPage(19);
+                    subKeys.forEach((sk, idx) => {
+                        const subj = SYLLABUS_BLUEPRINT[sk];
+                        const info = d.syl.bySubj[sk];
+                        const x = M + idx * (boxW + 2);
+                        docPdf.setFillColor(248, 250, 252);
+                        docPdf.setDrawColor(226, 232, 240);
+                        docPdf.roundedRect(x, y, boxW, 15.5, 1.5, 1.5, "FD");
+                        docPdf.setFont("helvetica", "bold");
+                        docPdf.setFontSize(6.8);
+                        docPdf.setTextColor(15, 23, 42);
+                        docPdf.text(subj.name.split(" (")[0], x + 2.5, y + 4.6);
+                        docPdf.setFontSize(8.2);
+                        docPdf.setTextColor(3, 105, 161);
+                        docPdf.text(`${info.sec}/${info.total}m`, x + 2.5, y + 9.6);
+                        docPdf.setFont("helvetica", "normal");
+                        docPdf.setFontSize(6.5);
+                        docPdf.setTextColor(100, 116, 139);
+                        docPdf.text(`${info.pct}%`, x + boxW - 2.5, y + 9.6, { align: "right" });
+                        // Mini bar
+                        docPdf.setFillColor(226, 232, 240);
+                        docPdf.roundedRect(x + 2.5, y + 11.6, boxW - 5, 2, 0.7, 0.7, "F");
+                        const bW = Math.max(0, ((info.pct / 100) * (boxW - 5)));
+                        if (bW > 0) {
+                            docPdf.setFillColor(info.pct >= 80 ? 22 : 2, info.pct >= 80 ? 163 : 132, info.pct >= 80 ? 74 : 199);
+                            docPdf.roundedRect(x + 2.5, y + 11.6, bW, 2, 0.7, 0.7, "F");
+                        }
+                    });
+                    y += 20;
+                }
+
+                // --- 7. DAILY REFLECTION / NOTE FOR PARENTS & TEACHERS ---
+                if (d.customNote) {
+                    const noteLines = docPdf.splitTextToSize(sanitizePdfText(d.customNote), CW - 10);
+                    const boxH = Math.max(12, 6.5 + noteLines.length * 4.2);
+                    checkPage(boxH + 8);
+                    drawSectionTitle("STUDENT NOTE & DAILY REFLECTION");
+                    docPdf.setFillColor(240, 249, 255);
+                    docPdf.setDrawColor(186, 230, 253);
+                    docPdf.roundedRect(M, y, CW, boxH, 2, 2, "FD");
+                    docPdf.setFillColor(2, 132, 199);
+                    docPdf.rect(M, y, 1.5, boxH, "F");
+                    docPdf.setFont("helvetica", "normal");
+                    docPdf.setFontSize(8.4);
+                    docPdf.setTextColor(15, 23, 42);
+                    docPdf.text(noteLines, M + 5, y + 5.5);
+                    y += boxH + 6;
+                }
+
+                // --- 8. PENDING TOPIC BACKLOG QUEUE ---
+                if (d.incBacklog && state.backlog.length > 0) {
+                    drawSectionTitle("PENDING REVISION / BACKLOG QUEUE", `${state.backlog.length} active topic(s)`);
+                    state.backlog.slice(0, 8).forEach(b => {
+                        checkPage(6.5);
+                        docPdf.setFont("helvetica", "bold");
+                        docPdf.setFontSize(7.4);
+                        docPdf.setTextColor(b.tier === "critical" ? 185 : 180, b.tier === "critical" ? 28 : 83, b.tier === "critical" ? 28 : 9);
+                        docPdf.text(`[${b.tier.toUpperCase()}]`, M + 2, y + 3.8);
+                        docPdf.setFont("helvetica", "normal");
+                        docPdf.setTextColor(15, 23, 42);
+                        docPdf.text(sanitizePdfText(`${b.title} (${b.mins}m)`).slice(0, 88), M + 22, y + 3.8);
+                        y += 5.8;
+                    });
+                    y += 4;
+                }
+
+                // --- FOOTER ON EVERY PAGE ---
+                const pageCount = docPdf.internal.getNumberOfPages();
+                for (let p = 1; p <= pageCount; p++) {
+                    docPdf.setPage(p);
+                    docPdf.setDrawColor(226, 232, 240);
+                    docPdf.line(M, H - 12, W - M, H - 12);
+                    docPdf.setFont("helvetica", "normal");
+                    docPdf.setFontSize(7);
+                    docPdf.setTextColor(100, 116, 139);
+                    docPdf.text(sanitizePdfText(`Study Command Center | Generated ${d.generatedAt}`), M, H - 7.5);
+                    docPdf.text(`Page ${p} of ${pageCount}`, W - M, H - 7.5, { align: "right" });
+                }
+
+                const fileTag = d.isMidDay ? "MidDay" : "Final";
+                const fileName = `Yash_Study_Report_${d.dateStr}_${fileTag}.pdf`;
+                docPdf.save(fileName);
+                window.closePdfModal();
+                showToast(`Downloaded ${fileName} (ready to forward!).`, "ok");
+            } catch (err) {
+                showToast("PDF download blocked/offline — opening A4 Print View instead.", "err");
+                window.printDailyReportHtml();
+            } finally {
+                btn.textContent = prevTxt;
+                btn.disabled = false;
+            }
+        };
+
+        // Clean Offline-Safe Light-Mode A4 Print / Save as PDF Window
+        window.printDailyReportHtml = () => {
+            const d = collectDailyReportData();
+            const rowsHtml = d.rows.map(r => `
+                <tr>
+                    <td style="white-space:nowrap; font-family:monospace; font-size:11px;">${escapeHTML(r.time)}</td>
+                    <td style="white-space:nowrap; font-family:monospace; font-size:11px;">${escapeHTML(r.dur)}</td>
+                    <td><strong>${escapeHTML(r.title)}</strong>${r.desc ? `<div style="font-size:11px; color:#475569; margin-top:2px;">${escapeHTML(r.desc)}</div>` : ""}</td>
+                    <td style="text-align:right; font-family:monospace; font-size:10px; font-weight:700;">${escapeHTML(r.status)}</td>
+                </tr>`).join("");
+
+            const auditHtml = (d.incAudit && d.st.auditItems.length) ? `
+                <h3>Time Bank &amp; Accountability Breakdown (Bank: ${d.ledger.total >= 0 ? "+" : ""}${fmtDur(d.ledger.total)})</h3>
+                <table><tbody>${d.st.auditItems.map(it => `<tr><td style="font-family:monospace; font-size:11px;">${escapeHTML(it.time)}</td><td>${escapeHTML(it.label)}</td><td style="text-align:right; font-family:monospace; font-weight:700; color:${it.mins < 0 ? "#b91c1c" : "#15803d"};">${it.mins >= 0 ? "+" : ""}${fmtDur(it.mins)}</td></tr>`).join("")}</tbody></table>` : "";
+
+            const sylHtml = d.incSyllabus ? `
+                <h3>CBSE Syllabus Readiness (${d.syl.totalSecured} / 370 Marks)</h3>
+                <div style="display:grid; grid-template-columns:repeat(5,1fr); gap:8px;">
+                    ${Object.entries(SYLLABUS_BLUEPRINT).map(([k, s]) => {
+                        const inf = d.syl.bySubj[k];
+                        return `<div style="border:1px solid #cbd5e1; border-radius:6px; padding:8px; background:#f8fafc;">
+                            <div style="font-size:11px; font-weight:700;">${escapeHTML(s.name.split(" (")[0])}</div>
+                            <div style="font-family:monospace; font-size:12px; color:#0369a1; font-weight:700; margin-top:3px;">${inf.sec}/${inf.total}m (${inf.pct}%)</div>
+                        </div>`;
+                    }).join("")}
+                </div>` : "";
+
+            const w = window.open("", "_blank", "width=900,height=1050");
+            if (!w) return showToast("Popup blocked — allow popups or use Download PDF.", "err");
+            w.document.write(`<!DOCTYPE html><html><head><title>Study Report ${d.dateStr}</title><style>
+                body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color:#0f172a; margin:0; padding:24px; background:#fff; }
+                .banner { background:#0f172a; color:#fff; padding:18px 22px; border-radius:8px; border-bottom:4px solid #0284c7; margin-bottom:16px; }
+                .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:16px; }
+                .kpi { border:1px solid #cbd5e1; border-radius:7px; padding:10px 12px; background:#f8fafc; }
+                .kpi .k { font-size:10px; color:#64748b; text-transform:uppercase; font-family:monospace; }
+                .kpi .v { font-size:18px; font-weight:700; margin-top:3px; font-family:monospace; }
+                h3 { font-size:13px; text-transform:uppercase; letter-spacing:0.04em; border-bottom:1px solid #cbd5e1; padding-bottom:4px; margin:18px 0 8px 0; }
+                table { width:100%; border-collapse:collapse; font-size:12px; }
+                th { background:#0f172a; color:#fff; text-align:left; padding:7px 8px; font-size:11px; }
+                td { padding:7px 8px; border-bottom:1px solid #e2e8f0; vertical-align:top; }
+                tr:nth-child(even) td { background:#f8fafc; }
+                @media print { body { padding: 0; } }
+            </style></head><body>
+                <div class="banner">
+                    <div style="font-size:11px; font-family:monospace; color:#38bdf8;">DAILY ACADEMIC PROGRESS REPORT &middot; DAY ${d.dayNum}/93 &middot; ${escapeHTML(d.phaseLabel)}</div>
+                    <h1 style="margin:4px 0 2px 0; font-size:22px;">${escapeHTML(d.dateNice)}</h1>
+                    <div style="font-size:12px; color:#cbd5e1;">${escapeHTML(d.studentLine)} &middot; ${escapeHTML(d.reportStatus)}</div>
+                </div>
+                <div class="kpis">
+                    <div class="kpi"><div class="k">Study Goal</div><div class="v">${fmtDur(d.st.baseTarget)}</div></div>
+                    <div class="kpi"><div class="k">Completed</div><div class="v" style="color:#0369a1;">${fmtDur(d.st.credited)}</div></div>
+                    <div class="kpi"><div class="k">Completion</div><div class="v" style="color:#15803d;">${d.st.pct}%</div></div>
+                    <div class="kpi"><div class="k">Day Net</div><div class="v" style="color:${d.st.dayDelta < 0 ? "#b91c1c" : "#15803d"};">${d.st.dayDelta >= 0 ? "+" : ""}${fmtDur(d.st.dayDelta)}</div></div>
+                </div>
+                <h3>Chronological Daily Execution Log</h3>
+                <table><thead><tr><th>Time</th><th>Dur</th><th>Activity &amp; Chapters</th><th style="text-align:right;">Status</th></tr></thead><tbody>${rowsHtml}</tbody></table>
+                ${auditHtml}
+                ${sylHtml}
+                ${d.customNote ? `<h3>Note for Parents &amp; Teachers</h3><div style="padding:10px 12px; background:#f0f9ff; border-left:3px solid #0284c7; border-radius:4px; font-size:12.5px;">${escapeHTML(d.customNote)}</div>` : ""}
+                <div style="margin-top:20px; padding-top:8px; border-top:1px solid #e2e8f0; font-size:10px; color:#64748b; display:flex; justify-content:space-between;">
+                    <span>Study Command Center &middot; yash-jangid.web.app</span>
+                    <span>Generated ${escapeHTML(d.generatedAt)}</span>
+                </div>
+            </body></html>`);
+            w.document.close();
+            setTimeout(() => { w.focus(); w.print(); }, 250);
         };
 
         // =========================================================================
@@ -5102,8 +6150,17 @@
                 window.closeSlotModal(); window.closeHomeworkModal(); window.closeEarlyModal();
                 window.closeExtraModal(); window.closePullModal(); window.closeFreedModal();
                 window.closeOutingModal(); window.closeLedgerModal(); window.closeBacklogModal();
-                window.closeHelpModal();
+                window.closeHelpModal(); window.closePdfModal();
+                return;
             }
+            const tag = (document.activeElement && document.activeElement.tagName) || "";
+            if (["INPUT", "TEXTAREA", "SELECT"].includes(tag) || document.querySelector(".st-modal-overlay.open")) return;
+            if (e.ctrlKey || e.metaKey || e.altKey) return;
+            if (e.key === "[") window.stepDate(-1);
+            else if (e.key === "]") window.stepDate(1);
+            else if (e.key === "t" || e.key === "T") window.jumpToRealToday();
+            else if (e.key === "p" || e.key === "P") window.openPdfModal();
+            else if (e.key === "?") window.openHelpModal();
         });
 
         window.addEventListener("resize", updateMiniTimerVisibility);
