@@ -1538,20 +1538,24 @@
         </div>
     </div>
 
-    <!-- MODAL 3: FINISHED EARLY -->
+    <!-- MODAL 3: FINISHED EARLY / DONE AHEAD -->
     <div id="early-modal" class="st-modal-overlay" onclick="window.closeEarlyModal()">
         <div class="st-modal" onclick="event.stopPropagation()">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-                <h3 style="margin:0; font-size:1.06rem;">Mark Topic Finished Early</h3>
+                <h3 style="margin:0; font-size:1.06rem;">Finished Early / Done Ahead</h3>
                 <button type="button" class="tl-mini-btn" onclick="window.closeEarlyModal()">ESC</button>
             </div>
             <p id="early-info" class="mono-meta" style="margin-bottom:10px;"></p>
             <input type="hidden" id="early-slot-id">
-            <label class="field-lbl">Actual Finish Time</label>
+            <button type="button" class="decision-btn" id="early-ahead-btn" onclick="window.saveEarlyModal(true)" style="margin-bottom:12px; border-color:rgba(34,197,94,0.45) !important;">
+                <span><strong style="color:#86efac;">Already Done Ahead of Schedule</strong><div id="early-ahead-hint" class="mono-meta">Credits 100% now &amp; frees the entire slot as an Earned Bonus Window</div></span>
+                <span class="mono-accent">&rarr;</span>
+            </button>
+            <label class="field-lbl">Or Finished Mid-Slot — Actual Finish Time</label>
             <input type="time" id="early-finish-time" style="width:100%; margin-bottom:10px;">
-            <p class="mono-meta" style="margin-bottom:12px;">Credits 100% of this block's planned target (0m deficit) and unlocks the saved minutes as an Earned Bonus Window on today's timeline.</p>
+            <p class="mono-meta" style="margin-bottom:12px;">Credits 100% of this block's planned target (0m deficit) and unlocks the remaining time as an Earned Bonus Window. Leave the Bonus Window unchecked to rest guilt-free, or tick Done if you study extra in it.</p>
             <div style="display:flex; gap:8px;">
-                <button type="button" onclick="window.saveEarlyModal()" style="flex:1;">Confirm Early Finish</button>
+                <button type="button" onclick="window.saveEarlyModal(false)" style="flex:1;">Confirm Mid-Slot Finish</button>
                 <button type="button" class="secondary-btn" onclick="window.closeEarlyModal()">Cancel</button>
             </div>
         </div>
@@ -2696,7 +2700,7 @@
                 });
 
             customs.forEach(c => merged.push({ ...c, isCustom: true }));
-            merged.sort((a, b) => a.start - b.start);
+            merged.sort((a, b) => (a.start - b.start) || ((a.end - a.start) - (b.end - b.start)));
 
             return { modeLabel: base.modeLabel, slots: merged, collision: base.collision, baseTarget };
         }
@@ -2737,11 +2741,6 @@
                         doneStudyBlocks++;
                         const fullCred = (prog.earlyFullCredit && prog.earlyFullCredit[s.id]) ? Number(prog.earlyFullCredit[s.id]) : dur;
                         credited += fullCred;
-                        if (fullCred > dur) {
-                            const saved = fullCred - dur;
-                            totalBonusGain += saved;
-                            auditItems.push({ time: timeRange, label: `Early Finish Credit (${s.title})`, kind: "bonus", mins: saved });
-                        }
                     } else if (isDef) {
                         if (dur > 0) auditItems.push({ time: timeRange, label: `Deferred: ${s.title}`, kind: "missed", mins: -dur });
                     } else if (isToday && s.end > nowInfo.mins) {
@@ -3116,7 +3115,8 @@
                 else if (isPastUnmarked) extraBadges.push(`<span class="tl-tag timeup-tag">TIME UP</span>`);
 
                 if (isDone && prog.earlyFullCredit && prog.earlyFullCredit[s.id] > dur) {
-                    extraBadges.push(`<span class="tl-tag pos-tag">+${fmtDur(prog.earlyFullCredit[s.id] - dur)} EARLY</span>`);
+                    const savedM = prog.earlyFullCredit[s.id] - dur;
+                    extraBadges.push(`<span class="tl-tag pos-tag">${dur === 0 ? "DONE AHEAD" : `+${fmtDur(savedM)} EARLY`}</span>`);
                 }
                 if (s.type === "freed") extraBadges.push(`<span class="tl-tag freed-tag">FREE SLOT</span>`);
                 if (s.type === "bonus") extraBadges.push(`<span class="tl-tag pos-tag">PURE SURPLUS</span>`);
@@ -3141,8 +3141,8 @@
                                 ${checkHTML}
                                 <div style="min-width:0; flex:1;">
                                     <div class="tl-time-row">
-                                        <span class="tl-time">${fmt12(s.start)} - ${fmt12(s.end)}</span>
-                                        <span class="tl-dur">${fmtDur(dur)}</span>
+                                        <span class="tl-time">${(dur === 0 && isDone) ? `${fmt12(s.start)} (Done Ahead)` : `${fmt12(s.start)} - ${fmt12(s.end)}`}</span>
+                                        <span class="tl-dur">${(dur === 0 && isDone && prog.earlyFullCredit && prog.earlyFullCredit[s.id]) ? `${fmtDur(prog.earlyFullCredit[s.id])} credited` : fmtDur(dur)}</span>
                                         <span class="tl-tag">${escapeHTML(s.type)}</span>
                                         ${extraBadges.join("")}
                                     </div>
@@ -3601,7 +3601,17 @@
             const next = !p.completed[slotId];
             p.completed[slotId] = next;
             if (next) delete p.deferred[slotId];
-            if (!next) delete p.earlyFullCredit[slotId];
+            if (!next) {
+                const prevCred = p.earlyFullCredit && Number(p.earlyFullCredit[slotId] || 0);
+                if (prevCred > 0) {
+                    const built = buildDaySlots(activeDate);
+                    const slotObj = built.slots.find(x => x.id === slotId);
+                    if (slotObj && slotObj.end === slotObj.start) {
+                        writeSlotTime(activeDate, slotObj, slotObj.start, Math.min(DAY_MAX_MINS, slotObj.start + prevCred));
+                    }
+                }
+                delete p.earlyFullCredit[slotId];
+            }
             persistState(); renderAll();
 
             if (next) {
@@ -3848,7 +3858,9 @@
             document.getElementById("sm-id").value = ex ? ex.id : "";
             document.getElementById("slot-modal-title").textContent = ex ? "Edit Schedule Slot" : "Add Custom Slot";
             document.getElementById("sm-start").value = ex ? fromStudyMins(ex.start) : "15:00";
-            document.getElementById("sm-end").value = ex ? fromStudyMins(ex.end) : "16:00";
+            const earlyCred = (ex && state.dayProgress[activeDate] && state.dayProgress[activeDate].earlyFullCredit) ? Number(state.dayProgress[activeDate].earlyFullCredit[ex.id] || 0) : 0;
+            const displayEnd = ex ? (ex.end > ex.start ? ex.end : Math.min(DAY_MAX_MINS, ex.start + (earlyCred || 15))) : toStudyMins("16:00");
+            document.getElementById("sm-end").value = fromStudyMins(displayEnd);
             document.getElementById("sm-type").value = ex ? ex.type : "study";
             document.getElementById("sm-title").value = ex ? ex.title : "";
             document.getElementById("sm-desc").value = ex ? ex.desc : "";
@@ -3896,6 +3908,10 @@
                     ov.slotEdits[id] = { start: st, end: en, type, title, desc };
                 }
 
+                // Clear stale earlyFullCredit if user manually resized this slot
+                if (state.dayProgress[activeDate] && state.dayProgress[activeDate].earlyFullCredit) {
+                    delete state.dayProgress[activeDate].earlyFullCredit[id];
+                }
                 // Auto-cascade following slots when end time changed!
                 const adjusted = applyIntraDayCascade(activeDate, id, oldEnd, en, cascadeMode);
 
@@ -4107,27 +4123,33 @@
         window.openHelpModal = () => document.getElementById("help-modal").classList.add("open");
         window.closeHelpModal = () => document.getElementById("help-modal").classList.remove("open");
 
-        // MODAL 3: FINISHED EARLY (100% TARGET CREDIT + EARNED BONUS WINDOW)
+        // MODAL 3: FINISHED EARLY / DONE AHEAD (100% TARGET CREDIT + EARNED BONUS WINDOW)
         window.openEarlyModal = (slotId) => {
             const built = buildDaySlots(activeDate);
             const s = built.slots.find(x => x.id === slotId);
             if (!s) return;
+            const dur = Math.max(0, s.end - s.start);
             const nowM = getActiveStudyNow().mins;
-            const suggest = (nowM > s.start && nowM < s.end) ? nowM : Math.max(s.start + 15, s.end - 30);
+            const suggest = (nowM > s.start && nowM < s.end) ? nowM : Math.max(s.start + 1, Math.min(s.end - 1, Math.floor((s.start + s.end) / 2)));
             document.getElementById("early-slot-id").value = slotId;
-            document.getElementById("early-info").textContent = `Block: ${s.title} (${fmt12(s.start)} - ${fmt12(s.end)})`;
+            document.getElementById("early-info").textContent = `Block: ${s.title} (${fmt12(s.start)} - ${fmt12(s.end)} · ${fmtDur(dur)})`;
+            const hint = document.getElementById("early-ahead-hint");
+            if (hint) hint.textContent = `Credits full ${fmtDur(dur)} now & unlocks ${fmt12(s.start)}-${fmt12(s.end)} as Earned Bonus Window`;
             document.getElementById("early-finish-time").value = fromStudyMins(suggest);
             document.getElementById("early-modal").classList.add("open");
         };
         window.closeEarlyModal = () => document.getElementById("early-modal").classList.remove("open");
 
-        window.saveEarlyModal = () => {
+        window.saveEarlyModal = (isDoneAhead = false) => {
             const slotId = document.getElementById("early-slot-id").value;
-            const actualEnd = toStudyMins(document.getElementById("early-finish-time").value);
             const built = buildDaySlots(activeDate);
             const s = built.slots.find(x => x.id === slotId);
             if (!s) return;
-            if (actualEnd <= s.start || actualEnd >= s.end) return showToast("Finish time must be between Start and Scheduled End.", "err");
+
+            const actualEnd = isDoneAhead ? s.start : toStudyMins(document.getElementById("early-finish-time").value);
+            if (!isDoneAhead && (actualEnd <= s.start || actualEnd >= s.end)) {
+                return showToast("Finish time must be between Start and Scheduled End (or tap Already Done Ahead).", "err");
+            }
 
             const saved = s.end - actualEnd;
             const fullPlanned = Math.max(0, s.end - s.start);
@@ -4141,7 +4163,7 @@
             } else {
                 ov.slotEdits[slotId] = { ...(ov.slotEdits[slotId] || {}), start: s.start, end: actualEnd };
             }
-            // Spawn Earned Bonus Window for the saved time!
+            // Spawn Earned Bonus Window for the saved time (unchecked until actually studied!)
             ov.customSlots.push({
                 id: "earned_" + Date.now(),
                 start: actualEnd,
@@ -4154,10 +4176,14 @@
             const p = ensureDayProgress(activeDate);
             p.completed[slotId] = true;
             p.earlyFullCredit[slotId] = fullPlanned; // 100% credit -> 0m deficit!
-            appendChangeLog(`Finished '${s.title}' ${fmtDur(saved)} early (100% credited + Bonus Window)`);
+            appendChangeLog(isDoneAhead
+                ? `Completed '${s.title}' ahead of schedule (${fmtDur(fullPlanned)} credited + ${fmtDur(saved)} Bonus Window)`
+                : `Finished '${s.title}' ${fmtDur(saved)} early (100% credited + Bonus Window)`);
             window.closeEarlyModal();
             persistState(); renderAll();
-            showToast(`Finished ${fmtDur(saved)} early! Bonus Window unlocked.`, "ok");
+            showToast(isDoneAhead
+                ? `Done ahead! Full ${fmtDur(saved)} Bonus Window unlocked.`
+                : `Finished ${fmtDur(saved)} early! Bonus Window unlocked.`, "ok");
         };
 
         // MODAL 7: SKIP / CONVERT OUTING
