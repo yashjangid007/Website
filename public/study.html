@@ -210,10 +210,11 @@
         /* Layout */
         .today-grid {
             display: grid;
-            grid-template-columns: 1.58fr 0.92fr;
+            grid-template-columns: minmax(0, 1.58fr) minmax(0, 0.92fr);
             gap: 18px;
             align-items: start;
         }
+        .today-grid > *, .two-col-equal > * { min-width: 0; }
         .st-card {
             background: var(--bg-surface);
             border: 1px solid var(--border-hairline);
@@ -440,29 +441,109 @@
         .tl-slot.type-freed, .tl-slot.type-bonus { border-left-color: var(--st-freed); background: #0a161c; }
         .tl-slot.type-freed::before, .tl-slot.type-bonus::before { border-color: var(--st-freed); }
 
-        .tl-slot.is-now { border-color: var(--accent); background: #101c2e; box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25); }
-        .tl-slot.is-now::before { background: var(--accent); box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.22); }
-        .tl-slot.is-done { opacity: 0.72; border-left-color: var(--st-break); }
-        .tl-slot.is-done .tl-title { text-decoration: line-through; color: var(--text-secondary); }
-        .tl-slot.is-deferred { opacity: 0.55; border-style: dashed; border-left-color: var(--st-backlog); }
+        /* 4-State Timeline Visuals: Live > Upcoming > Past-Unmarked > Ended/Done */
+        .tl-slot.is-past-ended {
+            opacity: 0.42;
+            background: #05080f;
+            border-color: rgba(148, 163, 184, 0.1);
+            border-left-color: #334155;
+        }
+        .tl-slot.is-past-ended:hover { opacity: 0.72; }
+        .tl-slot.is-past-ended::before {
+            background: #1e293b;
+            border-color: #475569;
+            box-shadow: none;
+        }
+        .tl-slot.is-past-ended .tl-title {
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+        .tl-slot.is-past-ended .tl-time { color: var(--text-muted); }
+
+        .tl-slot.is-past-unmarked {
+            opacity: 0.78;
+            background: #0d0e15;
+            border-color: rgba(245, 158, 11, 0.32);
+            border-left-color: var(--st-exam);
+        }
+        .tl-slot.is-past-unmarked::before {
+            background: #451a03;
+            border-color: var(--st-exam);
+        }
+
+        .tl-slot.is-done {
+            opacity: 0.48;
+            background: #060c0f;
+            border-color: rgba(34, 197, 94, 0.2);
+            border-left-color: #16a34a;
+        }
+        .tl-slot.is-done:hover { opacity: 0.78; }
+        .tl-slot.is-done::before {
+            background: #16a34a;
+            border-color: #22c55e;
+            box-shadow: none;
+        }
+        .tl-slot.is-done .tl-title {
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+        .tl-slot.is-done .tl-time { color: #86efac; opacity: 0.75; }
+
+        .tl-slot.is-deferred {
+            opacity: 0.46;
+            background: #0b080d;
+            border-style: dashed;
+            border-left-color: var(--st-backlog);
+        }
+        .tl-slot.is-deferred::before { background: #450a0a; border-color: #7f1d1d; }
+        .tl-slot.is-deferred .tl-title { text-decoration: line-through; color: var(--text-muted); }
+
+        /* Strictly ONE Active LIVE Slot (always wins specificity) */
+        .tl-slot.is-now {
+            opacity: 1 !important;
+            border-color: var(--accent) !important;
+            background: #0f1d32 !important;
+            box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35), 0 8px 24px rgba(0, 0, 0, 0.45);
+        }
+        .tl-slot.is-now::before {
+            background: var(--accent) !important;
+            border-color: #e0f2fe !important;
+            box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.28) !important;
+        }
+        .tl-slot.is-now .tl-title { text-decoration: none; color: #f8fafc; }
 
         .tl-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-        .tl-left { display: flex; align-items: flex-start; gap: 9px; flex: 1; min-width: 0; }
+        .tl-left { display: flex; align-items: flex-start; gap: 10px; flex: 1; min-width: 0; }
         .tl-check {
-            width: 19px;
-            height: 19px;
-            margin-top: 2px;
-            border-radius: 5px;
-            border: 1.5px solid rgba(148, 163, 184, 0.45);
-            background: var(--bg-canvas);
+            width: 20px !important;
+            height: 20px !important;
+            min-width: 20px !important;
+            min-height: 20px !important;
+            padding: 0 !important;
+            margin: 2px 0 0 0 !important;
+            border-radius: 5px !important;
+            border: 1.5px solid rgba(148, 163, 184, 0.5) !important;
+            background: #060a12 !important;
             cursor: pointer;
-            display: inline-flex;
+            display: inline-flex !important;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
-            color: #050a12;
+            color: #050a12 !important;
+            box-shadow: none !important;
+            transform: none !important;
+            transition: border-color 0.16s ease, background-color 0.16s ease;
         }
-        .tl-check.checked { background: var(--st-break); border-color: var(--st-break); }
+        .tl-check:hover { border-color: var(--accent) !important; background: rgba(56, 189, 248, 0.12) !important; }
+        .tl-check.checked {
+            background: var(--st-break) !important;
+            border-color: var(--st-break) !important;
+            color: #050a12 !important;
+        }
+        .tl-tag.ended-tag { background: rgba(148, 163, 184, 0.12); color: #94a3b8; }
+        .tl-tag.timeup-tag { background: rgba(245, 158, 11, 0.2); color: #fcd34d; font-weight: 600; }
+        .tl-mini-btn.amber { border-color: rgba(245, 158, 11, 0.5) !important; color: #fcd34d !important; }
+        .tl-mini-btn.cyan { border-color: rgba(56, 189, 248, 0.48) !important; color: #7dd3fc !important; }
         .tl-time-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 3px; }
         .tl-time { font-family: 'JetBrains Mono', monospace; font-size: 0.73rem; color: var(--accent); font-weight: 600; }
         .tl-dur { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--text-muted); background: rgba(255,255,255,0.04); padding: 1px 6px; border-radius: 4px; }
@@ -522,7 +603,7 @@
         .bal-v.pos { color: var(--st-break); }
         .bal-v.neg { color: var(--st-backlog); }
 
-        .timer-display { font-family: 'JetBrains Mono', monospace; font-size: 2.15rem; font-weight: 700; color: var(--text-primary); letter-spacing: 0.03em; text-align: center; padding: 10px 0 8px 0; }
+        .timer-display { font-family: 'JetBrains Mono', monospace; font-size: clamp(1.55rem, 2.6vw, 2.15rem); font-weight: 700; color: var(--text-primary); letter-spacing: 0.03em; text-align: center; padding: 10px 0 8px 0; }
         .timer-mode-row, .timer-btn-row { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
         .timer-mode-row { margin-bottom: 8px; }
 
@@ -708,6 +789,7 @@
                     <span id="today-delta-chip" class="metric-chip clickable" onclick="window.openLedgerModal()" title="View Time Bank Ledger">Today: <strong>0m</strong></span>
                     <span id="cum-balance-chip" class="metric-chip clickable" onclick="window.openLedgerModal()" title="Total Cumulative Deficit/Surplus (Click for Breakdown)">Bank: <strong>0m</strong></span>
                     <span id="backlog-count-chip" class="metric-chip">Queue: <strong>0</strong></span>
+                    <button type="button" class="metric-chip clickable" onclick="window.openHelpModal()" title="How Auto-Cascade, Deficit & Features Work" style="padding:5px 9px !important; box-shadow:none !important; transform:none !important;">?</button>
                 </div>
             </div>
 
@@ -779,7 +861,7 @@
                         <div class="quick-action-strip">
                             <button type="button" class="icon-btn accent-outline" onclick="window.openExtraModal()">+ Extra / Late Night</button>
                             <button type="button" class="icon-btn success-outline" onclick="window.openPullModal()">Pull Future Block</button>
-                            <button type="button" class="icon-btn danger-outline" onclick="window.openHomeworkModal()">+ Home Work / Lost Time</button>
+                            <button type="button" class="icon-btn danger-outline" onclick="window.openHomeworkModal()">+ Distraction / Home Work</button>
                             <button type="button" class="icon-btn" onclick="window.openSlotModal(null)">+ Custom Slot</button>
                             <button type="button" id="undo-ripple-btn" class="icon-btn warn-outline" style="display:none;" onclick="window.undoLastRipple()">Undo Ripple</button>
                         </div>
@@ -832,6 +914,7 @@
                         </div>
 
                         <!-- DYNAMIC ALERTS -->
+                        <div id="overlap-alert" class="alert-strip" style="display:none;"></div>
                         <div id="collision-alert" class="alert-strip" style="display:none;"></div>
                         <div id="freed-alert-strip" class="alert-strip freed-strip" style="display:none;"></div>
                         <div id="pinned-backlog-strip" class="alert-strip backlog-strip" style="display:none;"></div>
@@ -1087,18 +1170,26 @@
         </section>
     </main>
 
-    <!-- MODAL 1: EDIT / ADD SLOT (SUPPORTS POST-MIDNIGHT UP TO 03:00 +1) -->
+    <!-- MODAL 1: EDIT / ADD SLOT (WITH AUTO-CASCADE TO FOLLOWING SLOTS) -->
     <div id="slot-modal" class="st-modal-overlay" onclick="window.closeSlotModal()">
         <div class="st-modal" onclick="event.stopPropagation()">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
                 <h3 id="slot-modal-title" style="margin:0; font-size:1.06rem;">Edit Schedule Slot</h3>
                 <button type="button" class="tl-mini-btn" onclick="window.closeSlotModal()">ESC</button>
             </div>
-            <p class="mono-meta" style="margin-bottom:8px;">Times from 00:00 to 03:00 count as Late Night (+1) on this same study day. Shortening a study block automatically logs lost minutes to Deficit.</p>
+            <p class="mono-meta" style="margin-bottom:8px;">Times 00:00-03:00 count as Late Night (+1). Auto-Adjust automatically shifts or trims the next slot so nothing overlaps.</p>
             <input type="hidden" id="sm-id">
             <div class="form-grid">
                 <div><label class="field-lbl">Start Time</label><input type="time" id="sm-start"></div>
                 <div><label class="field-lbl">End Time</label><input type="time" id="sm-end"></div>
+            </div>
+            <div id="sm-cascade-wrap">
+                <label class="field-lbl">When End Time Changes (Auto-Adjust Next Slots)</label>
+                <select id="sm-cascade" style="width:100%;">
+                    <option value="trim_next">Auto-Trim Next Slot (Keep anchors fixed, updates Deficit)</option>
+                    <option value="shift_chain">Auto-Shift Following Slots (Keep study lengths until Coaching/Exam)</option>
+                    <option value="none">This Slot Only (Manual)</option>
+                </select>
             </div>
             <label class="field-lbl">Block Type</label>
             <select id="sm-type" style="width:100%;">
@@ -1108,39 +1199,50 @@
                 <option value="travel">Commute / Travel Buffer</option>
                 <option value="exam">Exam / Practical</option>
                 <option value="break">Break / Outing / Meals</option>
-                <option value="homework">Home Work / Interruption</option>
+                <option value="homework">Distraction / Home Work / Interruption</option>
             </select>
             <label class="field-lbl">Title</label>
             <input type="text" id="sm-title" style="width:100%;" placeholder="e.g. Study Block 1">
             <label class="field-lbl">Task / Chapter Details</label>
             <textarea id="sm-desc" rows="2" style="width:100%;" placeholder="Specific chapters, NCERT questions, or notes..."></textarea>
             <div style="display:flex; gap:8px; margin-top:14px; flex-wrap:wrap;">
-                <button type="button" onclick="window.saveSlotModal()" style="flex:1;">Save &amp; Sync</button>
+                <button type="button" onclick="window.saveSlotModal()" style="flex:1;">Save &amp; Auto-Adjust</button>
                 <button type="button" id="sm-delete-btn" class="icon-btn danger-outline" onclick="window.deleteSlotFromModal()">Delete</button>
                 <button type="button" class="secondary-btn" onclick="window.closeSlotModal()">Cancel</button>
             </div>
         </div>
     </div>
 
-    <!-- MODAL 2: HOME WORK / INTERRUPTION CARVER -->
+    <!-- MODAL 2: DISTRACTION / HOME WORK CARVER -->
     <div id="hw-modal" class="st-modal-overlay" onclick="window.closeHomeworkModal()">
         <div class="st-modal" onclick="event.stopPropagation()">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-                <h3 style="margin:0; font-size:1.06rem;">Log Home Work / Unplanned Interruption</h3>
+                <h3 style="margin:0; font-size:1.06rem;">Log Distraction / Home Work</h3>
                 <button type="button" class="tl-mini-btn" onclick="window.closeHomeworkModal()">ESC</button>
             </div>
-            <p class="mono-meta" style="margin-bottom:8px;">Automatically carves overlap out of any Study Block, adds the exact lost minutes to your cumulative Deficit, and keeps your timeline honest.</p>
+            <div class="slot-preset-row" style="margin-bottom:8px;">
+                <button type="button" class="preset-pill" onclick="document.getElementById('hw-title').value='DISTRACTION'">Distraction</button>
+                <button type="button" class="preset-pill" onclick="document.getElementById('hw-title').value='Phone / Scroll'">Phone</button>
+                <button type="button" class="preset-pill" onclick="document.getElementById('hw-title').value='Home Work'">Home Work</button>
+                <button type="button" class="preset-pill" onclick="document.getElementById('hw-title').value='Family Errand'">Errand</button>
+                <button type="button" class="preset-pill" onclick="document.getElementById('hw-title').value='Unplanned Rest'">Rest</button>
+            </div>
             <label class="field-lbl">What came up?</label>
-            <input type="text" id="hw-title" style="width:100%;" placeholder="e.g. Family errand / Home work / Guest visit">
+            <input type="text" id="hw-title" style="width:100%;" placeholder="e.g. Distraction / Family errand / Home work">
             <div class="form-grid">
                 <div><label class="field-lbl">Start Time</label><input type="time" id="hw-start"></div>
                 <div><label class="field-lbl">End Time</label><input type="time" id="hw-end"></div>
             </div>
-            <label style="display:flex; align-items:center; gap:8px; font-size:0.82rem; color:var(--text-secondary); margin:8px 0 14px 0; cursor:pointer;">
+            <label class="field-lbl">How should following slots adjust?</label>
+            <select id="hw-cascade" style="width:100%; margin-bottom:8px;">
+                <option value="trim_next">Trim Overlapping Study Block (Logs exact lost mins to Deficit)</option>
+                <option value="shift_chain">Push Study &amp; Break Later (Absorb from Breaks before Coaching/Exam)</option>
+            </select>
+            <label style="display:flex; align-items:center; gap:8px; font-size:0.82rem; color:var(--text-secondary); margin:6px 0 14px 0; cursor:pointer;">
                 <input type="checkbox" id="hw-queue-backlog" checked> Also add displaced study topic to Topic Backlog Queue
             </label>
             <div style="display:flex; gap:8px;">
-                <button type="button" onclick="window.saveHomeworkModal()" style="flex:1;">Carve &amp; Log Deficit</button>
+                <button type="button" onclick="window.saveHomeworkModal()" style="flex:1;">Log &amp; Adjust Timeline</button>
                 <button type="button" class="secondary-btn" onclick="window.closeHomeworkModal()">Cancel</button>
             </div>
         </div>
@@ -1311,6 +1413,34 @@
             <div style="display:flex; gap:8px; margin-top:12px;">
                 <button type="button" onclick="window.saveBacklogModal()" style="flex:1;">Add to Queue</button>
                 <button type="button" class="secondary-btn" onclick="window.closeBacklogModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 10: QUICK HELP & SMART WORKFLOW GUIDE -->
+    <div id="help-modal" class="st-modal-overlay" onclick="window.closeHelpModal()">
+        <div class="st-modal" onclick="event.stopPropagation()">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <h3 style="margin:0; font-size:1.06rem;">Study Command — Quick Guide</h3>
+                <button type="button" class="tl-mini-btn" onclick="window.closeHelpModal()">ESC</button>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:10px; font-size:0.82rem; color:var(--text-secondary); line-height:1.55;">
+                <div style="background:var(--st-muted-bg); border:1px solid var(--border-hairline); border-radius:8px; padding:10px 12px;">
+                    <strong style="color:var(--accent);">1. Auto-Cascade Timings (No Manual Domino Edits)</strong><br>
+                    When you extend or shorten a Distraction, Break, or Study block (via <code>Edit</code> or the live <code>+5m / +15m / End Now</code> buttons), the next slot updates automatically. Choose <strong>Auto-Trim Next</strong> to keep fixed anchors and log deficit, or <strong>Auto-Shift Chain</strong> to push subsequent slots while preserving study duration (stops safely before Coaching/Exams).
+                </div>
+                <div style="background:var(--st-muted-bg); border:1px solid var(--border-hairline); border-radius:8px; padding:10px 12px;">
+                    <strong style="color:var(--st-break);">2. Timeline States &amp; Early Finish</strong><br>
+                    Only <strong>one</strong> active slot glows <code>LIVE</code>. Ended breaks/distractions automatically dim and strike out; finished study slots dim green; past unchecked study slots flag <code>TIME UP</code> so you never forget to tick them. Tap <strong>Early</strong> if you finish a topic ahead of time to get 100% credit + an Earned Bonus Window.
+                </div>
+                <div style="background:var(--st-muted-bg); border:1px solid var(--border-hairline); border-radius:8px; padding:10px 12px;">
+                    <strong style="color:var(--st-exam);">3. Cumulative Time Bank &amp; Late Night (+1)</strong><br>
+                    Deficits and Surpluses roll over every day until recovered (click the <code>Bank</code> chip for the full daily ledger). Extend past 11:15 PM up to <strong>03:00 AM (+1)</strong> using <code>+ Extra / Late Night</code>—tag a CBSE chapter to automatically trim or free up that chapter on future days.
+                </div>
+                <div style="background:var(--st-muted-bg); border:1px solid var(--border-hairline); border-radius:8px; padding:10px 12px;">
+                    <strong style="color:var(--st-freed);">4. Pull Future Block &rarr; FREE &rarr; Ripple</strong><br>
+                    Pulling a block from tomorrow marks tomorrow's slot <code>FREE</code> first, then lets you choose: Auto-Ripple Phase Forward (with 1-click Undo), Reward Break, Extra Mock (weakest subject), or Weak-Chapter Repair.
+                </div>
             </div>
         </div>
     </div>
@@ -2511,47 +2641,106 @@
             // Daily note
             if (!preserveInputs) document.getElementById("daily-note-input").value = ov.note || "";
 
-            // Render Linear Timeline
+            // Detect any slot overlaps on this day and offer 1-click Auto-Fix
+            let overlapCount = 0;
+            for (let i = 0; i < built.slots.length - 1; i++) {
+                if (built.slots[i].end > built.slots[i + 1].start) overlapCount++;
+            }
+            const ovEl = document.getElementById("overlap-alert");
+            if (overlapCount > 0) {
+                ovEl.style.display = "flex";
+                ovEl.innerHTML = `
+                    <div><strong>${overlapCount} Slot Overlap${overlapCount > 1 ? "s" : ""} Detected:</strong> Some timings collide on today's timeline.</div>
+                    <button type="button" class="icon-btn accent-outline" onclick="window.autoFixDayOverlaps()">Auto-Snap &amp; Fix Overlaps</button>`;
+            } else ovEl.style.display = "none";
+
+            // Render Linear Timeline (Strictly ONE LIVE slot + 4-state ended/done dimming)
             const nowInfo = getActiveStudyNow();
             const isRealToday = activeDate === nowInfo.ymd;
+            const isPastDate = activeDate < nowInfo.ymd;
             const nowMins = nowInfo.mins;
+
+            // Enforce strictly ONE active LIVE slot (even if two slots temporarily overlap)
+            let liveSlotId = null;
+            if (isRealToday) {
+                const activeCands = built.slots.filter(s => nowMins >= s.start && nowMins < s.end);
+                if (activeCands.length > 0) {
+                    const nonTravel = activeCands.filter(s => s.type !== "travel");
+                    const pickPool = nonTravel.length ? nonTravel : activeCands;
+                    liveSlotId = pickPool[pickPool.length - 1].id;
+                }
+            }
 
             document.getElementById("linear-timeline-mount").innerHTML = built.slots.map(s => {
                 const dur = Math.max(0, s.end - s.start);
                 const isStudy = isTrackableStudy(s.type);
                 const isDone = Boolean(prog.completed && prog.completed[s.id]);
                 const isDef = Boolean(prog.deferred && prog.deferred[s.id]);
-                const isNow = isRealToday && nowMins >= s.start && nowMins < s.end;
+                const isNow = s.id === liveSlotId;
+                const isElapsed = !isNow && (isPastDate || (isRealToday && nowMins >= s.end));
+                const isPastEnded = isElapsed && (!isStudy || isDone || isDef);
+                const isPastUnmarked = isElapsed && isStudy && !isDone && !isDef;
                 const nowPct = isNow ? Math.min(100, Math.round(((nowMins - s.start) / Math.max(1, dur)) * 100)) : 0;
                 const isOutingSlot = s.id === "outing" || s.id === "sun_free";
 
                 const checkHTML = isStudy
-                    ? `<button type="button" class="tl-check ${isDone ? "checked" : ""}" onclick="window.toggleSlotDone('${s.id}', ${dur})" title="Mark Complete">${isDone ? `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>` : ""}</button>`
+                    ? `<button type="button" class="tl-check ${isDone ? "checked" : ""}" onclick="window.toggleSlotDone('${s.id}', ${dur})" title="${isDone ? "Completed (Click to undo)" : "Mark Complete"}">${isDone ? `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>` : ""}</button>`
                     : "";
 
                 const actions = [];
+                // Live quick controls on the currently running slot
+                if (isNow && !["coaching", "exam", "travel"].includes(s.type)) {
+                    if (s.type === "homework" || s.type === "break") {
+                        actions.push(`<button type="button" class="tl-mini-btn cyan" onclick="window.quickExtendSlot('${s.id}', 5)" title="Extend +5m & auto-adjust next">+5m</button>`);
+                        actions.push(`<button type="button" class="tl-mini-btn cyan" onclick="window.quickExtendSlot('${s.id}', 15)" title="Extend +15m & auto-adjust next">+15m</button>`);
+                        if (nowMins > s.start && nowMins < s.end - 1) {
+                            actions.push(`<button type="button" class="tl-mini-btn green" onclick="window.quickEndSlotNow('${s.id}')" title="End now & return remaining time to next slot">End Now</button>`);
+                        }
+                    } else if (s.type === "study" && !isDone) {
+                        actions.push(`<button type="button" class="tl-mini-btn cyan" onclick="window.quickExtendSlot('${s.id}', 15)" title="Extend +15m & shift next">+15m</button>`);
+                    }
+                }
+                if (isPastUnmarked) {
+                    actions.push(`<button type="button" class="tl-mini-btn green" onclick="window.toggleSlotDone('${s.id}', ${dur})">Mark Done</button>`);
+                }
                 if (s.type === "freed" && s.planKey) {
                     actions.push(`<button type="button" class="tl-mini-btn teal" onclick="window.openFreedModal('${activeDate}', '${s.planKey}')">Decide</button>`);
                 }
-                if (isOutingSlot && s.type === "break") {
+                if (isOutingSlot && s.type === "break" && !isElapsed) {
                     actions.push(`<button type="button" class="tl-mini-btn green" onclick="window.openOutingModal('${s.id}')">Skip / Convert</button>`);
                 }
-                if (s.type === "study" && !isDone && !isDef) {
+                if (s.type === "study" && !isDone && !isDef && !isElapsed) {
                     actions.push(`<button type="button" class="tl-mini-btn green" onclick="window.openEarlyModal('${s.id}')">Early</button>`);
+                    actions.push(`<button type="button" class="tl-mini-btn" onclick="window.deferSlotToBacklog('${s.id}')">Defer</button>`);
+                }
+                if (isPastUnmarked) {
                     actions.push(`<button type="button" class="tl-mini-btn" onclick="window.deferSlotToBacklog('${s.id}')">Defer</button>`);
                 }
                 actions.push(`<button type="button" class="tl-mini-btn" onclick="window.openSlotModal('${s.id}')">Edit</button>`);
 
                 const extraBadges = [];
                 if (isNow) extraBadges.push(`<span class="tl-tag now-tag">LIVE (${fmtDur(s.end - nowMins)} left)</span>`);
+                else if (isDone) extraBadges.push(`<span class="tl-tag pos-tag">DONE</span>`);
+                else if (isPastEnded && !isDef) extraBadges.push(`<span class="tl-tag ended-tag">ENDED</span>`);
+                else if (isPastUnmarked) extraBadges.push(`<span class="tl-tag timeup-tag">TIME UP</span>`);
+
                 if (s.type === "freed") extraBadges.push(`<span class="tl-tag freed-tag">FREE SLOT</span>`);
                 if (s.type === "bonus") extraBadges.push(`<span class="tl-tag pos-tag">PURE SURPLUS</span>`);
                 if (s.shrinkLoss > 0) extraBadges.push(`<span class="tl-tag neg-tag">-${fmtDur(s.shrinkLoss)} DEFICIT</span>`);
                 if (isDef) extraBadges.push(`<span class="tl-tag neg-tag">DEFERRED</span>`);
                 if (s.badge) extraBadges.push(`<span class="tl-tag pos-tag">${escapeHTML(s.badge)}</span>`);
 
+                const stateClasses = [
+                    `type-${s.type}`,
+                    isNow ? "is-now" : "",
+                    isDone ? "is-done" : "",
+                    isDef ? "is-deferred" : "",
+                    (isPastEnded && !isDone && !isDef) ? "is-past-ended" : "",
+                    isPastUnmarked ? "is-past-unmarked" : ""
+                ].filter(Boolean).join(" ");
+
                 return `
-                    <div class="tl-slot type-${s.type} ${isNow ? "is-now" : ""} ${isDone ? "is-done" : ""} ${isDef ? "is-deferred" : ""}" data-slot-id="${s.id}" data-start="${s.start}" data-end="${s.end}">
+                    <div class="tl-slot ${stateClasses}" data-slot-id="${s.id}" data-start="${s.start}" data-end="${s.end}">
                         <div class="tl-top">
                             <div class="tl-left">
                                 ${checkHTML}
@@ -2933,7 +3122,229 @@
             }
         };
 
-        // MODAL 1: EDIT / ADD SLOT (WITH SHRINK-DEFICIT DETECTION)
+        // =========================================================================
+        // INTRA-DAY AUTO-CASCADE ENGINE (NEVER LEAVES OVERLAPS OR DEAD GAPS)
+        // =========================================================================
+        function isFixedAnchorType(t) { return t === "coaching" || t === "travel" || t === "exam"; }
+
+        function writeSlotTime(dateStr, slotObj, newStart, newEnd) {
+            const ov = ensureDayOverride(dateStr);
+            if (!ov.slotEdits) ov.slotEdits = {};
+            if (!Array.isArray(ov.customSlots)) ov.customSlots = [];
+            if (!Array.isArray(ov.deletedIds)) ov.deletedIds = [];
+
+            if (newEnd <= newStart) {
+                if (slotObj.isCustom) ov.customSlots = ov.customSlots.filter(c => c.id !== slotObj.id);
+                else if (!ov.deletedIds.includes(slotObj.id)) ov.deletedIds.push(slotObj.id);
+                return;
+            }
+            if (slotObj.isCustom) {
+                const idx = ov.customSlots.findIndex(c => c.id === slotObj.id);
+                if (idx !== -1) ov.customSlots[idx] = { ...ov.customSlots[idx], start: newStart, end: newEnd };
+            } else {
+                ov.slotEdits[slotObj.id] = {
+                    ...(ov.slotEdits[slotObj.id] || {}),
+                    start: newStart,
+                    end: newEnd,
+                    type: slotObj.type,
+                    title: slotObj.title,
+                    desc: slotObj.desc
+                };
+            }
+        }
+
+        // Cascades following flexible slots after `editedId` moved its end from `oldEnd` to `newEnd`
+        function applyIntraDayCascade(dateStr, editedId, oldEnd, newEnd, mode) {
+            if (mode === "none" || oldEnd === newEnd) return 0;
+            const built = buildDaySlots(dateStr);
+            const slots = built.slots;
+            const eIdx = slots.findIndex(s => s.id === editedId);
+            if (eIdx === -1) return 0;
+            const delta = newEnd - oldEnd;
+            let touched = 0;
+
+            if (mode === "trim_next") {
+                // Find the next immediately adjacent flexible slot(s) and adjust their start to newEnd
+                let cursor = newEnd;
+                for (let i = eIdx + 1; i < slots.length; i++) {
+                    const nxt = slots[i];
+                    if (isFixedAnchorType(nxt.type)) break;
+
+                    if (delta > 0) {
+                        // Extended: trim/push only overlapping slots
+                        if (nxt.start < cursor) {
+                            if (nxt.end > cursor + 5) {
+                                writeSlotTime(dateStr, nxt, cursor, nxt.end);
+                                touched++;
+                                break;
+                            } else {
+                                // Entirely swallowed -> push it after cursor or remove if break
+                                if (nxt.type === "break") {
+                                    writeSlotTime(dateStr, nxt, cursor, cursor);
+                                    touched++;
+                                } else {
+                                    const d = nxt.end - nxt.start;
+                                    writeSlotTime(dateStr, nxt, cursor, Math.min(DAY_MAX_MINS, cursor + d));
+                                    cursor = Math.min(DAY_MAX_MINS, cursor + d);
+                                    touched++;
+                                }
+                            }
+                        } else break;
+                    } else {
+                        // Shortened: pull the immediately adjacent next slot backward to reclaim time!
+                        if (Math.abs(nxt.start - oldEnd) <= 5) {
+                            writeSlotTime(dateStr, nxt, newEnd, nxt.end);
+                            touched++;
+                        }
+                        break;
+                    }
+                }
+                return touched;
+            }
+
+            if (mode === "shift_chain") {
+                // Collect flexible slots after editedId up to the next Fixed Anchor (Coaching / Travel / Exam)
+                const chain = [];
+                let hardLimit = DAY_MAX_MINS;
+                for (let i = eIdx + 1; i < slots.length; i++) {
+                    const s = slots[i];
+                    if (isFixedAnchorType(s.type)) {
+                        hardLimit = s.start;
+                        break;
+                    }
+                    // Only chain contiguous/overlapping slots (within 10m gap of previous)
+                    const prevEnd = chain.length ? chain[chain.length - 1].end : oldEnd;
+                    if (delta < 0 && s.start - prevEnd > 10) break;
+                    if (delta > 0 && chain.length === 0 && s.start >= newEnd) break;
+                    chain.push({ ...s });
+                }
+                if (chain.length === 0) return 0;
+
+                if (delta > 0) {
+                    // Push forward cleanly, compressing break buffers first if we hit hardLimit
+                    let cursor = newEnd;
+                    const proposed = chain.map(s => {
+                        const dur = s.end - s.start;
+                        const ns = Math.max(s.start, cursor);
+                        const ne = ns + dur;
+                        cursor = ne;
+                        return { orig: s, start: ns, end: ne };
+                    });
+                    let overflow = Math.max(0, cursor - hardLimit);
+                    // Step 1: Absorb overflow from Breaks first (preserve Study hours!)
+                    if (overflow > 0) {
+                        for (let i = proposed.length - 1; i >= 0 && overflow > 0; i--) {
+                            if (proposed[i].orig.type === "break") {
+                                const dur = proposed[i].end - proposed[i].start;
+                                const cut = Math.min(overflow, Math.max(0, dur - 5));
+                                if (cut > 0) {
+                                    proposed[i].end -= cut;
+                                    overflow -= cut;
+                                }
+                            }
+                        }
+                    }
+                    // Step 2: If still overflowing into Coaching/Exam, trim from last flexible study slot
+                    if (overflow > 0) {
+                        for (let i = proposed.length - 1; i >= 0 && overflow > 0; i--) {
+                            const dur = proposed[i].end - proposed[i].start;
+                            const cut = Math.min(overflow, Math.max(0, dur - 15));
+                            if (cut > 0) {
+                                proposed[i].end -= cut;
+                                overflow -= cut;
+                            }
+                        }
+                    }
+                    // Re-pack contiguously from newEnd
+                    let pack = newEnd;
+                    proposed.forEach(item => {
+                        const dur = Math.max(0, item.end - item.start);
+                        const ns = Math.min(hardLimit, pack);
+                        const ne = Math.min(hardLimit, ns + dur);
+                        pack = ne;
+                        writeSlotTime(dateStr, item.orig, ns, ne);
+                        touched++;
+                    });
+                } else {
+                    // Pulled earlier: shift contiguous chain backward by |delta|
+                    let cursor = newEnd;
+                    chain.forEach(s => {
+                        const dur = s.end - s.start;
+                        const ns = cursor;
+                        const ne = ns + dur;
+                        cursor = ne;
+                        writeSlotTime(dateStr, s, ns, ne);
+                        touched++;
+                    });
+                }
+                return touched;
+            }
+            return 0;
+        }
+
+        // Quick +5m / +15m extend right on the LIVE card
+        window.quickExtendSlot = (slotId, addMins) => {
+            const built = buildDaySlots(activeDate);
+            const s = built.slots.find(x => x.id === slotId);
+            if (!s) return;
+            const oldEnd = s.end;
+            const newEnd = Math.min(DAY_MAX_MINS, oldEnd + addMins);
+            if (newEnd <= oldEnd) return showToast("Reached 03:00 AM (+1) cutoff.", "err");
+            writeSlotTime(activeDate, s, s.start, newEnd);
+            const mode = (s.type === "homework" || s.type === "break") ? "trim_next" : "shift_chain";
+            const adjusted = applyIntraDayCascade(activeDate, slotId, oldEnd, newEnd, mode);
+            appendChangeLog(`Extended '${s.title}' +${addMins}m -> ${fmt12(newEnd)}${adjusted ? ` (auto-adjusted ${adjusted} slot${adjusted > 1 ? "s" : ""})` : ""}`);
+            persistState(); renderAll();
+            showToast(`Extended +${addMins}m${adjusted ? " & auto-adjusted next slot" : ""}.`, "ok");
+        };
+
+        // End a live distraction/break RIGHT NOW and reclaim remaining time back into next Study slot!
+        window.quickEndSlotNow = (slotId) => {
+            const built = buildDaySlots(activeDate);
+            const s = built.slots.find(x => x.id === slotId);
+            if (!s) return;
+            const nowM = getActiveStudyNow().mins;
+            if (nowM <= s.start || nowM >= s.end) return showToast("Slot is not currently mid-way.", "info");
+            const saved = s.end - nowM;
+            const oldEnd = s.end;
+            writeSlotTime(activeDate, s, s.start, nowM);
+            const adjusted = applyIntraDayCascade(activeDate, slotId, oldEnd, nowM, "trim_next");
+            appendChangeLog(`Ended '${s.title}' early at ${fmt12(nowM)} (reclaimed +${fmtDur(saved)})`);
+            persistState(); renderAll();
+            showToast(`Ended early! Reclaimed +${fmtDur(saved)}${adjusted ? " into next slot" : ""}.`, "ok");
+        };
+
+        // 1-Click Auto-Snap & Fix Overlaps across the entire day
+        window.autoFixDayOverlaps = () => {
+            const built = buildDaySlots(activeDate);
+            const slots = built.slots;
+            let fixed = 0;
+            for (let i = 0; i < slots.length - 1; i++) {
+                const cur = slots[i];
+                const nxt = slots[i + 1];
+                if (cur.end > nxt.start) {
+                    if (isFixedAnchorType(nxt.type)) {
+                        // Trim cur to stop before fixed anchor
+                        writeSlotTime(activeDate, cur, cur.start, nxt.start);
+                        cur.end = nxt.start;
+                    } else {
+                        // Trim next flexible slot's start to cur.end
+                        const newEnd = Math.max(nxt.end, cur.end + 15);
+                        writeSlotTime(activeDate, nxt, cur.end, Math.min(DAY_MAX_MINS, newEnd));
+                        nxt.start = cur.end;
+                        nxt.end = Math.min(DAY_MAX_MINS, newEnd);
+                    }
+                    fixed++;
+                }
+            }
+            if (fixed > 0) {
+                appendChangeLog(`Auto-snapped ${fixed} overlapping slot(s) cleanly`);
+                persistState(); renderAll();
+                showToast(`Fixed ${fixed} overlap(s) cleanly.`, "ok");
+            }
+        };
+
+        // MODAL 1: EDIT / ADD SLOT (WITH AUTO-CASCADE)
         window.openSlotModal = (slotId) => {
             const built = buildDaySlots(activeDate);
             const ex = slotId ? built.slots.find(s => s.id === slotId) : null;
@@ -2945,6 +3356,12 @@
             document.getElementById("sm-title").value = ex ? ex.title : "";
             document.getElementById("sm-desc").value = ex ? ex.desc : "";
             document.getElementById("sm-delete-btn").style.display = ex ? "inline-flex" : "none";
+            const casWrap = document.getElementById("sm-cascade-wrap");
+            casWrap.style.display = ex ? "block" : "none";
+            if (ex) {
+                // Smart default: Distraction/Break -> trim_next; Study/Other -> shift_chain
+                document.getElementById("sm-cascade").value = (ex.type === "homework" || ex.type === "break") ? "trim_next" : "shift_chain";
+            }
             document.getElementById("slot-modal").classList.add("open");
         };
         window.closeSlotModal = () => document.getElementById("slot-modal").classList.remove("open");
@@ -2956,6 +3373,7 @@
             const type = document.getElementById("sm-type").value;
             const title = document.getElementById("sm-title").value.trim() || "Custom Block";
             const desc = document.getElementById("sm-desc").value.trim();
+            const cascadeMode = id ? document.getElementById("sm-cascade").value : "none";
             if (en <= st) return showToast("End time must be after Start (00:00-03:00 = late night +1).", "err");
             if (en > DAY_MAX_MINS) return showToast("Max study-day cutoff is 03:00 AM (+1).", "err");
 
@@ -2964,9 +3382,11 @@
                 if (!Array.isArray(ov.customSlots)) ov.customSlots = [];
                 ov.customSlots.push({ id: "custom_" + Date.now(), start: st, end: en, type, title, desc });
                 appendChangeLog(`Added '${title}' (${fmt12(st)}-${fmt12(en)})`);
+                showToast("Custom slot added.", "ok");
             } else {
                 const built = buildDaySlots(activeDate);
                 const prev = built.slots.find(s => s.id === id);
+                const oldEnd = prev ? prev.end : en;
                 const cIdx = (ov.customSlots || []).findIndex(c => c.id === id);
                 if (cIdx !== -1) {
                     ov.customSlots[cIdx] = { ...ov.customSlots[cIdx], start: st, end: en, type, title, desc };
@@ -2974,6 +3394,10 @@
                     if (!ov.slotEdits) ov.slotEdits = {};
                     ov.slotEdits[id] = { start: st, end: en, type, title, desc };
                 }
+
+                // Auto-cascade following slots when end time changed!
+                const adjusted = applyIntraDayCascade(activeDate, id, oldEnd, en, cascadeMode);
+
                 const oldDur = prev ? (prev.origDur || (prev.end - prev.start)) : (en - st);
                 const newDur = en - st;
                 const loss = (prev && prev.type === "study" && newDur < oldDur) ? (oldDur - newDur) : 0;
@@ -2981,10 +3405,10 @@
                     const sk = detectSubjectKey(`${title} ${desc}`);
                     if (sk) state.avoidanceCounts[sk] = Number(state.avoidanceCounts[sk] || 0) + 1;
                     appendChangeLog(`Shortened '${title}' (${fmt12(st)}-${fmt12(en)}) -> -${fmtDur(loss)} Deficit`);
-                    showToast(`Shortened by ${fmtDur(loss)} -> logged to Deficit.`, "err");
+                    showToast(`Shortened by ${fmtDur(loss)} -> Deficit logged${adjusted ? ` & ${adjusted} slot(s) adjusted` : ""}.`, "err");
                 } else {
-                    appendChangeLog(`Rescheduled '${title}' -> ${fmt12(st)}-${fmt12(en)}`);
-                    showToast("Slot updated & synced.", "ok");
+                    appendChangeLog(`Updated '${title}' -> ${fmt12(st)}-${fmt12(en)}${adjusted ? ` (auto-adjusted ${adjusted} slot${adjusted > 1 ? "s" : ""})` : ""}`);
+                    showToast(adjusted ? `Saved & auto-adjusted ${adjusted} following slot(s)!` : "Slot updated & synced.", "ok");
                 }
             }
             window.closeSlotModal();
@@ -2994,33 +3418,48 @@
         window.deleteSlotFromModal = () => {
             const id = document.getElementById("sm-id").value;
             if (!id) return;
+            const built = buildDaySlots(activeDate);
+            const prev = built.slots.find(s => s.id === id);
             const ov = ensureDayOverride(activeDate);
+
+            // If deleting a distraction/homework slot, automatically reclaim its gap back into the next flexible slot!
+            if (prev && prev.type === "homework") {
+                const idx = built.slots.findIndex(s => s.id === id);
+                const nxt = built.slots[idx + 1];
+                if (nxt && !isFixedAnchorType(nxt.type) && Math.abs(nxt.start - prev.end) <= 5) {
+                    writeSlotTime(activeDate, nxt, prev.start, nxt.end);
+                }
+            }
+
             if (Array.isArray(ov.customSlots) && ov.customSlots.some(c => c.id === id)) {
                 ov.customSlots = ov.customSlots.filter(c => c.id !== id);
             } else {
                 if (!Array.isArray(ov.deletedIds)) ov.deletedIds = [];
                 if (!ov.deletedIds.includes(id)) ov.deletedIds.push(id);
             }
-            appendChangeLog(`Deleted slot (${id})`);
+            appendChangeLog(`Deleted '${prev ? prev.title : id}'${prev && prev.type === "homework" ? " (reclaimed time)" : ""}`);
             window.closeSlotModal();
             persistState(); renderAll();
+            showToast(prev && prev.type === "homework" ? "Deleted & reclaimed time into next slot." : "Slot deleted.", "info");
         };
 
-        // MODAL 2: HOME WORK / INTERRUPTION CARVER
+        // MODAL 2: DISTRACTION / HOME WORK CARVER
         window.openHomeworkModal = () => {
             const nowM = getActiveStudyNow().mins;
             document.getElementById("hw-title").value = "";
             document.getElementById("hw-start").value = fromStudyMins(nowM);
-            document.getElementById("hw-end").value = fromStudyMins(Math.min(DAY_MAX_MINS, nowM + 45));
-            document.getElementById("hw-queue-backlog").checked = true;
+            document.getElementById("hw-end").value = fromStudyMins(Math.min(DAY_MAX_MINS, nowM + 30));
+            document.getElementById("hw-cascade").value = "trim_next";
+            document.getElementById("hw-queue-backlog").checked = false;
             document.getElementById("hw-modal").classList.add("open");
         };
         window.closeHomeworkModal = () => document.getElementById("hw-modal").classList.remove("open");
 
         window.saveHomeworkModal = () => {
-            const title = document.getElementById("hw-title").value.trim() || "Home Work / Unplanned Task";
+            const title = document.getElementById("hw-title").value.trim() || "Distraction / Home Work";
             const hwS = toStudyMins(document.getElementById("hw-start").value);
             const hwE = toStudyMins(document.getElementById("hw-end").value);
+            const mode = document.getElementById("hw-cascade").value;
             const queueBl = document.getElementById("hw-queue-backlog").checked;
             if (hwE <= hwS) return showToast("End time must be after Start.", "err");
 
@@ -3030,35 +3469,47 @@
             if (!Array.isArray(ov.customSlots)) ov.customSlots = [];
             if (!Array.isArray(ov.deletedIds)) ov.deletedIds = [];
 
+            const hwId = "hw_" + Date.now();
+            if (mode === "shift_chain") {
+                // Insert distraction/homework and push overlapping study/break slots forward until Fixed Anchor!
+                ov.customSlots.push({
+                    id: hwId,
+                    start: hwS,
+                    end: hwE,
+                    type: "homework",
+                    title,
+                    desc: `Pushed schedule +${fmtDur(hwE - hwS)} (absorbing from breaks first)`
+                });
+                const pushed = applyIntraDayCascade(activeDate, hwId, hwS, hwE, "shift_chain");
+                appendChangeLog(`${title} (${fmt12(hwS)}-${fmt12(hwE)}) -> shifted ${pushed} slot(s) later`);
+                window.closeHomeworkModal();
+                persistState(); renderAll();
+                showToast(`Logged & shifted ${pushed} following slot(s) cleanly!`, "ok");
+                return;
+            }
+
+            // Default trim_next mode: carve exact overlap out of Study/Break blocks and log Deficit
             let totalLost = 0;
             built.slots.forEach(s => {
-                if (s.type !== "study") return;
+                if (isFixedAnchorType(s.type)) return;
                 const ovStart = Math.max(s.start, hwS);
                 const ovEnd = Math.min(s.end, hwE);
                 if (ovEnd <= ovStart) return;
                 const lost = ovEnd - ovStart;
-                totalLost += lost;
+                if (s.type === "study") totalLost += lost;
 
-                // Trim or split study block cleanly
                 if (hwS <= s.start && hwE >= s.end) {
-                    if (s.isCustom) ov.customSlots = ov.customSlots.filter(c => c.id !== s.id);
-                    else if (!ov.deletedIds.includes(s.id)) ov.deletedIds.push(s.id);
+                    writeSlotTime(activeDate, s, s.start, s.start);
                 } else if (hwS <= s.start) {
-                    const ns = hwE;
-                    if (s.isCustom) { const c = ov.customSlots.find(x => x.id === s.id); if (c) c.start = ns; }
-                    else ov.slotEdits[s.id] = { ...(ov.slotEdits[s.id] || {}), start: ns, end: s.end };
+                    writeSlotTime(activeDate, s, hwE, s.end);
                 } else if (hwE >= s.end) {
-                    const ne = hwS;
-                    if (s.isCustom) { const c = ov.customSlots.find(x => x.id === s.id); if (c) c.end = ne; }
-                    else ov.slotEdits[s.id] = { ...(ov.slotEdits[s.id] || {}), start: s.start, end: ne };
+                    writeSlotTime(activeDate, s, s.start, hwS);
                 } else {
-                    // Split right in the middle: trim existing to hwS and keep remainder after hwE
-                    if (s.isCustom) { const c = ov.customSlots.find(x => x.id === s.id); if (c) c.end = hwS; }
-                    else ov.slotEdits[s.id] = { ...(ov.slotEdits[s.id] || {}), start: s.start, end: hwS };
-                    ov.customSlots.push({ id: "rem_" + Date.now(), start: hwE, end: s.end, type: "study", title: `${s.title} (Cont.)`, desc: s.desc });
+                    writeSlotTime(activeDate, s, s.start, hwS);
+                    ov.customSlots.push({ id: "rem_" + Date.now() + "_" + Math.floor(Math.random() * 99), start: hwE, end: s.end, type: s.type, title: `${s.title} (Cont.)`, desc: s.desc });
                 }
 
-                if (queueBl) {
+                if (queueBl && s.type === "study") {
                     state.backlog.push({
                         id: "bl_" + Date.now() + "_" + Math.floor(Math.random() * 99),
                         title: `Displaced (${lost}m): ${s.desc || s.title}`,
@@ -3072,18 +3523,21 @@
             });
 
             ov.customSlots.push({
-                id: "hw_" + Date.now(),
+                id: hwId,
                 start: hwS,
                 end: hwE,
                 type: "homework",
-                title: `Home Work: ${title}`,
+                title,
                 desc: totalLost > 0 ? `Carved -${fmtDur(totalLost)} from Study (Logged to Deficit)` : "Fell during non-study window (0m deficit)"
             });
-            appendChangeLog(`Home Work '${title}' (${fmt12(hwS)}-${fmt12(hwE)})${totalLost > 0 ? ` -> -${fmtDur(totalLost)} Deficit` : ""}`);
+            appendChangeLog(`${title} (${fmt12(hwS)}-${fmt12(hwE)})${totalLost > 0 ? ` -> -${fmtDur(totalLost)} Deficit` : ""}`);
             window.closeHomeworkModal();
             persistState(); renderAll();
             showToast(totalLost > 0 ? `Carved -${fmtDur(totalLost)} to Deficit.` : "Logged (0m study lost).", totalLost > 0 ? "err" : "ok");
         };
+
+        window.openHelpModal = () => document.getElementById("help-modal").classList.add("open");
+        window.closeHelpModal = () => document.getElementById("help-modal").classList.remove("open");
 
         // MODAL 3: FINISHED EARLY (100% TARGET CREDIT + EARNED BONUS WINDOW)
         window.openEarlyModal = (slotId) => {
@@ -3661,28 +4115,34 @@
         };
 
         // =========================================================================
-        // 10. INPUT-SAFE LIVE IST CLOCK (NEVER WIPES TYPED INPUTS!)
+        // 10. CRISP MINUTE-BOUNDARY LIVE IST CLOCK (INPUT-SAFE)
         // =========================================================================
+        let lastClockMin = -1;
         function tickClockOnly() {
             const info = getActiveStudyNow();
             const el = document.getElementById("live-ist-clock");
             if (el) el.textContent = `${fmt12(info.mins)} IST`;
+            return info.mins;
         }
         setInterval(() => {
-            tickClockOnly();
-            // Only refresh timeline if user is NOT actively typing inside an input/textarea/select!
-            const tag = (document.activeElement && document.activeElement.tagName) || "";
-            if (activeTab === "today" && !["INPUT", "TEXTAREA", "SELECT"].includes(tag)) {
-                renderTodayTab(true);
-                renderTopMetrics();
+            const curMin = tickClockOnly();
+            if (curMin !== lastClockMin) {
+                lastClockMin = curMin;
+                const tag = (document.activeElement && document.activeElement.tagName) || "";
+                const anyModalOpen = Boolean(document.querySelector(".st-modal-overlay.open"));
+                if (activeTab === "today" && !anyModalOpen && !["INPUT", "TEXTAREA", "SELECT"].includes(tag)) {
+                    renderTodayTab(true);
+                    renderTopMetrics();
+                }
             }
-        }, 30000);
+        }, 5000);
 
         document.addEventListener("keydown", (e) => {
             if (e.key === "Escape") {
                 window.closeSlotModal(); window.closeHomeworkModal(); window.closeEarlyModal();
                 window.closeExtraModal(); window.closePullModal(); window.closeFreedModal();
                 window.closeOutingModal(); window.closeLedgerModal(); window.closeBacklogModal();
+                window.closeHelpModal();
             }
         });
 
