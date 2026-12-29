@@ -6,6 +6,12 @@
   "hosting": {
     "public": "public",
     "cleanUrls": false,
+    "rewrites": [
+      {
+        "source": "/study",
+        "destination": "/study.html"
+      }
+    ],
     "ignore": [
       "firebase.json",
       "**/.*",

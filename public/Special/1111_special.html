@@ -849,7 +849,9 @@
         const LATE_GRACE_MIN = 5;
 
         let ghBase = "";
-        let ntfyTopic = "node-sync-7x94m2p8q";
+        let ntfyTopic = "Yash-jangidwebapp";
+        let ntfyToken = "";
+        let appInitialized = false;
         let previewBypass = false;
         let sanctuaryEntered = false;
         let nextDateData = null;
@@ -1415,25 +1417,51 @@
             }
         };
 
-        // ───────── NTFY.SH NOTIFICATION ENGINE ─────────
+        // ───────── DIRECT 3-STAGE NTFY.SH NOTIFICATION ENGINE ─────────
         async function fireNtfyPush(asciiTitle, bodyText, tagList = "heart,sparkles") {
-            const topic = (ntfyTopic || "node-sync-7x94m2p8q").trim();
+            const topic = ((ntfyTopic && ntfyTopic !== "node-sync-7x94m2p8q") ? ntfyTopic : "Yash-jangidwebapp").trim();
+            const cleanTitle = String(asciiTitle || "11:11 Sanctuary Alert").replace(/[^\x20-\x7E]/g, "-");
+            const cleanMsg = String(bodyText || "");
+            const tagsArr = String(tagList || "heart,sparkles").split(",").map(s => s.trim()).filter(Boolean);
+            const params = new URLSearchParams({ title: cleanTitle, priority: "4", tags: tagsArr.join(",") });
+            const topicUrl = `https://ntfy.sh/${encodeURIComponent(topic)}?${params.toString()}`;
+            let delivered = false;
+
+            // Stage 1: Direct simple POST (zero custom headers = zero CORS preflight)
             try {
-                await fetch(`https://ntfy.sh/${encodeURIComponent(topic)}`, {
-                    method: "POST",
-                    headers: {
-                        "Title": asciiTitle,
-                        "Priority": "high",
-                        "Tags": tagList
-                    },
-                    body: bodyText
-                });
+                const opts = { method: "POST", body: cleanMsg };
+                if (ntfyToken) opts.headers = { "Authorization": `Bearer ${ntfyToken}` };
+                const res = await fetch(topicUrl, opts);
+                if (res.ok) delivered = true;
             } catch (e) {}
+
+            // Stage 2: Root JSON publish fallback
+            if (!delivered) {
+                try {
+                    const opts = {
+                        method: "POST",
+                        body: JSON.stringify({ topic, title: cleanTitle, message: cleanMsg, priority: 4, tags: tagsArr })
+                    };
+                    if (ntfyToken) opts.headers = { "Authorization": `Bearer ${ntfyToken}` };
+                    const res2 = await fetch("https://ntfy.sh", opts);
+                    if (res2.ok) delivered = true;
+                } catch (e) {}
+            }
+
+            // Stage 3: No-CORS GET /publish fallback
+            if (!delivered) {
+                try {
+                    const pub = new URLSearchParams({ message: cleanMsg, title: cleanTitle, priority: "4", tags: tagsArr.join(",") });
+                    await fetch(`https://ntfy.sh/${encodeURIComponent(topic)}/publish?${pub.toString()}`, { method: "GET", mode: "no-cors", cache: "no-store" });
+                } catch (e) {}
+            }
+
+            // Always mirror to Firestore inbox_messages
             try {
                 await setDoc(doc(db, "inbox_messages", Date.now().toString()), {
                     name: "Tanvi (11:11 Sanctuary)",
                     email: "private-sanctuary@yash-jangid.web.app",
-                    message: `[${asciiTitle}] ${bodyText}`,
+                    message: `[${cleanTitle}] ${cleanMsg}`,
                     timestamp: Date.now(),
                     replied: false
                 });
@@ -1534,25 +1562,33 @@
             const shouldLog = document.getElementById('nd-log-check').checked;
             if (!title || !datetime) return showToast("Enter both a title and date/time.");
 
-            await setDoc(doc(db, "special_config", "next_date"), { title, datetime, note, updatedAt: Date.now() }, { merge: true });
-            if (shouldLog) {
-                const readableDate = new Date(datetime).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
-                await setDoc(doc(db, "special_dates", Date.now().toString()), {
-                    date: readableDate,
-                    title,
-                    note: note || "Planned together inside our 11:11 Sanctuary.",
-                    orderIndex: Date.now()
-                });
+            try {
+                await setDoc(doc(db, "special_config", "next_date"), { title, datetime, note, updatedAt: Date.now() }, { merge: true });
+                if (shouldLog) {
+                    const readableDate = new Date(datetime).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+                    await setDoc(doc(db, "special_dates", Date.now().toString()), {
+                        date: readableDate,
+                        title,
+                        note: note || "Planned together inside our 11:11 Sanctuary.",
+                        orderIndex: Date.now()
+                    });
+                }
+                await fireNtfyPush("Our Next Date Updated", `${title} on ${new Date(datetime).toLocaleString()} ${note ? '- ' + note : ''}`, "calendar,heart");
+                window.closeNextDateModal();
+                showToast("Our Next Date saved & logged! 📅");
+            } catch (e) {
+                showToast("Could not save date. Check connection or permissions.");
             }
-            await fireNtfyPush("Our Next Date Updated", `${title} on ${new Date(datetime).toLocaleString()} ${note ? '— ' + note : ''}`, "calendar,heart");
-            window.closeNextDateModal();
-            showToast("Our Next Date saved & logged! 📅");
         };
 
         window.clearNextDate = async function() {
-            await setDoc(doc(db, "special_config", "next_date"), { title: "", datetime: "", note: "", updatedAt: Date.now() });
-            window.closeNextDateModal();
-            showToast("Reset to 'Planning our next date soon...'");
+            try {
+                await setDoc(doc(db, "special_config", "next_date"), { title: "", datetime: "", note: "", updatedAt: Date.now() });
+                window.closeNextDateModal();
+                showToast("Reset to 'Planning our next date soon...'");
+            } catch (e) {
+                showToast("Could not reset date. Check permissions.");
+            }
         };
 
         // ───────── CONSTELLATION RENDERER (DYNAMIC FOR NEW MONTHS) ─────────
@@ -1668,9 +1704,12 @@
         // ───────── AUTH & FIRESTORE SYNC ─────────
         onAuthStateChanged(auth, async (user) => {
             if (!user || sessionStorage.getItem('sp_unlocked') !== '1') {
-                document.getElementById('gate-blocked').style.display = 'flex';
+                if (!appInitialized) document.getElementById('gate-blocked').style.display = 'flex';
                 return;
             }
+            if (appInitialized) return;
+            appInitialized = true;
+            document.getElementById('gate-blocked').style.display = 'none';
 
             try {
                 const ghSnap = await getDoc(doc(db, "site_config", "github"));
@@ -1680,8 +1719,21 @@
                     ghBase = `https://raw.githubusercontent.com/${d.user}/${d.repo}/${d.branch || 'main'}/${folder}`;
                 }
                 const ntfySnap = await getDoc(doc(db, "special_config", "ntfy"));
-                if (ntfySnap.exists() && ntfySnap.data().topic) ntfyTopic = ntfySnap.data().topic;
+                if (ntfySnap.exists()) {
+                    const nd = ntfySnap.data();
+                    if (nd.topic && nd.topic !== "node-sync-7x94m2p8q") ntfyTopic = nd.topic;
+                    else ntfyTopic = "Yash-jangidwebapp";
+                    if (nd.token) ntfyToken = nd.token;
+                }
             } catch (e) {}
+
+            onSnapshot(doc(db, "special_config", "ntfy"), (s) => {
+                if (s.exists()) {
+                    const nd = s.data();
+                    if (nd.topic && nd.topic !== "node-sync-7x94m2p8q") ntfyTopic = nd.topic;
+                    if (typeof nd.token === "string") ntfyToken = nd.token;
+                }
+            }, () => {});
 
             // Live listeners
             onSnapshot(doc(db, "special_config", "next_date"), (s) => {

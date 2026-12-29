@@ -309,7 +309,9 @@
         const PREF_FOLDERS = ["Family", "family", ""];
         let globalMediaData = [];
         let customPrograms = [];
-        let ntfyTopic = "node-sync-7x94m2p8q";
+        let activeFilter = 'all';
+        let ntfyTopic = "Yash-jangidwebapp";
+        let ntfyToken = "";
         let nextDateCache = null;
         let dataLoaded = false;
         let navigatingToSpecial = false;
@@ -355,8 +357,11 @@
             await waitForSiteAssets();
             try {
                 const ntfySnap = await getDoc(doc(db, "special_config", "ntfy"));
-                if (ntfySnap.exists() && ntfySnap.data().topic) {
-                    ntfyTopic = ntfySnap.data().topic;
+                if (ntfySnap.exists()) {
+                    const d = ntfySnap.data();
+                    if (d.topic && d.topic !== "node-sync-7x94m2p8q") ntfyTopic = d.topic;
+                    else ntfyTopic = "Yash-jangidwebapp";
+                    if (d.token) ntfyToken = d.token;
                 }
             } catch (e) {}
         }
@@ -413,19 +418,49 @@
         }
 
         async function sendNtfyNotification(asciiTitle, bodyText, tags = "sparkling_heart") {
-            const topic = (ntfyTopic || "node-sync-7x94m2p8q").trim();
+            const topic = ((ntfyTopic && ntfyTopic !== "node-sync-7x94m2p8q") ? ntfyTopic : "Yash-jangidwebapp").trim();
+            const cleanTitle = String(asciiTitle || "Ping from Private Hub").replace(/[^\x20-\x7E]/g, "-");
+            const cleanMsg = String(bodyText || "");
+            const tagList = String(tags || "sparkling_heart").split(",").map(s => s.trim()).filter(Boolean);
+            const params = new URLSearchParams({ title: cleanTitle, priority: "4", tags: tagList.join(",") });
+            const topicUrl = `https://ntfy.sh/${encodeURIComponent(topic)}?${params.toString()}`;
+            let delivered = false;
+
+            // Stage 1: Direct simple POST (zero custom headers = zero CORS preflight)
             try {
-                await fetch(`https://ntfy.sh/${encodeURIComponent(topic)}`, {
-                    method: "POST",
-                    headers: { "Title": asciiTitle, "Priority": "high", "Tags": tags },
-                    body: bodyText
-                });
+                const opts = { method: "POST", body: cleanMsg };
+                if (ntfyToken) opts.headers = { "Authorization": `Bearer ${ntfyToken}` };
+                const res = await fetch(topicUrl, opts);
+                if (res.ok) delivered = true;
             } catch (e) {}
+
+            // Stage 2: Root JSON publish fallback
+            if (!delivered) {
+                try {
+                    const opts = {
+                        method: "POST",
+                        body: JSON.stringify({ topic, title: cleanTitle, message: cleanMsg, priority: 4, tags: tagList })
+                    };
+                    if (ntfyToken) opts.headers = { "Authorization": `Bearer ${ntfyToken}` };
+                    const res2 = await fetch("https://ntfy.sh", opts);
+                    if (res2.ok) delivered = true;
+                } catch (e) {}
+            }
+
+            // Stage 3: No-CORS GET /publish fallback
+            if (!delivered) {
+                try {
+                    const pub = new URLSearchParams({ message: cleanMsg, title: cleanTitle, priority: "4", tags: tagList.join(",") });
+                    await fetch(`https://ntfy.sh/${encodeURIComponent(topic)}/publish?${pub.toString()}`, { method: "GET", mode: "no-cors", cache: "no-store" });
+                } catch (e) {}
+            }
+
+            // Always mirror to Firestore inbox_messages
             try {
                 await setDoc(doc(db, "inbox_messages", Date.now().toString()), {
                     name: "Tanvi (Private Hub)",
                     email: "private-hub@yash-jangid.web.app",
-                    message: `[${asciiTitle}] ${bodyText}`,
+                    message: `[${cleanTitle}] ${cleanMsg}`,
                     timestamp: Date.now(),
                     replied: false
                 });
@@ -514,9 +549,13 @@
         };
 
         window.resetHubNextDate = async function() {
-            await setDoc(doc(db, "special_config", "next_date"), { title: "", datetime: "", note: "", updatedAt: Date.now() });
-            document.getElementById('hub-date-drawer').classList.remove('open');
-            showToast("Reset to 'Planning our next date soon...'", "success");
+            try {
+                await setDoc(doc(db, "special_config", "next_date"), { title: "", datetime: "", note: "", updatedAt: Date.now() });
+                document.getElementById('hub-date-drawer').classList.remove('open');
+                showToast("Reset to 'Planning our next date soon...'", "success");
+            } catch (e) {
+                showToast("Could not reset date. Check permissions.", "error");
+            }
         };
 
         function renderSecretHub() {
@@ -621,9 +660,10 @@
         function isVideo(url) { return /\.(mp4|webm|ogg|mov)$/i.test((url || "").split('?')[0]); }
 
         window.filterGallery = function(filterType, btnElement) {
+            activeFilter = filterType;
             document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
             btnElement.classList.add('active');
-            renderGallery(filterType);
+            renderGallery(activeFilter);
         };
 
         function renderGallery(filter = 'all') {
@@ -679,7 +719,7 @@
                 globalMediaData = []; 
                 snapshot.forEach((d) => { globalMediaData.push({ id: d.id, ...d.data() }); }); 
                 globalMediaData.sort((a, b) => (a.orderIndex || 0) - (b.orderIndex || 0));
-                renderGallery('all');
+                renderGallery(activeFilter);
             });
 
             onSnapshot(collection(db, "special_programs"), (snapshot) => {
@@ -692,6 +732,14 @@
             onSnapshot(doc(db, "special_config", "next_date"), (s) => {
                 nextDateCache = s.exists() ? s.data() : null;
                 updateHubNextDateLabel();
+            }, () => {});
+
+            onSnapshot(doc(db, "special_config", "ntfy"), (s) => {
+                if (s.exists()) {
+                    const d = s.data();
+                    if (d.topic && d.topic !== "node-sync-7x94m2p8q") ntfyTopic = d.topic;
+                    if (typeof d.token === "string") ntfyToken = d.token;
+                }
             }, () => {});
         }
     </script>

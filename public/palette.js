@@ -213,7 +213,7 @@ window.SiteAssets = {
 
 // Manifest & Theme Color
 const currentFile = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
-const isPrivatePage = currentFile === 'family.html' || currentFile === 'secret.html';
+const isPrivatePage = currentFile === 'family.html' || currentFile === 'secret.html' || currentFile === 'study.html';
 
 if (!document.querySelector('link[rel="manifest"]')) {
     const link = document.createElement('link');
@@ -222,7 +222,8 @@ if (!document.querySelector('link[rel="manifest"]')) {
 }
 if (!document.querySelector('meta[name="theme-color"]')) {
     const meta = document.createElement('meta');
-    meta.name = 'theme-color'; meta.content = isPrivatePage ? '#d4af37' : '#070b12';
+    meta.name = 'theme-color';
+    meta.content = currentFile === 'family.html' ? '#d4af37' : '#070b12';
     document.head.appendChild(meta);
 }
 
@@ -240,7 +241,7 @@ const ICONS = {
 };
 
 // =========================================================================
-// 2. PUBLIC EXECUTIVE NAVIGATION (STEALTH DOT HANDLES FAMILY & SECRET VAULT)
+// 2. PUBLIC EXECUTIVE NAVIGATION (STEALTH DOT HANDLES FAMILY, VAULT & STUDY PLAN)
 // =========================================================================
 const NAV_STRUCTURE = [
     { type: "link", href: "index.html", label: "Home" },
@@ -321,6 +322,7 @@ function buildUnifiedNavigation(structure) {
             <div id="stealth-popover" class="stealth-popover">
                 <a href="family.html"><span>1. My Real Family</span><span style="opacity:0.6;">→</span></a>
                 <a href="secret.html"><span>2. Secret Vault</span><span style="opacity:0.6;">→</span></a>
+                <a href="study.html"><span>3. Study Plan</span><span style="opacity:0.6;">→</span></a>
             </div>
         </div>
         <div class="nav-links">${desktopHTML}</div>
