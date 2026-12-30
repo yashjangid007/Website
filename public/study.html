@@ -139,6 +139,30 @@
         }
         .day-hero-focus strong { color: var(--text-primary); }
 
+        .hero-delta-pill {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.68rem;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 5px;
+            letter-spacing: 0.03em;
+        }
+        .hero-delta-pill.pos { background: rgba(34, 197, 94, 0.16); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.35); }
+        .hero-delta-pill.neg { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
+        .hero-delta-pill.neu { background: rgba(148, 163, 184, 0.12); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.25); }
+        .trend-bar-group { cursor: pointer; }
+        .trend-bar-group:hover rect.trend-bar-hit { fill: rgba(56, 189, 248, 0.08); }
+        .bank-formula-hint {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.67rem;
+            color: var(--text-muted);
+            margin-top: 5px;
+            display: flex;
+            justify-content: space-between;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
         /* PDF Export Modal Preview Card */
         .pdf-preview-card {
             background: #f8fafc;
@@ -632,10 +656,26 @@
         .tl-slot.type-exam::before { border-color: var(--st-exam); }
         .tl-slot.type-break { border-left-color: var(--st-break); }
         .tl-slot.type-break::before { border-color: var(--st-break); }
-        .tl-slot.type-backlog, .tl-slot.type-homework { border-left-color: var(--st-backlog); }
-        .tl-slot.type-backlog::before, .tl-slot.type-homework::before { border-color: var(--st-backlog); }
-        .tl-slot.type-freed, .tl-slot.type-bonus { border-left-color: var(--st-freed); background: #0a161c; }
-        .tl-slot.type-freed::before, .tl-slot.type-bonus::before { border-color: var(--st-freed); }
+        .tl-slot.type-backlog, .tl-slot.type-homework, .tl-slot.type-distraction { border-left-color: var(--st-backlog); }
+        .tl-slot.type-backlog::before, .tl-slot.type-homework::before, .tl-slot.type-distraction::before { border-color: var(--st-backlog); }
+        .tl-slot.type-errand { border-left-color: #fb7185; }
+        .tl-slot.type-errand::before { border-color: #fb7185; }
+        .tl-slot.type-event { border-left-color: #f97316; background: #140d09; }
+        .tl-slot.type-event::before { border-color: #f97316; }
+        .tl-slot.type-outing { border-left-color: #f43f5e; background: #140a10; }
+        .tl-slot.type-outing::before { border-color: #f43f5e; }
+        .tl-slot.type-freed, .tl-slot.type-bonus, .tl-slot.type-coverup { border-left-color: var(--st-freed); background: #0a161c; }
+        .tl-slot.type-freed::before, .tl-slot.type-bonus::before, .tl-slot.type-coverup::before { border-color: var(--st-freed); }
+        .qa-more-tray {
+            display: none;
+            width: 100%;
+            padding-top: 8px;
+            margin-top: 2px;
+            border-top: 1px dashed rgba(148, 163, 184, 0.2);
+            gap: 7px;
+            flex-wrap: wrap;
+        }
+        .qa-more-tray.open { display: flex; }
 
         /* 4-State Timeline Visuals: Live > Upcoming > Past-Unmarked > Ended/Done */
         .tl-slot.is-past-ended {
@@ -1181,7 +1221,7 @@
                 font-size: 0.69rem !important;
                 min-width: 0;
             }
-            #undo-ripple-btn { grid-column: 1 / -1; }
+            #undo-ripple-btn, .qa-more-tray { grid-column: 1 / -1; }
             .qa-full { display: none; }
             .qa-short { display: inline; }
 
@@ -1302,6 +1342,7 @@
                                 <div class="day-hero-metrics">
                                     <span id="hero-pct" class="day-hero-pct">0%</span>
                                     <span id="hero-done-goal" class="day-hero-sub">0m / 0m studied</span>
+                                    <span id="hero-delta-pill" class="hero-delta-pill neu">0m</span>
                                 </div>
                                 <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
                                     <span id="hero-blocks-pill" class="mono-meta">0/0 blocks</span>
@@ -1312,13 +1353,18 @@
                             <div id="hero-focus-row" class="day-hero-focus"></div>
                         </div>
 
-                        <!-- QUICK ACTION BAR -->
+                        <!-- QUICK ACTION BAR (CLEAN PRIMARY + MORE TOOLS) -->
                         <div class="quick-action-strip">
-                            <button type="button" class="icon-btn accent-outline" onclick="window.openExtraModal()"><span class="qa-full">+ Extra / Late Night</span><span class="qa-short">+ Extra</span></button>
-                            <button type="button" class="icon-btn success-outline" onclick="window.openPullModal()"><span class="qa-full">Pull Future Block</span><span class="qa-short">Pull</span></button>
-                            <button type="button" class="icon-btn danger-outline" onclick="window.openHomeworkModal()"><span class="qa-full">+ Distraction / Home Work</span><span class="qa-short">+ Distract</span></button>
+                            <button type="button" class="icon-btn accent-outline" onclick="window.openExtraModal()"><span class="qa-full">+ Cover-Up / Extra</span><span class="qa-short">+ Cover</span></button>
+                            <button type="button" class="icon-btn danger-outline" onclick="window.openHomeworkModal()"><span class="qa-full">+ Distract / Errand</span><span class="qa-short">+ Deficit</span></button>
                             <button type="button" class="icon-btn" onclick="window.openSlotModal(null)"><span class="qa-full">+ Custom Slot</span><span class="qa-short">+ Slot</span></button>
+                            <button type="button" class="icon-btn" id="qa-more-btn" onclick="window.toggleMoreActions()"><span class="qa-full">More Tools &darr;</span><span class="qa-short">More &darr;</span></button>
                             <button type="button" id="undo-ripple-btn" class="icon-btn warn-outline" style="display:none;" onclick="window.undoLastRipple()">Undo Ripple</button>
+                            <div id="qa-more-tray" class="qa-more-tray">
+                                <button type="button" class="icon-btn success-outline" onclick="window.openPullModal()">Pull Future Block</button>
+                                <button type="button" class="icon-btn" onclick="window.openSlotModal(null, 'event', true)">+ Full-Day Event</button>
+                                <button type="button" class="icon-btn" onclick="window.autoFixDayOverlaps()">Auto-Snap Overlaps</button>
+                            </div>
                         </div>
 
                         <!-- COLLAPSIBLE COACHING & PHYSICS / CHEMISTRY CONTROLS -->
@@ -1476,6 +1522,10 @@
                             <span id="bal-cum-inline" class="mono-accent" style="font-weight:700;">Total Bank: 0m</span>
                         </div>
                         <div id="delta-chart-mount" style="background:var(--st-muted-bg); border:1px solid var(--border-hairline); border-radius:8px; padding:9px;"></div>
+                        <div class="bank-formula-hint">
+                            <span>Day Net = Done vs Goal</span>
+                            <span>Bank = Past + Today Only (until 3 AM)</span>
+                        </div>
 
                         <div class="audit-box">
                             <div class="audit-head">
@@ -1713,6 +1763,9 @@
                 <div><label class="field-lbl">Start Time</label><input type="time" id="sm-start"></div>
                 <div><label class="field-lbl">End Time</label><input type="time" id="sm-end"></div>
             </div>
+            <div id="sm-coaching-note" class="mono-accent" style="display:none; font-size:0.74rem; padding:7px 9px; background:rgba(56,189,248,0.1); border:1px solid rgba(56,189,248,0.3); border-radius:7px; margin:8px 0;">
+                Linked Go &amp; Return commute slots will automatically follow this coaching class, and the top Coaching bar will sync automatically.
+            </div>
             <div id="sm-cascade-wrap">
                 <label class="field-lbl">When End Time Changes (Auto-Adjust Next Slots)</label>
                 <select id="sm-cascade" style="width:100%;">
@@ -1721,16 +1774,31 @@
                     <option value="none">This Slot Only (Manual)</option>
                 </select>
             </div>
+            <label id="sm-autotrim-wrap" style="display:none; align-items:center; gap:8px; font-size:0.8rem; color:var(--text-secondary); margin:8px 0 4px 0; cursor:pointer;">
+                <input type="checkbox" id="sm-autotrim" checked> Auto-trim overlapping breaks / flexible slots so nothing collides
+            </label>
             <label class="field-lbl">Block Type</label>
-            <select id="sm-type" style="width:100%;">
-                <option value="study">Study Block (Counts toward Target)</option>
-                <option value="bonus">Bonus / Extra Study (Pure Surplus / Debt Paydown)</option>
-                <option value="coaching">Coaching Class</option>
-                <option value="travel">Commute / Travel Buffer</option>
-                <option value="exam">Exam / Practical</option>
-                <option value="break">Break / Outing / Meals</option>
-                <option value="homework">Distraction / Home Work / Interruption</option>
+            <select id="sm-type" style="width:100%;" onchange="window.onSlotTypeChange()">
+                <optgroup label="Study &amp; Recovery">
+                    <option value="study">Study Block (Planned study &middot; above goal = +Surplus)</option>
+                    <option value="coverup">Cover-Up / Extra Study (Clears Deficit / +Surplus when Done)</option>
+                </optgroup>
+                <optgroup label="Deficit / Interruptions">
+                    <option value="distraction">Distraction (Unplanned time waste &middot; Deficit)</option>
+                    <option value="errand">Errand / Home Work (Chores &amp; family work &middot; Deficit)</option>
+                    <option value="outing">Outing / Friends (Replaces study block &middot; Deficit)</option>
+                    <option value="event">Event / Function (Specific hours or Full-Day &middot; Deficit)</option>
+                </optgroup>
+                <optgroup label="Fixed Anchors &amp; Free Time">
+                    <option value="coaching">Coaching Class (Linked commute auto-follows)</option>
+                    <option value="travel">Commute / Travel Buffer</option>
+                    <option value="break">Free Time / Break (0m effect unless cutting study)</option>
+                    <option value="exam">Exam / Practical (Fixed Anchor)</option>
+                </optgroup>
             </select>
+            <label id="sm-fullday-wrap" style="display:none; align-items:center; gap:8px; font-size:0.8rem; color:#fdba74; background:rgba(249,115,22,0.1); border:1px solid rgba(249,115,22,0.35); border-radius:7px; padding:7px 10px; margin:8px 0 4px 0; cursor:pointer;">
+                <input type="checkbox" id="sm-fullday" onchange="window.toggleSlotFullDay()"> Full-Day Event / Outing (08:45 AM &ndash; 11:15 PM &middot; logs full day's study deficit)
+            </label>
             <label class="field-lbl">Title</label>
             <input type="text" id="sm-title" style="width:100%;" placeholder="e.g. Study Block 1">
             <label class="field-lbl">Task / Chapter Details</label>
@@ -1743,22 +1811,39 @@
         </div>
     </div>
 
-    <!-- MODAL 2: DISTRACTION / HOME WORK CARVER -->
+    <!-- MODAL 2: DISTRACTION / ERRAND / OUTING / EVENT CARVER -->
     <div id="hw-modal" class="st-modal-overlay" onclick="window.closeHomeworkModal()">
         <div class="st-modal" onclick="event.stopPropagation()">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-                <h3 style="margin:0; font-size:1.06rem;">Log Distraction / Home Work</h3>
+                <h3 style="margin:0; font-size:1.06rem;">Log Distraction / Errand / Outing / Event</h3>
                 <button type="button" class="tl-mini-btn" onclick="window.closeHomeworkModal()">ESC</button>
             </div>
             <div class="slot-preset-row" style="margin-bottom:8px;">
-                <button type="button" class="preset-pill" onclick="document.getElementById('hw-title').value='DISTRACTION'">Distraction</button>
-                <button type="button" class="preset-pill" onclick="document.getElementById('hw-title').value='Phone / Scroll'">Phone</button>
-                <button type="button" class="preset-pill" onclick="document.getElementById('hw-title').value='Home Work'">Home Work</button>
-                <button type="button" class="preset-pill" onclick="document.getElementById('hw-title').value='Family Errand'">Errand</button>
-                <button type="button" class="preset-pill" onclick="document.getElementById('hw-title').value='Unplanned Rest'">Rest</button>
+                <button type="button" class="preset-pill" onclick="window.pickHwPreset('distraction','Distraction')">Distraction</button>
+                <button type="button" class="preset-pill" onclick="window.pickHwPreset('distraction','Phone / Scroll')">Phone</button>
+                <button type="button" class="preset-pill" onclick="window.pickHwPreset('errand','Family Errand')">Errand</button>
+                <button type="button" class="preset-pill" onclick="window.pickHwPreset('errand','Home Work')">Home Work</button>
+                <button type="button" class="preset-pill" onclick="window.pickHwPreset('outing','Friends Outing')">Outing</button>
+                <button type="button" class="preset-pill" onclick="window.pickHwPreset('event','Family Event')">Event</button>
             </div>
-            <label class="field-lbl">What came up?</label>
-            <input type="text" id="hw-title" style="width:100%;" placeholder="e.g. Distraction / Family errand / Home work">
+            <div class="form-grid">
+                <div>
+                    <label class="field-lbl" style="margin-top:0;">Category</label>
+                    <select id="hw-type" onchange="window.onHwTypeChange()">
+                        <option value="distraction">Distraction (Deficit)</option>
+                        <option value="errand">Errand / Home Work (Deficit)</option>
+                        <option value="outing">Outing / Friends (Deficit)</option>
+                        <option value="event">Event / Function (Deficit)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="field-lbl" style="margin-top:0;">Label / Title</label>
+                    <input type="text" id="hw-title" placeholder="e.g. Family errand / Outing">
+                </div>
+            </div>
+            <label id="hw-fullday-wrap" style="display:none; align-items:center; gap:8px; font-size:0.79rem; color:#fdba74; background:rgba(249,115,22,0.1); border:1px solid rgba(249,115,22,0.35); border-radius:7px; padding:6px 9px; margin-bottom:8px; cursor:pointer;">
+                <input type="checkbox" id="hw-fullday" onchange="window.toggleHwFullDay()"> Full-Day Event / Outing (08:45 AM &ndash; 11:15 PM)
+            </label>
             <div class="form-grid">
                 <div><label class="field-lbl">Start Time</label><input type="time" id="hw-start"></div>
                 <div><label class="field-lbl">End Time</label><input type="time" id="hw-end"></div>
@@ -2847,11 +2932,11 @@
             };
         }
 
-        function buildBaseTemplateSlots(dateStr) {
+        function buildBaseTemplateSlots(dateStr, fixedBaseline = false) {
             const day = DAY_MAP[dateStr];
             if (!day) return { modeLabel: "STANDARD", slots: [], collision: null };
-            const ov = state.dayOverrides[dateStr] || {};
-            const pMod = state.planMods[dateStr] || {};
+            const ov = fixedBaseline ? {} : (state.dayOverrides[dateStr] || {});
+            const pMod = fixedBaseline ? {} : (state.planMods[dateStr] || {});
             const dow = parseYmd(dateStr).getDay();
             const isSun = dow === 0;
             const isJeeS1 = dateStr === state.settings.jeeS1Date;
@@ -2859,12 +2944,28 @@
             const coachingActive = dateStr <= (state.settings.coachingEndDate || "2027-02-10") && !isSun && day.k !== "pb2_off" && day.k !== "board_exam" && !isJeeS1;
             const mShift = Number(ov.morningShiftMins || 0);
 
-            const chem = coachingActive ? getChemConfigForDate(dateStr) : { enabled: false, preset: "none", start: toStudyMins("16:30"), end: toStudyMins("18:00"), commute: 10 };
+            const defChem = {
+                enabled: true,
+                preset: "default",
+                start: toStudyMins(state.settings.chemStart || "16:30"),
+                end: toStudyMins(state.settings.chemEnd || "18:00"),
+                commute: Number(state.settings.chemCommute ?? 10)
+            };
+            const defPhyStart = (state.settings.phyStart && state.settings.phyStart !== "19:00") ? state.settings.phyStart : "19:15";
+            const defPhy = {
+                enabled: true,
+                preset: "default",
+                start: toStudyMins(defPhyStart),
+                end: toStudyMins(state.settings.phyEnd || "20:30"),
+                commute: Number(state.settings.phyCommute ?? 20)
+            };
+
+            const chem = coachingActive ? (fixedBaseline ? defChem : getChemConfigForDate(dateStr)) : { enabled: false, preset: "none", start: toStudyMins("16:30"), end: toStudyMins("18:00"), commute: 10 };
             const chemCommute = chem.commute;
             const chemStart = chem.start;
             const chemEnd = chem.end;
             const chemOn = coachingActive && chem.enabled;
-            const phy = coachingActive ? getPhyConfigForDate(dateStr) : { enabled: false, preset: "none", start: 0, end: 0, commute: 20 };
+            const phy = coachingActive ? (fixedBaseline ? defPhy : getPhyConfigForDate(dateStr)) : { enabled: false, preset: "none", start: 0, end: 0, commute: 20 };
 
             const b1Txt = getEffectivePlanText(dateStr, "b1");
             const b2Txt = getEffectivePlanText(dateStr, "b2");
@@ -2901,7 +3002,7 @@
             const addChem = () => {
                 if (!coachingActive) return;
                 if (!chemOn) {
-                    add("chem_holiday_bonus", chemStart, chemEnd, "bonus", "Chemistry Holiday — Free / Bonus Window", `Chemistry off (${fmtDur(chemEnd - chemStart)}) — study for pure +Surplus or rest guilt-free!`);
+                    add("chem_holiday_bonus", chemStart, chemEnd, "coverup", "Chemistry Holiday — Free / Bonus Window", `Chemistry off (${fmtDur(chemEnd - chemStart)}) — study for pure +Surplus or rest guilt-free!`);
                     return;
                 }
                 if (chemCommute > 0 && !directPhyToChem) add("chem_go", chemStart - chemCommute, chemStart, "travel", "Commute to Chemistry", `${chemCommute}m travel`);
@@ -2915,7 +3016,7 @@
             const addPhy = () => {
                 if (!coachingActive) return;
                 if (!phy.enabled) {
-                    add("phy_holiday_bonus", phy.start, phy.end, "bonus", "Physics Holiday — Free / Bonus Window", `Physics off (${fmtDur(phy.end - phy.start)}) — study for pure +Surplus or rest guilt-free!`);
+                    add("phy_holiday_bonus", phy.start, phy.end, "coverup", "Physics Holiday — Free / Bonus Window", `Physics off (${fmtDur(phy.end - phy.start)}) — study for pure +Surplus or rest guilt-free!`);
                     return;
                 }
                 if (phy.commute > 0 && !directChemToPhy) add("phy_go", phy.start - phy.commute, phy.start, "travel", "Commute to Physics", `${phy.commute}m travel`);
@@ -2963,18 +3064,21 @@
                 if (retMins < toStudyMins("15:00")) {
                     add("surplus_early", retMins, toStudyMins("15:00"), "bonus", "Early Dismissal Bonus Window", `Got off ${toStudyMins("15:00") - retMins}m early — pure Surplus if studied!`);
                 }
-                add("b1", Math.max(retMins, toStudyMins("15:00")), toStudyMins("16:15"), "study", "Study Block 1 (Post-Practical Sprint)", b1Txt, "b1");
+                const preChem = chemOn ? (chemStart - chemCommute) : toStudyMins("16:15");
+                const afterChem = chemOn ? (chemEnd + chemCommute) : chemEnd;
+                add("b1", Math.max(retMins, toStudyMins("15:00")), Math.min(toStudyMins("16:15"), preChem), "study", "Study Block 1 (Post-Practical Sprint)", b1Txt, "b1");
                 addChem();
-                if (phy.enabled && phy.start >= toStudyMins("18:10")) {
-                    add("brk_snk", toStudyMins("18:10"), phy.start - phy.commute, "break", "Snack + Reset", "");
+                if (phy.enabled && phy.start >= afterChem) {
+                    if (phy.start - phy.commute > afterChem + 5) add("brk_snk", afterChem, phy.start - phy.commute, "break", "Snack + Reset", "");
                     addPhy();
                     add("brk_din", phy.end + phy.commute, phy.end + phy.commute + 35, "break", "Dinner + Family", "");
                     add("b2", phy.end + phy.commute + 35, toStudyMins("22:50"), "study", "Study Block 2 (Physics PB-2 Lock)", b2Txt, "b2");
                 } else {
-                    add("brk_snk", toStudyMins("18:10"), toStudyMins("18:45"), "break", "Snack + Rest", "");
-                    add("b2", toStudyMins("18:45"), toStudyMins("20:45"), "study", "Study Block 2 (Physics PB-2 Lock)", b2Txt, "b2");
-                    add("brk_din", toStudyMins("20:45"), toStudyMins("21:30"), "break", "Dinner + Family", "");
-                    add("b3", toStudyMins("21:30"), toStudyMins("22:45"), "study", "Study Block 3 (Formula Skim)", b3Txt, "b3");
+                    const snkEnd = Math.max(afterChem + 30, toStudyMins("18:45"));
+                    add("brk_snk", afterChem, snkEnd, "break", "Snack + Rest", "");
+                    add("b2", snkEnd, snkEnd + 120, "study", "Study Block 2 (Physics PB-2 Lock)", b2Txt, "b2");
+                    add("brk_din", snkEnd + 120, snkEnd + 165, "break", "Dinner + Family", "");
+                    add("b3", snkEnd + 165, Math.min(toStudyMins("22:50"), snkEnd + 240), "study", "Study Block 3 (Formula Skim)", b3Txt, "b3");
                 }
             }
             // PB-2 EXAM DAYS (JAN 4, JAN 6)
@@ -2982,25 +3086,29 @@
                 modeLabel = isOuting ? "PB-2 EXAM + OUTING" : "PB-2 EXAM DAY";
                 add("pb2_exam", toStudyMins(day.examStart), toStudyMins(day.examEnd), "exam", day.examTitle, "MPS Kalwar Road 2nd Pre-Board");
                 add("brk_nap", toStudyMins("12:00"), toStudyMins("14:30"), "break", "Lunch + 45m Nap + Reset", "");
-                add("b1", toStudyMins("14:30"), toStudyMins("16:15"), "study", "Study Block 1 (Next Exam Core)", b1Txt, "b1");
+                const preChem = chemOn ? (chemStart - chemCommute) : toStudyMins("16:15");
+                const afterChem = chemOn ? (chemEnd + chemCommute) : chemEnd;
+                add("b1", toStudyMins("14:30"), Math.min(toStudyMins("16:15"), preChem), "study", "Study Block 1 (Next Exam Core)", b1Txt, "b1");
                 addChem();
                 if (isOuting) {
                     if (phy.enabled && phy.start >= toStudyMins("18:00") && phy.start <= toStudyMins("20:30")) {
                         collision = `Physics (${fmt12(phy.start)}-${fmt12(phy.end)}) overlaps Friends Outing (6:15-8:30 PM).`;
+                        addPhy();
                     }
-                    add("outing", toStudyMins("18:15"), toStudyMins("20:30"), "break", "Friends Outing / Meetup", "Weekly recharge window (Skip/Convert available)");
+                    add("outing", Math.max(afterChem + 5, toStudyMins("18:15")), toStudyMins("20:30"), "break", "Friends Outing / Meetup", "Weekly recharge window (Skip/Convert available)");
                     add("brk_din", toStudyMins("20:30"), toStudyMins("21:15"), "break", "Dinner + Family", "");
                     add("b3", toStudyMins("21:15"), toStudyMins("22:30"), "study", "Night Wrap-Up Block", b3Txt, "b3");
-                } else if (phy.enabled && phy.start >= toStudyMins("18:10")) {
-                    add("brk_snk", toStudyMins("18:10"), phy.start - phy.commute, "break", "Snack + Friends Chat #1", "");
+                } else if (phy.enabled && phy.start >= afterChem) {
+                    if (phy.start - phy.commute > afterChem + 5) add("brk_snk", afterChem, phy.start - phy.commute, "break", "Snack + Friends Chat #1", "");
                     addPhy();
                     add("brk_din", phy.end + phy.commute, phy.end + phy.commute + 35, "break", "Dinner + Family", "");
                     add("b2", phy.end + phy.commute + 35, toStudyMins("22:45"), "study", "Study Block 2 (Night Lock)", b2Txt, "b2");
                 } else {
-                    add("brk_snk", toStudyMins("18:10"), toStudyMins("18:45"), "break", "Snack + Friends Chat #1", "");
-                    add("b2", toStudyMins("18:45"), toStudyMins("20:45"), "study", "Study Block 2", b2Txt, "b2");
-                    add("brk_din", toStudyMins("20:45"), toStudyMins("21:30"), "break", "Dinner + Family", "");
-                    add("b3", toStudyMins("21:30"), toStudyMins("22:30"), "study", "Study Block 3 (Light Revision)", b3Txt, "b3");
+                    const snkEnd = Math.max(afterChem + 30, toStudyMins("18:45"));
+                    add("brk_snk", afterChem, snkEnd, "break", "Snack + Friends Chat #1", "");
+                    add("b2", snkEnd, snkEnd + 120, "study", "Study Block 2", b2Txt, "b2");
+                    add("brk_din", snkEnd + 120, snkEnd + 165, "break", "Dinner + Family", "");
+                    add("b3", snkEnd + 165, Math.min(toStudyMins("22:45"), snkEnd + 225), "study", "Study Block 3 (Light Revision)", b3Txt, "b3");
                 }
             }
             // SUNDAY
@@ -3067,7 +3175,7 @@
                     add("brk_morn", toStudyMins("11:30") + Math.min(30, mShift), toStudyMins("12:15") + Math.min(20, mShift), "break", "Short Break / Brunch", "");
                     const b2End = Math.min(toStudyMins("14:15") + Math.min(20, mShift), preChemStop - 75);
                     add("b2", toStudyMins("12:15") + Math.min(20, mShift), b2End, "study", "Study Block 2 (Second Subject / PYQs)", b2Txt, "b2");
-                    const napEnd = Math.min(toStudyMins("15:40"), preChemStop - 35);
+                    const napEnd = Math.min(toStudyMins("15:40"), preChemStop - 40);
                     add("brk_nap", b2End, napEnd, "break", "Lunch + 45m Nap + Reset", "");
                     add("b3a", napEnd, preChemStop, "study", "Pre-Coaching Buffer (Formulas / Backlog)", "High-yield formula recall or backlog");
                     addChem();
@@ -3081,9 +3189,10 @@
                         add("brk_slp", Math.min(toStudyMins("22:50"), afterEve + 100), toStudyMins("23:15"), "break", "Friends Call #2 + Sleep Guard (11:15 PM)", "");
                     } else {
                         if (phy.enabled) {
-                            add("outing", toStudyMins("18:15"), toStudyMins("20:30"), "break", "Friends Outing / Meetup (CONFLICT)", "Move Physics to 12:30-1:45 PM or 3:00-4:15 PM above");
+                            add("outing", Math.max(chemBlockEnd + 5, toStudyMins("18:15")), toStudyMins("20:30"), "break", "Friends Outing / Meetup (CONFLICT)", "Move Physics to 12:30-1:45 PM, 3:00-4:15 PM, or Holiday above");
+                            addPhy();
                         } else {
-                            add("outing", toStudyMins("18:15"), toStudyMins("20:30"), "break", "Friends Outing / Meetup", "Weekly recharge window (Skip/Convert available)");
+                            add("outing", Math.max(chemBlockEnd + 5, toStudyMins("18:15")), toStudyMins("20:30"), "break", "Friends Outing / Meetup", "Weekly recharge window (Skip/Convert available)");
                         }
                         add("brk_din", toStudyMins("20:30"), toStudyMins("21:15"), "break", "Dinner + Family Time", "");
                         add("b3", toStudyMins("21:15"), toStudyMins("22:15"), "study", "Study Wrap-Up (1 Hr)", b3Txt, "b3");
@@ -3097,7 +3206,7 @@
                     add("b1", b1Start, b1End, "study", "Study Block 1 (Heavy / New Chapter)", b1Txt, "b1");
                     add("brk_morn", b1End, phyBlockStart, "break", "Short Break / Brunch", "");
                     addPhy();
-                    const napEnd = Math.min(toStudyMins("15:40"), preChemStop - 35);
+                    const napEnd = Math.min(toStudyMins("15:40"), preChemStop - 40);
                     add("brk_nap", phyBlockEnd, Math.max(phyBlockEnd + 30, napEnd), "break", "Lunch + 45m Nap + Reset", "");
                     if (preChemStop > Math.max(phyBlockEnd + 30, napEnd) + 10) {
                         add("b3a", Math.max(phyBlockEnd + 30, napEnd), preChemStop, "study", "Pre-Coaching Buffer (Formulas / Backlog)", "High-yield formula recall or backlog");
@@ -3175,16 +3284,22 @@
 
         function buildDaySlots(dateStr) {
             if (calcCache.slots.has(dateStr)) return calcCache.slots.get(dateStr);
-            const base = buildBaseTemplateSlots(dateStr);
+            const base = buildBaseTemplateSlots(dateStr, false);
+            const fixedBase = buildBaseTemplateSlots(dateStr, true);
             const ov = state.dayOverrides[dateStr] || {};
             const deleted = new Set(ov.deletedIds || []);
             const edits = ov.slotEdits || {};
             const customs = Array.isArray(ov.customSlots) ? ov.customSlots : [];
 
-            // Frozen baseline study target from untouched template (excluding 'bonus' & 'freed')
+            // FIXED IMMUTABLE DAILY GOAL (Rule A): Always anchored to standard untouched timetable!
+            // Moving or cancelling Coaching never corrupts your Daily Goal.
             let baseTarget = 0;
-            base.slots.forEach(s => {
-                if (s.type === "study") baseTarget += Math.max(0, s.end - s.start);
+            const baseStudyIntervals = [];
+            fixedBase.slots.forEach(s => {
+                if (s.type === "study") {
+                    baseTarget += Math.max(0, s.end - s.start);
+                    baseStudyIntervals.push([s.start, s.end]);
+                }
             });
 
             let merged = base.slots
@@ -3200,7 +3315,7 @@
             let finalCollision = base.collision;
             if (!finalCollision) {
                 const coachSlots = merged.filter(s => s.type === "coaching");
-                const customMeetings = merged.filter(s => s.isCustom && (s.type === "exam" || /meeting|outing|meetup|event|appointment|function/i.test(`${s.title} ${s.desc}`)));
+                const customMeetings = merged.filter(s => s.isCustom && (s.type === "exam" || s.type === "event" || s.type === "outing" || /meeting|outing|meetup|event|appointment|function/i.test(`${s.title} ${s.desc}`)));
                 for (const cs of coachSlots) {
                     for (const mt of customMeetings) {
                         if (cs.start < mt.end && cs.end > mt.start) {
@@ -3211,33 +3326,63 @@
                     if (finalCollision) break;
                 }
             }
-            const res = { modeLabel: base.modeLabel, slots: merged, collision: finalCollision, baseTarget };
+            const res = { modeLabel: base.modeLabel, slots: merged, collision: finalCollision, baseTarget, baseStudyIntervals };
             calcCache.slots.set(dateStr, res);
             return res;
         }
 
         // =========================================================================
-        // 6. CONSERVATION-OF-TIME BANK (ZERO DOUBLE-COUNT, WORKS ON SPLITS & CUSTOM SLOTS)
+        // 6. STRICT CONSERVATION-OF-TIME BANK (FIXED GOAL + STRICT RECOVERY + TODAY/PAST BANK)
         // =========================================================================
-        function isTrackableStudy(t) { return t === "study" || t === "bonus"; }
+        function isCoverupType(t) { return t === "coverup" || t === "bonus"; }
+        function isTrackableStudy(t) { return t === "study" || isCoverupType(t); }
+        function isDeficitType(t) { return t === "distraction" || t === "errand" || t === "event" || t === "outing" || t === "homework"; }
+        function formatSlotTypeTag(t) {
+            const map = {
+                study: "STUDY",
+                coverup: "COVER-UP",
+                bonus: "COVER-UP",
+                coaching: "COACHING",
+                travel: "COMMUTE",
+                exam: "EXAM",
+                break: "FREE TIME",
+                distraction: "DISTRACTION",
+                homework: "ERRAND",
+                errand: "ERRAND",
+                event: "EVENT",
+                outing: "OUTING",
+                freed: "FREE SLOT"
+            };
+            return map[t] || String(t || "").toUpperCase();
+        }
+        function overlapWithIntervals(start, end, intervals) {
+            let sum = 0;
+            for (let i = 0; i < intervals.length; i++) {
+                const a = Math.max(start, intervals[i][0]);
+                const b = Math.min(end, intervals[i][1]);
+                if (b > a) sum += (b - a);
+            }
+            return sum;
+        }
 
         function calcDayStats(dateStr) {
-            const nowMin = getActiveStudyNow().mins;
-            if (calcCache.lastNowMin !== nowMin) {
+            const nowInfo = getActiveStudyNow();
+            if (calcCache.lastNowMin !== nowInfo.mins) {
                 calcCache.stats.clear();
                 calcCache.ledger = null;
-                calcCache.lastNowMin = nowMin;
+                calcCache.lastNowMin = nowInfo.mins;
             }
             if (calcCache.stats.has(dateStr)) return calcCache.stats.get(dateStr);
             const built = buildDaySlots(dateStr);
             const prog = state.dayProgress[dateStr] || { completed: {}, earlyFullCredit: {}, deferred: {} };
-            const nowInfo = getActiveStudyNow();
             const isPast = dateStr < nowInfo.ymd;
             const isToday = dateStr === nowInfo.ymd;
             const isFuture = dateStr > nowInfo.ymd;
 
             let credited = 0;
             let remainingFuture = 0;
+            let remainingTemplateStudy = 0;
+            let remainingExtraStudy = 0;
             let totalStudyBlocks = 0;
             let doneStudyBlocks = 0;
             let totalDistraction = 0;
@@ -3250,56 +3395,77 @@
                 const isDef = Boolean(prog.deferred && prog.deferred[s.id]);
                 const timeRange = `${fmt12(s.start)}-${fmt12(s.end)}`;
 
-                if (s.type === "homework" && dur > 0) {
-                    totalDistraction += dur;
-                    auditItems.push({ time: timeRange, label: s.title || "Distraction / Home Work", kind: "distraction", mins: -dur });
+                if (isDeficitType(s.type) && dur > 0) {
+                    // Measure true study impact against baseline study blocks (so a Full-Day Event logs -6h 25m, not -14h 30m!)
+                    const baseOv = overlapWithIntervals(s.start, s.end, built.baseStudyIntervals || []);
+                    const studyLoss = baseOv > 0 ? baseOv : (typeof s.carvedStudyMins === "number" ? s.carvedStudyMins : 0);
+                    if (studyLoss > 0) {
+                        totalDistraction += studyLoss;
+                        auditItems.push({ time: timeRange, label: `${s.title || formatSlotTypeTag(s.type)}`, kind: "distraction", mins: -studyLoss });
+                    } else {
+                        auditItems.push({ time: timeRange, label: `${s.title || formatSlotTypeTag(s.type)} (during break)`, kind: "neutral", mins: 0 });
+                    }
                 } else if (s.type === "study") {
                     totalStudyBlocks++;
+                    const isNewCustomStudy = Boolean(s.isCustom && !String(s.id || "").startsWith("rem_"));
                     if (isDone) {
                         doneStudyBlocks++;
                         const fullCred = (prog.earlyFullCredit && prog.earlyFullCredit[s.id]) ? Number(prog.earlyFullCredit[s.id]) : dur;
                         credited += fullCred;
+                        if (isNewCustomStudy && fullCred > 0) {
+                            totalBonusGain += fullCred;
+                            auditItems.push({ time: timeRange, label: `Added Study: ${s.title}`, kind: "bonus", mins: fullCred });
+                        }
                     } else if (isDef) {
                         if (dur > 0) auditItems.push({ time: timeRange, label: `Deferred: ${s.title}`, kind: "missed", mins: -dur });
-                    } else if (isToday && s.end > nowInfo.mins) {
+                    } else if ((isToday && s.end > nowInfo.mins) || isFuture) {
                         remainingFuture += dur;
-                    } else if (isFuture) {
-                        remainingFuture += dur;
+                        // STRICT RECOVERY (Rule A): Only baseline template study counts as remaining planned target;
+                        // newly added custom study blocks do NOT clear a distraction deficit until ticked Done!
+                        if (!isNewCustomStudy) remainingTemplateStudy += dur;
+                        else remainingExtraStudy += dur;
                     } else if ((isPast || (isToday && s.end <= nowInfo.mins)) && dur > 0) {
                         auditItems.push({ time: timeRange, label: `Unchecked / Missed: ${s.title}`, kind: "missed", mins: -dur });
                     }
-                } else if (s.type === "bonus") {
+                } else if (isCoverupType(s.type)) {
                     if (isDone && dur > 0) {
                         credited += dur;
                         totalBonusGain += dur;
-                        auditItems.push({ time: timeRange, label: s.title || "Bonus / Extra Study", kind: "bonus", mins: dur });
+                        auditItems.push({ time: timeRange, label: s.title || "Cover-Up / Extra Study", kind: "bonus", mins: dur });
+                    } else if (((isToday && s.end > nowInfo.mins) || isFuture) && dur > 0) {
+                        remainingExtraStudy += dur;
                     }
                 }
             });
 
-            // Conservation-of-Time Net Delta:
-            // - Past day: ActualDone - Goal (full day settled)
-            // - Today:    max(ActualDone, min(Goal, ActualDone + RemainingFuture)) - Goal
-            // - Future:   ActualDone only
+            // Strict Conservation-of-Time Net Delta:
+            // - Past day:         ActualDone - FixedGoal
+            // - Today / Future:   max(ActualDone, min(FixedGoal, ActualDone + RemainingTemplateStudy)) - FixedGoal
+            //   * Unchecked added Cover-Up / Custom Study NEVER clears deficit early!
+            //   * Studying above FixedGoal becomes pure +Surplus!
             let dayDelta = 0;
             if (isPast) {
                 dayDelta = credited - built.baseTarget;
-            } else if (isToday) {
-                const projectedCap = Math.max(credited, Math.min(built.baseTarget, credited + remainingFuture));
-                dayDelta = projectedCap - built.baseTarget;
             } else {
-                dayDelta = credited;
+                const projectedFromTemplate = Math.min(built.baseTarget, credited + remainingTemplateStudy);
+                const effectiveCredit = Math.max(credited, projectedFromTemplate);
+                dayDelta = effectiveCredit - built.baseTarget;
             }
 
-            // Reconcile schedule/break adjustments so itemized sum ALWAYS equals dayDelta to the exact minute!
-            if (isPast || isToday) {
+            // Reconcile schedule/break/class adjustments so sum(auditItems) === dayDelta to the exact minute!
+            const hasActivity = isPast || isToday || credited > 0 || dayDelta !== 0 || auditItems.length > 0;
+            if (hasActivity) {
                 const itemizedSum = auditItems.reduce((acc, it) => acc + it.mins, 0);
                 const residual = dayDelta - itemizedSum;
                 if (residual > 0) {
                     totalBonusGain += residual;
-                    auditItems.push({ time: "Schedule", label: "Recovered via Shorter Breaks / Shift", kind: "adjust", mins: residual });
+                    auditItems.push({ time: "Schedule", label: "Recovered via Shorter Breaks / Class Shift", kind: "adjust", mins: residual });
                 } else if (residual < 0) {
-                    auditItems.push({ time: "Schedule", label: "Late Start / Trimmed Study Slots", kind: "adjust", mins: residual });
+                    if (!isPast && remainingTemplateStudy > 0 && (credited + remainingTemplateStudy > built.baseTarget) && credited < built.baseTarget) {
+                        auditItems.push({ time: "Pending", label: "Surplus unlocks once remaining blocks finish", kind: "pending", mins: residual });
+                    } else {
+                        auditItems.push({ time: "Schedule", label: "Late Start / Trimmed Study Slots", kind: "adjust", mins: residual });
+                    }
                 }
             }
 
@@ -3308,6 +3474,8 @@
                 baseTarget: built.baseTarget,
                 credited,
                 remainingFuture,
+                remainingTemplateStudy,
+                remainingExtraStudy,
                 dayDelta,
                 totalStudyBlocks,
                 doneStudyBlocks,
@@ -3335,8 +3503,10 @@
             let totalDistractions = 0;
             let totalRecovered = 0;
             const entries = [];
+            const futureEntries = [];
             SCHEDULE_DATA.forEach(row => {
                 const st = calcDayStats(row.d);
+                // RULE A (Today & Past Only): Only days up to today (until 3:00 AM IST) count in Total Bank!
                 if (row.d <= nowInfo.ymd) {
                     total += st.dayDelta;
                     totalDistractions += st.totalDistraction;
@@ -3352,23 +3522,21 @@
                         bonus: st.totalBonusGain,
                         auditItems: st.auditItems
                     });
-                } else if (st.credited > 0) {
-                    total += st.credited;
-                    totalRecovered += st.totalBonusGain;
-                    entries.push({
+                } else if (st.credited > 0 || st.dayDelta !== 0) {
+                    // Tracked separately for visibility in Ledger modal without polluting Total Bank!
+                    futureEntries.push({
                         date: row.d,
                         target: st.baseTarget,
                         credited: st.credited,
                         left: st.remainingFuture,
-                        delta: st.credited,
-                        running: total,
+                        delta: st.dayDelta,
                         distraction: st.totalDistraction,
                         bonus: st.totalBonusGain,
                         auditItems: st.auditItems
                     });
                 }
             });
-            const ledRes = { total, totalDistractions, totalRecovered, entries };
+            const ledRes = { total, totalDistractions, totalRecovered, entries, futureEntries };
             calcCache.ledger = ledRes;
             return ledRes;
         }
@@ -3392,6 +3560,7 @@
             if (!state.dayProgress[dateStr].completed) state.dayProgress[dateStr].completed = {};
             if (!state.dayProgress[dateStr].earlyFullCredit) state.dayProgress[dateStr].earlyFullCredit = {};
             if (!state.dayProgress[dateStr].deferred) state.dayProgress[dateStr].deferred = {};
+            if (!state.dayProgress[dateStr].earlyMeta) state.dayProgress[dateStr].earlyMeta = {};
             return state.dayProgress[dateStr];
         }
 
@@ -3491,8 +3660,19 @@
             if (coachingActive) {
                 const phyCfg = getPhyConfigForDate(activeDate);
                 const chemCfg = getChemConfigForDate(activeDate);
-                const phyTxt = phyCfg.enabled ? `Phy ${fmt12(phyCfg.start)}-${fmt12(phyCfg.end)} (+${phyCfg.commute}m)` : "Phy HOLIDAY (Free)";
-                const chemTxt = chemCfg.enabled ? `Chem ${fmt12(chemCfg.start)}-${fmt12(chemCfg.end)} (+${chemCfg.commute}m)` : "Chem HOLIDAY (Free)";
+                const livePhy = built.slots.find(s => s.id === "phy_cls");
+                const livePhyGo = built.slots.find(s => s.id === "phy_go");
+                const liveChem = built.slots.find(s => s.id === "chem_cls");
+                const liveChemGo = built.slots.find(s => s.id === "chem_go");
+                const effPhyStart = livePhy ? livePhy.start : phyCfg.start;
+                const effPhyEnd = livePhy ? livePhy.end : phyCfg.end;
+                const effPhyCom = livePhyGo ? Math.max(0, livePhyGo.end - livePhyGo.start) : phyCfg.commute;
+                const effChemStart = liveChem ? liveChem.start : chemCfg.start;
+                const effChemEnd = liveChem ? liveChem.end : chemCfg.end;
+                const effChemCom = liveChemGo ? Math.max(0, liveChemGo.end - liveChemGo.start) : chemCfg.commute;
+
+                const phyTxt = (phyCfg.enabled && livePhy) ? `Phy ${fmt12(effPhyStart)}-${fmt12(effPhyEnd)} (+${effPhyCom}m)` : "Phy HOLIDAY (Free)";
+                const chemTxt = (chemCfg.enabled && liveChem) ? `Chem ${fmt12(effChemStart)}-${fmt12(effChemEnd)} (+${effChemCom}m)` : "Chem HOLIDAY (Free)";
                 document.getElementById("coaching-summary-lbl").textContent = `COACHING: ${phyTxt} | ${chemTxt}`;
 
                 document.querySelectorAll("#phy-preset-row .preset-pill").forEach(btn => {
@@ -3502,12 +3682,12 @@
                     btn.classList.toggle("active", btn.dataset.chem === chemCfg.preset);
                 });
                 if (!preserveInputs) {
-                    document.getElementById("phy-custom-start").value = fromStudyMins(phyCfg.start);
-                    document.getElementById("phy-custom-end").value = fromStudyMins(phyCfg.end);
-                    document.getElementById("phy-custom-commute").value = phyCfg.commute;
-                    document.getElementById("chem-custom-start").value = fromStudyMins(chemCfg.start);
-                    document.getElementById("chem-custom-end").value = fromStudyMins(chemCfg.end);
-                    document.getElementById("chem-custom-commute").value = chemCfg.commute;
+                    document.getElementById("phy-custom-start").value = fromStudyMins(effPhyStart);
+                    document.getElementById("phy-custom-end").value = fromStudyMins(effPhyEnd);
+                    document.getElementById("phy-custom-commute").value = effPhyCom;
+                    document.getElementById("chem-custom-start").value = fromStudyMins(effChemStart);
+                    document.getElementById("chem-custom-end").value = fromStudyMins(effChemEnd);
+                    document.getElementById("chem-custom-commute").value = effChemCom;
                 }
 
                 const outBtn = document.getElementById("toggle-outing-day-btn");
@@ -3530,7 +3710,7 @@
 
             // Dec 29 One-Click Recovery Banner (appears only if Dec 29 has 0 distractions & not dismissed)
             const recEl = document.getElementById("recovery-alert");
-            const dec29HasDistractions = built.slots.some(s => s.type === "homework");
+            const dec29HasDistractions = built.slots.some(s => isDeficitType(s.type));
             if (activeDate === "2026-12-29" && !dec29HasDistractions && !recoveryBannerDismissed) {
                 recEl.style.display = "flex";
                 recEl.innerHTML = `
@@ -3648,7 +3828,7 @@
                 const actions = [];
                 // Live quick controls on the currently running slot
                 if (isNow && !["coaching", "exam", "travel"].includes(s.type)) {
-                    if (s.type === "homework" || s.type === "break") {
+                    if (isDeficitType(s.type) || s.type === "break") {
                         actions.push(`<button type="button" class="tl-mini-btn cyan" onclick="window.quickExtendSlot('${s.id}', 5)" title="Extend +5m & auto-adjust next">+5m</button>`);
                         actions.push(`<button type="button" class="tl-mini-btn cyan" onclick="window.quickExtendSlot('${s.id}', 15)" title="Extend +15m & auto-adjust next">+15m</button>`);
                         if (nowMins > s.start && nowMins < s.end - 1) {
@@ -3687,7 +3867,8 @@
                     extraBadges.push(`<span class="tl-tag pos-tag">${dur === 0 ? "DONE AHEAD" : `+${fmtDur(savedM)} EARLY`}</span>`);
                 }
                 if (s.type === "freed") extraBadges.push(`<span class="tl-tag freed-tag">FREE SLOT</span>`);
-                if (s.type === "bonus") extraBadges.push(`<span class="tl-tag pos-tag">PURE SURPLUS</span>`);
+                if (isCoverupType(s.type)) extraBadges.push(`<span class="tl-tag pos-tag">RECOVERY / SURPLUS</span>`);
+                if (isDeficitType(s.type)) extraBadges.push(`<span class="tl-tag neg-tag">DEFICIT</span>`);
                 if (isDef) extraBadges.push(`<span class="tl-tag neg-tag">DEFERRED</span>`);
                 if (s.badge) extraBadges.push(`<span class="tl-tag pos-tag">${escapeHTML(s.badge)}</span>`);
 
@@ -3711,7 +3892,7 @@
                                     <div class="tl-time-row">
                                         <span class="tl-time">${(dur === 0 && isDone) ? `${fmt12(s.start)} (Done Ahead)` : `${fmt12(s.start)} - ${fmt12(s.end)}`}</span>
                                         <span class="tl-dur">${(dur === 0 && isDone && prog.earlyFullCredit && prog.earlyFullCredit[s.id]) ? `${fmtDur(prog.earlyFullCredit[s.id])} credited` : fmtDur(dur)}</span>
-                                        <span class="tl-tag">${escapeHTML(s.type)}</span>
+                                        <span class="tl-tag">${escapeHTML(formatSlotTypeTag(s.type))}</span>
                                         ${extraBadges.join("")}
                                     </div>
                                     <div class="tl-title">${escapeHTML(s.title)}</div>
@@ -3766,6 +3947,11 @@
                 heroFillEl.style.width = `${st.pct}%`;
                 heroFillEl.className = "day-hero-fill" + (st.pct >= 100 ? " done" : "");
                 heroSubEl.textContent = `${fmtDur(st.credited)} / ${fmtDur(st.baseTarget)} studied${st.remainingFuture > 0 ? ` · ${fmtDur(st.remainingFuture)} left` : ""}`;
+                const hdp = document.getElementById("hero-delta-pill");
+                if (hdp) {
+                    hdp.textContent = st.dayDelta > 0 ? `+${fmtDur(st.dayDelta)} SURPLUS` : (st.dayDelta < 0 ? `${fmtDur(st.dayDelta)} DEFICIT` : "ON TRACK");
+                    hdp.className = "hero-delta-pill " + (st.dayDelta > 0 ? "pos" : (st.dayDelta < 0 ? "neg" : "neu"));
+                }
                 heroBlkEl.textContent = `${st.doneStudyBlocks}/${st.totalStudyBlocks} blocks`;
 
                 const liveObj = liveSlotId ? built.slots.find(x => x.id === liveSlotId) : null;
@@ -3857,22 +4043,45 @@
             const idx = Math.max(0, SCHEDULE_DATA.findIndex(r => r.d === activeDate));
             const startIdx = Math.max(0, idx - 6);
             const slice = SCHEDULE_DATA.slice(startIdx, startIdx + 7);
-            const vals = slice.map(r => ({ label: r.d.slice(5), delta: calcDayStats(r.d).dayDelta, active: r.d === activeDate }));
-            const maxAbs = Math.max(60, ...vals.map(v => Math.abs(v.delta)));
+            const vals = slice.map(r => {
+                const s = calcDayStats(r.d);
+                return {
+                    date: r.d,
+                    label: r.d.slice(5),
+                    delta: s.dayDelta,
+                    done: s.credited,
+                    goal: s.baseTarget,
+                    active: r.d === activeDate
+                };
+            });
+            const maxAbs = Math.max(45, ...vals.map(v => Math.abs(v.delta)));
 
+            const zeroY = 50;
+            const maxBarH = 30;
             const bars = vals.map((v, i) => {
-                const x = 14 + i * 44;
-                const h = Math.round((Math.abs(v.delta) / maxAbs) * 28);
-                const y = v.delta >= 0 ? 34 - h : 34;
+                const x = 10 + i * 46;
+                const cx = x + 18;
+                const h = v.delta === 0 ? 3 : Math.max(5, Math.round((Math.abs(v.delta) / maxAbs) * maxBarH));
+                const y = v.delta > 0 ? (zeroY - h) : (v.delta < 0 ? zeroY : zeroY - 1.5);
                 const fill = v.delta > 0 ? "#22c55e" : (v.delta < 0 ? "#ef4444" : "#334155");
+                const lblColor = v.delta > 0 ? "#86efac" : (v.delta < 0 ? "#fca5a5" : "#64748b");
+                const valTxt = v.delta > 0 ? `+${fmtDur(v.delta)}` : (v.delta < 0 ? fmtDur(v.delta) : "0m");
+                const valY = v.delta >= 0 ? Math.max(11, y - 5) : Math.min(92, y + h + 10);
+                const tip = `${v.date}: Goal ${fmtDur(v.goal)} | Done ${fmtDur(v.done)} | Net ${valTxt} (Click to jump)`;
+
                 return `
-                    <rect x="${x}" y="${v.delta === 0 ? 32 : y}" width="24" height="${Math.max(3, h)}" rx="3" fill="${fill}" opacity="${v.active ? 1 : 0.72}"></rect>
-                    <text x="${x + 12}" y="76" fill="${v.active ? "#38bdf8" : "#64748b"}" font-size="9" font-family="JetBrains Mono, monospace" text-anchor="middle">${v.label}</text>`;
+                    <g class="trend-bar-group" onclick="window.jumpToDate('${v.date}')">
+                        <title>${escapeHTML(tip)}</title>
+                        <rect class="trend-bar-hit" x="${x - 2}" y="2" width="40" height="104" rx="5" fill="${v.active ? "rgba(56,189,248,0.08)" : "transparent"}" stroke="${v.active ? "rgba(56,189,248,0.35)" : "none"}"></rect>
+                        <rect x="${x + 6}" y="${y}" width="24" height="${h}" rx="3" fill="${fill}" opacity="${v.active ? 1 : 0.78}"></rect>
+                        <text x="${cx}" y="${valY}" fill="${lblColor}" font-size="8.2" font-weight="${v.delta !== 0 ? "700" : "500"}" font-family="JetBrains Mono, monospace" text-anchor="middle">${escapeHTML(valTxt)}</text>
+                        <text x="${cx}" y="102" fill="${v.active ? "#38bdf8" : "#64748b"}" font-size="8.5" font-weight="${v.active ? "700" : "500"}" font-family="JetBrains Mono, monospace" text-anchor="middle">${v.label}</text>
+                    </g>`;
             }).join("");
 
             document.getElementById("delta-chart-mount").innerHTML = `
-                <svg viewBox="0 0 326 82" width="100%" height="82" style="display:block;">
-                    <line x1="6" y1="34" x2="320" y2="34" stroke="rgba(148,163,184,0.22)" stroke-dasharray="3 3"></line>
+                <svg viewBox="0 0 336 108" width="100%" height="108" style="display:block;">
+                    <line x1="6" y1="${zeroY}" x2="330" y2="${zeroY}" stroke="rgba(148,163,184,0.25)" stroke-dasharray="3 3"></line>
                     ${bars}
                 </svg>`;
         }
@@ -4179,25 +4388,117 @@
             showToast(`Outing Day: ${names[state.settings.outingDay]}`, "ok");
         });
 
-        // Reflows uncompleted template + coaching slots cleanly whenever Physics/Chemistry moves (prevents mismatches & overlaps!)
-        function reflowCoachingTemplateSlots(dateStr) {
+        // Non-destructive coaching reflow: NEVER wipes your completed slots, distractions, errands, or custom study blocks!
+        function reflowCoachingTemplateSlots(dateStr, scope = "all") {
+            invalidateCalcCache();
             const ov = ensureDayOverride(dateStr);
             const prog = state.dayProgress[dateStr] || { completed: {} };
             const doneMap = prog.completed || {};
-            const templateIds = [
-                "phy_go","phy_cls","phy_back","chem_go","chem_cls","chem_back","direct_transit",
-                "phy_holiday_bonus","chem_holiday_bonus","brk_morn","brk_nap","brk_snk","brk_din","brk_slp","outing",
-                "b1","b1a","b1b","b2","b2a","b2b","b3a","b3","b1_extra"
-            ];
+            const customs = Array.isArray(ov.customSlots) ? ov.customSlots : [];
+            const hasMorningEdits = customs.some(c => c.start < toStudyMins("15:30"));
+
+            const coachingIds = ["phy_go","phy_cls","phy_back","chem_go","chem_cls","chem_back","direct_transit","phy_holiday_bonus","chem_holiday_bonus"];
+            const eveFlexIds = ["brk_snk","brk_din","brk_slp","outing","b3"];
+            const allFlexIds = ["brk_morn","brk_nap","brk_snk","brk_din","brk_slp","outing","b1","b1a","b1b","b2","b2a","b2b","b3a","b3","b1_extra"];
+            const clearIds = scope === "chem_only"
+                ? ["chem_go","chem_cls","chem_back","chem_holiday_bonus","direct_transit","brk_snk"]
+                : (hasMorningEdits ? [...coachingIds, ...eveFlexIds] : [...coachingIds, ...allFlexIds]);
+
             if (ov.slotEdits) {
-                templateIds.forEach(id => {
+                clearIds.forEach(id => {
                     if (!doneMap[id]) delete ov.slotEdits[id];
                 });
             }
             if (Array.isArray(ov.deletedIds)) {
-                ov.deletedIds = ov.deletedIds.filter(id => !templateIds.includes(id));
+                ov.deletedIds = ov.deletedIds.filter(id => !coachingIds.includes(id) && (hasMorningEdits ? !eveFlexIds.includes(id) : !allFlexIds.includes(id)));
             }
+            invalidateCalcCache();
         }
+
+        // Surgical in-place coaching move (preserves every custom distraction, errand, nap edit, and added study block!)
+        function moveCoachingClassSurgically(dateStr, clsId, newStart, newEnd, newCommute, cascadeMode = "trim_next", customTitle = null, customDesc = null) {
+            invalidateCalcCache();
+            const built = buildDaySlots(dateStr);
+            const ov = ensureDayOverride(dateStr);
+            const isChem = clsId === "chem_cls";
+            const goId = isChem ? "chem_go" : "phy_go";
+            const backId = isChem ? "chem_back" : "phy_back";
+
+            const prev = built.slots.find(s => s.id === clsId);
+            const goSlot = built.slots.find(s => s.id === goId);
+            const backSlot = built.slots.find(s => s.id === backId);
+            const comMins = typeof newCommute === "number"
+                ? Math.max(0, newCommute)
+                : (goSlot ? Math.max(0, goSlot.end - goSlot.start) : (backSlot ? Math.max(0, backSlot.end - backSlot.start) : (isChem ? getChemConfigForDate(dateStr).commute : getPhyConfigForDate(dateStr).commute)));
+
+            const oldAnchorStart = goSlot ? goSlot.start : (prev ? prev.start : newStart);
+            const oldAnchorEnd = backSlot ? backSlot.end : (prev ? prev.end : newEnd);
+            const newGoStart = Math.max(DAY_START_CUTOFF_MINS, newStart - comMins);
+            const newBackEnd = Math.min(DAY_MAX_MINS, newEnd + comMins);
+
+            // Keep Coaching Drawer settings 100% synced!
+            if (isChem) {
+                ov.chemPreset = "custom"; ov.chemOff = false;
+                ov.chemStart = fromStudyMins(newStart); ov.chemEnd = fromStudyMins(newEnd);
+                ov.chemCommute = comMins;
+            } else {
+                ov.phyPreset = "custom"; ov.phyConfirmed = true;
+                ov.phyStart = fromStudyMins(newStart); ov.phyEnd = fromStudyMins(newEnd);
+                ov.phyCommute = comMins;
+            }
+            if (Array.isArray(ov.deletedIds)) {
+                ov.deletedIds = ov.deletedIds.filter(x => x !== clsId && x !== goId && x !== backId);
+            }
+            if (!ov.slotEdits) ov.slotEdits = {};
+            ov.slotEdits[clsId] = {
+                start: newStart,
+                end: newEnd,
+                type: "coaching",
+                title: customTitle || (prev ? prev.title : (isChem ? "Chemistry Coaching" : "Physics Coaching")),
+                desc: customDesc !== null ? customDesc : (prev ? prev.desc : "Rescheduled Custom Slot")
+            };
+            if (comMins > 0) {
+                ov.slotEdits[goId] = { start: newGoStart, end: newStart, type: "travel", title: isChem ? "Commute to Chemistry" : "Commute to Physics", desc: `${comMins}m travel` };
+                ov.slotEdits[backId] = { start: newEnd, end: newBackEnd, type: "travel", title: isChem ? "Return from Chemistry" : "Return from Physics", desc: `${comMins}m travel` };
+            } else {
+                if (!Array.isArray(ov.deletedIds)) ov.deletedIds = [];
+                [goId, backId].forEach(gid => { if (!ov.deletedIds.includes(gid)) ov.deletedIds.push(gid); });
+            }
+            invalidateCalcCache();
+
+            // Adjust immediately preceding flexible slot cleanly (never overlaps Go commute!)
+            const refreshed = buildDaySlots(dateStr);
+            const anchorFirstId = (comMins > 0 && refreshed.slots.some(s => s.id === goId)) ? goId : clsId;
+            const anchorLastId = (comMins > 0 && refreshed.slots.some(s => s.id === backId)) ? backId : clsId;
+            const firstIdx = refreshed.slots.findIndex(s => s.id === anchorFirstId);
+            let prevAdj = 0;
+            if (firstIdx > 0) {
+                const before = refreshed.slots[firstIdx - 1];
+                if (!isFixedAnchorType(before.type)) {
+                    if (before.end > newGoStart) {
+                        writeSlotTime(dateStr, before, before.start, newGoStart);
+                        prevAdj++;
+                    } else if (newGoStart > oldAnchorStart && Math.abs(before.end - oldAnchorStart) <= 5 && before.type === "break") {
+                        writeSlotTime(dateStr, before, before.start, newGoStart);
+                        prevAdj++;
+                    }
+                }
+            }
+            invalidateCalcCache();
+            const nextAdj = applyIntraDayCascade(dateStr, anchorLastId, oldAnchorEnd, newBackEnd, cascadeMode);
+            invalidateCalcCache();
+            return { comMins, neighborAdj: prevAdj + nextAdj };
+        }
+
+        window.toggleMoreActions = () => {
+            const tray = document.getElementById("qa-more-tray");
+            const btn = document.getElementById("qa-more-btn");
+            if (!tray) return;
+            const isOpen = tray.classList.toggle("open");
+            if (btn) btn.innerHTML = isOpen
+                ? '<span class="qa-full">More Tools &uarr;</span><span class="qa-short">Less &uarr;</span>'
+                : '<span class="qa-full">More Tools &darr;</span><span class="qa-short">More &darr;</span>';
+        };
 
         window.openCoachingDrawer = () => {
             const box = document.getElementById("coaching-controls-box");
@@ -4223,17 +4524,24 @@
         };
 
         window.applyCustomPhyTime = () => {
-            const st = document.getElementById("phy-custom-start").value;
-            const en = document.getElementById("phy-custom-end").value;
+            const stVal = document.getElementById("phy-custom-start").value;
+            const enVal = document.getElementById("phy-custom-end").value;
             const com = Math.max(0, Number(document.getElementById("phy-custom-commute").value || 20));
-            if (!st || !en || toStudyMins(en) <= toStudyMins(st)) return showToast("End time must be after Start.", "err");
+            const sM = toStudyMins(stVal), eM = toStudyMins(enVal);
+            if (!stVal || !enVal || eM <= sM) return showToast("End time must be after Start.", "err");
             const ov = ensureDayOverride(activeDate);
-            ov.phyPreset = "custom"; ov.phyStart = st; ov.phyEnd = en; ov.phyCommute = com;
-            ov.phyConfirmed = true;
-            reflowCoachingTemplateSlots(activeDate);
-            appendChangeLog(`Custom Physics ${fmt12(toStudyMins(st))}-${fmt12(toStudyMins(en))} (+${com}m)`);
+            const hasCustomEdits = Array.isArray(ov.customSlots) && ov.customSlots.length > 0;
+            const builtNow = buildDaySlots(activeDate);
+            if (hasCustomEdits && builtNow.slots.some(x => x.id === "phy_cls") && sM >= toStudyMins("17:45")) {
+                moveCoachingClassSurgically(activeDate, "phy_cls", sM, eM, com, "trim_next");
+            } else {
+                ov.phyPreset = "custom"; ov.phyStart = stVal; ov.phyEnd = enVal; ov.phyCommute = com;
+                ov.phyConfirmed = true;
+                reflowCoachingTemplateSlots(activeDate);
+            }
+            appendChangeLog(`Custom Physics ${fmt12(sM)}-${fmt12(eM)} (+${com}m)`);
             persistState(); renderAll();
-            showToast("Custom Physics applied & full block reflowed.", "ok");
+            showToast(`Physics moved to ${fmt12(sM)}-${fmt12(eM)} (+${com}m commute synced).`, "ok");
         };
 
         window.applyChemPreset = (preset) => {
@@ -4248,16 +4556,22 @@
         };
 
         window.applyCustomChemTime = () => {
-            const st = document.getElementById("chem-custom-start").value;
-            const en = document.getElementById("chem-custom-end").value;
+            const stVal = document.getElementById("chem-custom-start").value;
+            const enVal = document.getElementById("chem-custom-end").value;
             const com = Math.max(0, Number(document.getElementById("chem-custom-commute").value || 10));
-            if (!st || !en || toStudyMins(en) <= toStudyMins(st)) return showToast("End time must be after Start.", "err");
-            const ov = ensureDayOverride(activeDate);
-            ov.chemPreset = "custom"; ov.chemOff = false; ov.chemStart = st; ov.chemEnd = en; ov.chemCommute = com;
-            reflowCoachingTemplateSlots(activeDate);
-            appendChangeLog(`Custom Chemistry ${fmt12(toStudyMins(st))}-${fmt12(toStudyMins(en))} (+${com}m)`);
+            const sM = toStudyMins(stVal), eM = toStudyMins(enVal);
+            if (!stVal || !enVal || eM <= sM) return showToast("End time must be after Start.", "err");
+            const builtNow = buildDaySlots(activeDate);
+            if (builtNow.slots.some(x => x.id === "chem_cls")) {
+                moveCoachingClassSurgically(activeDate, "chem_cls", sM, eM, com, "trim_next");
+            } else {
+                const ov = ensureDayOverride(activeDate);
+                ov.chemPreset = "custom"; ov.chemOff = false; ov.chemStart = stVal; ov.chemEnd = enVal; ov.chemCommute = com;
+                reflowCoachingTemplateSlots(activeDate, "chem_only");
+            }
+            appendChangeLog(`Custom Chemistry ${fmt12(sM)}-${fmt12(eM)} (+${com}m)`);
             persistState(); renderAll();
-            showToast("Custom Chemistry applied & timeline reflowed.", "ok");
+            showToast(`Chemistry moved to ${fmt12(sM)}-${fmt12(eM)} (+${com}m commute synced).`, "ok");
         };
 
         window.toggleDayChem = () => {
@@ -4295,22 +4609,34 @@
             showToast("Daily note synced.", "ok");
         };
 
-        // Mark Slot Complete + One-Tap Syllabus Auto-Sync Toast
+        // Mark Slot Complete + One-Tap Syllabus Auto-Sync + Clean Early-Finish Rollback
         window.toggleSlotDone = (slotId, plannedDur) => {
             const p = ensureDayProgress(activeDate);
             const next = !p.completed[slotId];
             p.completed[slotId] = next;
             if (next) delete p.deferred[slotId];
             if (!next) {
+                const meta = p.earlyMeta && p.earlyMeta[slotId];
                 const prevCred = p.earlyFullCredit && Number(p.earlyFullCredit[slotId] || 0);
-                if (prevCred > 0) {
+                const ov = ensureDayOverride(activeDate);
+                if (meta || prevCred > 0) {
                     const built = buildDaySlots(activeDate);
                     const slotObj = built.slots.find(x => x.id === slotId);
-                    if (slotObj && slotObj.end === slotObj.start) {
-                        writeSlotTime(activeDate, slotObj, slotObj.start, Math.min(DAY_MAX_MINS, slotObj.start + prevCred));
+                    const targetEnd = (meta && meta.origEnd) ? meta.origEnd : (slotObj ? Math.min(DAY_MAX_MINS, slotObj.start + prevCred) : 0);
+                    if (slotObj && targetEnd > slotObj.start) {
+                        writeSlotTime(activeDate, slotObj, slotObj.start, targetEnd);
+                    }
+                    // Remove linked unchecked Earned Bonus Window cleanly so no orphan remains!
+                    if (Array.isArray(ov.customSlots)) {
+                        ov.customSlots = ov.customSlots.filter(c => {
+                            const isLinked = (meta && meta.bonusId && c.id === meta.bonusId) || (c.fromEarlySlotId === slotId);
+                            if (isLinked && !(p.completed && p.completed[c.id])) return false;
+                            return true;
+                        });
                     }
                 }
                 delete p.earlyFullCredit[slotId];
+                if (p.earlyMeta) delete p.earlyMeta[slotId];
             }
             persistState(); renderAll();
 
@@ -4351,7 +4677,7 @@
                 const idx = ov.customSlots.findIndex(c => c.id === slotObj.id);
                 if (idx !== -1) {
                     const updated = { ...ov.customSlots[idx], start: newStart, end: newEnd };
-                    if (updated.type === "homework" && /^(Carved |Interruption |Pushed )/.test(updated.desc || "")) {
+                    if (isDeficitType(updated.type) && /^(Carved |Interruption |Pushed |Full-Day )/.test(updated.desc || "")) {
                         updated.desc = `Interruption (${fmtDur(newEnd - newStart)})`;
                     }
                     ov.customSlots[idx] = updated;
@@ -4499,7 +4825,7 @@
             const newEnd = Math.min(DAY_MAX_MINS, oldEnd + addMins);
             if (newEnd <= oldEnd) return showToast("Reached 03:00 AM (+1) cutoff.", "err");
             writeSlotTime(activeDate, s, s.start, newEnd);
-            const mode = (s.type === "homework" || s.type === "break") ? "trim_next" : "shift_chain";
+            const mode = (isDeficitType(s.type) || s.type === "break") ? "trim_next" : "shift_chain";
             const adjusted = applyIntraDayCascade(activeDate, slotId, oldEnd, newEnd, mode);
             appendChangeLog(`Extended '${s.title}' +${addMins}m -> ${fmt12(newEnd)}${adjusted ? ` (auto-adjusted ${adjusted} slot${adjusted > 1 ? "s" : ""})` : ""}`);
             persistState(); renderAll();
@@ -4552,26 +4878,58 @@
             }
         };
 
-        // MODAL 1: EDIT / ADD SLOT (WITH AUTO-CASCADE)
-        window.openSlotModal = (slotId) => {
+        // MODAL 1: EDIT / ADD SLOT (ALL 10 CATEGORIES + FULL-DAY EVENT + LINKED COACHING SYNC + CACHE-SAFE CASCADE)
+        window.onSlotTypeChange = () => {
+            const t = document.getElementById("sm-type").value;
+            const fdWrap = document.getElementById("sm-fullday-wrap");
+            if (fdWrap) fdWrap.style.display = (t === "event" || t === "outing") ? "flex" : "none";
+        };
+        window.toggleSlotFullDay = () => {
+            const chk = document.getElementById("sm-fullday").checked;
+            if (chk) {
+                document.getElementById("sm-start").value = "08:45";
+                document.getElementById("sm-end").value = "23:15";
+                if (!document.getElementById("sm-title").value.trim()) {
+                    const t = document.getElementById("sm-type").value;
+                    document.getElementById("sm-title").value = t === "outing" ? "Full-Day Outing" : "Full-Day Event";
+                }
+            }
+        };
+
+        window.openSlotModal = (slotId, presetType = null, presetFullDay = false) => {
             const built = buildDaySlots(activeDate);
             const ex = slotId ? built.slots.find(s => s.id === slotId) : null;
             document.getElementById("sm-id").value = ex ? ex.id : "";
             document.getElementById("slot-modal-title").textContent = ex ? "Edit Schedule Slot" : "Add Custom Slot";
-            document.getElementById("sm-start").value = ex ? fromStudyMins(ex.start) : "15:00";
+            document.getElementById("sm-start").value = ex ? fromStudyMins(ex.start) : (presetFullDay ? "08:45" : "15:00");
             const earlyCred = (ex && state.dayProgress[activeDate] && state.dayProgress[activeDate].earlyFullCredit) ? Number(state.dayProgress[activeDate].earlyFullCredit[ex.id] || 0) : 0;
-            const displayEnd = ex ? (ex.end > ex.start ? ex.end : Math.min(DAY_MAX_MINS, ex.start + (earlyCred || 15))) : toStudyMins("16:00");
+            const displayEnd = ex ? (ex.end > ex.start ? ex.end : Math.min(DAY_MAX_MINS, ex.start + (earlyCred || 15))) : toStudyMins(presetFullDay ? "23:15" : "16:00");
             document.getElementById("sm-end").value = fromStudyMins(displayEnd);
-            document.getElementById("sm-type").value = ex ? ex.type : "study";
-            document.getElementById("sm-title").value = ex ? ex.title : "";
+
+            // Map legacy types cleanly into dropdown
+            let initType = ex ? ex.type : (presetType || "study");
+            if (initType === "bonus") initType = "coverup";
+            if (initType === "homework") initType = "errand";
+            document.getElementById("sm-type").value = initType;
+            document.getElementById("sm-title").value = ex ? ex.title : (presetFullDay ? "Full-Day Event" : "");
             document.getElementById("sm-desc").value = ex ? ex.desc : "";
             document.getElementById("sm-delete-btn").style.display = ex ? "inline-flex" : "none";
+
+            const isLinkedCoaching = ex && (ex.id === "chem_cls" || ex.id === "phy_cls");
+            const coachNote = document.getElementById("sm-coaching-note");
+            if (coachNote) coachNote.style.display = isLinkedCoaching ? "block" : "none";
+
             const casWrap = document.getElementById("sm-cascade-wrap");
             casWrap.style.display = ex ? "block" : "none";
             if (ex) {
-                // Smart default: Distraction/Break -> trim_next; Study/Other -> shift_chain
-                document.getElementById("sm-cascade").value = (ex.type === "homework" || ex.type === "break") ? "trim_next" : "shift_chain";
+                document.getElementById("sm-cascade").value = (isDeficitType(ex.type) || ex.type === "break" || isLinkedCoaching) ? "trim_next" : "shift_chain";
             }
+
+            const trimWrap = document.getElementById("sm-autotrim-wrap");
+            if (trimWrap) trimWrap.style.display = ex ? "none" : "flex";
+            const fdChk = document.getElementById("sm-fullday");
+            if (fdChk) fdChk.checked = Boolean(presetFullDay);
+            window.onSlotTypeChange();
             document.getElementById("slot-modal").classList.add("open");
         };
         window.closeSlotModal = () => document.getElementById("slot-modal").classList.remove("open");
@@ -4581,7 +4939,7 @@
             const st = toStudyMins(document.getElementById("sm-start").value);
             const en = toStudyMins(document.getElementById("sm-end").value);
             const type = document.getElementById("sm-type").value;
-            const title = document.getElementById("sm-title").value.trim() || "Custom Block";
+            const title = document.getElementById("sm-title").value.trim() || formatSlotTypeTag(type);
             const desc = document.getElementById("sm-desc").value.trim();
             const cascadeMode = id ? document.getElementById("sm-cascade").value : "none";
             if (en <= st) return showToast("End time must be after Start (00:00-03:00 = late night +1).", "err");
@@ -4590,43 +4948,90 @@
             const ov = ensureDayOverride(activeDate);
             if (!id) {
                 if (!Array.isArray(ov.customSlots)) ov.customSlots = [];
-                ov.customSlots.push({ id: "custom_" + Date.now(), start: st, end: en, type, title, desc });
-                appendChangeLog(`Added '${title}' (${fmt12(st)}-${fmt12(en)})`);
-                showToast("Custom slot added.", "ok");
+                const autoTrim = document.getElementById("sm-autotrim") ? document.getElementById("sm-autotrim").checked : true;
+                let trimmedCount = 0;
+                let carvedStudyMins = 0;
+                if (autoTrim) {
+                    const existingBuilt = buildDaySlots(activeDate);
+                    existingBuilt.slots.forEach(s => {
+                        if (isFixedAnchorType(s.type)) return;
+                        const ovS = Math.max(s.start, st);
+                        const ovE = Math.min(s.end, en);
+                        if (ovE <= ovS) return;
+                        if (s.type === "study") carvedStudyMins += (ovE - ovS);
+                        if (st <= s.start && en >= s.end) {
+                            writeSlotTime(activeDate, s, s.start, s.start);
+                            trimmedCount++;
+                        } else if (st <= s.start) {
+                            writeSlotTime(activeDate, s, en, s.end);
+                            trimmedCount++;
+                        } else if (en >= s.end) {
+                            writeSlotTime(activeDate, s, s.start, st);
+                            trimmedCount++;
+                        } else {
+                            writeSlotTime(activeDate, s, s.start, st);
+                            ov.customSlots.push({
+                                id: "rem_" + Date.now() + "_" + Math.floor(Math.random() * 99),
+                                start: en,
+                                end: s.end,
+                                type: s.type,
+                                title: s.title,
+                                desc: s.desc
+                            });
+                            trimmedCount++;
+                        }
+                    });
+                }
+                const newSlot = { id: "custom_" + Date.now(), start: st, end: en, type, title, desc };
+                if (isDeficitType(type) && carvedStudyMins > 0) newSlot.carvedStudyMins = carvedStudyMins;
+                ov.customSlots.push(newSlot);
+                invalidateCalcCache();
+                appendChangeLog(`Added [${formatSlotTypeTag(type)}] '${title}' (${fmt12(st)}-${fmt12(en)})${trimmedCount ? ` (trimmed ${trimmedCount} overlapping slot)` : ""}`);
+                showToast(trimmedCount ? `Added & trimmed ${trimmedCount} overlap cleanly.` : "Custom slot added.", "ok");
             } else {
                 const built = buildDaySlots(activeDate);
                 const prev = built.slots.find(s => s.id === id);
                 const oldEnd = prev ? prev.end : en;
                 let cleanDesc = desc;
-                if (type === "homework" && /^(Carved |Interruption |Pushed )/.test(cleanDesc || "")) {
+                if (isDeficitType(type) && /^(Carved |Interruption |Pushed )/.test(cleanDesc || "")) {
                     cleanDesc = `Interruption (${fmtDur(en - st)})`;
                 }
-                const cIdx = (ov.customSlots || []).findIndex(c => c.id === id);
-                if (cIdx !== -1) {
-                    ov.customSlots[cIdx] = { ...ov.customSlots[cIdx], start: st, end: en, type, title, desc: cleanDesc };
-                } else {
-                    if (!ov.slotEdits) ov.slotEdits = {};
-                    ov.slotEdits[id] = { start: st, end: en, type, title, desc };
-                }
 
-                // Clear stale earlyFullCredit if user manually resized this slot
-                if (state.dayProgress[activeDate] && state.dayProgress[activeDate].earlyFullCredit) {
-                    delete state.dayProgress[activeDate].earlyFullCredit[id];
-                }
-                // Auto-cascade following slots when end time changed!
-                const adjusted = applyIntraDayCascade(activeDate, id, oldEnd, en, cascadeMode);
-
-                const oldDur = prev ? Math.max(0, prev.end - prev.start) : (en - st);
-                const newDur = en - st;
-                const loss = (prev && prev.type === "study" && newDur < oldDur) ? (oldDur - newDur) : 0;
-                if (loss > 0) {
-                    const sk = detectSubjectKey(`${title} ${desc}`);
-                    if (sk) state.avoidanceCounts[sk] = Number(state.avoidanceCounts[sk] || 0) + 1;
-                    appendChangeLog(`Shortened '${title}' (${fmt12(st)}-${fmt12(en)}) -> -${fmtDur(loss)} Deficit`);
-                    showToast(`Shortened by ${fmtDur(loss)} -> Deficit logged${adjusted ? ` & ${adjusted} slot(s) adjusted` : ""}.`, "err");
+                // Special Coaching Class Handler: auto-move linked Go & Return travel buffers + sync Coaching Drawer!
+                if (id === "chem_cls" || id === "phy_cls") {
+                    const { comMins, neighborAdj } = moveCoachingClassSurgically(activeDate, id, st, en, undefined, cascadeMode, title, desc);
+                    appendChangeLog(`Rescheduled '${title}' -> ${fmt12(st)}-${fmt12(en)} (auto-synced ${comMins}m commute & ${neighborAdj} neighbor slot${neighborAdj === 1 ? "" : "s"})`);
+                    showToast(`Coaching updated! Commute (${comMins}m each way) & top bar synced.`, "ok");
                 } else {
-                    appendChangeLog(`Updated '${title}' -> ${fmt12(st)}-${fmt12(en)}${adjusted ? ` (auto-adjusted ${adjusted} slot${adjusted > 1 ? "s" : ""})` : ""}`);
-                    showToast(adjusted ? `Saved & auto-adjusted ${adjusted} following slot(s)!` : "Slot updated & synced.", "ok");
+                    const cIdx = (ov.customSlots || []).findIndex(c => c.id === id);
+                    if (cIdx !== -1) {
+                        ov.customSlots[cIdx] = { ...ov.customSlots[cIdx], start: st, end: en, type, title, desc: cleanDesc };
+                    } else {
+                        if (!ov.slotEdits) ov.slotEdits = {};
+                        ov.slotEdits[id] = { start: st, end: en, type, title, desc };
+                    }
+
+                    // Clear stale earlyFullCredit if user manually resized this slot
+                    if (state.dayProgress[activeDate] && state.dayProgress[activeDate].earlyFullCredit) {
+                        delete state.dayProgress[activeDate].earlyFullCredit[id];
+                    }
+                    // CRITICAL BUG #1 FIX: Invalidate cache BEFORE cascade so applyIntraDayCascade sees the new slot time!
+                    invalidateCalcCache();
+                    const adjusted = applyIntraDayCascade(activeDate, id, oldEnd, en, cascadeMode);
+                    invalidateCalcCache();
+
+                    const oldDur = prev ? Math.max(0, prev.end - prev.start) : (en - st);
+                    const newDur = en - st;
+                    const loss = (prev && prev.type === "study" && newDur < oldDur) ? (oldDur - newDur) : 0;
+                    if (loss > 0) {
+                        const sk = detectSubjectKey(`${title} ${desc}`);
+                        if (sk) state.avoidanceCounts[sk] = Number(state.avoidanceCounts[sk] || 0) + 1;
+                        appendChangeLog(`Shortened '${title}' (${fmt12(st)}-${fmt12(en)}) -> -${fmtDur(loss)} Deficit`);
+                        showToast(`Shortened by ${fmtDur(loss)} -> Deficit logged${adjusted ? ` & ${adjusted} slot(s) adjusted` : ""}.`, "err");
+                    } else {
+                        appendChangeLog(`Updated '${title}' -> ${fmt12(st)}-${fmt12(en)}${adjusted ? ` (auto-adjusted ${adjusted} slot${adjusted > 1 ? "s" : ""})` : ""}`);
+                        showToast(adjusted ? `Saved & auto-adjusted ${adjusted} following slot(s)!` : "Slot updated & synced.", "ok");
+                    }
                 }
             }
             window.closeSlotModal();
@@ -4640,8 +5045,8 @@
             const prev = built.slots.find(s => s.id === id);
             const ov = ensureDayOverride(activeDate);
 
-            // If deleting a distraction/homework slot, automatically reclaim its gap back into the next flexible slot!
-            if (prev && prev.type === "homework") {
+            // If deleting a deficit interruption slot, automatically reclaim its gap back into the next flexible slot!
+            if (prev && isDeficitType(prev.type)) {
                 const idx = built.slots.findIndex(s => s.id === id);
                 const nxt = built.slots[idx + 1];
                 if (nxt && !isFixedAnchorType(nxt.type) && Math.abs(nxt.start - prev.end) <= 5) {
@@ -4649,39 +5054,72 @@
                 }
             }
 
+            // If deleting a coaching class directly, also remove its linked Go/Return travel slots cleanly!
+            const alsoDelete = [];
+            if (id === "chem_cls") alsoDelete.push("chem_go", "chem_back");
+            if (id === "phy_cls") alsoDelete.push("phy_go", "phy_back");
+
             if (Array.isArray(ov.customSlots) && ov.customSlots.some(c => c.id === id)) {
                 ov.customSlots = ov.customSlots.filter(c => c.id !== id);
             } else {
                 if (!Array.isArray(ov.deletedIds)) ov.deletedIds = [];
-                if (!ov.deletedIds.includes(id)) ov.deletedIds.push(id);
+                [id, ...alsoDelete].forEach(delId => {
+                    if (!ov.deletedIds.includes(delId)) ov.deletedIds.push(delId);
+                });
             }
             const prog = state.dayProgress[activeDate];
             if (prog) {
                 if (prog.completed) delete prog.completed[id];
                 if (prog.deferred) delete prog.deferred[id];
                 if (prog.earlyFullCredit) delete prog.earlyFullCredit[id];
+                if (prog.earlyMeta) delete prog.earlyMeta[id];
             }
-            appendChangeLog(`Deleted '${prev ? prev.title : id}'${prev && prev.type === "homework" ? " (reclaimed time)" : ""}`);
+            invalidateCalcCache();
+            appendChangeLog(`Deleted '${prev ? prev.title : id}'${alsoDelete.length ? " (+ linked commute)" : (prev && isDeficitType(prev.type) ? " (reclaimed time)" : "")}`);
             window.closeSlotModal();
             persistState(); renderAll();
-            showToast(prev && prev.type === "homework" ? "Deleted & reclaimed time into next slot." : "Slot deleted.", "info");
+            showToast(alsoDelete.length ? "Deleted coaching class & linked commute buffers." : (prev && isDeficitType(prev.type) ? "Deleted & reclaimed time into next slot." : "Slot deleted."), "info");
         };
 
-        // MODAL 2: DISTRACTION / HOME WORK CARVER (AUTO-MARKS PRIOR STUDY DONE + CLEAN SPLIT)
+        // MODAL 2: DISTRACTION / ERRAND / OUTING / EVENT CARVER (CACHE-SAFE + DAYTIME SMART PREFILL)
+        window.pickHwPreset = (cat, title) => {
+            document.getElementById("hw-type").value = cat;
+            document.getElementById("hw-title").value = title;
+            window.onHwTypeChange();
+        };
+        window.onHwTypeChange = () => {
+            const t = document.getElementById("hw-type").value;
+            const fd = document.getElementById("hw-fullday-wrap");
+            if (fd) fd.style.display = (t === "event" || t === "outing") ? "flex" : "none";
+        };
+        window.toggleHwFullDay = () => {
+            if (document.getElementById("hw-fullday").checked) {
+                document.getElementById("hw-start").value = "08:45";
+                document.getElementById("hw-end").value = "23:15";
+            }
+        };
+
         window.openHomeworkModal = () => {
-            const nowM = getActiveStudyNow().mins;
+            const nowInfo = getActiveStudyNow();
+            const isRealToday = activeDate === nowInfo.ymd;
+            const baseStart = isRealToday ? Math.min(DAY_MAX_MINS - 30, nowInfo.mins) : toStudyMins("12:00");
+            document.getElementById("hw-type").value = "distraction";
             document.getElementById("hw-title").value = "";
-            document.getElementById("hw-start").value = fromStudyMins(nowM);
-            document.getElementById("hw-end").value = fromStudyMins(Math.min(DAY_MAX_MINS, nowM + 30));
+            document.getElementById("hw-start").value = fromStudyMins(baseStart);
+            document.getElementById("hw-end").value = fromStudyMins(Math.min(DAY_MAX_MINS, baseStart + 30));
             document.getElementById("hw-cascade").value = "trim_next";
             document.getElementById("hw-mark-prior-done").checked = true;
             document.getElementById("hw-queue-backlog").checked = false;
+            const fdChk = document.getElementById("hw-fullday");
+            if (fdChk) fdChk.checked = false;
+            window.onHwTypeChange();
             document.getElementById("hw-modal").classList.add("open");
         };
         window.closeHomeworkModal = () => document.getElementById("hw-modal").classList.remove("open");
 
         window.saveHomeworkModal = () => {
-            const title = document.getElementById("hw-title").value.trim() || "Distraction / Home Work";
+            const cat = document.getElementById("hw-type").value || "distraction";
+            const title = document.getElementById("hw-title").value.trim() || formatSlotTypeTag(cat);
             const hwS = toStudyMins(document.getElementById("hw-start").value);
             const hwE = toStudyMins(document.getElementById("hw-end").value);
             const mode = document.getElementById("hw-cascade").value;
@@ -4702,14 +5140,15 @@
             let autoMarkedCount = 0;
 
             if (mode === "shift_chain") {
-                // First, cleanly split any flexible slot that spans across hwS (so nothing overlaps hwId!)
                 let anchorId = hwId;
                 let anchorOldEnd = hwS;
                 let anchorNewEnd = hwE;
+                let spannedStudy = 0;
 
                 const spanning = built.slots.find(s => !isFixedAnchorType(s.type) && s.start < hwS && s.end > hwS);
                 if (spanning) {
                     const remDur = spanning.end - hwS;
+                    if (spanning.type === "study") spannedStudy = Math.min(durHw, remDur);
                     writeSlotTime(activeDate, spanning, spanning.start, hwS);
                     if (markPriorDone && spanning.type === "study") {
                         prog.completed[spanning.id] = true;
@@ -4736,11 +5175,15 @@
                     id: hwId,
                     start: hwS,
                     end: hwE,
-                    type: "homework",
+                    type: cat,
                     title,
-                    desc: `Interruption (${fmtDur(durHw)})`
+                    desc: `Interruption (${fmtDur(durHw)})`,
+                    carvedStudyMins: spannedStudy
                 });
+                // CRITICAL BUG #1 FIX: Invalidate cache BEFORE cascade so anchorId & split slots exist in buildDaySlots!
+                invalidateCalcCache();
                 const pushed = applyIntraDayCascade(activeDate, anchorId, anchorOldEnd, anchorNewEnd, "shift_chain");
+                invalidateCalcCache();
                 appendChangeLog(`${title} (${fmt12(hwS)}-${fmt12(hwE)}) -> shifted ${pushed} slot(s)${autoMarkedCount ? " & auto-marked prior study Done" : ""}`);
                 window.closeHomeworkModal();
                 persistState(); renderAll();
@@ -4763,7 +5206,6 @@
                 } else if (hwS <= s.start) {
                     writeSlotTime(activeDate, s, hwE, s.end);
                 } else if (hwE >= s.end) {
-                    // Cut the tail of a study block -> the portion before hwS was studied!
                     writeSlotTime(activeDate, s, s.start, hwS);
                     if (markPriorDone && s.type === "study") {
                         prog.completed[s.id] = true;
@@ -4771,7 +5213,6 @@
                         autoMarkedCount++;
                     }
                 } else {
-                    // Split right in the middle: Part 1 (s.start..hwS) auto-marked Done, Part 2 (hwE..s.end) continues!
                     writeSlotTime(activeDate, s, s.start, hwS);
                     if (markPriorDone && s.type === "study") {
                         prog.completed[s.id] = true;
@@ -4806,10 +5247,12 @@
                 id: hwId,
                 start: hwS,
                 end: hwE,
-                type: "homework",
+                type: cat,
                 title,
-                desc: `Interruption (${fmtDur(durHw)})`
+                desc: `Interruption (${fmtDur(durHw)})`,
+                carvedStudyMins: totalLost
             });
+            invalidateCalcCache();
             appendChangeLog(`${title} (${fmt12(hwS)}-${fmt12(hwE)})${totalLost > 0 ? ` -> -${fmtDur(totalLost)} Deficit` : ""}${autoMarkedCount ? " (prior study Done)" : ""}`);
             window.closeHomeworkModal();
             persistState(); renderAll();
@@ -4824,18 +5267,21 @@
         window.openHelpModal = () => document.getElementById("help-modal").classList.add("open");
         window.closeHelpModal = () => document.getElementById("help-modal").classList.remove("open");
 
-        // MODAL 3: FINISHED EARLY / DONE AHEAD (100% TARGET CREDIT + EARNED BONUS WINDOW)
+        // MODAL 3: FINISHED EARLY / DONE AHEAD (100% TARGET CREDIT + CLEAN UNDO ROLLBACK)
         window.openEarlyModal = (slotId) => {
             const built = buildDaySlots(activeDate);
             const s = built.slots.find(x => x.id === slotId);
             if (!s) return;
             const dur = Math.max(0, s.end - s.start);
-            const nowM = getActiveStudyNow().mins;
-            const suggest = (nowM > s.start && nowM < s.end) ? nowM : Math.max(s.start + 1, Math.min(s.end - 1, Math.floor((s.start + s.end) / 2)));
+            const nowInfo = getActiveStudyNow();
+            const isRealToday = activeDate === nowInfo.ymd;
+            const suggest = (isRealToday && nowInfo.mins > s.start && nowInfo.mins < s.end)
+                ? nowInfo.mins
+                : Math.max(s.start + 1, Math.min(s.end - 1, Math.floor((s.start + s.end) / 2)));
             document.getElementById("early-slot-id").value = slotId;
             document.getElementById("early-info").textContent = `Block: ${s.title} (${fmt12(s.start)} - ${fmt12(s.end)} · ${fmtDur(dur)})`;
             const hint = document.getElementById("early-ahead-hint");
-            if (hint) hint.textContent = `Credits full ${fmtDur(dur)} now & unlocks ${fmt12(s.start)}-${fmt12(s.end)} as Earned Bonus Window`;
+            if (hint) hint.textContent = `Credits full ${fmtDur(dur)} now & unlocks ${fmt12(s.start)}-${fmt12(s.end)} as Earned Cover-Up Window`;
             document.getElementById("early-finish-time").value = fromStudyMins(suggest);
             document.getElementById("early-modal").classList.add("open");
         };
@@ -4864,27 +5310,29 @@
             } else {
                 ov.slotEdits[slotId] = { ...(ov.slotEdits[slotId] || {}), start: s.start, end: actualEnd };
             }
-            // Spawn Earned Bonus Window for the saved time (unchecked until actually studied!)
+            const bonusId = "earned_" + Date.now();
             ov.customSlots.push({
-                id: "earned_" + Date.now(),
+                id: bonusId,
                 start: actualEnd,
                 end: s.end,
-                type: "bonus",
-                title: `Earned Bonus Window (+${fmtDur(saved)} Saved)`,
-                desc: "Tick done if you study/burn deficit here for pure +Surplus — or rest guilt-free!"
+                type: "coverup",
+                title: `Earned Cover-Up Window (+${fmtDur(saved)} Saved)`,
+                desc: "Tick done if you study/burn deficit here for pure +Surplus — or rest guilt-free!",
+                fromEarlySlotId: slotId
             });
 
             const p = ensureDayProgress(activeDate);
             p.completed[slotId] = true;
-            p.earlyFullCredit[slotId] = fullPlanned; // 100% credit -> 0m deficit!
+            p.earlyFullCredit[slotId] = fullPlanned;
+            p.earlyMeta[slotId] = { origEnd: s.end, bonusId };
             appendChangeLog(isDoneAhead
-                ? `Completed '${s.title}' ahead of schedule (${fmtDur(fullPlanned)} credited + ${fmtDur(saved)} Bonus Window)`
-                : `Finished '${s.title}' ${fmtDur(saved)} early (100% credited + Bonus Window)`);
+                ? `Completed '${s.title}' ahead of schedule (${fmtDur(fullPlanned)} credited + ${fmtDur(saved)} Cover-Up Window)`
+                : `Finished '${s.title}' ${fmtDur(saved)} early (100% credited + Cover-Up Window)`);
             window.closeEarlyModal();
             persistState(); renderAll();
             showToast(isDoneAhead
-                ? `Done ahead! Full ${fmtDur(saved)} Bonus Window unlocked.`
-                : `Finished ${fmtDur(saved)} early! Bonus Window unlocked.`, "ok");
+                ? `Done ahead! Full ${fmtDur(saved)} Cover-Up Window unlocked.`
+                : `Finished ${fmtDur(saved)} early! Cover-Up Window unlocked.`, "ok");
         };
 
         // MODAL 7: SKIP / CONVERT OUTING
@@ -4909,7 +5357,7 @@
             if (!ov.slotEdits) ov.slotEdits = {};
             if (mode === "repay") {
                 ov.slotEdits[slotId] = {
-                    start: s.start, end: s.end, type: "bonus",
+                    start: s.start, end: s.end, type: "coverup",
                     title: "Skipped Outing -> Deficit Repayment / Surplus Study",
                     desc: "Tick done after studying to credit full minutes directly to your Time Bank."
                 };
@@ -4968,8 +5416,8 @@
                 id: newId,
                 start: st,
                 end: en,
-                type: "bonus",
-                title: `Extra / Late-Night: ${label}`,
+                type: "coverup",
+                title: `Cover-Up / Extra: ${label}`,
                 desc: topic && ch ? `${topic} (${fmtDur(mins)} logged)` : `${fmtDur(mins)} extra study logged at end of day`
             });
             // Mark completed immediately since user is logging extra work done (can uncheck if pre-planned!)
@@ -5075,7 +5523,7 @@
                 id: "pulled_" + Date.now(),
                 start: st,
                 end: en,
-                type: "bonus",
+                type: "coverup",
                 title: `Pulled Ahead from ${fDate.slice(5)} (${bKey.toUpperCase()})`,
                 desc: txt
             });
@@ -5205,7 +5653,7 @@
 
         // MODAL 8: TIME BANK LEDGER (WITH EVENT-BY-EVENT DEFICIT / SURPLUS STATEMENT)
         window.openLedgerModal = () => {
-            const { total, totalDistractions, totalRecovered, entries } = calcCumulativeLedger();
+            const { total, totalDistractions, totalRecovered, entries, futureEntries } = calcCumulativeLedger();
             const body = document.getElementById("ledger-body");
             if (entries.length === 0) {
                 body.innerHTML = `<div class="mono-meta" style="padding:12px;">No days logged yet.</div>`;
@@ -5247,7 +5695,21 @@
                             </div>
                             ${evHtml}
                         </div>`;
-                }).join("");
+                }).join("") + (futureEntries && futureEntries.length ? `
+                    <div class="mono-meta" style="margin:12px 0 6px 0; text-transform:uppercase; font-weight:700; color:var(--accent);">Pre-Planned Future Days (Not in Total Bank Yet)</div>
+                    ${futureEntries.map(e => `
+                        <div class="ledger-day-card" style="border-style:dashed; opacity:0.86;">
+                            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; cursor:pointer;" onclick="window.closeLedgerModal(); window.jumpToDate('${e.date}')">
+                                <div>
+                                    <div class="mono-accent" style="font-weight:700;">${e.date} <span style="font-weight:400; color:var(--text-muted); font-size:0.7rem;">(Future Preview &rarr;)</span></div>
+                                    <div class="mono-meta">Goal ${fmtDur(e.target)} &middot; Done ${fmtDur(e.credited)}${e.left > 0 ? ` &middot; Left ${fmtDur(e.left)}` : ""}</div>
+                                </div>
+                                <div style="text-align:right; font-family:'JetBrains Mono',monospace;">
+                                    <div style="font-weight:700; color:${e.delta > 0 ? "var(--st-break)" : (e.delta < 0 ? "var(--st-backlog)" : "var(--text-secondary)")};">${e.delta >= 0 ? "+" : ""}${fmtDur(e.delta)}</div>
+                                    <div class="mono-meta">Pending Day</div>
+                                </div>
+                            </div>
+                        </div>`).join("")}` : "");
             }
             document.getElementById("ledger-modal").classList.add("open");
         };
@@ -5359,7 +5821,7 @@
         window.saveGlobalSettings = () => {
             state.settings.coachingEndDate = document.getElementById("setting-coach-end").value || "2027-02-10";
             state.settings.chemCommute = Math.max(0, Number(document.getElementById("setting-chem-commute").value || 10));
-            state.settings.phyStart = document.getElementById("setting-phy-start").value || "19:00";
+            state.settings.phyStart = document.getElementById("setting-phy-start").value || "19:15";
             state.settings.phyEnd = document.getElementById("setting-phy-end").value || "20:30";
             persistState(true); renderAll();
             showToast("Defaults saved to Firebase.", "ok");
@@ -5559,15 +6021,17 @@
             const timingChoice = document.getElementById("pdf-timing").value;
             let reportStatus = "End-of-Day Final Report";
             let isMidDay = false;
+            let isFuturePlan = false;
             if (timingChoice === "midday") {
                 isMidDay = true;
                 reportStatus = `Mid-Day Progress Snapshot (as of ${fmt12(nowInfo.mins)} IST)`;
             } else if (timingChoice === "auto") {
-                if (isRealToday && st.remainingFuture > 0 && nowInfo.mins < toStudyMins("22:45")) {
+                if (activeDate > nowInfo.ymd) {
+                    isFuturePlan = true;
+                    reportStatus = "Planned Schedule Preview";
+                } else if (isRealToday && st.remainingFuture > 0 && nowInfo.mins < toStudyMins("22:45")) {
                     isMidDay = true;
                     reportStatus = `Mid-Day Progress Snapshot (as of ${fmt12(nowInfo.mins)} IST)`;
-                } else if (activeDate > nowInfo.ymd) {
-                    reportStatus = "Planned Schedule Preview";
                 }
             }
 
@@ -5609,8 +6073,8 @@
                 } else if (isDef) {
                     status = "DEFERRED";
                     tone = "red";
-                } else if (s.type === "homework") {
-                    status = "INTERRUPTION";
+                } else if (isDeficitType(s.type)) {
+                    status = formatSlotTypeTag(s.type);
                     tone = "red";
                 } else if (isLive) {
                     status = "IN PROGRESS";
@@ -5651,6 +6115,7 @@
                 modeLabel: built.modeLabel,
                 reportStatus,
                 isMidDay,
+                isFuturePlan,
                 styleMode,
                 studentLine,
                 customNote,
@@ -5689,7 +6154,7 @@
                         <div style="font-size:0.9rem; font-weight:700; margin-top:2px;">${escapeHTML(d.dateNice)}</div>
                         <div style="font-size:0.68rem; color:#cbd5e1; margin-top:1px;">${escapeHTML(d.studentLine)}</div>
                     </div>
-                    <span style="font-family:'JetBrains Mono',monospace; font-size:0.62rem; padding:3px 7px; border-radius:4px; background:${d.isMidDay ? "#0369a1" : "#15803d"}; color:#fff;">${d.isMidDay ? "MID-DAY" : "FINAL"}</span>
+                    <span style="font-family:'JetBrains Mono',monospace; font-size:0.62rem; padding:3px 7px; border-radius:4px; background:${d.isFuturePlan ? "#475569" : (d.isMidDay ? "#0369a1" : "#15803d")}; color:#fff;">${d.isFuturePlan ? "PLANNED" : (d.isMidDay ? "MID-DAY" : "FINAL")}</span>
                 </div>
                 <div class="pdf-prev-grid">
                     <div class="pdf-prev-kpi"><div class="pdf-prev-k">Study Goal</div><div class="pdf-prev-v">${fmtDur(d.st.baseTarget)}</div></div>
@@ -5761,11 +6226,12 @@
                 docPdf.text(sanitizePdfText(`${d.reportStatus}  |  Mode: ${d.modeLabel}`), M, 32);
 
                 // Status badge pill on top right
-                const pillTxt = d.isMidDay ? "MID-DAY SNAPSHOT" : "END-OF-DAY FINAL";
+                const pillTxt = d.isFuturePlan ? "PLANNED SCHEDULE" : (d.isMidDay ? "MID-DAY SNAPSHOT" : "END-OF-DAY FINAL");
                 docPdf.setFont("helvetica", "bold");
                 docPdf.setFontSize(7.5);
                 const pillW = docPdf.getTextWidth(pillTxt) + 8;
-                docPdf.setFillColor(d.isMidDay ? 3 : 21, d.isMidDay ? 105 : 128, d.isMidDay ? 161 : 61);
+                const pillRGB = d.isFuturePlan ? [71, 85, 105] : (d.isMidDay ? [3, 105, 161] : [21, 128, 61]);
+                docPdf.setFillColor(...pillRGB);
                 docPdf.roundedRect(W - M - pillW, 11, pillW, 6.5, 1.5, 1.5, "F");
                 docPdf.setTextColor(255, 255, 255);
                 docPdf.text(pillTxt, W - M - pillW + 4, 15.4);
@@ -6040,7 +6506,7 @@
                     docPdf.text(`Page ${p} of ${pageCount}`, W - M, H - 7.5, { align: "right" });
                 }
 
-                const fileTag = d.isMidDay ? "MidDay" : "Final";
+                const fileTag = d.isFuturePlan ? "Planned" : (d.isMidDay ? "MidDay" : "Final");
                 const fileName = `Yash_Study_Report_${d.dateStr}_${fileTag}.pdf`;
                 docPdf.save(fileName);
                 window.closePdfModal();
@@ -6126,21 +6592,32 @@
         // 10. CRISP MINUTE-BOUNDARY LIVE IST CLOCK (INPUT-SAFE)
         // =========================================================================
         let lastClockMin = -1;
+        let lastClockYmd = getActiveStudyNow().ymd;
         function tickClockOnly() {
             const info = getActiveStudyNow();
             const el = document.getElementById("live-ist-clock");
             if (el) el.textContent = `${fmt12(info.mins)} IST`;
-            return info.mins;
+            return info;
         }
         setInterval(() => {
-            const curMin = tickClockOnly();
-            if (curMin !== lastClockMin) {
-                lastClockMin = curMin;
+            const info = tickClockOnly();
+            const rolledDay = info.ymd !== lastClockYmd;
+            if (info.mins !== lastClockMin || rolledDay) {
+                const prevYmd = lastClockYmd;
+                lastClockMin = info.mins;
+                lastClockYmd = info.ymd;
+                if (rolledDay) {
+                    invalidateCalcCache();
+                    if (activeDate === prevYmd && DAY_MAP[info.ymd]) activeDate = info.ymd;
+                }
                 const tag = (document.activeElement && document.activeElement.tagName) || "";
                 const anyModalOpen = Boolean(document.querySelector(".st-modal-overlay.open"));
-                if (activeTab === "today" && !anyModalOpen && !["INPUT", "TEXTAREA", "SELECT"].includes(tag)) {
-                    renderTodayTab(true);
-                    renderTopMetrics();
+                if (!anyModalOpen && !["INPUT", "TEXTAREA", "SELECT"].includes(tag)) {
+                    if (rolledDay) renderAll(true);
+                    else if (activeTab === "today") {
+                        renderTodayTab(true);
+                        renderTopMetrics();
+                    }
                 }
             }
         }, 5000);

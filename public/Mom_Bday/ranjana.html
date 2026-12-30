@@ -183,6 +183,116 @@
     }
 
     /* =========================================================
+       2. INTERACTIVE INDIA MAP & 3D POP-UP MEMORY CARD
+       ========================================================= */
+    @keyframes flightDashFlow {
+      to { stroke-dashoffset: -40; }
+    }
+    .flight-arc-dashed {
+      stroke-dasharray: 5 5;
+      animation: flightDashFlow 3.2s linear infinite;
+    }
+
+    @keyframes radarPulse {
+      0% { transform: scale(0.85); opacity: 0.85; }
+      75% { transform: scale(2.25); opacity: 0; }
+      100% { transform: scale(2.25); opacity: 0; }
+    }
+    .pin-radar-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: radarPulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+
+    .map-pin {
+      cursor: pointer;
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: transform 0.32s var(--ease-silky);
+    }
+    .map-pin:hover,
+    .map-pin:focus {
+      transform: scale(1.14);
+      outline: none;
+    }
+
+    /* 3D Perspective Stage & Card */
+    #map-3d-overlay {
+      perspective: 1200px;
+      -webkit-perspective: 1200px;
+    }
+
+    #map-3d-stage {
+      perspective: 1200px;
+      -webkit-perspective: 1200px;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+    }
+
+    #map-3d-card {
+      position: relative;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      transform: rotateX(28deg) rotateY(-18deg) translateZ(-140px) scale(0.72);
+      opacity: 0;
+      transition: transform 0.68s cubic-bezier(0.18, 0.89, 0.32, 1.16), opacity 0.42s ease;
+      box-shadow:
+        0 34px 72px -18px rgba(20, 5, 11, 0.72),
+        0 0 0 1.5px rgba(248, 220, 148, 0.65),
+        inset 0 1px 0 rgba(255, 253, 249, 0.92);
+      will-change: transform, opacity;
+    }
+
+    #map-3d-card.is-popped {
+      transform: rotateX(0deg) rotateY(0deg) translateZ(0px) scale(1);
+      opacity: 1;
+    }
+
+    #map-3d-card.is-turning-next {
+      transform: rotateY(-22deg) rotateX(8deg) translateZ(-70px) scale(0.92);
+      opacity: 0;
+      transition: transform 0.2s ease-in, opacity 0.18s ease-in;
+    }
+
+    #map-3d-card.is-turning-prev {
+      transform: rotateY(22deg) rotateX(8deg) translateZ(-70px) scale(0.92);
+      opacity: 0;
+      transition: transform 0.2s ease-in, opacity 0.18s ease-in;
+    }
+
+    #map-3d-card.is-tilting {
+      transition: transform 0.08s ease-out;
+    }
+
+    .card-3d-crest {
+      transform: translateZ(42px);
+      transform-style: preserve-3d;
+    }
+    .card-3d-title {
+      transform: translateZ(52px);
+    }
+    .card-3d-story {
+      transform: translateZ(26px);
+    }
+    .card-3d-quote {
+      transform: translateZ(36px);
+    }
+    .card-3d-controls {
+      transform: translateZ(32px);
+    }
+
+    #map-3d-glare {
+      position: absolute;
+      inset: 0;
+      border-radius: 26px;
+      pointer-events: none;
+      opacity: 0;
+      mix-blend-mode: soft-light;
+      transition: opacity 0.3s ease;
+      background: radial-gradient(circle at 50% 50%, rgba(255, 248, 236, 0.44) 0%, rgba(248, 220, 148, 0.18) 38%, transparent 70%);
+    }
+
+    /* =========================================================
        MAIN PAGE REVEALS, ARCHED FRAME & GALLERY CARDS
        ========================================================= */
     .reveal {
@@ -445,6 +555,92 @@
   </div>
 
   <!-- =========================================================
+       3D POP-UP MEMORY CARD MODAL FOR INDIA MAP PINS
+       ========================================================= -->
+  <div
+    id="map-3d-overlay"
+    class="fixed inset-0 z-50 hidden bg-[#1D0913]/80 backdrop-blur-md p-4 sm:p-6 flex items-center justify-center opacity-0 transition-opacity duration-300"
+    onclick="close3DMapPopup(event)"
+    role="dialog"
+    aria-modal="true"
+    aria-label="3D Region Memory Card"
+  >
+    <div id="map-3d-stage" class="w-full max-w-lg" onclick="event.stopPropagation()">
+      <div
+        id="map-3d-card"
+        class="rounded-[28px] bg-gradient-to-br from-[#FFFDF9] via-[#FDF6EA] to-[#F5E7CE] p-7 sm:p-10 border-2 border-marigold/70"
+      >
+        <!-- Dynamic Specular Gold Glare Layer -->
+        <div id="map-3d-glare" aria-hidden="true"></div>
+
+        <!-- Close Button -->
+        <button
+          onclick="close3DMapPopup()"
+          aria-label="Close 3D memory card"
+          class="absolute -top-3.5 -right-3.5 w-10 h-10 rounded-full bg-burgundy hover:bg-rani text-marigold-ivory border-2 border-marigold-champagne shadow-xl flex items-center justify-center text-sm font-semibold cursor-pointer transition-transform hover:scale-110"
+          style="transform: translateZ(60px);"
+        >
+          ✕
+        </button>
+
+        <!-- Layer 1: Gold Air Force Wing Crest & Region Eyebrow (translateZ 42px) -->
+        <div class="card-3d-crest flex items-center justify-between gap-3 mb-5">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-burgundy text-marigold-champagne text-[11px] font-semibold tracking-[0.16em] uppercase shadow-lg border border-marigold/60">
+            <span id="popup-3d-icon" aria-hidden="true">✦</span>
+            <span id="popup-3d-eyebrow">North India · Air Force Pride</span>
+          </div>
+          <span id="popup-3d-counter" class="text-xs font-semibold tracking-widest uppercase text-espresso-muted">
+            1 / 6
+          </span>
+        </div>
+
+        <!-- Layer 2: Regal Playfair Title (translateZ 52px) -->
+        <div class="card-3d-title mb-4">
+          <h3 id="popup-3d-title" class="font-regal text-3xl sm:text-4xl font-semibold text-burgundy leading-tight">
+            Punjab
+          </h3>
+          <p id="popup-3d-subtitle" class="font-poetic italic text-xl text-rani font-medium mt-1">
+            Golden Fields &amp; Air Force Pride
+          </p>
+        </div>
+
+        <!-- Layer 3: Warm Heartfelt Story Paragraph (translateZ 26px) -->
+        <div class="card-3d-story mb-5">
+          <p id="popup-3d-story" class="text-sm sm:text-[15.5px] text-espresso leading-[1.85]">
+            Growing up amid the vibrant warmth and proud Indian Air Force discipline of Punjab shaped your fearless, generous spirit.
+          </p>
+        </div>
+
+        <!-- Layer 4: Floating Italic Golden Keepsake Quote Box (translateZ 36px) -->
+        <div class="card-3d-quote rounded-2xl bg-silk-ivory/95 px-5 py-4 border border-marigold/45 shadow-sm mb-7">
+          <p id="popup-3d-quote" class="font-poetic italic text-lg sm:text-xl text-burgundy leading-snug">
+            “A spirit as bright and generous as Punjab’s golden fields.”
+          </p>
+        </div>
+
+        <!-- Layer 5: Previous / Next Controls (translateZ 32px) -->
+        <div class="card-3d-controls pt-4 border-t border-marigold/35 flex items-center justify-between gap-3">
+          <button
+            onclick="step3DMapPopup(-1)"
+            class="px-4 py-2 rounded-full bg-silk-ivory hover:bg-burgundy hover:text-silk-ivory text-burgundy border border-marigold/50 text-xs font-semibold tracking-wide shadow-sm transition-colors cursor-pointer"
+          >
+            ‹ Previous
+          </button>
+          <span class="font-poetic italic text-sm text-espresso-muted hidden sm:inline">
+            Honoring Nana Ji’s Wings ✦
+          </span>
+          <button
+            onclick="step3DMapPopup(1)"
+            class="px-4 py-2 rounded-full bg-burgundy hover:bg-rani text-silk-ivory border border-marigold/50 text-xs font-semibold tracking-wide shadow-sm transition-colors cursor-pointer"
+          >
+            Next ›
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
        FULL-SCREEN LIGHTBOX MODAL
        ========================================================= -->
   <div
@@ -635,11 +831,11 @@
     </section>
 
     <!-- =========================================================
-         SECTION 2 — ACROSS INDIA, CARRIED ON AIR FORCE WINGS
+         SECTION 2 — INTERACTIVE MAP OF INDIA (3D POP-UP MEMORIES)
          ========================================================= -->
-    <section id="section-flight" class="py-20 sm:py-28 bg-silk-parchment/70 border-b border-marigold/25">
+    <section id="section-flight" class="py-20 sm:py-28 bg-silk-parchment/70 border-b border-marigold/25 relative overflow-hidden">
       <div class="max-w-6xl mx-auto px-4 sm:px-8 reveal">
-        <div class="max-w-2xl mx-auto text-center mb-14">
+        <div class="max-w-2xl mx-auto text-center mb-12">
           <p class="text-xs tracking-[0.24em] uppercase text-rani font-semibold mb-3">
             Honoring Nana Ji · Hon. Flying Officer, Indian Air Force
           </p>
@@ -647,77 +843,166 @@
             Across India, Carried on Air Force Wings
           </h2>
           <p class="text-sm sm:text-base text-espresso-muted leading-relaxed">
-            Growing up as the proud daughter of <strong class="text-burgundy font-semibold">Nana ji (Honorary Flying Officer, Indian Air Force)</strong>, you attended schools across India through every posting—gathering resilience, poise, and warmth from every corner of the country.
+            Growing up as the proud daughter of <strong class="text-burgundy font-semibold">Nana ji (Honorary Flying Officer, Indian Air Force)</strong>, you attended schools across India through every posting—gathering resilience, poise, and warmth from every corner of the country. <span class="text-rani font-medium">Tap any glowing pin on the map to open its 3D memory card.</span>
           </p>
         </div>
 
-        <div class="max-w-4xl mx-auto bg-silk-ivory rounded-3xl p-6 sm:p-10 border border-marigold/40 shadow-editorial">
-          <div class="relative mb-8">
-            <div class="hidden sm:block absolute top-1/2 left-8 right-8 h-[2px] bg-gradient-to-r from-marigold/30 via-marigold to-rani/60 -translate-y-1/2 pointer-events-none"></div>
+        <!-- Interactive SVG Map Container -->
+        <div class="max-w-4xl mx-auto bg-silk-ivory rounded-3xl p-4 sm:p-8 border border-marigold/45 shadow-editorial relative">
+          <div class="relative w-full max-w-[560px] mx-auto">
+            <svg
+              id="india-interactive-map"
+              viewBox="0 0 560 640"
+              class="w-full h-auto drop-shadow-[0_18px_36px_rgba(74,21,41,0.14)] select-none"
+              role="img"
+              aria-label="Interactive Map of India featuring Punjab, Kanpur, Valleys of Assam, Hyderabad, South India, and Jaipur, Rajasthan"
+            >
+              <defs>
+                <linearGradient id="indiaParchmentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FFFDF9" />
+                  <stop offset="52%" stop-color="#FBF1DB" />
+                  <stop offset="100%" stop-color="#F2DFBE" />
+                </linearGradient>
+                <linearGradient id="flightPathGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#C88A2B" />
+                  <stop offset="50%" stop-color="#9E2A55" />
+                  <stop offset="100%" stop-color="#C88A2B" />
+                </linearGradient>
+                <filter id="mapInnerGlow" x="-10%" y="-10%" width="120%" height="120%">
+                  <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#4A1529" flood-opacity="0.12" />
+                </filter>
+              </defs>
 
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 relative z-10" role="tablist" aria-label="Journey Across India">
-              <button
-                onclick="selectFlightStop(0)"
-                role="tab"
-                aria-selected="true"
-                class="flight-tab px-4 py-3.5 rounded-2xl border text-left transition-all cursor-pointer bg-burgundy text-silk-ivory border-burgundy shadow-md"
-              >
-                <span class="text-[10px] tracking-[0.18em] uppercase opacity-80 block">East India</span>
-                <span class="font-regal text-base sm:text-lg font-semibold block mt-0.5">Valleys of Assam</span>
-              </button>
+              <!-- Subtle Latitude / Longitude Grid & Compass Rose -->
+              <g stroke="#C88A2B" stroke-opacity="0.15" stroke-width="0.85" stroke-dasharray="3 5">
+                <line x1="24" y1="128" x2="536" y2="128" />
+                <line x1="24" y1="256" x2="536" y2="256" />
+                <line x1="24" y1="384" x2="536" y2="384" />
+                <line x1="24" y1="512" x2="536" y2="512" />
+                <line x1="140" y1="20" x2="140" y2="620" />
+                <line x1="280" y1="20" x2="280" y2="620" />
+                <line x1="420" y1="20" x2="420" y2="620" />
+              </g>
 
-              <button
-                onclick="selectFlightStop(1)"
-                role="tab"
-                aria-selected="false"
-                class="flight-tab px-4 py-3.5 rounded-2xl border text-left transition-all cursor-pointer bg-silk-parchment/80 text-espresso border-marigold/35 hover:border-marigold"
-              >
-                <span class="text-[10px] tracking-[0.18em] uppercase text-espresso-muted block">Heartland</span>
-                <span class="font-regal text-base sm:text-lg font-semibold block mt-0.5">Kanpur</span>
-              </button>
+              <!-- Subtle Compass Rose in Bottom-Left Ocean -->
+              <g transform="translate(76, 548)" opacity="0.45" stroke="#C88A2B" fill="none">
+                <circle cx="0" cy="0" r="22" stroke-width="0.8" stroke-dasharray="2 3" />
+                <polygon points="0,-20 4,-4 20,0 4,4 0,20 -4,4 -20,0 -4,-4" fill="#C88A2B" fill-opacity="0.2" stroke-width="0.9" />
+                <text x="0" y="-25" text-anchor="middle" font-size="8" font-family="'Plus Jakarta Sans', sans-serif" font-weight="600" fill="#9E2A55" stroke="none">N</text>
+              </g>
 
-              <button
-                onclick="selectFlightStop(2)"
-                role="tab"
-                aria-selected="false"
-                class="flight-tab px-4 py-3.5 rounded-2xl border text-left transition-all cursor-pointer bg-silk-parchment/80 text-espresso border-marigold/35 hover:border-marigold"
-              >
-                <span class="text-[10px] tracking-[0.18em] uppercase text-espresso-muted block">South India</span>
-                <span class="font-regal text-base sm:text-lg font-semibold block mt-0.5">Madurai &amp; South</span>
-              </button>
+              <!-- Recognizable Vector Outline of India (J&K/Ladakh, Punjab, Rajasthan, Gujarat, Peninsula, Northeast/Assam) -->
+              <path
+                d="M192,34 L218,22 L248,30 L270,48 L286,70 L274,92 L262,108 L276,128 L266,152 L288,170 L314,188 L342,202 L374,210 L394,198 L408,186 L420,198 L434,192 L456,184 L486,174 L510,184 L524,208 L508,224 L492,232 L498,252 L486,274 L474,288 L464,266 L452,250 L438,262 L426,246 L410,248 L402,274 L390,300 L368,318 L350,338 L332,368 L316,398 L298,428 L276,460 L268,498 L252,534 L236,568 L220,596 L210,612 L198,596 L184,562 L168,518 L156,472 L144,424 L136,378 L128,334 L112,320 L88,314 L68,298 L76,278 L96,274 L76,258 L90,238 L112,234 L104,214 L122,190 L146,164 L164,142 L172,118 L184,96 L176,72 L184,50 Z"
+                fill="url(#indiaParchmentGrad)"
+                stroke="#C88A2B"
+                stroke-width="2.2"
+                stroke-linejoin="round"
+                filter="url(#mapInnerGlow)"
+              />
 
-              <button
-                onclick="selectFlightStop(3)"
-                role="tab"
-                aria-selected="false"
-                class="flight-tab px-4 py-3.5 rounded-2xl border text-left transition-all cursor-pointer bg-silk-parchment/80 text-espresso border-marigold/35 hover:border-marigold"
-              >
-                <span class="text-[10px] tracking-[0.18em] uppercase text-espresso-muted block">Home</span>
-                <span class="font-regal text-base sm:text-lg font-semibold block mt-0.5">Jaipur, Rajasthan</span>
-              </button>
-            </div>
+              <!-- Lakshadweep & Andaman-Nicobar Islands -->
+              <g fill="#C88A2B" opacity="0.65">
+                <circle cx="128" cy="534" r="2.5" />
+                <circle cx="134" cy="552" r="2.1" />
+                <circle cx="130" cy="568" r="1.8" />
+                <circle cx="464" cy="486" r="2.8" />
+                <circle cx="470" cy="506" r="2.5" />
+                <circle cx="474" cy="528" r="2.2" />
+                <circle cx="480" cy="550" r="2.0" />
+              </g>
+
+              <!-- Animated Dashed Golden Flight Paths Arcing Between the 6 Air Force Stations -->
+              <g fill="none" stroke="url(#flightPathGrad)" stroke-width="2" opacity="0.7">
+                <!-- Punjab (188,144) -> Kanpur (286,226) -->
+                <path class="flight-arc-dashed" d="M188,144 Q248,158 286,226" />
+                <!-- Kanpur (286,226) -> Valleys of Assam (462,216) -->
+                <path class="flight-arc-dashed" d="M286,226 Q378,172 462,216" />
+                <!-- Valleys of Assam (462,216) -> Hyderabad (248,396) -->
+                <path class="flight-arc-dashed" d="M462,216 Q388,342 248,396" />
+                <!-- Hyderabad (248,396) -> South India (228,518) -->
+                <path class="flight-arc-dashed" d="M248,396 Q268,458 228,518" />
+                <!-- South India (228,518) -> Jaipur, Rajasthan (188,224) -->
+                <path class="flight-arc-dashed" d="M228,518 Q138,386 188,224" />
+              </g>
+
+              <!-- 6 Interactive Map Pins -->
+              <!-- 0: Punjab -->
+              <g class="map-pin" data-region-idx="0" onclick="open3DMapPopup(0)" role="button" tabindex="0" aria-label="Punjab — Open 3D memory card">
+                <circle cx="188" cy="144" r="13" fill="#9E2A55" opacity="0.28" class="pin-radar-ring" />
+                <circle cx="188" cy="144" r="8" fill="#9E2A55" stroke="#FFFDF9" stroke-width="2.4" />
+                <circle cx="188" cy="144" r="2.8" fill="#F8DC94" />
+                <rect x="155" y="114" width="66" height="20" rx="10" fill="#FFFDF9" fill-opacity="0.94" stroke="#C88A2B" stroke-width="1" />
+                <text x="188" y="128" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="10.5" font-weight="600" fill="#4A1529">Punjab</text>
+              </g>
+
+              <!-- 1: Kanpur -->
+              <g class="map-pin" data-region-idx="1" onclick="open3DMapPopup(1)" role="button" tabindex="0" aria-label="Kanpur — Open 3D memory card">
+                <circle cx="286" cy="226" r="13" fill="#9E2A55" opacity="0.28" class="pin-radar-ring" />
+                <circle cx="286" cy="226" r="8" fill="#9E2A55" stroke="#FFFDF9" stroke-width="2.4" />
+                <circle cx="286" cy="226" r="2.8" fill="#F8DC94" />
+                <rect x="299" y="216" width="66" height="20" rx="10" fill="#FFFDF9" fill-opacity="0.94" stroke="#C88A2B" stroke-width="1" />
+                <text x="332" y="230" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="10.5" font-weight="600" fill="#4A1529">Kanpur</text>
+              </g>
+
+              <!-- 2: Valleys of Assam -->
+              <g class="map-pin" data-region-idx="2" onclick="open3DMapPopup(2)" role="button" tabindex="0" aria-label="Valleys of Assam — Open 3D memory card">
+                <circle cx="462" cy="216" r="13" fill="#9E2A55" opacity="0.28" class="pin-radar-ring" />
+                <circle cx="462" cy="216" r="8" fill="#9E2A55" stroke="#FFFDF9" stroke-width="2.4" />
+                <circle cx="462" cy="216" r="2.8" fill="#F8DC94" />
+                <rect x="424" y="186" width="76" height="20" rx="10" fill="#FFFDF9" fill-opacity="0.94" stroke="#C88A2B" stroke-width="1" />
+                <text x="462" y="200" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="10.5" font-weight="600" fill="#4A1529">Assam</text>
+              </g>
+
+              <!-- 3: Hyderabad -->
+              <g class="map-pin" data-region-idx="3" onclick="open3DMapPopup(3)" role="button" tabindex="0" aria-label="Hyderabad — Open 3D memory card">
+                <circle cx="248" cy="396" r="13" fill="#9E2A55" opacity="0.28" class="pin-radar-ring" />
+                <circle cx="248" cy="396" r="8" fill="#9E2A55" stroke="#FFFDF9" stroke-width="2.4" />
+                <circle cx="248" cy="396" r="2.8" fill="#F8DC94" />
+                <rect x="262" y="386" width="84" height="20" rx="10" fill="#FFFDF9" fill-opacity="0.94" stroke="#C88A2B" stroke-width="1" />
+                <text x="304" y="400" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="10.5" font-weight="600" fill="#4A1529">Hyderabad</text>
+              </g>
+
+              <!-- 4: South India -->
+              <g class="map-pin" data-region-idx="4" onclick="open3DMapPopup(4)" role="button" tabindex="0" aria-label="South India — Open 3D memory card">
+                <circle cx="228" cy="518" r="13" fill="#9E2A55" opacity="0.28" class="pin-radar-ring" />
+                <circle cx="228" cy="518" r="8" fill="#9E2A55" stroke="#FFFDF9" stroke-width="2.4" />
+                <circle cx="228" cy="518" r="2.8" fill="#F8DC94" />
+                <rect x="242" y="508" width="88" height="20" rx="10" fill="#FFFDF9" fill-opacity="0.94" stroke="#C88A2B" stroke-width="1" />
+                <text x="286" y="522" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="10.5" font-weight="600" fill="#4A1529">South India</text>
+              </g>
+
+              <!-- 5: Jaipur, Rajasthan (Special Home Star Pin) -->
+              <g class="map-pin" data-region-idx="5" onclick="open3DMapPopup(5)" role="button" tabindex="0" aria-label="Jaipur, Rajasthan — Open 3D memory card">
+                <circle cx="188" cy="224" r="16" fill="#C88A2B" opacity="0.34" class="pin-radar-ring" />
+                <circle cx="188" cy="224" r="10.5" fill="#4A1529" stroke="#F8DC94" stroke-width="2.4" />
+                <text x="188" y="228" text-anchor="middle" font-size="11" fill="#F8DC94">★</text>
+                <rect x="76" y="214" width="96" height="22" rx="11" fill="#4A1529" stroke="#F8DC94" stroke-width="1.2" />
+                <text x="124" y="229" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="10.5" font-weight="600" fill="#FFF8EC">Jaipur · Home</text>
+              </g>
+            </svg>
           </div>
 
-          <div id="flight-story-card" class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center pt-2 transition-opacity duration-300">
-            <div class="md:col-span-8 space-y-3">
-              <span id="flight-subtitle" class="inline-block px-3.5 py-1 rounded-full bg-marigold-soft text-burgundy text-xs font-semibold border border-marigold/40">
-                Emerald Hills &amp; Early Wonder
-              </span>
-              <h3 id="flight-title" class="font-regal text-2xl sm:text-3xl font-semibold text-burgundy">
-                Valleys of Assam
-              </h3>
-              <p id="flight-desc" class="text-sm sm:text-base text-espresso-muted leading-[1.85]">
-                Childhood mornings surrounded by emerald green valleys, rain-washed Air Force campuses, and fresh beginnings. In Assam, you learned early to greet every new classroom with warmth, courage, and quiet wonder.
-              </p>
-            </div>
-            <div class="md:col-span-4 rounded-2xl bg-silk-parchment p-5 border border-marigold/35 text-center">
-              <p class="text-[11px] tracking-[0.2em] uppercase text-rani font-semibold mb-1.5">
-                Spirit Carried Forward
-              </p>
-              <p id="flight-quote" class="font-poetic italic text-xl text-burgundy leading-snug">
-                “Every new horizon became a home because of your grace.”
-              </p>
-            </div>
+          <!-- 6 Quick-Tap Location Chips Below Map -->
+          <div class="mt-6 pt-6 border-t border-marigold/30 flex flex-wrap items-center justify-center gap-2.5">
+            <button data-region-chip="0" onclick="open3DMapPopup(0)" class="px-4 py-2 rounded-full bg-silk-parchment hover:bg-burgundy hover:text-silk-ivory text-espresso border border-marigold/45 text-xs font-semibold tracking-wide transition-all cursor-pointer">
+              ✦ Punjab
+            </button>
+            <button data-region-chip="1" onclick="open3DMapPopup(1)" class="px-4 py-2 rounded-full bg-silk-parchment hover:bg-burgundy hover:text-silk-ivory text-espresso border border-marigold/45 text-xs font-semibold tracking-wide transition-all cursor-pointer">
+              ✦ Kanpur
+            </button>
+            <button data-region-chip="2" onclick="open3DMapPopup(2)" class="px-4 py-2 rounded-full bg-silk-parchment hover:bg-burgundy hover:text-silk-ivory text-espresso border border-marigold/45 text-xs font-semibold tracking-wide transition-all cursor-pointer">
+              ✦ Assam
+            </button>
+            <button data-region-chip="3" onclick="open3DMapPopup(3)" class="px-4 py-2 rounded-full bg-silk-parchment hover:bg-burgundy hover:text-silk-ivory text-espresso border border-marigold/45 text-xs font-semibold tracking-wide transition-all cursor-pointer">
+              ✦ Hyderabad
+            </button>
+            <button data-region-chip="4" onclick="open3DMapPopup(4)" class="px-4 py-2 rounded-full bg-silk-parchment hover:bg-burgundy hover:text-silk-ivory text-espresso border border-marigold/45 text-xs font-semibold tracking-wide transition-all cursor-pointer">
+              ✦ South India
+            </button>
+            <button data-region-chip="5" onclick="open3DMapPopup(5)" class="px-4 py-2 rounded-full bg-burgundy text-marigold-champagne hover:bg-rani border border-marigold text-xs font-semibold tracking-wide shadow-sm transition-all cursor-pointer">
+              ★ Jaipur, Rajasthan
+            </button>
           </div>
         </div>
       </div>
@@ -1054,7 +1339,7 @@
               Happy 45th Birthday! As we celebrate the day you were born—30 December 1981—I wanted to create something lasting and heartfelt on my own website just for you, so you can always see how deeply you are loved and admired.
             </p>
             <p>
-              I am endlessly proud to be your son. When I think of your journey—travelling across India under Nana ji’s Indian Air Force wings from the valleys of Assam to Kanpur and Madurai, before shining in Rajasthan on the Class 12th State Merit List and as a Top Performer at Rajasthan University—I am in awe of your strength and brilliance.
+              I am endlessly proud to be your son. When I think of your journey—travelling across India under Nana ji’s Indian Air Force wings—from Punjab and the valleys of Assam to Kanpur, Hyderabad, and South India—before shining in Rajasthan on the Class 12th State Merit List and as a Top Performer at Rajasthan University—I am in awe of your strength and brilliance.
             </p>
             <p>
               Even more than your medals, awards, and remarkable early-2000s portfolio, what inspires me every single day is your heart. Thank you for being my safest shelter, my wisest guide, and the gentle light that turns our house into a home.
@@ -1152,7 +1437,7 @@
   </footer>
 
   <!-- =========================================================
-       JAVASCRIPT: GATE AURA, REAL YOUTUBE SYMPHONY, GALLERY & DIYA
+       SINGLE UNIFIED JAVASCRIPT BLOCK (ZERO ERRORS)
        ========================================================= -->
   <script>
     // =========================================================
@@ -1192,10 +1477,8 @@
       return currentTrack;
     }
 
-    // Pick first shuffled track
     nextQueuedTrack();
 
-    // Load Official YouTube IFrame Player API
     (function loadYouTubeIframeAPI() {
       const script = document.createElement("script");
       script.src = "https://www.youtube.com/iframe_api";
@@ -1498,59 +1781,138 @@
     }
 
     // =========================================================
-    // 3. INTERACTIVE 4-STOP AIR FORCE JOURNEY
+    // 3. INTERACTIVE INDIA MAP & 3D POP-UP MEMORY CARD ENGINE
     // =========================================================
-    const FLIGHT_STOPS = [
+    const INDIA_REGIONS = [
       {
-        subtitle: "Emerald Hills & Early Wonder",
+        icon: "🌾",
+        eyebrow: "North India · Golden Fields & Air Force Pride",
+        title: "Punjab",
+        subtitle: "Golden Fields & Air Force Pride",
+        story: "Growing up amid the vibrant warmth and proud Indian Air Force discipline of Punjab shaped your fearless, generous spirit. Even in new classrooms, you carried a quiet confidence and warmth that won every heart.",
+        quote: "“A spirit as bright, warm, and resilient as Punjab’s golden fields.”"
+      },
+      {
+        icon: "✈",
+        eyebrow: "Heartland · Discipline & Academic Focus",
+        title: "Kanpur",
+        subtitle: "Discipline & Academic Focus",
+        story: "Surrounded by the proud spirit of Nana ji’s Indian Air Force service, your academic focus and calm determination grew deeper with every passing year in Kanpur’s classrooms—laying the foundation for every honour that followed.",
+        quote: "“Steadfast discipline and a brilliant mind always eager to learn.”"
+      },
+      {
+        icon: "🌿",
+        eyebrow: "Northeast India · Emerald Hills & Early Wonder",
         title: "Valleys of Assam",
-        desc: "Childhood mornings surrounded by emerald green valleys, rain-washed Air Force campuses, and fresh beginnings. In Assam, you learned early to greet every new classroom with warmth, courage, and quiet wonder.",
+        subtitle: "Emerald Hills & Early Wonder",
+        story: "Childhood mornings surrounded by emerald green valleys, rain-washed Air Force campuses, and fresh beginnings. In Assam, you learned early to greet every new horizon with warmth, courage, and quiet wonder.",
         quote: "“Every new horizon became a home because of your grace.”"
       },
       {
-        subtitle: "Discipline & Sharp Curiosity",
-        title: "Kanpur",
-        desc: "Surrounded by the proud spirit of Nana ji’s Indian Air Force service, your academic focus and calm determination grew deeper with every passing year in Kanpur’s classrooms.",
-        quote: "“Steadfast discipline and a mind always eager to learn.”"
+        icon: "✦",
+        eyebrow: "Deccan · Heritage, Grace & Warmth",
+        title: "Hyderabad",
+        subtitle: "Heritage, Grace & Warmth",
+        story: "In the rich cultural warmth of Hyderabad, you embraced new friendships and traditions effortlessly—blending timeless poise with a forward-looking brilliance far ahead of your years.",
+        quote: "“Graceful poise that felt at home in every corner of India.”"
       },
       {
-        subtitle: "Southern Sun & Rich Culture",
-        title: "Madurai & South India",
-        desc: "Adapting with effortless grace to new languages, temple bells, warmth, and traditions across Madurai and South India—absorbing the richness of our entire country into one open, generous heart.",
+        icon: "🌊",
+        eyebrow: "Southern Peninsula · Timeless Culture & Sunshine",
+        title: "South India",
+        subtitle: "Timeless Culture & Sunshine",
+        story: "Adapting with effortless grace to new languages, coastal breezes, sunshine, and timeless traditions across South India—absorbing the richness of our entire country into one open, generous heart.",
         quote: "“A heart vast enough to embrace every culture as her own.”"
       },
       {
-        subtitle: "Where Her Brilliance Crowned",
+        icon: "★",
+        eyebrow: "Home · Where Her Brilliance Crowned",
         title: "Jaipur, Rajasthan",
-        desc: "Earning your place on the Class 12th State Merit List, standing as a Top Performer at Rajasthan University, collecting medals and awards, and building our loving home in Jaipur.",
+        subtitle: "Where Her Brilliance Crowned",
+        story: "Earning your place on the Class 12th State Merit List, standing as a Top Performer at Rajasthan University, collecting medals and awards, and building our loving home in Jaipur.",
         quote: "“Scholastic glory crowned with timeless motherly love.”"
       }
     ];
 
-    function selectFlightStop(index) {
-      const stop = FLIGHT_STOPS[index];
-      if (!stop) return;
+    let activeRegionIdx = 0;
+    const map3DOverlay = document.getElementById("map-3d-overlay");
+    const map3DCard = document.getElementById("map-3d-card");
+    const map3DGlare = document.getElementById("map-3d-glare");
 
-      document.querySelectorAll(".flight-tab").forEach((btn, idx) => {
-        if (idx === index) {
-          btn.className = "flight-tab px-4 py-3.5 rounded-2xl border text-left transition-all cursor-pointer bg-burgundy text-silk-ivory border-burgundy shadow-md";
-          btn.setAttribute("aria-selected", "true");
-        } else {
-          btn.className = "flight-tab px-4 py-3.5 rounded-2xl border text-left transition-all cursor-pointer bg-silk-parchment/80 text-espresso border-marigold/35 hover:border-marigold";
-          btn.setAttribute("aria-selected", "false");
-        }
-      });
-
-      const card = document.getElementById("flight-story-card");
-      card.style.opacity = "0";
-      setTimeout(() => {
-        document.getElementById("flight-subtitle").textContent = stop.subtitle;
-        document.getElementById("flight-title").textContent = stop.title;
-        document.getElementById("flight-desc").textContent = stop.desc;
-        document.getElementById("flight-quote").textContent = stop.quote;
-        card.style.opacity = "1";
-      }, 170);
+    function render3DRegionCard(idx) {
+      const r = INDIA_REGIONS[idx];
+      if (!r) return;
+      document.getElementById("popup-3d-icon").textContent = r.icon;
+      document.getElementById("popup-3d-eyebrow").textContent = r.eyebrow;
+      document.getElementById("popup-3d-counter").textContent = `${idx + 1} / ${INDIA_REGIONS.length}`;
+      document.getElementById("popup-3d-title").textContent = r.title;
+      document.getElementById("popup-3d-subtitle").textContent = r.subtitle;
+      document.getElementById("popup-3d-story").textContent = r.story;
+      document.getElementById("popup-3d-quote").textContent = r.quote;
     }
+
+    function open3DMapPopup(idx) {
+      activeRegionIdx = idx;
+      render3DRegionCard(idx);
+
+      map3DOverlay.classList.remove("hidden");
+      map3DCard.classList.remove("is-popped", "is-turning-next", "is-turning-prev", "is-tilting");
+      map3DCard.style.transform = "";
+
+      requestAnimationFrame(() => {
+        map3DOverlay.classList.remove("opacity-0");
+        map3DOverlay.classList.add("opacity-100");
+        requestAnimationFrame(() => {
+          map3DCard.classList.add("is-popped");
+        });
+      });
+    }
+
+    function step3DMapPopup(delta) {
+      map3DCard.classList.remove("is-tilting", "is-popped");
+      map3DCard.style.transform = "";
+      map3DCard.classList.add(delta > 0 ? "is-turning-next" : "is-turning-prev");
+
+      setTimeout(() => {
+        activeRegionIdx = (activeRegionIdx + delta + INDIA_REGIONS.length) % INDIA_REGIONS.length;
+        render3DRegionCard(activeRegionIdx);
+        map3DCard.classList.remove("is-turning-next", "is-turning-prev");
+        requestAnimationFrame(() => {
+          map3DCard.classList.add("is-popped");
+        });
+      }, 200);
+    }
+
+    function close3DMapPopup(event) {
+      if (event && event.target !== event.currentTarget) return;
+      map3DCard.classList.remove("is-popped", "is-tilting");
+      map3DCard.style.transform = "";
+      map3DOverlay.classList.remove("opacity-100");
+      map3DOverlay.classList.add("opacity-0");
+      setTimeout(() => map3DOverlay.classList.add("hidden"), 300);
+    }
+
+    // Real-time interactive 3D tilt parallax & moving gold glare sheen
+    map3DCard.addEventListener("mousemove", (e) => {
+      if (!map3DCard.classList.contains("is-popped")) return;
+      const rect = map3DCard.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width;
+      const y = (e.clientY - rect.top) / rect.height;
+      const rotateY = (x - 0.5) * 20;
+      const rotateX = (0.5 - y) * 18;
+
+      map3DCard.classList.add("is-tilting");
+      map3DCard.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateZ(10px) scale(1.01)`;
+
+      map3DGlare.style.opacity = "1";
+      map3DGlare.style.background = `radial-gradient(circle at ${(x * 100).toFixed(1)}% ${(y * 100).toFixed(1)}%, rgba(255,248,236,0.46) 0%, rgba(248,220,148,0.18) 38%, transparent 70%)`;
+    });
+
+    map3DCard.addEventListener("mouseleave", () => {
+      map3DCard.classList.remove("is-tilting");
+      map3DCard.style.transform = "";
+      map3DGlare.style.opacity = "0";
+    });
 
     // =========================================================
     // 4. FRAMES OF US GALLERY, FALLBACK & LIGHTBOX
@@ -1658,6 +2020,12 @@
     }
 
     document.addEventListener("keydown", (e) => {
+      if (!map3DOverlay.classList.contains("hidden")) {
+        if (e.key === "Escape") close3DMapPopup();
+        if (e.key === "ArrowRight") step3DMapPopup(1);
+        if (e.key === "ArrowLeft") step3DMapPopup(-1);
+        return;
+      }
       const modal = document.getElementById("lightbox-modal");
       if (!modal.classList.contains("hidden")) {
         if (e.key === "Escape") closeLightbox();
@@ -1692,7 +2060,7 @@
       }
     }
 
-    const LETTER_KEY = "yash_maa_45th_letter_v3";
+    const LETTER_KEY = "yash_maa_45th_letter_v4";
     let editingLetter = false;
 
     function restoreLetter() {
@@ -1848,10 +2216,41 @@
       }, 3400);
     }
 
+    // =========================================================
+    // 7. EXPLICIT GLOBAL EXPORTS & SAFE INITIALIZATION
+    // =========================================================
+    window.open3DMapPopup = open3DMapPopup;
+    window.close3DMapPopup = close3DMapPopup;
+    window.step3DMapPopup = step3DMapPopup;
+    window.openMajesticGate = openMajesticGate;
+    window.replayEntranceGate = replayEntranceGate;
+    window.toggleSymphonyPlayPause = toggleSymphonyPlayPause;
+    window.playNextRandomTrack = playNextRandomTrack;
+    window.openLightbox = openLightbox;
+    window.closeLightbox = closeLightbox;
+    window.stepLightbox = stepLightbox;
+    window.handlePhotoFallback = handlePhotoFallback;
+    window.previewLocalSSPhotos = previewLocalSSPhotos;
+    window.toggleWaxEnvelope = toggleWaxEnvelope;
+    window.toggleEditLetter = toggleEditLetter;
+    window.igniteBirthdayDiya = igniteBirthdayDiya;
+    window.showerRosePetals = showerRosePetals;
+
     window.addEventListener("load", () => {
       initGateCanvas();
       initAmbientBokeh();
       restoreLetter();
+
+      // Keyboard accessibility for SVG map pins
+      document.querySelectorAll(".map-pin").forEach((pin) => {
+        pin.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            const idx = parseInt(pin.getAttribute("data-region-idx") || "0", 10);
+            open3DMapPopup(idx);
+          }
+        });
+      });
 
       const observer = new IntersectionObserver(
         (entries) => {
