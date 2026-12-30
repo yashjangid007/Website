@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 — Page Not Found | Yash Jangid</title>
+    <link rel="icon" type="image/jpeg" href="yash.jpg">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#070b12">
+    <link rel="stylesheet" href="public.css?v=1.0">
+</head>
+<body>
+    <canvas id="bg-canvas-particles"></canvas>
+
+    <nav class="navbar">
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="projects.html">Projects</a>
+            <a href="cv.html">Resume & CV</a>
+            <a href="achievements.html">Achievements</a>
+            <a href="certifications.html">Certifications</a>
+            <a href="lors.html">LORs</a>
+            <a href="muns.html">MUNs</a>
+            <a href="graphics.html">Graphics</a>
+            <a href="music.html">Music</a>
+            <a href="results.html">Results</a>
+        </div>
+    </nav>
+
+    <main class="content-section" style="margin-top: 72px;">
+        <div class="card" style="max-width: 560px; padding: 40px 34px;">
+            <div class="mono-accent" style="font-size: 0.9rem; margin-bottom: 10px;">404 · NOT FOUND</div>
+            <h1 style="font-size: 2rem; margin-bottom: 12px;">Page not found</h1>
+            <p style="color: var(--text-secondary); font-size: 0.96rem; margin-bottom: 26px; line-height: 1.65;">
+                The page, marksheet, or document you requested doesn't exist at this URL. Press <kbd style="font-family:'JetBrains Mono',monospace; background:rgba(255,255,255,0.06); color:var(--text-primary); padding:2px 7px; border-radius:4px; border:1px solid var(--border-hairline); font-size:0.82rem;">Ctrl + Q</kbd> to search the site.
+            </p>
+            <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                <a href="index.html" style="text-decoration: none;"><button>Back to Home →</button></a>
+                <button class="secondary-btn" onclick="window.openCommandPalette && window.openCommandPalette()">Search Portfolio</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="particles.js"></script>
+    <script type="module" src="palette.js"></script>
+</body>
+</html>
