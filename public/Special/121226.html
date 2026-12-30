@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>आलम और सितम · 12 · 12 · 26</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+        <script type="module" src="special-guard.js"></script>
+<title>आलम और सितम · 12 · 12 · 26</title>
     <meta name="robots" content="noindex, nofollow">
     <link rel="icon" type="image/jpeg" href="../yash.jpg">
     <meta name="theme-color" content="#080a0e">
@@ -275,7 +276,7 @@
     </main>
 
     <footer class="mini-footer">
-        <a href="anniversary_1st.html">Chapter One</a> &nbsp;·&nbsp; <a href="../family.html">Private Archive</a>
+        <a href="anniversary_1st.html">Chapter One</a> &nbsp;·&nbsp; <a href="../family.html?hub=1">Private Archive</a>
     </footer>
 
     <script type="module">
@@ -359,9 +360,11 @@
                     const cfg = snap.data();
                     const branch = cfg.branch || 'main';
                     const folder = cfg.folder ? cfg.folder.replace(/^\/+|\/+$/g, '') + '/' : '';
+                    sources.push({ label: "GitHub Assets", url: `https://raw.githubusercontent.com/${cfg.user}/${cfg.repo}/${branch}/${folder}Special/Assets/${encodedName}` });
                     sources.push({ label: "GitHub", url: `https://raw.githubusercontent.com/${cfg.user}/${cfg.repo}/${branch}/${folder}${encodedName}` });
                 }
             } catch (e) {}
+            sources.push({ label: "Private Assets", url: `Assets/${encodedName}` });
             sources.push({ label: "Firebase", url: `../${encodedName}` });
 
             let sIdx = 0, fallbackTimer = null;
@@ -385,15 +388,7 @@
         }
         loadVideoSource();
 
-        window.lockPrivateArchive = function() {
-            try { sessionStorage.clear(); } catch (e) {}
-            try {
-                Object.keys(localStorage).forEach((k) => {
-                    if (/lock|unlock|vault|archive|secret|family|pass|pin|auth/i.test(k)) localStorage.removeItem(k);
-                });
-            } catch (e) {}
-            window.location.replace('../index.html');
-        };
+        // Lock handled by special-guard.js (Firebase signOut + storage clear)
     </script>
 </body>
 </html>

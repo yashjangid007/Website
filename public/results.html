@@ -13,7 +13,10 @@
     <link rel="icon" type="image/jpeg" href="yash.jpg">
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#070b12">
-    <link rel="stylesheet" href="public.css?v=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="public.css?v=1.1">
     <script defer src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
     <style>
@@ -235,6 +238,11 @@
             table.results-table td { color: #000 !important; border: 1px solid #ccc !important; }
         }
     </style>
+    <link rel="canonical" href="https://yash-jangid.web.app/results.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Official MUN Results — Yash Jangid">
+    <meta name="twitter:description" content="Official Model United Nations marksheets, cross-conference delegate search, Excel export, and QR-verified PNG scorecards.">
+    <meta name="twitter:image" content="https://yash-jangid.web.app/yash.jpg">
 </head>
 <body>
     <canvas id="bg-canvas-particles"></canvas>
@@ -395,12 +403,16 @@
             document.getElementById('sc-verify-id').innerText = `ID: ${verifyHash} · yash-jangid.web.app`;
 
             const qrBox = document.getElementById('sc-qr-preview');
-            if (window.qrcode) {
-                const qr = window.qrcode(0, 'M');
-                qr.addData(verifyUrl);
-                qr.make();
-                qrBox.innerHTML = qr.createSvgTag(2, 0);
-                qrBox.style.display = 'block';
+            if (typeof window.qrcode === 'function') {
+                try {
+                    const qr = window.qrcode(0, 'M');
+                    qr.addData(verifyUrl);
+                    qr.make();
+                    qrBox.innerHTML = qr.createSvgTag(2, 0);
+                    qrBox.style.display = 'block';
+                } catch (e) {
+                    qrBox.style.display = 'none';
+                }
             } else {
                 qrBox.style.display = 'none';
             }

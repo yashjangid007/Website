@@ -13,7 +13,10 @@
     <link rel="icon" type="image/jpeg" href="yash.jpg">
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#070b12">
-    <link rel="stylesheet" href="public.css?v=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="public.css?v=1.1">
     <script defer src="https://cdn.jsdelivr.net/pyodide/v0.25.0/full/pyodide.js"></script>
     <style>
         .case-studies-grid {
@@ -223,6 +226,11 @@
             .pdf-frame { height: 68dvh; }
         }
     </style>
+    <link rel="canonical" href="https://yash-jangid.web.app/projects.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Projects &amp; Engineering Lab — Yash Jangid">
+    <meta name="twitter:description" content="Applied Python data analytics (SetuLedger WebAssembly shell), Arduino dual-DHT22 thermal telemetry (1st Prize STEM), and full-stack web engineering by Yash Jangid.">
+    <meta name="twitter:image" content="https://yash-jangid.web.app/yash.jpg">
 </head>
 <body>
     <canvas id="bg-canvas-particles"></canvas>
@@ -268,6 +276,9 @@
                 <div class="constraint-note">
                     <strong>Context &amp; Constraints:</strong> Watching local Jaipur vendors juggle handwritten diaries and accidentally break spreadsheet formulas led to two strict design choices: zero rigid column templates (users define custom headers on creation) and immediate disk writes (<code>df.to_csv(..., index=False)</code>) after every row or cell edit so power cuts never wipe records.
                 </div>
+                <div class="constraint-note" style="margin-top:10px; border-left-color: #38bdf8;">
+                    <strong>Architecture &amp; Trade-offs:</strong> Chose <strong>flat CSV + Pandas/Pyodide WebAssembly</strong> over a hosted SQL backend so non-technical vendors keep portable single-file backups with zero server cost or lock-in; trades multi-user concurrent locking for instant offline reliability and full browser-side sandboxing.
+                </div>
                 <ul class="case-points">
                     <li><strong>Safe Numeric Coercion:</strong> Filters blank or text entries via <code>pd.to_numeric(..., errors='coerce')</code> and Boolean masks before plotting Line, Bar, Histogram, Scatter, and Pie charts.</li>
                     <li><strong>Browser Port:</strong> Compiled into the live Pyodide WebAssembly shell below with the Jaipur vendor dataset (<code>jaipur_contracts.csv</code>) pre-mounted.</li>
@@ -290,6 +301,9 @@
                         </p>
                         <div class="constraint-note">
                             <strong>Context &amp; Constraints:</strong> DHT22 sensors require a ~2-second sampling interval and occasionally return <code>NaN</code> spikes on breadboard jumper wires during transport. The firmware validates all four channels with <code>!isnan()</code> before emitting comma-separated packets (<code>it,ih,et,eh</code>) at 9600 baud so the plotting script never crashes mid-demo.
+                        </div>
+                        <div class="constraint-note" style="margin-top:10px; border-left-color: #38bdf8;">
+                            <strong>Architecture &amp; Trade-offs:</strong> Paired <strong>dual DHT22 sensors over 9600-baud serial telemetry</strong> with a 2-second guard window and <code>NaN</code> packet rejection instead of Wi-Fi MQTT streaming—eliminating hall-Wi-Fi dropouts during live judging while keeping deterministic interior-vs-exterior ΔT logging on a ₹400 microcontroller.
                         </div>
                         <ul class="case-points">
                             <li><strong>Differential Logging:</strong> Reads Pin 2 (interior) and Pin 3 (exterior) simultaneously to plot live temperature (°C) and humidity (%) deltas on an attached laptop dashboard.</li>

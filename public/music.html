@@ -13,7 +13,10 @@
     <link rel="icon" type="image/jpeg" href="yash.jpg">
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#070b12">
-    <link rel="stylesheet" href="public.css?v=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="public.css?v=1.1">
     <style>
         .studio-deck {
             max-width: 860px;
@@ -221,6 +224,11 @@
             .track-action-label { display: none; }
         }
     </style>
+    <link rel="canonical" href="https://yash-jangid.web.app/music.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Music &amp; Audio Studio — Yash Jangid">
+    <meta name="twitter:description" content="Trinity College London Grade 4 electric keyboard performances, vocal recordings, and event audio mixes by Yash Jangid.">
+    <meta name="twitter:image" content="https://yash-jangid.web.app/yash.jpg">
 </head>
 <body>
     <canvas id="bg-canvas-particles"></canvas>
@@ -650,6 +658,25 @@
                 renderTracks();
             });
         }
+
+        document.addEventListener('keydown', (e) => {
+            const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : '';
+            if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+            if (document.getElementById('cmd-palette-overlay')?.classList.contains('open')) return;
+            const media = isVideoMode ? videoEl : audio;
+            if (!media || !activeTrackId) return;
+            if (e.code === 'Space') {
+                e.preventDefault();
+                window.togglePlay();
+            } else if (e.key === 'ArrowRight' && isFinite(media.duration)) {
+                e.preventDefault();
+                media.currentTime = Math.min(media.duration, (media.currentTime || 0) + 5);
+            } else if (e.key === 'ArrowLeft' && isFinite(media.duration)) {
+                e.preventDefault();
+                media.currentTime = Math.max(0, (media.currentTime || 0) - 5);
+            }
+        });
+
         boot();
     </script>
 </body>

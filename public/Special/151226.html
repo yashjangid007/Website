@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Endless Fields · 15 · 12 · 26 — Tanvi</title>
+        <script type="module" src="special-guard.js"></script>
+<title>Endless Fields · 15 · 12 · 26 — Tanvi</title>
     <meta name="robots" content="noindex, nofollow">
     <link rel="icon" type="image/jpeg" href="../yash.jpg">
     <meta name="theme-color" content="#070810">
@@ -1585,9 +1586,18 @@
             ctx.fillStyle = corona; ctx.fillRect(0, 0, W, H);
 
             ctx.save();
-            ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, Math.PI, Math.PI * 2);
-            ctx.strokeStyle = `rgba(236, 242, 255, ${(0.32 * moonRise).toFixed(3)})`;
-            ctx.lineWidth = 22; ctx.filter = 'blur(14px)'; ctx.stroke();
+            const rimLayers = [
+                { lw: 34, a: 0.06 },
+                { lw: 20, a: 0.12 },
+                { lw: 10, a: 0.22 }
+            ];
+            for (let k = 0; k < rimLayers.length; k++) {
+                ctx.beginPath();
+                ctx.ellipse(cx, cy, rx, ry, 0, Math.PI, Math.PI * 2);
+                ctx.strokeStyle = `rgba(236, 242, 255, ${(rimLayers[k].a * moonRise).toFixed(3)})`;
+                ctx.lineWidth = rimLayers[k].lw;
+                ctx.stroke();
+            }
             ctx.restore();
 
             ctx.save();
@@ -1677,15 +1687,8 @@
         }, { rootMargin: '-30% 0px -30% 0px', threshold: 0 });
         chapters.forEach((c) => obs.observe(c));
 
-        window.lockPrivateArchive = function() {
+        window.__beforeLockPrivateArchive = function() {
             try { if (bgPlayer && bgPlayer.stopVideo) bgPlayer.stopVideo(); } catch (e) {}
-            try { sessionStorage.clear(); } catch (e) {}
-            try {
-                Object.keys(localStorage).forEach((k) => {
-                    if (/lock|unlock|vault|archive|secret|family|pass|pin|auth/i.test(k)) localStorage.removeItem(k);
-                });
-            } catch (e) {}
-            window.location.replace('../index.html');
         };
     </script>
 </body>

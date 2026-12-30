@@ -1,0 +1,2281 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy 45th Birthday, Maa — Ranjana Jangid | From Yash</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="A heartfelt 45th birthday tribute crafted by Yash Jangid for his mother, Ranjana Jangid (born 30 December 1981)." />
+
+  <!-- Google Fonts: Cormorant Garamond, Playfair Display, Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            silk: {
+              DEFAULT: '#FDF8F2',
+              parchment: '#F7EFE5',
+              ivory: '#FFFDF9'
+            },
+            espresso: {
+              DEFAULT: '#2E1B22',
+              muted: '#6B4C56'
+            },
+            rani: {
+              DEFAULT: '#9E2A55',
+              deep: '#7D1E42',
+              soft: '#F9E6EE'
+            },
+            burgundy: {
+              DEFAULT: '#4A1529',
+              dark: '#1D0913',
+              plum: '#2F1020'
+            },
+            marigold: {
+              DEFAULT: '#C88A2B',
+              champagne: '#F8DC94',
+              ivory: '#FFF8EC',
+              soft: '#FBF1DB'
+            }
+          },
+          fontFamily: {
+            poetic: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            regal: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
+          },
+          boxShadow: {
+            editorial: '0 24px 60px -18px rgba(46, 27, 34, 0.14)',
+            frame: '0 18px 42px -14px rgba(46, 27, 34, 0.16), 0 2px 10px rgba(200, 138, 43, 0.14)',
+            medallion: '0 0 42px rgba(248, 220, 148, 0.48), 0 0 90px rgba(158, 42, 85, 0.35)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --ease-silky: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: #FDF8F2;
+      color: #2E1B22;
+    }
+
+    body {
+      background-color: #FDF8F2;
+      color: #2E1B22;
+      overflow-x: hidden;
+    }
+
+    body.gate-locked {
+      overflow: hidden;
+      height: 100dvh;
+    }
+
+    /* Subtle warm parchment linen pattern */
+    .parchment-texture {
+      background-image:
+        radial-gradient(rgba(200, 138, 43, 0.085) 1px, transparent 0),
+        radial-gradient(rgba(158, 42, 85, 0.045) 1px, transparent 0);
+      background-size: 36px 36px;
+      background-position: 0 0, 18px 18px;
+    }
+
+    /* =========================================================
+       1. MAJESTIC ROYAL AURA ENTRANCE GATE (#majestic-gate)
+       ========================================================= */
+    #majestic-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      height: 100dvh;
+      background: radial-gradient(circle at 50% 42%, #3D1429 0%, #2F1020 46%, #1D0913 100%);
+      transition: transform 1.2s var(--ease-silky), opacity 1.1s var(--ease-silky), visibility 1.2s;
+      will-change: transform, opacity;
+    }
+
+    #majestic-gate.gate-parted {
+      transform: translateY(-104%);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    #gate-aura-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    #majestic-gate .gate-content {
+      position: relative;
+      z-index: 25;
+    }
+
+    #majestic-gate .gate-eyebrow {
+      color: #F8DC94 !important;
+      opacity: 1 !important;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+    }
+
+    #majestic-gate .gate-title {
+      color: #FFF8EC !important;
+      opacity: 1 !important;
+      text-shadow: 0 4px 28px rgba(248, 220, 148, 0.42), 0 2px 14px rgba(0, 0, 0, 0.8);
+    }
+
+    #majestic-gate .gate-dedication {
+      color: #FFF8EC !important;
+      opacity: 1 !important;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(1.25rem, 2.5vw, 1.65rem);
+      line-height: 1.55;
+      letter-spacing: 0.02em;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9), 0 0 24px rgba(247, 215, 139, 0.45);
+      position: relative;
+      z-index: 30;
+    }
+
+    @keyframes haloBreathe {
+      0%, 100% { transform: scale(1); opacity: 0.78; }
+      50% { transform: scale(1.07); opacity: 1; }
+    }
+    .halo-breathe {
+      animation: haloBreathe 4.2s ease-in-out infinite;
+    }
+
+    @keyframes medallionRipple {
+      0% { transform: scale(0.96); opacity: 0.75; }
+      100% { transform: scale(1.24); opacity: 0; }
+    }
+    .medallion-ripple {
+      animation: medallionRipple 2.6s var(--ease-silky) infinite;
+    }
+
+    /* Golden Radial Burst Flash on Gate Open */
+    #golden-radial-burst {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: radial-gradient(circle at center, rgba(255, 248, 236, 0.96) 0%, rgba(248, 220, 148, 0.7) 38%, rgba(158, 42, 85, 0.22) 68%, transparent 86%);
+      opacity: 0;
+      transform: scale(0.85);
+      pointer-events: none;
+      transition: opacity 0.65s ease-out, transform 0.85s var(--ease-silky);
+    }
+    #golden-radial-burst.active {
+      opacity: 1;
+      transform: scale(1.18);
+    }
+
+    /* =========================================================
+       2. INTERACTIVE INDIA MAP & 3D POP-UP MEMORY CARD
+       ========================================================= */
+    @keyframes flightDashFlow {
+      to { stroke-dashoffset: -40; }
+    }
+    .flight-arc-dashed {
+      stroke-dasharray: 5 5;
+      animation: flightDashFlow 3.2s linear infinite;
+    }
+
+    @keyframes radarPulse {
+      0% { transform: scale(0.85); opacity: 0.85; }
+      75% { transform: scale(2.25); opacity: 0; }
+      100% { transform: scale(2.25); opacity: 0; }
+    }
+    .pin-radar-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: radarPulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+
+    .map-pin {
+      cursor: pointer;
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: transform 0.32s var(--ease-silky);
+    }
+    .map-pin:hover,
+    .map-pin:focus {
+      transform: scale(1.14);
+      outline: none;
+    }
+
+    /* 3D Perspective Stage & Card */
+    #map-3d-overlay {
+      perspective: 1200px;
+      -webkit-perspective: 1200px;
+    }
+
+    #map-3d-stage {
+      perspective: 1200px;
+      -webkit-perspective: 1200px;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+    }
+
+    #map-3d-card {
+      position: relative;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      transform: rotateX(28deg) rotateY(-18deg) translateZ(-140px) scale(0.72);
+      opacity: 0;
+      transition: transform 0.68s cubic-bezier(0.18, 0.89, 0.32, 1.16), opacity 0.42s ease;
+      box-shadow:
+        0 34px 72px -18px rgba(20, 5, 11, 0.72),
+        0 0 0 1.5px rgba(248, 220, 148, 0.65),
+        inset 0 1px 0 rgba(255, 253, 249, 0.92);
+      will-change: transform, opacity;
+    }
+
+    #map-3d-card.is-popped {
+      transform: rotateX(0deg) rotateY(0deg) translateZ(0px) scale(1);
+      opacity: 1;
+    }
+
+    #map-3d-card.is-turning-next {
+      transform: rotateY(-22deg) rotateX(8deg) translateZ(-70px) scale(0.92);
+      opacity: 0;
+      transition: transform 0.2s ease-in, opacity 0.18s ease-in;
+    }
+
+    #map-3d-card.is-turning-prev {
+      transform: rotateY(22deg) rotateX(8deg) translateZ(-70px) scale(0.92);
+      opacity: 0;
+      transition: transform 0.2s ease-in, opacity 0.18s ease-in;
+    }
+
+    #map-3d-card.is-tilting {
+      transition: transform 0.08s ease-out;
+    }
+
+    .card-3d-crest {
+      transform: translateZ(42px);
+      transform-style: preserve-3d;
+    }
+    .card-3d-title {
+      transform: translateZ(52px);
+    }
+    .card-3d-story {
+      transform: translateZ(26px);
+    }
+    .card-3d-quote {
+      transform: translateZ(36px);
+    }
+    .card-3d-controls {
+      transform: translateZ(32px);
+    }
+
+    #map-3d-glare {
+      position: absolute;
+      inset: 0;
+      border-radius: 26px;
+      pointer-events: none;
+      opacity: 0;
+      mix-blend-mode: soft-light;
+      transition: opacity 0.3s ease;
+      background: radial-gradient(circle at 50% 50%, rgba(255, 248, 236, 0.44) 0%, rgba(248, 220, 148, 0.18) 38%, transparent 70%);
+    }
+
+    /* =========================================================
+       MAIN PAGE REVEALS, ARCHED FRAME & GALLERY CARDS
+       ========================================================= */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.9s var(--ease-silky), transform 0.9s var(--ease-silky);
+      will-change: opacity, transform;
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Ornate Arched Royal Gold Hero Portrait Frame */
+    .royal-arch-frame {
+      border-radius: 220px 220px 28px 28px;
+      padding: 12px;
+      background: linear-gradient(155deg, #FFFDF9 0%, #FBF1DB 55%, #F7EFE5 100%);
+      border: 1.5px solid rgba(200, 138, 43, 0.6);
+      box-shadow: 0 26px 60px -18px rgba(46, 27, 34, 0.2), 0 0 0 6px rgba(200, 138, 43, 0.09);
+    }
+
+    .royal-arch-inner {
+      border-radius: 210px 210px 20px 20px;
+      overflow: hidden;
+    }
+
+    .gallery-card {
+      background-color: #FFFDF9;
+      padding: 12px 12px 20px 12px;
+      border-radius: 20px;
+      border: 1px solid rgba(200, 138, 43, 0.32);
+      box-shadow: 0 18px 42px -14px rgba(46, 27, 34, 0.14);
+      transition: transform 0.55s var(--ease-silky), box-shadow 0.55s var(--ease-silky), border-color 0.55s var(--ease-silky);
+    }
+    .gallery-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(200, 138, 43, 0.72);
+      box-shadow: 0 26px 56px -14px rgba(46, 27, 34, 0.22);
+    }
+
+    .portrait-crop {
+      object-fit: cover;
+      object-position: center 18%;
+      transition: transform 0.8s var(--ease-silky);
+    }
+    .gallery-card:hover .portrait-crop,
+    .royal-arch-frame:hover .portrait-crop {
+      transform: scale(1.04);
+    }
+
+    /* Wax-Sealed Envelope Accordion */
+    .envelope-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.55s var(--ease-silky), opacity 0.55s var(--ease-silky);
+    }
+    .envelope-body.open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    .envelope-body-inner {
+      overflow: hidden;
+    }
+
+    /* Animated Golden Equalizer Bars */
+    @keyframes eqPulse {
+      0%, 100% { height: 4px; }
+      50% { height: 15px; }
+    }
+    .eq-bar {
+      width: 3px;
+      height: 4px;
+      border-radius: 9999px;
+      background: linear-gradient(to top, #9E2A55, #C88A2B);
+      transition: height 0.25s ease;
+    }
+    .eq-active .eq-bar:nth-child(1) { animation: eqPulse 0.72s ease-in-out infinite 0.00s; }
+    .eq-active .eq-bar:nth-child(2) { animation: eqPulse 0.64s ease-in-out infinite 0.18s; }
+    .eq-active .eq-bar:nth-child(3) { animation: eqPulse 0.82s ease-in-out infinite 0.32s; }
+    .eq-active .eq-bar:nth-child(4) { animation: eqPulse 0.68s ease-in-out infinite 0.12s; }
+
+    /* Diya Flame Flicker */
+    @keyframes flameFlicker {
+      0%, 100% { transform: scale(1) rotate(-1deg); opacity: 0.96; }
+      50% { transform: scale(1.06) rotate(1.5deg); opacity: 1; }
+    }
+    .diya-flame-anim {
+      transform-origin: 60px 62px;
+      animation: flameFlicker 1.6s ease-in-out infinite;
+    }
+
+    /* Offscreen 220x220px YouTube Container (browser autoplay compliant) */
+    #yt-player-offscreen {
+      position: fixed;
+      width: 220px;
+      height: 220px;
+      bottom: 0;
+      right: 0;
+      opacity: 0.001;
+      pointer-events: none;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    #ambient-bokeh-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+    #petals-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 70;
+    }
+
+    ::-webkit-scrollbar { width: 7px; }
+    ::-webkit-scrollbar-track { background: #FDF8F2; }
+    ::-webkit-scrollbar-thumb { background: rgba(200, 138, 43, 0.45); border-radius: 9999px; }
+  </style>
+</head>
+<body class="gate-locked font-sans antialiased selection:bg-marigold/25 selection:text-espresso">
+
+  <!-- Hidden 220x220px Real YouTube Orchestral Player -->
+  <div id="yt-player-offscreen" aria-hidden="true">
+    <div id="yt-bg-player"></div>
+  </div>
+
+  <!-- Golden Radial Burst Overlay -->
+  <div id="golden-radial-burst" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       ENTRANCE GATE (#majestic-gate)
+       ========================================================= -->
+  <section
+    id="majestic-gate"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Happy 45th Birthday Entrance Gate for Maa"
+    class="flex flex-col items-center justify-center px-6 text-center overflow-hidden select-none"
+  >
+    <!-- Interactive Canvas: Rotating Volumetric Golden Beams, Rising Lantern Sparks & Stardust -->
+    <canvas id="gate-aura-canvas" aria-hidden="true"></canvas>
+
+    <!-- Gate Content Container (z-index: 25 above all canvases) -->
+    <div class="gate-content max-w-2xl mx-auto flex flex-col items-center">
+      <!-- Sacred Lotus / Starburst Emblem -->
+      <div class="relative w-28 h-28 sm:w-32 sm:h-32 mb-6 flex items-center justify-center halo-breathe">
+        <div class="absolute inset-0 rounded-full bg-marigold-champagne/25 blur-2xl"></div>
+        <svg viewBox="0 0 140 140" class="w-full h-full drop-shadow-[0_0_24px_rgba(248,220,148,0.6)]" aria-hidden="true">
+          <defs>
+            <linearGradient id="gateGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFF8EC" />
+              <stop offset="50%" stop-color="#F8DC94" />
+              <stop offset="100%" stop-color="#C88A2B" />
+            </linearGradient>
+          </defs>
+          <circle cx="70" cy="70" r="64" fill="none" stroke="url(#gateGoldGrad)" stroke-width="0.75" stroke-dasharray="3 4" opacity="0.65" />
+          <circle cx="70" cy="70" r="54" fill="none" stroke="url(#gateGoldGrad)" stroke-width="1.1" opacity="0.88" />
+          <g stroke="url(#gateGoldGrad)" stroke-width="1" fill="rgba(255, 248, 236, 0.12)">
+            <polygon points="70,12 77,58 128,70 77,82 70,128 63,82 12,70 63,58" />
+            <polygon points="29,29 66,61 111,29 79,66 111,111 74,79 29,111 61,74" opacity="0.7" />
+          </g>
+          <path d="M70 36 C80 52, 80 68, 70 78 C60 68, 60 52, 70 36 Z" fill="url(#gateGoldGrad)" opacity="0.95" />
+          <path d="M70 78 C54 72, 44 60, 46 46 C58 52, 66 64, 70 78 Z" fill="url(#gateGoldGrad)" opacity="0.78" />
+          <path d="M70 78 C86 72, 96 60, 94 46 C82 52, 74 64, 70 78 Z" fill="url(#gateGoldGrad)" opacity="0.78" />
+          <circle cx="70" cy="70" r="5" fill="#FFFDF9" />
+        </svg>
+      </div>
+
+      <!-- Eyebrow Date -->
+      <p class="gate-eyebrow text-[11px] sm:text-xs tracking-[0.28em] uppercase font-medium mb-4" style="color: #F8DC94 !important; opacity: 1 !important;">
+        30 DECEMBER 1981 — 30 DECEMBER 2026
+      </p>
+
+      <!-- Main Heading -->
+      <h1 class="gate-title font-regal text-4xl sm:text-6xl lg:text-[64px] font-semibold tracking-tight leading-[1.08] mb-5" style="color: #FFF8EC !important; opacity: 1 !important;">
+        Happy 45th Birthday, <span class="italic font-normal" style="color: #F8DC94 !important;">Maa</span>
+      </h1>
+
+      <!-- Guaranteed Bright Warm Ivory Dedication Line -->
+      <p
+        class="gate-dedication max-w-xl mb-10"
+        style="color: #FFF8EC !important; opacity: 1 !important; text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9), 0 0 24px rgba(247, 215, 139, 0.45); position: relative; z-index: 30;"
+      >
+        To the brightest mind and warmest heart I have ever known —<br />forever your son, Yash
+      </p>
+
+      <!-- Glowing Brushed-Gold Pill CTA Button -->
+      <div class="relative inline-flex items-center justify-center">
+        <span class="medallion-ripple absolute inset-0 rounded-full border border-marigold-ivory/75 pointer-events-none"></span>
+        <button
+          id="enter-celebration-btn"
+          onclick="openMajesticGate()"
+          class="relative px-10 sm:px-12 py-4 rounded-full bg-gradient-to-r from-[#C88A2B] via-[#F4D078] to-[#C88A2B] text-[#1D0913] font-regal font-semibold text-base sm:text-lg tracking-wide shadow-medallion hover:scale-[1.03] active:scale-[0.98] transition-transform duration-300 cursor-pointer border border-marigold-ivory"
+        >
+          Happy Birthday Mom
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ambient Floating Golden Bokeh & Rose/Marigold Petals Canvases -->
+  <canvas id="ambient-bokeh-canvas" aria-hidden="true"></canvas>
+  <canvas id="petals-canvas" aria-hidden="true"></canvas>
+
+  <!-- Whisper Toast Notification -->
+  <div id="whisper-toast" class="fixed bottom-24 sm:bottom-8 left-1/2 -translate-x-1/2 z-50 translate-y-16 opacity-0 transition-all duration-500 pointer-events-none">
+    <div class="px-5 py-2.5 rounded-full bg-burgundy text-silk-ivory text-xs sm:text-sm font-poetic italic tracking-wide shadow-editorial border border-marigold-champagne/50 whitespace-nowrap">
+      <span id="whisper-toast-text">Happy 45th Birthday, Maa</span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       FLOATING BOTTOM-RIGHT MUSIC CONTROL PILL
+       ========================================================= -->
+  <div
+    id="symphony-pill"
+    class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 max-w-[92vw] sm:max-w-md rounded-full bg-silk-ivory/90 backdrop-blur-md border border-marigold/45 shadow-editorial px-3.5 py-2 flex items-center gap-2.5 sm:gap-3 transition-all duration-500"
+    role="region"
+    aria-label="Birthday Symphony Music Controls"
+  >
+    <div id="eq-bars" class="flex items-end gap-[2.5px] h-4 px-1 shrink-0" aria-hidden="true">
+      <span class="eq-bar"></span>
+      <span class="eq-bar"></span>
+      <span class="eq-bar"></span>
+      <span class="eq-bar"></span>
+    </div>
+
+    <div class="min-w-0 flex-1 pr-1">
+      <p class="text-[10px] tracking-[0.16em] uppercase text-rani font-semibold leading-none">
+        Birthday Symphony
+      </p>
+      <p id="track-title-label" class="text-xs font-medium text-espresso truncate mt-1">
+        Ready to play...
+      </p>
+    </div>
+
+    <button
+      id="play-pause-btn"
+      onclick="toggleSymphonyPlayPause()"
+      aria-label="Play or pause music"
+      title="Play / Pause"
+      class="w-8 h-8 rounded-full bg-rani hover:bg-rani-deep text-silk-ivory flex items-center justify-center text-xs shadow-sm transition-transform active:scale-95 shrink-0 cursor-pointer"
+    >
+      ▶
+    </button>
+
+    <button
+      onclick="playNextRandomTrack()"
+      aria-label="Next symphony"
+      title="Next Symphony ↻"
+      class="w-8 h-8 rounded-full bg-marigold-soft hover:bg-marigold/30 text-espresso border border-marigold/45 flex items-center justify-center text-sm transition-transform active:scale-95 shrink-0 cursor-pointer"
+    >
+      ↻
+    </button>
+  </div>
+
+  <!-- =========================================================
+       3D POP-UP MEMORY CARD MODAL FOR INDIA MAP PINS
+       ========================================================= -->
+  <div
+    id="map-3d-overlay"
+    class="fixed inset-0 z-50 hidden bg-[#1D0913]/80 backdrop-blur-md p-4 sm:p-6 flex items-center justify-center opacity-0 transition-opacity duration-300"
+    onclick="close3DMapPopup(event)"
+    role="dialog"
+    aria-modal="true"
+    aria-label="3D Region Memory Card"
+  >
+    <div id="map-3d-stage" class="w-full max-w-lg" onclick="event.stopPropagation()">
+      <div
+        id="map-3d-card"
+        class="rounded-[28px] bg-gradient-to-br from-[#FFFDF9] via-[#FDF6EA] to-[#F5E7CE] p-7 sm:p-10 border-2 border-marigold/70"
+      >
+        <!-- Dynamic Specular Gold Glare Layer -->
+        <div id="map-3d-glare" aria-hidden="true"></div>
+
+        <!-- Close Button -->
+        <button
+          onclick="close3DMapPopup()"
+          aria-label="Close 3D memory card"
+          class="absolute -top-3.5 -right-3.5 w-10 h-10 rounded-full bg-burgundy hover:bg-rani text-marigold-ivory border-2 border-marigold-champagne shadow-xl flex items-center justify-center text-sm font-semibold cursor-pointer transition-transform hover:scale-110"
+          style="transform: translateZ(60px);"
+        >
+          ✕
+        </button>
+
+        <!-- Layer 1: Gold Air Force Wing Crest & Region Eyebrow (translateZ 42px) -->
+        <div class="card-3d-crest flex items-center justify-between gap-3 mb-5">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-burgundy text-marigold-champagne text-[11px] font-semibold tracking-[0.16em] uppercase shadow-lg border border-marigold/60">
+            <span id="popup-3d-icon" aria-hidden="true">✦</span>
+            <span id="popup-3d-eyebrow">North India · Air Force Pride</span>
+          </div>
+          <span id="popup-3d-counter" class="text-xs font-semibold tracking-widest uppercase text-espresso-muted">
+            1 / 6
+          </span>
+        </div>
+
+        <!-- Layer 2: Regal Playfair Title (translateZ 52px) -->
+        <div class="card-3d-title mb-4">
+          <h3 id="popup-3d-title" class="font-regal text-3xl sm:text-4xl font-semibold text-burgundy leading-tight">
+            Punjab
+          </h3>
+          <p id="popup-3d-subtitle" class="font-poetic italic text-xl text-rani font-medium mt-1">
+            Golden Fields &amp; Air Force Pride
+          </p>
+        </div>
+
+        <!-- Layer 3: Warm Heartfelt Story Paragraph (translateZ 26px) -->
+        <div class="card-3d-story mb-5">
+          <p id="popup-3d-story" class="text-sm sm:text-[15.5px] text-espresso leading-[1.85]">
+            Growing up amid the vibrant warmth and proud Indian Air Force discipline of Punjab shaped your fearless, generous spirit.
+          </p>
+        </div>
+
+        <!-- Layer 4: Floating Italic Golden Keepsake Quote Box (translateZ 36px) -->
+        <div class="card-3d-quote rounded-2xl bg-silk-ivory/95 px-5 py-4 border border-marigold/45 shadow-sm mb-7">
+          <p id="popup-3d-quote" class="font-poetic italic text-lg sm:text-xl text-burgundy leading-snug">
+            “A spirit as bright and generous as Punjab’s golden fields.”
+          </p>
+        </div>
+
+        <!-- Layer 5: Previous / Next Controls (translateZ 32px) -->
+        <div class="card-3d-controls pt-4 border-t border-marigold/35 flex items-center justify-between gap-3">
+          <button
+            onclick="step3DMapPopup(-1)"
+            class="px-4 py-2 rounded-full bg-silk-ivory hover:bg-burgundy hover:text-silk-ivory text-burgundy border border-marigold/50 text-xs font-semibold tracking-wide shadow-sm transition-colors cursor-pointer"
+          >
+            ‹ Previous
+          </button>
+          <span class="font-poetic italic text-sm text-espresso-muted hidden sm:inline">
+            Honoring Nana Ji’s Wings ✦
+          </span>
+          <button
+            onclick="step3DMapPopup(1)"
+            class="px-4 py-2 rounded-full bg-burgundy hover:bg-rani text-silk-ivory border border-marigold/50 text-xs font-semibold tracking-wide shadow-sm transition-colors cursor-pointer"
+          >
+            Next ›
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       FULL-SCREEN LIGHTBOX MODAL
+       ========================================================= -->
+  <div
+    id="lightbox-modal"
+    class="fixed inset-0 z-50 hidden bg-[#1D0913]/92 backdrop-blur-md p-4 sm:p-8 flex items-center justify-center opacity-0 transition-opacity duration-300"
+    onclick="closeLightbox(event)"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Cherished memory viewer"
+  >
+    <div class="relative max-w-2xl w-full flex flex-col items-center" onclick="event.stopPropagation()">
+      <div class="w-full flex items-center justify-between text-silk-ivory/85 text-xs mb-3 px-1">
+        <span id="lightbox-counter" class="tracking-widest uppercase">Memory 1 of 6</span>
+        <button
+          onclick="closeLightbox()"
+          class="px-3.5 py-1.5 rounded-full border border-marigold-champagne/50 text-silk-ivory hover:bg-marigold/20 transition-colors cursor-pointer"
+        >
+          Close ✕
+        </button>
+      </div>
+
+      <div class="relative w-full bg-silk-ivory p-3 sm:p-4 rounded-2xl shadow-2xl border border-marigold-champagne/50 flex items-center justify-center">
+        <button
+          onclick="stepLightbox(-1)"
+          aria-label="Previous photo"
+          class="absolute left-3 sm:-left-14 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-burgundy-dark/85 hover:bg-burgundy text-silk-ivory border border-marigold-champagne/50 flex items-center justify-center shadow-lg transition-transform active:scale-95 cursor-pointer z-10"
+        >
+          ‹
+        </button>
+
+        <div class="w-full max-h-[68vh] rounded-xl overflow-hidden bg-silk-parchment flex items-center justify-center">
+          <img
+            id="lightbox-image"
+            src=""
+            alt="Cherished memory with Maa"
+            class="w-full h-auto max-h-[68vh] object-contain"
+          />
+        </div>
+
+        <button
+          onclick="stepLightbox(1)"
+          aria-label="Next photo"
+          class="absolute right-3 sm:-right-14 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-burgundy-dark/85 hover:bg-burgundy text-silk-ivory border border-marigold-champagne/50 flex items-center justify-center shadow-lg transition-transform active:scale-95 cursor-pointer z-10"
+        >
+          ›
+        </button>
+      </div>
+
+      <div class="mt-5 text-center max-w-xl px-4">
+        <p id="lightbox-caption" class="font-poetic italic text-xl sm:text-2xl text-silk-ivory leading-relaxed"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       STICKY NAVIGATION BAR
+       ========================================================= -->
+  <header class="sticky top-0 z-30 bg-silk/88 backdrop-blur-md border-b border-marigold/25">
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <a href="#section-hero" class="flex items-center gap-3 group">
+        <span class="w-9 h-9 rounded-full border border-marigold/50 bg-silk-ivory flex items-center justify-center text-rani text-sm shadow-sm group-hover:scale-105 transition-transform">
+          ✦
+        </span>
+        <div>
+          <span class="font-regal text-lg sm:text-xl font-semibold text-burgundy tracking-wide block leading-none">
+            Ranjana Jangid · Maa
+          </span>
+          <span class="text-[10px] sm:text-[11px] text-espresso-muted tracking-[0.18em] uppercase block mt-1">
+            30 December 1981 — 2026
+          </span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-7 text-xs tracking-[0.15em] uppercase text-espresso-muted font-medium">
+        <a href="#section-flight" class="hover:text-rani transition-colors">Air Force Wings</a>
+        <a href="#section-brilliance" class="hover:text-rani transition-colors">Brilliance</a>
+        <a href="#section-gallery" class="hover:text-rani transition-colors">Frames of Us</a>
+        <a href="#section-envelopes" class="hover:text-rani transition-colors">Little Notes</a>
+        <a href="#section-letter" class="hover:text-rani transition-colors">Letter</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button
+          onclick="replayEntranceGate()"
+          class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-silk-ivory hover:bg-marigold-soft text-espresso-muted hover:text-espresso border border-marigold/35 text-xs font-medium transition-colors cursor-pointer"
+        >
+          ✦ Replay Gate
+        </button>
+        <button
+          onclick="showerRosePetals()"
+          class="px-4 py-2 rounded-full bg-rani-soft hover:bg-rani text-rani hover:text-silk-ivory border border-rani/25 text-xs font-semibold tracking-wide transition-all cursor-pointer"
+        >
+          Rose Petals 🌸
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+    <!-- =========================================================
+         SECTION 1 — HERO: ARCHED PORTRAIT & 3-STANZA ORIGINAL POEM
+         ========================================================= -->
+    <section id="section-hero" class="parchment-texture pt-12 pb-20 sm:pt-20 sm:pb-28 border-b border-marigold/25 relative overflow-hidden">
+      <div class="absolute -top-24 right-1/4 w-[460px] h-[460px] bg-marigold-champagne/18 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute bottom-0 left-6 w-[380px] h-[380px] bg-rani/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+          <!-- Left: Heartfelt Dedication & 3-Stanza Original Poem -->
+          <div class="lg:col-span-7 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-silk-ivory border border-marigold/40 text-[11px] sm:text-xs tracking-[0.2em] uppercase text-rani font-semibold mb-6 shadow-sm">
+              <span>45 Radiant Years</span>
+              <span class="text-marigold">·</span>
+              <span>Born 30 Dec 1981</span>
+              <span class="text-marigold hidden sm:inline">·</span>
+              <span class="hidden sm:inline">From Yash</span>
+            </div>
+
+            <h1 class="font-regal text-4xl sm:text-6xl lg:text-[60px] font-semibold text-burgundy leading-[1.1] tracking-tight mb-7">
+              Happy 45th Birthday, <span class="italic font-normal text-rani">Maa</span>
+            </h1>
+
+            <!-- Heartfelt 3-Stanza Original Poem -->
+            <div class="bg-silk-ivory/90 rounded-3xl px-6 py-7 sm:px-9 sm:py-8 border border-marigold/35 shadow-editorial space-y-5 font-poetic italic text-xl sm:text-[22px] text-espresso leading-[1.68] mb-8 text-left">
+              <p>
+                Before I learned to name the stars above,<br />
+                Your quiet grace became my truest sky;<br />
+                Through every whispered prayer and patient love,<br />
+                You taught my searching spirit how to fly.
+              </p>
+              <p>
+                A scholar’s light that shone ahead of time,<br />
+                With merit won through focus calm and deep—<br />
+                Yet every dream you held, so bright and fine,<br />
+                You poured into the promises we keep.
+              </p>
+              <p>
+                At forty-five, your warmth is rarer still,<br />
+                The gentle anchor of my every day;<br />
+                No matter what bright summits I fulfill,<br />
+                Your love remains the crown along my way.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3.5">
+              <a
+                href="#section-letter"
+                class="px-6 py-3.5 rounded-full bg-burgundy hover:bg-rani text-silk-ivory text-sm font-medium tracking-wide shadow-editorial transition-colors"
+              >
+                Read My Letter to You
+              </a>
+              <a
+                href="#section-diya"
+                class="px-6 py-3.5 rounded-full bg-marigold-soft hover:bg-marigold/30 text-espresso border border-marigold/50 text-sm font-medium tracking-wide transition-all"
+              >
+                Light Your 45th Diya 🪔
+              </a>
+            </div>
+          </div>
+
+          <!-- Right: Ornate Arched Gold Frame displaying SS/Bdaymom (2).jpeg -->
+          <div class="lg:col-span-5 flex justify-center">
+            <figure class="royal-arch-frame max-w-sm w-full">
+              <div
+                class="royal-arch-inner aspect-[3/4] bg-silk-parchment cursor-pointer relative"
+                onclick="openLightbox(0)"
+              >
+                <img
+                  data-photo-idx="0"
+                  src="SS/Bdaymom (2).jpeg"
+                  alt="Mom in pink saree and black blazer with Yash in peach kurta and navy waistcoat"
+                  onerror="handlePhotoFallback(this, 2, 0)"
+                  class="w-full h-full portrait-crop"
+                />
+              </div>
+              <figcaption class="pt-4 pb-2 px-3 text-center">
+                <p class="font-poetic italic text-lg sm:text-xl text-burgundy leading-snug">
+                  “My arm around my greatest strength. Always walking beside you, Maa.”
+                </p>
+                <span class="text-[11px] tracking-[0.18em] uppercase text-espresso-muted block mt-1.5">
+                  With All My Love, Yash
+                </span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 2 — INTERACTIVE MAP OF INDIA (3D POP-UP MEMORIES)
+         ========================================================= -->
+    <section id="section-flight" class="py-20 sm:py-28 bg-silk-parchment/70 border-b border-marigold/25 relative overflow-hidden">
+      <div class="max-w-6xl mx-auto px-4 sm:px-8 reveal">
+        <div class="max-w-2xl mx-auto text-center mb-12">
+          <p class="text-xs tracking-[0.24em] uppercase text-rani font-semibold mb-3">
+            Honoring Nana Ji · Hon. Flying Officer, Indian Air Force
+          </p>
+          <h2 class="font-regal text-3xl sm:text-5xl font-semibold text-burgundy mb-4">
+            Across India, Carried on Air Force Wings
+          </h2>
+          <p class="text-sm sm:text-base text-espresso-muted leading-relaxed">
+            Growing up as the proud daughter of <strong class="text-burgundy font-semibold">Nana ji (Honorary Flying Officer, Indian Air Force)</strong>, you attended schools across India through every posting—gathering resilience, poise, and warmth from every corner of the country. <span class="text-rani font-medium">Tap any glowing pin on the map to open its 3D memory card.</span>
+          </p>
+        </div>
+
+        <!-- Interactive SVG Map Container -->
+        <div class="max-w-4xl mx-auto bg-silk-ivory rounded-3xl p-4 sm:p-8 border border-marigold/45 shadow-editorial relative">
+          <div class="relative w-full max-w-[560px] mx-auto">
+            <svg
+              id="india-interactive-map"
+              viewBox="0 0 560 640"
+              class="w-full h-auto drop-shadow-[0_18px_36px_rgba(74,21,41,0.14)] select-none"
+              role="img"
+              aria-label="Interactive Map of India featuring Punjab, Kanpur, Valleys of Assam, Hyderabad, South India, and Jaipur, Rajasthan"
+            >
+              <defs>
+                <linearGradient id="indiaParchmentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FFFDF9" />
+                  <stop offset="52%" stop-color="#FBF1DB" />
+                  <stop offset="100%" stop-color="#F2DFBE" />
+                </linearGradient>
+                <linearGradient id="flightPathGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#C88A2B" />
+                  <stop offset="50%" stop-color="#9E2A55" />
+                  <stop offset="100%" stop-color="#C88A2B" />
+                </linearGradient>
+                <filter id="mapInnerGlow" x="-10%" y="-10%" width="120%" height="120%">
+                  <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#4A1529" flood-opacity="0.12" />
+                </filter>
+              </defs>
+
+              <!-- Subtle Latitude / Longitude Grid & Compass Rose -->
+              <g stroke="#C88A2B" stroke-opacity="0.15" stroke-width="0.85" stroke-dasharray="3 5">
+                <line x1="24" y1="128" x2="536" y2="128" />
+                <line x1="24" y1="256" x2="536" y2="256" />
+                <line x1="24" y1="384" x2="536" y2="384" />
+                <line x1="24" y1="512" x2="536" y2="512" />
+                <line x1="140" y1="20" x2="140" y2="620" />
+                <line x1="280" y1="20" x2="280" y2="620" />
+                <line x1="420" y1="20" x2="420" y2="620" />
+              </g>
+
+              <!-- Subtle Compass Rose in Bottom-Left Ocean -->
+              <g transform="translate(76, 548)" opacity="0.45" stroke="#C88A2B" fill="none">
+                <circle cx="0" cy="0" r="22" stroke-width="0.8" stroke-dasharray="2 3" />
+                <polygon points="0,-20 4,-4 20,0 4,4 0,20 -4,4 -20,0 -4,-4" fill="#C88A2B" fill-opacity="0.2" stroke-width="0.9" />
+                <text x="0" y="-25" text-anchor="middle" font-size="8" font-family="'Plus Jakarta Sans', sans-serif" font-weight="600" fill="#9E2A55" stroke="none">N</text>
+              </g>
+
+              <!-- Recognizable Vector Outline of India (J&K/Ladakh, Punjab, Rajasthan, Gujarat, Peninsula, Northeast/Assam) -->
+              <path
+                d="M192,34 L218,22 L248,30 L270,48 L286,70 L274,92 L262,108 L276,128 L266,152 L288,170 L314,188 L342,202 L374,210 L394,198 L408,186 L420,198 L434,192 L456,184 L486,174 L510,184 L524,208 L508,224 L492,232 L498,252 L486,274 L474,288 L464,266 L452,250 L438,262 L426,246 L410,248 L402,274 L390,300 L368,318 L350,338 L332,368 L316,398 L298,428 L276,460 L268,498 L252,534 L236,568 L220,596 L210,612 L198,596 L184,562 L168,518 L156,472 L144,424 L136,378 L128,334 L112,320 L88,314 L68,298 L76,278 L96,274 L76,258 L90,238 L112,234 L104,214 L122,190 L146,164 L164,142 L172,118 L184,96 L176,72 L184,50 Z"
+                fill="url(#indiaParchmentGrad)"
+                stroke="#C88A2B"
+                stroke-width="2.2"
+                stroke-linejoin="round"
+                filter="url(#mapInnerGlow)"
+              />
+
+              <!-- Lakshadweep & Andaman-Nicobar Islands -->
+              <g fill="#C88A2B" opacity="0.65">
+                <circle cx="128" cy="534" r="2.5" />
+                <circle cx="134" cy="552" r="2.1" />
+                <circle cx="130" cy="568" r="1.8" />
+                <circle cx="464" cy="486" r="2.8" />
+                <circle cx="470" cy="506" r="2.5" />
+                <circle cx="474" cy="528" r="2.2" />
+                <circle cx="480" cy="550" r="2.0" />
+              </g>
+
+              <!-- Animated Dashed Golden Flight Paths Arcing Between the 6 Air Force Stations -->
+              <g fill="none" stroke="url(#flightPathGrad)" stroke-width="2" opacity="0.7">
+                <!-- Punjab (188,144) -> Kanpur (286,226) -->
+                <path class="flight-arc-dashed" d="M188,144 Q248,158 286,226" />
+                <!-- Kanpur (286,226) -> Valleys of Assam (462,216) -->
+                <path class="flight-arc-dashed" d="M286,226 Q378,172 462,216" />
+                <!-- Valleys of Assam (462,216) -> Hyderabad (248,396) -->
+                <path class="flight-arc-dashed" d="M462,216 Q388,342 248,396" />
+                <!-- Hyderabad (248,396) -> South India (228,518) -->
+                <path class="flight-arc-dashed" d="M248,396 Q268,458 228,518" />
+                <!-- South India (228,518) -> Jaipur, Rajasthan (188,224) -->
+                <path class="flight-arc-dashed" d="M228,518 Q138,386 188,224" />
+              </g>
+
+              <!-- 6 Interactive Map Pins -->
+              <!-- 0: Punjab -->
+              <g class="map-pin" data-region-idx="0" onclick="open3DMapPopup(0)" role="button" tabindex="0" aria-label="Punjab — Open 3D memory card">
+                <circle cx="188" cy="144" r="13" fill="#9E2A55" opacity="0.28" class="pin-radar-ring" />
+                <circle cx="188" cy="144" r="8" fill="#9E2A55" stroke="#FFFDF9" stroke-width="2.4" />
+                <circle cx="188" cy="144" r="2.8" fill="#F8DC94" />
+                <rect x="155" y="114" width="66" height="20" rx="10" fill="#FFFDF9" fill-opacity="0.94" stroke="#C88A2B" stroke-width="1" />
+                <text x="188" y="128" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="10.5" font-weight="600" fill="#4A1529">Punjab</text>
+              </g>
+
+              <!-- 1: Kanpur -->
+              <g class="map-pin" data-region-idx="1" onclick="open3DMapPopup(1)" role="button" tabindex="0" aria-label="Kanpur — Open 3D memory card">
+                <circle cx="286" cy="226" r="13" fill="#9E2A55" opacity="0.28" class="pin-radar-ring" />
+                <circle cx="286" cy="226" r="8" fill="#9E2A55" stroke="#FFFDF9" stroke-width="2.4" />
+                <circle cx="286" cy="226" r="2.8" fill="#F8DC94" />
+                <rect x="299" y="216" width="66" height="20" rx="10" fill="#FFFDF9" fill-opacity="0.94" stroke="#C88A2B" stroke-width="1" />
+                <text x="332" y="230" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="10.5" font-weight="600" fill="#4A1529">Kanpur</text>
+              </g>
+
+              <!-- 2: Valleys of Assam -->
+              <g class="map-pin" data-region-idx="2" onclick="open3DMapPopup(2)" role="button" tabindex="0" aria-label="Valleys of Assam — Open 3D memory card">
+                <circle cx="462" cy="216" r="13" fill="#9E2A55" opacity="0.28" class="pin-radar-ring" />
+                <circle cx="462" cy="216" r="8" fill="#9E2A55" stroke="#FFFDF9" stroke-width="2.4" />
+                <circle cx="462" cy="216" r="2.8" fill="#F8DC94" />
+                <rect x="424" y="186" width="76" height="20" rx="10" fill="#FFFDF9" fill-opacity="0.94" stroke="#C88A2B" stroke-width="1" />
+                <text x="462" y="200" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="10.5" font-weight="600" fill="#4A1529">Assam</text>
+              </g>
+
+              <!-- 3: Hyderabad -->
+              <g class="map-pin" data-region-idx="3" onclick="open3DMapPopup(3)" role="button" tabindex="0" aria-label="Hyderabad — Open 3D memory card">
+                <circle cx="248" cy="396" r="13" fill="#9E2A55" opacity="0.28" class="pin-radar-ring" />
+                <circle cx="248" cy="396" r="8" fill="#9E2A55" stroke="#FFFDF9" stroke-width="2.4" />
+                <circle cx="248" cy="396" r="2.8" fill="#F8DC94" />
+                <rect x="262" y="386" width="84" height="20" rx="10" fill="#FFFDF9" fill-opacity="0.94" stroke="#C88A2B" stroke-width="1" />
+                <text x="304" y="400" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="10.5" font-weight="600" fill="#4A1529">Hyderabad</text>
+              </g>
+
+              <!-- 4: South India -->
+              <g class="map-pin" data-region-idx="4" onclick="open3DMapPopup(4)" role="button" tabindex="0" aria-label="South India — Open 3D memory card">
+                <circle cx="228" cy="518" r="13" fill="#9E2A55" opacity="0.28" class="pin-radar-ring" />
+                <circle cx="228" cy="518" r="8" fill="#9E2A55" stroke="#FFFDF9" stroke-width="2.4" />
+                <circle cx="228" cy="518" r="2.8" fill="#F8DC94" />
+                <rect x="242" y="508" width="88" height="20" rx="10" fill="#FFFDF9" fill-opacity="0.94" stroke="#C88A2B" stroke-width="1" />
+                <text x="286" y="522" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="10.5" font-weight="600" fill="#4A1529">South India</text>
+              </g>
+
+              <!-- 5: Jaipur, Rajasthan (Special Home Star Pin) -->
+              <g class="map-pin" data-region-idx="5" onclick="open3DMapPopup(5)" role="button" tabindex="0" aria-label="Jaipur, Rajasthan — Open 3D memory card">
+                <circle cx="188" cy="224" r="16" fill="#C88A2B" opacity="0.34" class="pin-radar-ring" />
+                <circle cx="188" cy="224" r="10.5" fill="#4A1529" stroke="#F8DC94" stroke-width="2.4" />
+                <text x="188" y="228" text-anchor="middle" font-size="11" fill="#F8DC94">★</text>
+                <rect x="76" y="214" width="96" height="22" rx="11" fill="#4A1529" stroke="#F8DC94" stroke-width="1.2" />
+                <text x="124" y="229" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="10.5" font-weight="600" fill="#FFF8EC">Jaipur · Home</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- 6 Quick-Tap Location Chips Below Map -->
+          <div class="mt-6 pt-6 border-t border-marigold/30 flex flex-wrap items-center justify-center gap-2.5">
+            <button data-region-chip="0" onclick="open3DMapPopup(0)" class="px-4 py-2 rounded-full bg-silk-parchment hover:bg-burgundy hover:text-silk-ivory text-espresso border border-marigold/45 text-xs font-semibold tracking-wide transition-all cursor-pointer">
+              ✦ Punjab
+            </button>
+            <button data-region-chip="1" onclick="open3DMapPopup(1)" class="px-4 py-2 rounded-full bg-silk-parchment hover:bg-burgundy hover:text-silk-ivory text-espresso border border-marigold/45 text-xs font-semibold tracking-wide transition-all cursor-pointer">
+              ✦ Kanpur
+            </button>
+            <button data-region-chip="2" onclick="open3DMapPopup(2)" class="px-4 py-2 rounded-full bg-silk-parchment hover:bg-burgundy hover:text-silk-ivory text-espresso border border-marigold/45 text-xs font-semibold tracking-wide transition-all cursor-pointer">
+              ✦ Assam
+            </button>
+            <button data-region-chip="3" onclick="open3DMapPopup(3)" class="px-4 py-2 rounded-full bg-silk-parchment hover:bg-burgundy hover:text-silk-ivory text-espresso border border-marigold/45 text-xs font-semibold tracking-wide transition-all cursor-pointer">
+              ✦ Hyderabad
+            </button>
+            <button data-region-chip="4" onclick="open3DMapPopup(4)" class="px-4 py-2 rounded-full bg-silk-parchment hover:bg-burgundy hover:text-silk-ivory text-espresso border border-marigold/45 text-xs font-semibold tracking-wide transition-all cursor-pointer">
+              ✦ South India
+            </button>
+            <button data-region-chip="5" onclick="open3DMapPopup(5)" class="px-4 py-2 rounded-full bg-burgundy text-marigold-champagne hover:bg-rani border border-marigold text-xs font-semibold tracking-wide shadow-sm transition-all cursor-pointer">
+              ★ Jaipur, Rajasthan
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 3 — A MIND AHEAD OF HER TIME
+         ========================================================= -->
+    <section id="section-brilliance" class="py-20 sm:py-28 bg-silk border-b border-marigold/25">
+      <div class="max-w-6xl mx-auto px-4 sm:px-8 reveal">
+        <div class="max-w-2xl mx-auto text-center mb-14">
+          <p class="text-xs tracking-[0.24em] uppercase text-rani font-semibold mb-3">
+            Through Your Son's Proud Eyes
+          </p>
+          <h2 class="font-regal text-3xl sm:text-5xl font-semibold text-burgundy mb-4">
+            A Mind Ahead of Her Time
+          </h2>
+          <p class="text-sm sm:text-base text-espresso-muted leading-relaxed">
+            Long before I ever understood what true excellence looked like, you had already lived it—earning honours with quiet grace and building a remarkable early-2000s portfolio well ahead of your age and era.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="rounded-3xl bg-silk-ivory p-7 border border-marigold/40 shadow-frame hover:-translate-y-1 transition-transform">
+            <span class="w-11 h-11 rounded-2xl bg-marigold-soft text-marigold flex items-center justify-center text-xl mb-5 border border-marigold/35">🏅</span>
+            <h3 class="font-regal text-xl font-semibold text-burgundy mb-2">Class 12th State Merit List</h3>
+            <p class="text-sm text-espresso-muted leading-relaxed">
+              Earned a coveted place on the State Merit List through sharp intellect, discipline, and calm determination.
+            </p>
+          </div>
+
+          <div class="rounded-3xl bg-silk-ivory p-7 border border-marigold/40 shadow-frame hover:-translate-y-1 transition-transform">
+            <span class="w-11 h-11 rounded-2xl bg-rani-soft text-rani flex items-center justify-center text-xl mb-5 border border-rani/25">🎓</span>
+            <h3 class="font-regal text-xl font-semibold text-burgundy mb-2">Rajasthan University Top Performer</h3>
+            <p class="text-sm text-espresso-muted leading-relaxed">
+              Stood out at the very top of Rajasthan University, inspiring everyone around you with your clarity and depth.
+            </p>
+          </div>
+
+          <div class="rounded-3xl bg-silk-ivory p-7 border border-marigold/40 shadow-frame hover:-translate-y-1 transition-transform">
+            <span class="w-11 h-11 rounded-2xl bg-marigold-soft text-marigold flex items-center justify-center text-xl mb-5 border border-marigold/35">✦</span>
+            <h3 class="font-regal text-xl font-semibold text-burgundy mb-2">Many Medals &amp; Awards</h3>
+            <p class="text-sm text-espresso-muted leading-relaxed">
+              Honoured across academics and co-curriculars alike—a testament to a brilliant mind that excelled in everything it touched.
+            </p>
+          </div>
+
+          <div class="rounded-3xl bg-silk-ivory p-7 border border-marigold/40 shadow-frame hover:-translate-y-1 transition-transform">
+            <span class="w-11 h-11 rounded-2xl bg-rani-soft text-rani flex items-center justify-center text-xl mb-5 border border-rani/25">📜</span>
+            <h3 class="font-regal text-xl font-semibold text-burgundy mb-2">Early-2000s Portfolio</h3>
+            <p class="text-sm text-espresso-muted leading-relaxed">
+              An extraordinary portfolio for your age in the early 2000s—visionary, accomplished, and truly ahead of your time.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 4 — FRAMES OF US (ALL 6 REAL PHOTOS FROM SS/)
+         ========================================================= -->
+    <section id="section-gallery" class="py-20 sm:py-28 bg-silk-parchment/70 border-b border-marigold/25">
+      <div class="max-w-6xl mx-auto px-4 sm:px-8 reveal">
+        <div class="max-w-2xl mx-auto text-center mb-14">
+          <p class="text-xs tracking-[0.24em] uppercase text-rani font-semibold mb-3">
+            Six Keepsake Moments
+          </p>
+          <h2 class="font-regal text-3xl sm:text-5xl font-semibold text-burgundy mb-4">
+            Frames of Us
+          </h2>
+          <p class="text-sm sm:text-base text-espresso-muted leading-relaxed">
+            Tap any photograph to open it in full screen. Every frame holds a piece of my heart.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- 1: SS/Bdaymom (2).jpeg -->
+          <figure class="gallery-card flex flex-col">
+            <div class="aspect-[4/5] rounded-2xl overflow-hidden bg-silk-parchment cursor-pointer" onclick="openLightbox(0)">
+              <img
+                data-photo-idx="0"
+                src="SS/Bdaymom (2).jpeg"
+                alt="Mom in pink saree and black blazer with Yash in peach kurta and navy waistcoat"
+                onerror="handlePhotoFallback(this, 2, 0)"
+                class="w-full h-full portrait-crop"
+              />
+            </div>
+            <figcaption class="pt-4 px-2 text-center flex-1 flex items-center justify-center">
+              <p class="font-poetic italic text-[18px] text-burgundy leading-relaxed">
+                “My arm around my greatest strength. Always walking beside you, Maa.”
+              </p>
+            </figcaption>
+          </figure>
+
+          <!-- 2: SS/Bdaymom (4).jpeg -->
+          <figure class="gallery-card flex flex-col">
+            <div class="aspect-[4/5] rounded-2xl overflow-hidden bg-silk-parchment cursor-pointer" onclick="openLightbox(1)">
+              <img
+                data-photo-idx="1"
+                src="SS/Bdaymom (4).jpeg"
+                alt="Warm selfie of Mom in bright rani-pink suit and Yash in peach kurta"
+                onerror="handlePhotoFallback(this, 4, 1)"
+                class="w-full h-full portrait-crop"
+              />
+            </div>
+            <figcaption class="pt-4 px-2 text-center flex-1 flex items-center justify-center">
+              <p class="font-poetic italic text-[18px] text-burgundy leading-relaxed">
+                “Festive smiles side by side — where every celebration truly begins.”
+              </p>
+            </figcaption>
+          </figure>
+
+          <!-- 3: SS/Bdaymom (3).jpeg -->
+          <figure class="gallery-card flex flex-col">
+            <div class="aspect-[4/5] rounded-2xl overflow-hidden bg-silk-parchment cursor-pointer" onclick="openLightbox(2)">
+              <img
+                data-photo-idx="2"
+                src="SS/Bdaymom (3).jpeg"
+                alt="Radiant solo portrait of Mom in bright rani-pink embroidered suit at home"
+                onerror="handlePhotoFallback(this, 3, 2)"
+                class="w-full h-full portrait-crop"
+              />
+            </div>
+            <figcaption class="pt-4 px-2 text-center flex-1 flex items-center justify-center">
+              <p class="font-poetic italic text-[18px] text-burgundy leading-relaxed">
+                “Grace in rani-pink — the warmth that turns our house into a home.”
+              </p>
+            </figcaption>
+          </figure>
+
+          <!-- 4: SS/Bdaymom (6).jpeg -->
+          <figure class="gallery-card flex flex-col">
+            <div class="aspect-[4/5] rounded-2xl overflow-hidden bg-silk-parchment cursor-pointer" onclick="openLightbox(3)">
+              <img
+                data-photo-idx="3"
+                src="SS/Bdaymom (6).jpeg"
+                alt="Yash in cream blazer and maroon tie with Mom in teal embroidered kurta outside the veranda"
+                onerror="handlePhotoFallback(this, 6, 3)"
+                class="w-full h-full portrait-crop"
+              />
+            </div>
+            <figcaption class="pt-4 px-2 text-center flex-1 flex items-center justify-center">
+              <p class="font-poetic italic text-[18px] text-burgundy leading-relaxed">
+                “Every milestone I reach carries your blessings right behind it.”
+              </p>
+            </figcaption>
+          </figure>
+
+          <!-- 5: SS/Bdaymom (5).jpeg -->
+          <figure class="gallery-card flex flex-col">
+            <div class="aspect-[4/5] rounded-2xl overflow-hidden bg-silk-parchment cursor-pointer" onclick="openLightbox(4)">
+              <img
+                data-photo-idx="4"
+                src="SS/Bdaymom (5).jpeg"
+                alt="Graceful standing portrait of Mom in bright rani-pink suit in the living room"
+                onerror="handlePhotoFallback(this, 5, 4)"
+                class="w-full h-full portrait-crop"
+              />
+            </div>
+            <figcaption class="pt-4 px-2 text-center flex-1 flex items-center justify-center">
+              <p class="font-poetic italic text-[18px] text-burgundy leading-relaxed">
+                “Poise, kindness, and quiet radiance in every single room.”
+              </p>
+            </figcaption>
+          </figure>
+
+          <!-- 6: SS/Bdaymom (1).jpeg -->
+          <figure class="gallery-card flex flex-col">
+            <div class="aspect-[4/5] rounded-2xl overflow-hidden bg-silk-parchment cursor-pointer" onclick="openLightbox(5)">
+              <img
+                data-photo-idx="5"
+                src="SS/Bdaymom (1).jpeg"
+                alt="Candid smiling photo of Mom resting her chin on her hand at a café table"
+                onerror="handlePhotoFallback(this, 1, 5)"
+                class="w-full h-full portrait-crop"
+              />
+            </div>
+            <figcaption class="pt-4 px-2 text-center flex-1 flex items-center justify-center">
+              <p class="font-poetic italic text-[18px] text-burgundy leading-relaxed">
+                “That effortless smile across the café table — my favorite sight in the world.”
+              </p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 5 — FOUR LITTLE NOTES FROM YOUR SON
+         ========================================================= -->
+    <section id="section-envelopes" class="py-20 sm:py-28 bg-silk border-b border-marigold/25">
+      <div class="max-w-4xl mx-auto px-4 sm:px-8 reveal">
+        <div class="text-center max-w-xl mx-auto mb-14">
+          <p class="text-xs tracking-[0.24em] uppercase text-rani font-semibold mb-3">
+            Tap Any Wax Seal To Open
+          </p>
+          <h2 class="font-regal text-3xl sm:text-5xl font-semibold text-burgundy mb-3">
+            Four Little Notes From Your Son
+          </h2>
+          <p class="text-sm sm:text-base text-espresso-muted">
+            Sealed with gratitude for the countless ways you have made my life extraordinary.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Envelope 1 -->
+          <article
+            onclick="toggleWaxEnvelope(0)"
+            class="rounded-3xl bg-silk-ivory p-6 sm:p-8 border border-marigold/45 shadow-frame hover:border-rani/50 transition-all cursor-pointer select-none"
+          >
+            <div class="flex items-center justify-between gap-4">
+              <div>
+                <span class="text-[11px] tracking-[0.2em] uppercase text-rani font-semibold block mb-1">Note I</span>
+                <h3 class="font-regal text-2xl font-semibold text-burgundy">For Your Brilliance</h3>
+              </div>
+              <span id="wax-seal-0" class="w-10 h-10 rounded-full bg-rani text-marigold-ivory border-2 border-marigold-champagne/70 flex items-center justify-center font-regal text-base shadow-md">
+                −
+              </span>
+            </div>
+            <div id="wax-body-0" class="envelope-body open">
+              <div class="envelope-body-inner">
+                <p class="pt-4 mt-4 border-t border-marigold/30 text-sm sm:text-[15px] text-espresso-muted leading-[1.85]">
+                  From the Class 12th State Merit List and Rajasthan University top honours to your remarkable early-2000s portfolio, you showed me that true intelligence is always paired with humility and grace.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Envelope 2 -->
+          <article
+            onclick="toggleWaxEnvelope(1)"
+            class="rounded-3xl bg-silk-ivory p-6 sm:p-8 border border-marigold/45 shadow-frame hover:border-rani/50 transition-all cursor-pointer select-none"
+          >
+            <div class="flex items-center justify-between gap-4">
+              <div>
+                <span class="text-[11px] tracking-[0.2em] uppercase text-rani font-semibold block mb-1">Note II</span>
+                <h3 class="font-regal text-2xl font-semibold text-burgundy">For Every Quiet Sacrifice</h3>
+              </div>
+              <span id="wax-seal-1" class="w-10 h-10 rounded-full bg-rani text-marigold-ivory border-2 border-marigold-champagne/70 flex items-center justify-center font-regal text-base shadow-md">
+                +
+              </span>
+            </div>
+            <div id="wax-body-1" class="envelope-body">
+              <div class="envelope-body-inner">
+                <p class="pt-4 mt-4 border-t border-marigold/30 text-sm sm:text-[15px] text-espresso-muted leading-[1.85]">
+                  I notice every silent prayer you whisper for me, every tired evening you still meet with a smile, and every dream of your own you gently placed behind mine. I carry that gratitude in my heart always.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Envelope 3 -->
+          <article
+            onclick="toggleWaxEnvelope(2)"
+            class="rounded-3xl bg-silk-ivory p-6 sm:p-8 border border-marigold/45 shadow-frame hover:border-rani/50 transition-all cursor-pointer select-none"
+          >
+            <div class="flex items-center justify-between gap-4">
+              <div>
+                <span class="text-[11px] tracking-[0.2em] uppercase text-rani font-semibold block mb-1">Note III</span>
+                <h3 class="font-regal text-2xl font-semibold text-burgundy">For Being My Safe Harbor</h3>
+              </div>
+              <span id="wax-seal-2" class="w-10 h-10 rounded-full bg-rani text-marigold-ivory border-2 border-marigold-champagne/70 flex items-center justify-center font-regal text-base shadow-md">
+                +
+              </span>
+            </div>
+            <div id="wax-body-2" class="envelope-body">
+              <div class="envelope-body-inner">
+                <p class="pt-4 mt-4 border-t border-marigold/30 text-sm sm:text-[15px] text-espresso-muted leading-[1.85]">
+                  No matter how noisy or demanding the world becomes, one conversation with you brings instant peace. Your calm strength—rooted in Nana ji’s Air Force values—is the anchor of our entire family.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Envelope 4 -->
+          <article
+            onclick="toggleWaxEnvelope(3)"
+            class="rounded-3xl bg-silk-ivory p-6 sm:p-8 border border-marigold/45 shadow-frame hover:border-rani/50 transition-all cursor-pointer select-none"
+          >
+            <div class="flex items-center justify-between gap-4">
+              <div>
+                <span class="text-[11px] tracking-[0.2em] uppercase text-rani font-semibold block mb-1">Note IV</span>
+                <h3 class="font-regal text-2xl font-semibold text-burgundy">My Promise to You</h3>
+              </div>
+              <span id="wax-seal-3" class="w-10 h-10 rounded-full bg-rani text-marigold-ivory border-2 border-marigold-champagne/70 flex items-center justify-center font-regal text-base shadow-md">
+                +
+              </span>
+            </div>
+            <div id="wax-body-3" class="envelope-body">
+              <div class="envelope-body-inner">
+                <p class="pt-4 mt-4 border-t border-marigold/30 text-sm sm:text-[15px] text-espresso-muted leading-[1.85]">
+                  Everything I build and every goal I chase has your blessings at its foundation. My lifelong promise is to keep that radiant smile on your face and make you proud every single day, Maa.
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 6 — MY BIRTHDAY LETTER TO YOU, MAA (EDITABLE)
+         ========================================================= -->
+    <section id="section-letter" class="py-20 sm:py-28 parchment-texture border-b border-marigold/25">
+      <div class="max-w-3xl mx-auto px-4 sm:px-8 reveal">
+        <article class="bg-silk-ivory rounded-3xl px-7 py-10 sm:px-14 sm:py-16 border border-marigold/45 shadow-editorial">
+          <div class="flex flex-wrap items-center justify-between gap-4 border-b border-marigold/30 pb-6 mb-8">
+            <div>
+              <p class="text-xs tracking-[0.22em] uppercase text-rani font-semibold">
+                30 December 2026 &nbsp;•&nbsp; Jaipur
+              </p>
+              <h2 class="font-regal text-3xl sm:text-4xl font-semibold text-burgundy mt-1">
+                My Birthday Letter to You, Maa
+              </h2>
+            </div>
+
+            <button
+              id="personalize-letter-btn"
+              onclick="toggleEditLetter()"
+              class="px-3.5 py-1.5 rounded-full bg-silk-parchment hover:bg-marigold-soft text-espresso-muted hover:text-espresso border border-marigold/40 text-xs font-medium transition-colors cursor-pointer"
+            >
+              ✎ Edit Letter
+            </button>
+          </div>
+
+          <div
+            id="yash-letter-content"
+            class="space-y-6 font-poetic text-xl sm:text-[23px] text-espresso leading-[1.82] rounded-xl transition-all"
+          >
+            <p class="italic text-2xl sm:text-[27px] text-rani">
+              Dearest Maa,
+            </p>
+            <p>
+              Happy 45th Birthday! As we celebrate the day you were born—30 December 1981—I wanted to create something lasting and heartfelt on my own website just for you, so you can always see how deeply you are loved and admired.
+            </p>
+            <p>
+              I am endlessly proud to be your son. When I think of your journey—travelling across India under Nana ji’s Indian Air Force wings—from Punjab and the valleys of Assam to Kanpur, Hyderabad, and South India—before shining in Rajasthan on the Class 12th State Merit List and as a Top Performer at Rajasthan University—I am in awe of your strength and brilliance.
+            </p>
+            <p>
+              Even more than your medals, awards, and remarkable early-2000s portfolio, what inspires me every single day is your heart. Thank you for being my safest shelter, my wisest guide, and the gentle light that turns our house into a home.
+            </p>
+            <p>
+              May your 45th year bring you abundant health, peaceful mornings, unhurried joy, and every blessing you have always wished for others.
+            </p>
+          </div>
+
+          <div class="mt-10 pt-8 border-t border-marigold/30 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <p class="font-poetic italic text-xl text-espresso-muted">
+                With all my love and gratitude,
+              </p>
+              <p class="font-regal text-2xl sm:text-3xl font-semibold text-burgundy mt-1">
+                Forever your proudest son, Yash
+              </p>
+            </div>
+            <p class="text-xs tracking-[0.2em] uppercase text-marigold font-semibold">
+              30 · 12 · 2026
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 7 — LIGHT YOUR 45TH BIRTHDAY DIYA
+         ========================================================= -->
+    <section
+      id="section-diya"
+      class="py-20 sm:py-28 bg-gradient-to-b from-burgundy-plum via-burgundy-dark to-[#14050B] text-silk-ivory relative overflow-hidden"
+    >
+      <div
+        id="diya-golden-flood"
+        class="opacity-0 transition-opacity duration-1000 absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(248,220,148,0.32)_0%,rgba(158,42,85,0.14)_45%,transparent_75%)] pointer-events-none"
+      ></div>
+
+      <div class="max-w-2xl mx-auto px-4 sm:px-8 text-center relative z-10 reveal">
+        <p class="text-xs tracking-[0.24em] uppercase text-marigold-champagne font-semibold mb-3">
+          A Sacred Birthday Blessing
+        </p>
+
+        <!-- Handcrafted SVG Brass Diya -->
+        <div class="w-32 h-32 mx-auto my-6 flex items-center justify-center relative">
+          <div id="diya-halo-glow" class="hidden absolute w-28 h-28 rounded-full bg-marigold-champagne/55 blur-2xl"></div>
+          <svg viewBox="0 0 120 120" class="w-28 h-28 relative z-10" aria-hidden="true">
+            <g id="diya-flame-group" class="hidden diya-flame-anim">
+              <path d="M60 12 C75 34, 79 51, 60 65 C41 51, 45 34, 60 12 Z" fill="#F8DC94" />
+              <path d="M60 25 C68 39, 70 49, 60 59 C50 49, 52 39, 60 25 Z" fill="#FFFDF9" />
+            </g>
+            <path d="M20 66 Q60 78 100 66 Q92 96 60 98 Q28 96 20 66 Z" fill="#C88A2B" />
+            <path d="M27 66 Q60 74 93 66" fill="none" stroke="#FFF8EC" stroke-width="2" />
+            <path d="M43 98 L77 98 L83 106 L37 106 Z" fill="#8C5D14" />
+          </svg>
+        </div>
+
+        <h2 id="diya-heading" class="font-regal text-3xl sm:text-4xl font-semibold text-marigold-ivory mb-3">
+          Light Your 45th Birthday Diya
+        </h2>
+
+        <p id="diya-blessing-text" class="font-poetic italic text-xl sm:text-2xl text-[#F5E4D3]/90 leading-relaxed mb-8">
+          Tap below to ignite a golden flame for Maa’s vibrant health, serenity, and radiant year ahead.
+        </p>
+
+        <button
+          id="diya-ignite-btn"
+          onclick="igniteBirthdayDiya()"
+          class="px-8 py-4 rounded-full bg-gradient-to-r from-[#C88A2B] via-[#F4D078] to-[#C88A2B] text-[#1D0913] font-semibold text-sm sm:text-base tracking-wide shadow-medallion hover:scale-[1.03] active:scale-95 transition-transform cursor-pointer border border-marigold-ivory"
+        >
+          Light Your 45th Birthday Diya 🪔
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
+  <footer class="bg-silk-parchment py-10 pb-24 sm:pb-12 border-t border-marigold/25 relative z-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <p class="font-poetic italic text-base sm:text-lg text-burgundy">
+        Made with all my love &nbsp;·&nbsp; Yash &nbsp;·&nbsp; yash-jangid.web.app &nbsp;·&nbsp; 30 December 2026
+      </p>
+
+      <div class="flex items-center gap-4 text-xs text-espresso-muted">
+        <label class="hover:text-rani transition-colors cursor-pointer underline decoration-marigold underline-offset-4">
+          Preview local photos from device
+          <input type="file" accept="image/*" multiple class="hidden" onchange="previewLocalSSPhotos(event)" />
+        </label>
+        <span>·</span>
+        <a href="#section-hero" class="hover:text-rani transition-colors font-medium">Top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       SINGLE UNIFIED JAVASCRIPT BLOCK (ZERO ERRORS)
+       ========================================================= -->
+  <script>
+    // =========================================================
+    // 1. REAL YOUTUBE ORCHESTRAL SYMPHONY ENGINE (ZERO SYNTH TONES)
+    // =========================================================
+    const SYMPHONY_TRACKS = [
+      { id: "8T2YC8TidUM", start: 6, title: "BBC Philharmonic — Happy Birthday" },
+      { id: "EaMxCYoBTh0", start: 11, title: "Staatskapelle Berlin — Happy Birthday" },
+      { id: "lbNuR7jq0AM", start: 0, title: "Instrumental City — Orchestral Birthday" }
+    ];
+
+    let trackQueue = [];
+    let currentTrack = null;
+    let ytPlayer = null;
+    let ytReady = false;
+    let isPlaying = false;
+    let userClickedEnter = false;
+    let fadeInterval = null;
+
+    function shuffleTracks(excludeId = null) {
+      const list = [...SYMPHONY_TRACKS];
+      for (let i = list.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [list[i], list[j]] = [list[j], list[i]];
+      }
+      if (excludeId && list.length > 1 && list[0].id === excludeId) {
+        [list[0], list[1]] = [list[1], list[0]];
+      }
+      return list;
+    }
+
+    function nextQueuedTrack() {
+      if (trackQueue.length === 0) {
+        trackQueue = shuffleTracks(currentTrack ? currentTrack.id : null);
+      }
+      currentTrack = trackQueue.shift();
+      return currentTrack;
+    }
+
+    nextQueuedTrack();
+
+    (function loadYouTubeIframeAPI() {
+      const script = document.createElement("script");
+      script.src = "https://www.youtube.com/iframe_api";
+      const first = document.getElementsByTagName("script")[0];
+      first.parentNode.insertBefore(script, first);
+    })();
+
+    window.onYouTubeIframeAPIReady = function () {
+      const playerVars = {
+        autoplay: 0,
+        controls: 0,
+        playsinline: 1,
+        rel: 0,
+        iv_load_policy: 3,
+        start: currentTrack.start
+      };
+      if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+        playerVars.origin = window.location.origin;
+      }
+
+      ytPlayer = new YT.Player("yt-bg-player", {
+        height: "220",
+        width: "220",
+        videoId: currentTrack.id,
+        playerVars: playerVars,
+        events: {
+          onReady: onPlayerReady,
+          onStateChange: onPlayerStateChange,
+          onError: onPlayerError
+        }
+      });
+    };
+
+    function onPlayerReady() {
+      ytReady = true;
+      if (userClickedEnter) {
+        playCurrentTrackWithFade();
+      } else {
+        syncMusicPillUI(false, currentTrack.title);
+      }
+    }
+
+    let ytConsecutiveErrors = 0;
+
+    function onPlayerStateChange(event) {
+      if (event.data === YT.PlayerState.PLAYING) {
+        ytConsecutiveErrors = 0;
+        isPlaying = true;
+        syncMusicPillUI(true, currentTrack.title);
+      } else if (event.data === YT.PlayerState.PAUSED) {
+        isPlaying = false;
+        syncMusicPillUI(false, currentTrack.title);
+      } else if (event.data === YT.PlayerState.ENDED) {
+        playNextRandomTrack();
+      }
+    }
+
+    function onPlayerError() {
+      ytConsecutiveErrors++;
+      if (ytConsecutiveErrors >= SYMPHONY_TRACKS.length) {
+        isPlaying = false;
+        syncMusicPillUI(false, "Audio unavailable offline");
+        return;
+      }
+      if (userClickedEnter || isPlaying) {
+        playNextRandomTrack();
+      }
+    }
+
+    function fadeInVolume(target = 85, durationMs = 1600) {
+      if (!ytReady || !ytPlayer) return;
+      clearInterval(fadeInterval);
+      let vol = 10;
+      ytPlayer.unMute();
+      ytPlayer.setVolume(vol);
+
+      const steps = 25;
+      const stepMs = durationMs / steps;
+      const delta = (target - vol) / steps;
+
+      fadeInterval = setInterval(() => {
+        vol += delta;
+        if (vol >= target) {
+          ytPlayer.setVolume(target);
+          clearInterval(fadeInterval);
+        } else {
+          ytPlayer.setVolume(Math.round(vol));
+        }
+      }, stepMs);
+    }
+
+    function playCurrentTrackWithFade() {
+      if (!ytReady || !ytPlayer) return;
+      try {
+        ytPlayer.unMute();
+        ytPlayer.setVolume(10);
+        ytPlayer.loadVideoById({
+          videoId: currentTrack.id,
+          startSeconds: currentTrack.start
+        });
+        ytPlayer.playVideo();
+        fadeInVolume(85, 1600);
+        isPlaying = true;
+        syncMusicPillUI(true, currentTrack.title);
+      } catch (e) {}
+    }
+
+    function startRandomizedSymphony() {
+      userClickedEnter = true;
+      syncMusicPillUI(true, currentTrack.title);
+      if (ytReady && ytPlayer) {
+        playCurrentTrackWithFade();
+      }
+    }
+
+    function playNextRandomTrack() {
+      const track = nextQueuedTrack();
+      isPlaying = true;
+      syncMusicPillUI(true, track.title);
+      if (ytReady && ytPlayer) {
+        ytPlayer.unMute();
+        ytPlayer.setVolume(85);
+        ytPlayer.loadVideoById({
+          videoId: track.id,
+          startSeconds: track.start
+        });
+        ytPlayer.playVideo();
+      }
+    }
+
+    function toggleSymphonyPlayPause() {
+      if (!ytReady || !ytPlayer) {
+        startRandomizedSymphony();
+        return;
+      }
+      if (isPlaying) {
+        ytPlayer.pauseVideo();
+        isPlaying = false;
+        syncMusicPillUI(false, currentTrack.title);
+      } else {
+        ytPlayer.unMute();
+        ytPlayer.setVolume(85);
+        ytPlayer.playVideo();
+        isPlaying = true;
+        syncMusicPillUI(true, currentTrack.title);
+      }
+    }
+
+    function syncMusicPillUI(playing, title) {
+      const eq = document.getElementById("eq-bars");
+      const btn = document.getElementById("play-pause-btn");
+      const label = document.getElementById("track-title-label");
+
+      if (title) label.textContent = title;
+      if (playing) {
+        eq.classList.add("eq-active");
+        btn.textContent = "❚❚";
+      } else {
+        eq.classList.remove("eq-active");
+        btn.textContent = "▶";
+      }
+    }
+
+    // =========================================================
+    // 2. ENTRANCE GATE AURA CANVAS (GOD-RAYS, SPARKS & STARDUST)
+    // =========================================================
+    const gateCanvas = document.getElementById("gate-aura-canvas");
+    const gateCtx = gateCanvas.getContext("2d");
+    let gateRaf = null;
+    let rayAngle = 0;
+    let lanternSparks = [];
+    let stardustTrail = [];
+
+    function resizeGateCanvas() {
+      gateCanvas.width = window.innerWidth;
+      gateCanvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeGateCanvas);
+    resizeGateCanvas();
+
+    function initGateCanvas() {
+      const count = window.innerWidth < 640 ? 45 : 75;
+      lanternSparks = Array.from({ length: count }, () => ({
+        x: Math.random() * gateCanvas.width,
+        y: Math.random() * gateCanvas.height,
+        r: 1.3 + Math.random() * 3.1,
+        vx: (Math.random() - 0.5) * 0.3,
+        vy: -0.32 - Math.random() * 0.7,
+        alpha: 0.25 + Math.random() * 0.68,
+        phase: Math.random() * Math.PI * 2
+      }));
+      if (!gateRaf) renderGateAura();
+    }
+
+    function spawnStardust(x, y) {
+      for (let i = 0; i < 3; i++) {
+        stardustTrail.push({
+          x: x + (Math.random() - 0.5) * 14,
+          y: y + (Math.random() - 0.5) * 14,
+          r: 1.4 + Math.random() * 2.4,
+          vx: (Math.random() - 0.5) * 0.85,
+          vy: -0.35 - Math.random() * 0.75,
+          alpha: 0.95
+        });
+      }
+    }
+
+    const gateSection = document.getElementById("majestic-gate");
+    gateSection.addEventListener("mousemove", (e) => spawnStardust(e.clientX, e.clientY), { passive: true });
+    gateSection.addEventListener("touchmove", (e) => {
+      if (e.touches[0]) spawnStardust(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+
+    function renderGateAura() {
+      const w = gateCanvas.width;
+      const h = gateCanvas.height;
+      const cx = w / 2;
+      const cy = h * 0.43;
+      const maxR = Math.hypot(w, h) * 0.85;
+
+      gateCtx.clearRect(0, 0, w, h);
+
+      rayAngle += 0.0014;
+      const rayCount = 14;
+      gateCtx.save();
+      gateCtx.translate(cx, cy);
+      gateCtx.rotate(rayAngle);
+      for (let i = 0; i < rayCount; i++) {
+        const a = (i / rayCount) * Math.PI * 2;
+        const grad = gateCtx.createRadialGradient(0, 0, 12, 0, 0, maxR);
+        grad.addColorStop(0, "rgba(255, 248, 236, 0.13)");
+        grad.addColorStop(0.42, "rgba(248, 220, 148, 0.06)");
+        grad.addColorStop(1, "rgba(248, 220, 148, 0)");
+
+        gateCtx.fillStyle = grad;
+        gateCtx.beginPath();
+        gateCtx.moveTo(0, 0);
+        gateCtx.arc(0, 0, maxR, a, a + 0.16);
+        gateCtx.closePath();
+        gateCtx.fill();
+      }
+      gateCtx.restore();
+
+      lanternSparks.forEach((s) => {
+        s.x += s.vx + Math.sin(s.phase) * 0.25;
+        s.y += s.vy;
+        s.phase += 0.032;
+        if (s.y < -12) {
+          s.y = h + 12;
+          s.x = Math.random() * w;
+        }
+        const glow = s.alpha * (0.62 + 0.38 * Math.sin(s.phase));
+        const g = gateCtx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r * 3.2);
+        g.addColorStop(0, `rgba(255, 248, 236, ${glow})`);
+        g.addColorStop(0.5, `rgba(248, 220, 148, ${glow * 0.55})`);
+        g.addColorStop(1, "rgba(248, 220, 148, 0)");
+
+        gateCtx.fillStyle = g;
+        gateCtx.beginPath();
+        gateCtx.arc(s.x, s.y, s.r * 3.2, 0, Math.PI * 2);
+        gateCtx.fill();
+      });
+
+      stardustTrail.forEach((t) => {
+        t.x += t.vx;
+        t.y += t.vy;
+        t.alpha -= 0.024;
+        gateCtx.fillStyle = `rgba(255, 248, 236, ${Math.max(0, t.alpha)})`;
+        gateCtx.beginPath();
+        gateCtx.arc(t.x, t.y, t.r, 0, Math.PI * 2);
+        gateCtx.fill();
+      });
+      stardustTrail = stardustTrail.filter((t) => t.alpha > 0);
+
+      gateRaf = requestAnimationFrame(renderGateAura);
+    }
+
+    let gateOpen = false;
+
+    function openMajesticGate() {
+      if (gateOpen) return;
+      gateOpen = true;
+
+      startRandomizedSymphony();
+
+      const burst = document.getElementById("golden-radial-burst");
+      burst.classList.add("active");
+      setTimeout(() => burst.classList.remove("active"), 700);
+
+      gateSection.classList.add("gate-parted");
+      document.body.classList.remove("gate-locked");
+
+      setTimeout(() => {
+        if (gateRaf) {
+          cancelAnimationFrame(gateRaf);
+          gateRaf = null;
+        }
+        showerRosePetals();
+        showWhisper("Happy 45th Birthday, Maa ✦");
+      }, 900);
+    }
+
+    function replayEntranceGate() {
+      gateOpen = false;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      gateSection.classList.remove("gate-parted");
+      document.body.classList.add("gate-locked");
+      initGateCanvas();
+    }
+
+    // =========================================================
+    // 3. INTERACTIVE INDIA MAP & 3D POP-UP MEMORY CARD ENGINE
+    // =========================================================
+    const INDIA_REGIONS = [
+      {
+        icon: "🌾",
+        eyebrow: "North India · Golden Fields & Air Force Pride",
+        title: "Punjab",
+        subtitle: "Golden Fields & Air Force Pride",
+        story: "Growing up amid the vibrant warmth and proud Indian Air Force discipline of Punjab shaped your fearless, generous spirit. Even in new classrooms, you carried a quiet confidence and warmth that won every heart.",
+        quote: "“A spirit as bright, warm, and resilient as Punjab’s golden fields.”"
+      },
+      {
+        icon: "✈",
+        eyebrow: "Heartland · Discipline & Academic Focus",
+        title: "Kanpur",
+        subtitle: "Discipline & Academic Focus",
+        story: "Surrounded by the proud spirit of Nana ji’s Indian Air Force service, your academic focus and calm determination grew deeper with every passing year in Kanpur’s classrooms—laying the foundation for every honour that followed.",
+        quote: "“Steadfast discipline and a brilliant mind always eager to learn.”"
+      },
+      {
+        icon: "🌿",
+        eyebrow: "Northeast India · Emerald Hills & Early Wonder",
+        title: "Valleys of Assam",
+        subtitle: "Emerald Hills & Early Wonder",
+        story: "Childhood mornings surrounded by emerald green valleys, rain-washed Air Force campuses, and fresh beginnings. In Assam, you learned early to greet every new horizon with warmth, courage, and quiet wonder.",
+        quote: "“Every new horizon became a home because of your grace.”"
+      },
+      {
+        icon: "✦",
+        eyebrow: "Deccan · Heritage, Grace & Warmth",
+        title: "Hyderabad",
+        subtitle: "Heritage, Grace & Warmth",
+        story: "In the rich cultural warmth of Hyderabad, you embraced new friendships and traditions effortlessly—blending timeless poise with a forward-looking brilliance far ahead of your years.",
+        quote: "“Graceful poise that felt at home in every corner of India.”"
+      },
+      {
+        icon: "🌊",
+        eyebrow: "Southern Peninsula · Timeless Culture & Sunshine",
+        title: "South India",
+        subtitle: "Timeless Culture & Sunshine",
+        story: "Adapting with effortless grace to new languages, coastal breezes, sunshine, and timeless traditions across South India—absorbing the richness of our entire country into one open, generous heart.",
+        quote: "“A heart vast enough to embrace every culture as her own.”"
+      },
+      {
+        icon: "★",
+        eyebrow: "Home · Where Her Brilliance Crowned",
+        title: "Jaipur, Rajasthan",
+        subtitle: "Where Her Brilliance Crowned",
+        story: "Earning your place on the Class 12th State Merit List, standing as a Top Performer at Rajasthan University, collecting medals and awards, and building our loving home in Jaipur.",
+        quote: "“Scholastic glory crowned with timeless motherly love.”"
+      }
+    ];
+
+    let activeRegionIdx = 0;
+    const map3DOverlay = document.getElementById("map-3d-overlay");
+    const map3DCard = document.getElementById("map-3d-card");
+    const map3DGlare = document.getElementById("map-3d-glare");
+
+    function render3DRegionCard(idx) {
+      const r = INDIA_REGIONS[idx];
+      if (!r) return;
+      document.getElementById("popup-3d-icon").textContent = r.icon;
+      document.getElementById("popup-3d-eyebrow").textContent = r.eyebrow;
+      document.getElementById("popup-3d-counter").textContent = `${idx + 1} / ${INDIA_REGIONS.length}`;
+      document.getElementById("popup-3d-title").textContent = r.title;
+      document.getElementById("popup-3d-subtitle").textContent = r.subtitle;
+      document.getElementById("popup-3d-story").textContent = r.story;
+      document.getElementById("popup-3d-quote").textContent = r.quote;
+    }
+
+    function open3DMapPopup(idx) {
+      activeRegionIdx = idx;
+      render3DRegionCard(idx);
+
+      map3DOverlay.classList.remove("hidden");
+      map3DCard.classList.remove("is-popped", "is-turning-next", "is-turning-prev", "is-tilting");
+      map3DCard.style.transform = "";
+
+      requestAnimationFrame(() => {
+        map3DOverlay.classList.remove("opacity-0");
+        map3DOverlay.classList.add("opacity-100");
+        requestAnimationFrame(() => {
+          map3DCard.classList.add("is-popped");
+        });
+      });
+    }
+
+    function step3DMapPopup(delta) {
+      map3DCard.classList.remove("is-tilting", "is-popped");
+      map3DCard.style.transform = "";
+      map3DCard.classList.add(delta > 0 ? "is-turning-next" : "is-turning-prev");
+
+      setTimeout(() => {
+        activeRegionIdx = (activeRegionIdx + delta + INDIA_REGIONS.length) % INDIA_REGIONS.length;
+        render3DRegionCard(activeRegionIdx);
+        map3DCard.classList.remove("is-turning-next", "is-turning-prev");
+        requestAnimationFrame(() => {
+          map3DCard.classList.add("is-popped");
+        });
+      }, 200);
+    }
+
+    function close3DMapPopup(event) {
+      if (event && event.target !== event.currentTarget) return;
+      map3DCard.classList.remove("is-popped", "is-tilting");
+      map3DCard.style.transform = "";
+      map3DOverlay.classList.remove("opacity-100");
+      map3DOverlay.classList.add("opacity-0");
+      setTimeout(() => map3DOverlay.classList.add("hidden"), 300);
+    }
+
+    // Real-time interactive 3D tilt parallax & moving gold glare sheen
+    map3DCard.addEventListener("mousemove", (e) => {
+      if (!map3DCard.classList.contains("is-popped")) return;
+      const rect = map3DCard.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width;
+      const y = (e.clientY - rect.top) / rect.height;
+      const rotateY = (x - 0.5) * 20;
+      const rotateX = (0.5 - y) * 18;
+
+      map3DCard.classList.add("is-tilting");
+      map3DCard.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateZ(10px) scale(1.01)`;
+
+      map3DGlare.style.opacity = "1";
+      map3DGlare.style.background = `radial-gradient(circle at ${(x * 100).toFixed(1)}% ${(y * 100).toFixed(1)}%, rgba(255,248,236,0.46) 0%, rgba(248,220,148,0.18) 38%, transparent 70%)`;
+    });
+
+    map3DCard.addEventListener("mouseleave", () => {
+      map3DCard.classList.remove("is-tilting");
+      map3DCard.style.transform = "";
+      map3DGlare.style.opacity = "0";
+    });
+
+    // =========================================================
+    // 4. FRAMES OF US GALLERY, FALLBACK & LIGHTBOX
+    // =========================================================
+    const GALLERY_ITEMS = [
+      { fileNum: 2, src: "SS/Bdaymom (2).jpeg", caption: "“My arm around my greatest strength. Always walking beside you, Maa.”" },
+      { fileNum: 4, src: "SS/Bdaymom (4).jpeg", caption: "“Festive smiles side by side — where every celebration truly begins.”" },
+      { fileNum: 3, src: "SS/Bdaymom (3).jpeg", caption: "“Grace in rani-pink — the warmth that turns our house into a home.”" },
+      { fileNum: 6, src: "SS/Bdaymom (6).jpeg", caption: "“Every milestone I reach carries your blessings right behind it.”" },
+      { fileNum: 5, src: "SS/Bdaymom (5).jpeg", caption: "“Poise, kindness, and quiet radiance in every single room.”" },
+      { fileNum: 1, src: "SS/Bdaymom (1).jpeg", caption: "“That effortless smile across the café table — my favorite sight in the world.”" }
+    ];
+
+    function buildRoseGoldPlaceholder(fileNum) {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+          <defs>
+            <linearGradient id="rgBg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FDF8F2"/>
+              <stop offset="100%" stop-color="#F7EFE5"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="500" fill="url(#rgBg)"/>
+          <rect x="20" y="20" width="360" height="460" rx="18" fill="none" stroke="#C88A2B" stroke-opacity="0.45" stroke-width="1.5"/>
+          <circle cx="200" cy="210" r="56" fill="#9E2A55" fill-opacity="0.1" stroke="#C88A2B" stroke-opacity="0.55" stroke-width="1.2"/>
+          <text x="200" y="222" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="34" fill="#9E2A55">RJ</text>
+          <text x="200" y="310" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="19" fill="#4A1529">Maa · Memory</text>
+          <text x="200" y="338" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#6B4C56">SS/Bdaymom (${fileNum}).jpeg</text>
+        </svg>`;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
+    function handlePhotoFallback(imgEl, fileNum, galleryIdx) {
+      const step = parseInt(imgEl.dataset.fallbackStep || "0", 10);
+      if (step === 0) {
+        imgEl.dataset.fallbackStep = "1";
+        imgEl.src = `Bdaymom (${fileNum}).jpeg`;
+        GALLERY_ITEMS[galleryIdx].src = imgEl.src;
+      } else if (step === 1) {
+        imgEl.dataset.fallbackStep = "2";
+        const placeholder = buildRoseGoldPlaceholder(fileNum);
+        imgEl.src = placeholder;
+        GALLERY_ITEMS[galleryIdx].src = placeholder;
+      }
+    }
+
+    function previewLocalSSPhotos(event) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+
+      files.forEach((file, idx) => {
+        const match = file.name.match(/\((\d+)\)/);
+        const fileNum = match ? parseInt(match[1], 10) : idx + 1;
+        const galleryIdx = GALLERY_ITEMS.findIndex((item) => item.fileNum === fileNum);
+        const targetIdx = galleryIdx >= 0 ? galleryIdx : Math.min(idx, GALLERY_ITEMS.length - 1);
+
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          const url = e.target.result;
+          GALLERY_ITEMS[targetIdx].src = url;
+          document.querySelectorAll(`img[data-photo-idx="${targetIdx}"]`).forEach((img) => {
+            img.dataset.fallbackStep = "2";
+            img.src = url;
+          });
+        };
+        reader.readAsDataURL(file);
+      });
+
+      showWhisper("Local photos loaded live into every frame ✦");
+    }
+
+    let lightboxIndex = 0;
+    let touchStartX = 0;
+
+    function openLightbox(idx) {
+      lightboxIndex = idx;
+      updateLightbox();
+      const modal = document.getElementById("lightbox-modal");
+      modal.classList.remove("hidden");
+      requestAnimationFrame(() => {
+        modal.classList.remove("opacity-0");
+        modal.classList.add("opacity-100");
+      });
+    }
+
+    function updateLightbox() {
+      const item = GALLERY_ITEMS[lightboxIndex];
+      if (!item) return;
+      document.getElementById("lightbox-image").src = item.src;
+      document.getElementById("lightbox-caption").textContent = item.caption;
+      document.getElementById("lightbox-counter").textContent = `Memory ${lightboxIndex + 1} of ${GALLERY_ITEMS.length}`;
+    }
+
+    function stepLightbox(delta) {
+      lightboxIndex = (lightboxIndex + delta + GALLERY_ITEMS.length) % GALLERY_ITEMS.length;
+      updateLightbox();
+    }
+
+    function closeLightbox(event) {
+      if (event && event.target !== event.currentTarget) return;
+      const modal = document.getElementById("lightbox-modal");
+      modal.classList.remove("opacity-100");
+      modal.classList.add("opacity-0");
+      setTimeout(() => modal.classList.add("hidden"), 280);
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (!map3DOverlay.classList.contains("hidden")) {
+        if (e.key === "Escape") close3DMapPopup();
+        if (e.key === "ArrowRight") step3DMapPopup(1);
+        if (e.key === "ArrowLeft") step3DMapPopup(-1);
+        return;
+      }
+      const modal = document.getElementById("lightbox-modal");
+      if (!modal.classList.contains("hidden")) {
+        if (e.key === "Escape") closeLightbox();
+        if (e.key === "ArrowRight") stepLightbox(1);
+        if (e.key === "ArrowLeft") stepLightbox(-1);
+      } else if (!gateOpen && (e.key === "Enter" || e.key === " ")) {
+        e.preventDefault();
+        openMajesticGate();
+      }
+    });
+
+    const lightboxEl = document.getElementById("lightbox-modal");
+    lightboxEl.addEventListener("touchstart", (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+    lightboxEl.addEventListener("touchend", (e) => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 45) stepLightbox(diff < 0 ? 1 : -1);
+    }, { passive: true });
+
+    // =========================================================
+    // 5. WAX-SEALED ENVELOPES, EDITABLE LETTER & 45TH DIYA
+    // =========================================================
+    function toggleWaxEnvelope(idx) {
+      const body = document.getElementById(`wax-body-${idx}`);
+      const seal = document.getElementById(`wax-seal-${idx}`);
+      const open = body.classList.contains("open");
+      if (open) {
+        body.classList.remove("open");
+        seal.textContent = "+";
+      } else {
+        body.classList.add("open");
+        seal.textContent = "−";
+      }
+    }
+
+    const LETTER_KEY = "yash_maa_45th_letter_v4";
+    let editingLetter = false;
+
+    function restoreLetter() {
+      try {
+        const saved = localStorage.getItem(LETTER_KEY);
+        if (saved && saved.trim().length > 20) {
+          document.getElementById("yash-letter-content").innerHTML = saved;
+        }
+      } catch (e) {}
+    }
+
+    function toggleEditLetter() {
+      const el = document.getElementById("yash-letter-content");
+      const btn = document.getElementById("personalize-letter-btn");
+      if (!editingLetter) {
+        editingLetter = true;
+        el.contentEditable = "true";
+        el.classList.add("p-4", "bg-silk-parchment/70", "ring-1", "ring-marigold");
+        el.focus();
+        btn.textContent = "✓ Save Letter";
+        showWhisper("Editing letter inline — tap Save when done");
+      } else {
+        editingLetter = false;
+        el.contentEditable = "false";
+        el.classList.remove("p-4", "bg-silk-parchment/70", "ring-1", "ring-marigold");
+        btn.textContent = "✎ Edit Letter";
+        try { localStorage.setItem(LETTER_KEY, el.innerHTML); } catch (e) {}
+        showWhisper("Your birthday letter is saved ♥");
+      }
+    }
+
+    function igniteBirthdayDiya() {
+      document.getElementById("diya-flame-group").classList.remove("hidden");
+      document.getElementById("diya-halo-glow").classList.remove("hidden");
+      document.getElementById("diya-golden-flood").classList.remove("opacity-0");
+      document.getElementById("diya-golden-flood").classList.add("opacity-100");
+      document.getElementById("diya-heading").textContent = "Happy 45th Birthday, Maa! 🪔";
+      document.getElementById("diya-blessing-text").textContent =
+        "“May your 45th year shine with effortless health, serene mornings, and every joy your generous heart has always given to ours.”";
+      document.getElementById("diya-ignite-btn").textContent = "Shower Golden Blessings ✦";
+
+      showerRosePetals();
+      showWhisper("Maa’s 45th Birthday Diya is lit! 🪔");
+    }
+
+    // =========================================================
+    // 6. ROSE & MARIGOLD PETALS + AMBIENT FLOATING BOKEH
+    // =========================================================
+    const petalsCanvas = document.getElementById("petals-canvas");
+    const petalsCtx = petalsCanvas.getContext("2d");
+    const bokehCanvas = document.getElementById("ambient-bokeh-canvas");
+    const bokehCtx = bokehCanvas.getContext("2d");
+    let petals = [];
+    let petalsRaf = null;
+    let bokehOrbs = [];
+
+    function resizeMainCanvases() {
+      petalsCanvas.width = window.innerWidth;
+      petalsCanvas.height = window.innerHeight;
+      bokehCanvas.width = window.innerWidth;
+      bokehCanvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeMainCanvases);
+    resizeMainCanvases();
+
+    function showerRosePetals() {
+      const colors = ["#9E2A55", "#C84B6E", "#F8DC94", "#C88A2B", "#F4B6C2", "#FFF8EC"];
+      for (let i = 0; i < 68; i++) {
+        petals.push({
+          x: Math.random() * window.innerWidth,
+          y: -20 - Math.random() * 190,
+          vx: (Math.random() - 0.5) * 1.7,
+          vy: 1.15 + Math.random() * 1.85,
+          rx: 5 + Math.random() * 6,
+          ry: 3 + Math.random() * 4,
+          rot: Math.random() * Math.PI * 2,
+          spin: (Math.random() - 0.5) * 0.05,
+          alpha: 0.92,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        });
+      }
+      if (!petalsRaf) animatePetals();
+    }
+
+    function animatePetals() {
+      petalsCtx.clearRect(0, 0, petalsCanvas.width, petalsCanvas.height);
+      petals.forEach((p) => {
+        p.x += p.vx + Math.sin(p.rot) * 0.65;
+        p.y += p.vy;
+        p.rot += p.spin;
+        if (p.y > petalsCanvas.height - 90) p.alpha -= 0.014;
+
+        petalsCtx.save();
+        petalsCtx.translate(p.x, p.y);
+        petalsCtx.rotate(p.rot);
+        petalsCtx.globalAlpha = Math.max(0, p.alpha);
+        petalsCtx.fillStyle = p.color;
+        petalsCtx.beginPath();
+        petalsCtx.ellipse(0, 0, p.rx, p.ry, 0, 0, Math.PI * 2);
+        petalsCtx.fill();
+        petalsCtx.restore();
+      });
+
+      petals = petals.filter((p) => p.alpha > 0 && p.y < petalsCanvas.height + 30);
+      if (petals.length > 0) {
+        petalsRaf = requestAnimationFrame(animatePetals);
+      } else {
+        petalsRaf = null;
+        petalsCtx.clearRect(0, 0, petalsCanvas.width, petalsCanvas.height);
+      }
+    }
+
+    function initAmbientBokeh() {
+      const count = window.innerWidth < 640 ? 18 : 30;
+      bokehOrbs = Array.from({ length: count }, () => ({
+        x: Math.random() * bokehCanvas.width,
+        y: Math.random() * bokehCanvas.height,
+        r: 1.8 + Math.random() * 3.5,
+        vx: (Math.random() - 0.5) * 0.2,
+        vy: -0.14 - Math.random() * 0.24,
+        alpha: 0.14 + Math.random() * 0.22
+      }));
+      animateAmbientBokeh();
+    }
+
+    function animateAmbientBokeh() {
+      if (document.hidden || !gateOpen) {
+        requestAnimationFrame(animateAmbientBokeh);
+        return;
+      }
+      bokehCtx.clearRect(0, 0, bokehCanvas.width, bokehCanvas.height);
+      bokehOrbs.forEach((b) => {
+        b.x += b.vx;
+        b.y += b.vy;
+        if (b.y < -12) b.y = bokehCanvas.height + 12;
+        if (b.x < -12) b.x = bokehCanvas.width + 12;
+        if (b.x > bokehCanvas.width + 12) b.x = -12;
+
+        bokehCtx.beginPath();
+        bokehCtx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+        bokehCtx.fillStyle = `rgba(200, 138, 43, ${b.alpha})`;
+        bokehCtx.fill();
+      });
+      requestAnimationFrame(animateAmbientBokeh);
+    }
+
+    let toastTimer = null;
+    function showWhisper(text) {
+      const toast = document.getElementById("whisper-toast");
+      document.getElementById("whisper-toast-text").textContent = text;
+      toast.classList.remove("translate-y-16", "opacity-0");
+      toast.classList.add("translate-y-0", "opacity-100");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("translate-y-16", "opacity-0");
+        toast.classList.remove("translate-y-0", "opacity-100");
+      }, 3400);
+    }
+
+    // =========================================================
+    // 7. EXPLICIT GLOBAL EXPORTS & SAFE INITIALIZATION
+    // =========================================================
+    window.open3DMapPopup = open3DMapPopup;
+    window.close3DMapPopup = close3DMapPopup;
+    window.step3DMapPopup = step3DMapPopup;
+    window.openMajesticGate = openMajesticGate;
+    window.replayEntranceGate = replayEntranceGate;
+    window.toggleSymphonyPlayPause = toggleSymphonyPlayPause;
+    window.playNextRandomTrack = playNextRandomTrack;
+    window.openLightbox = openLightbox;
+    window.closeLightbox = closeLightbox;
+    window.stepLightbox = stepLightbox;
+    window.handlePhotoFallback = handlePhotoFallback;
+    window.previewLocalSSPhotos = previewLocalSSPhotos;
+    window.toggleWaxEnvelope = toggleWaxEnvelope;
+    window.toggleEditLetter = toggleEditLetter;
+    window.igniteBirthdayDiya = igniteBirthdayDiya;
+    window.showerRosePetals = showerRosePetals;
+
+    window.addEventListener("load", () => {
+      initGateCanvas();
+      initAmbientBokeh();
+      restoreLetter();
+
+      // Keyboard accessibility for SVG map pins
+      document.querySelectorAll(".map-pin").forEach((pin) => {
+        pin.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            const idx = parseInt(pin.getAttribute("data-region-idx") || "0", 10);
+            open3DMapPopup(idx);
+          }
+        });
+      });
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) entry.target.classList.add("is-visible");
+          });
+        },
+        { threshold: 0.12 }
+      );
+      document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+    });
+  </script>
+</body>
+</html>

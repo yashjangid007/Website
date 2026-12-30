@@ -2,28 +2,32 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>404 — Page Not Found | Yash Jangid</title>
-    <link rel="icon" type="image/jpeg" href="yash.jpg">
-    <link rel="manifest" href="manifest.json">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/jpeg" href="/yash.jpg">
+    <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#070b12">
-    <link rel="stylesheet" href="public.css?v=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/public.css?v=1.1">
 </head>
 <body>
     <canvas id="bg-canvas-particles"></canvas>
 
     <nav class="navbar">
         <div class="nav-links">
-            <a href="index.html">Home</a>
-            <a href="projects.html">Projects</a>
-            <a href="cv.html">Resume & CV</a>
-            <a href="achievements.html">Achievements</a>
-            <a href="certifications.html">Certifications</a>
-            <a href="lors.html">LORs</a>
-            <a href="muns.html">MUNs</a>
-            <a href="graphics.html">Graphics</a>
-            <a href="music.html">Music</a>
-            <a href="results.html">Results</a>
+            <a href="/index.html">Home</a>
+            <a href="/projects.html">Projects</a>
+            <a href="/cv.html">Resume &amp; CV</a>
+            <a href="/achievements.html">Achievements</a>
+            <a href="/certifications.html">Certifications</a>
+            <a href="/lors.html">LORs</a>
+            <a href="/muns.html">MUNs</a>
+            <a href="/graphics.html">Graphics</a>
+            <a href="/music.html">Music</a>
+            <a href="/results.html">Results</a>
         </div>
     </nav>
 
@@ -35,13 +39,13 @@
                 The page, marksheet, or document you requested doesn't exist at this URL. Press <kbd style="font-family:'JetBrains Mono',monospace; background:rgba(255,255,255,0.06); color:var(--text-primary); padding:2px 7px; border-radius:4px; border:1px solid var(--border-hairline); font-size:0.82rem;">Ctrl + Q</kbd> to search the site.
             </p>
             <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-                <a href="index.html" style="text-decoration: none;"><button>Back to Home →</button></a>
-                <button class="secondary-btn" onclick="window.openCommandPalette && window.openCommandPalette()">Search Portfolio</button>
+                <a href="/index.html" style="text-decoration: none;"><button type="button">Back to Home →</button></a>
+                <button type="button" class="secondary-btn" onclick="window.openCommandPalette && window.openCommandPalette()">Search Portfolio</button>
             </div>
         </div>
     </main>
 
-    <script src="particles.js"></script>
-    <script type="module" src="palette.js"></script>
+    <script src="/particles.js"></script>
+    <script type="module" src="/palette.js"></script>
 </body>
 </html>

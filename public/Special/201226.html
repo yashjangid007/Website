@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>One Whole Year · 20 · 12 · 26 — Yash &amp; Tanvi</title>
+        <script type="module" src="special-guard.js"></script>
+<title>One Whole Year · 20 · 12 · 26 — Yash &amp; Tanvi</title>
     <meta name="robots" content="noindex, nofollow">
     <link rel="icon" type="image/jpeg" href="../yash.jpg">
     <meta name="theme-color" content="#140710">
@@ -2082,6 +2083,7 @@
                     },
                     onStateChange(e) {
                         if (e.data === YT.PlayerState.PLAYING) {
+                            window._ytErrCount20 = 0;
                             jbPlaying = true;
                             updateJukeboxUI();
                         } else if (e.data === YT.PlayerState.PAUSED) {
@@ -2110,6 +2112,8 @@
                                 if (audioGestureUnlocked) { jbPlayer.unMute(); jbPlayer.setVolume(FITOOR_VOL); }
                             } catch (e) {}
                         } else if (annivEntered && !jbManualPause) {
+                            window._ytErrCount20 = (window._ytErrCount20 || 0) + 1;
+                            if (window._ytErrCount20 > 3) { jbPlaying = false; updateJukeboxUI(); return; }
                             setTimeout(() => window.nextShuffleTrack(true), 600);
                         }
                     }
@@ -3068,15 +3072,8 @@
             if (e.key === 'Escape') window.closeJukeboxMenu();
         });
 
-        window.lockPrivateArchive = function() {
+        window.__beforeLockPrivateArchive = function() {
             try { if (jbPlayer && jbPlayer.stopVideo) jbPlayer.stopVideo(); } catch (e) {}
-            try { sessionStorage.clear(); } catch (e) {}
-            try {
-                Object.keys(localStorage).forEach((k) => {
-                    if (/lock|unlock|vault|archive|secret|family|pass|pin|auth/i.test(k)) localStorage.removeItem(k);
-                });
-            } catch (e) {}
-            window.location.replace('../index.html');
         };
     </script>
 </body>

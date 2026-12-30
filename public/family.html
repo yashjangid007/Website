@@ -3,11 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="robots" content="noindex, nofollow">
     <meta name="theme-color" content="#0a1218">
     <title>My Real Family | Yash Jangid</title>
     <link rel="icon" type="image/jpeg" href="yash.jpg">
     <link rel="manifest" href="manifest.json">
-    <link rel="stylesheet" href="style.css?v=6.0">
+    <link rel="stylesheet" href="style.css?v=6.1">
     <style>
         #toast-container { position: fixed; bottom: 20px; right: 20px; z-index: 100000; display: flex; flex-direction: column; gap: 10px; }
         .toast { min-width: 250px; padding: 15px 20px; background-color: #162a33; color: #fff; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.4); font-size: 0.95rem; animation: slideIn 0.4s ease forwards; opacity: 0; transform: translateX(100%); }
@@ -39,7 +40,6 @@
             inset: 0;
             z-index: 99990;
             background: rgba(5, 10, 15, 0.72);
-            backdrop-filter: blur(4px);
             justify-content: center;
             align-items: center;
             padding: 16px;
@@ -312,16 +312,18 @@
         let activeFilter = 'all';
         let ntfyTopic = "Yash-jangidwebapp";
         let ntfyToken = "";
+        let hubPinSalt = "yj-sp-hub-2026:";
+        let hubPinHash = "342049df0d6df4c39c793160b4629964814e22b253ded3b01a59ebe5154ae1ee";
         let nextDateCache = null;
         let dataLoaded = false;
         let navigatingToSpecial = false;
 
         const DEFAULT_PROGRAMS = [
-            { title: "2nd Month Anniversary Program", subtitle: "Interactive music, letter & memories", url: "Special/anniversary_2nd.html" },
+            { title: "Chapter One — Our First Year", subtitle: "Countdown anthology, 20/12 anniversary & keepsake letters", url: "Special/anniversary_1st.html" },
+            { title: "The First Five Months — 5-Module Archive", subtitle: "22 chapters, 205K Wrapped, Story Mode & 205,341 unified messages", url: "Special/five_months_hub.html" },
+            { title: "11:11:11:11 — Midnight Sanctuary", subtitle: "Live clocks, dates log, constellation & Open When assurances", url: "Special/1111_special.html" },
             { title: "Small Gifts", subtitle: "Monthly anniversary pamphlets, images, videos & audio", url: "Special/small_gifts.html" },
-            { title: "Chapter One — Our First Year", subtitle: "Our midnight sanctuary, dates log & assurances", url: "Special/anniversary_1st.html" },
-            { title: "The First Five Months — 205K Archive", subtitle: "22 chapters, 205,341 messages, 205 pinned highlights & soundtrack", url: "Special/first_five_months.html" },
-            { title: "205K Wrapped — To the Moon & Back", subtitle: "Swipeable story deck, 110-day streak, 1:11 magic & her 5 keepsakes", url: "Special/wrapped.html" }
+            { title: "2nd Month Anniversary Program", subtitle: "Interactive music, letter & memories", url: "Special/anniversary_2nd.html" }
         ];
 
         async function waitForSiteAssets() {
@@ -335,6 +337,7 @@
 
         async function lockVaultNow(reloadPage = true) {
             sessionStorage.removeItem('sp_unlocked');
+            sessionStorage.removeItem('sp_archive_key');
             sessionStorage.removeItem('fam_unlocked');
             dataLoaded = false;
             try { await signOut(auth); } catch (e) {}
@@ -348,6 +351,7 @@
         window.addEventListener('pagehide', () => {
             if (!navigatingToSpecial) {
                 sessionStorage.removeItem('sp_unlocked');
+                sessionStorage.removeItem('sp_archive_key');
                 sessionStorage.removeItem('fam_unlocked');
                 signOut(auth).catch(() => {});
             }
@@ -356,12 +360,20 @@
         async function loadSiteConfigs() {
             await waitForSiteAssets();
             try {
-                const ntfySnap = await getDoc(doc(db, "special_config", "ntfy"));
+                const [ntfySnap, authSnap] = await Promise.all([
+                    getDoc(doc(db, "special_config", "ntfy")),
+                    getDoc(doc(db, "special_config", "hub_auth"))
+                ]);
                 if (ntfySnap.exists()) {
                     const d = ntfySnap.data();
                     if (d.topic && d.topic !== "node-sync-7x94m2p8q") ntfyTopic = d.topic;
                     else ntfyTopic = "Yash-jangidwebapp";
                     if (d.token) ntfyToken = d.token;
+                }
+                if (authSnap.exists()) {
+                    const ad = authSnap.data();
+                    if (typeof ad.salt === "string" && ad.salt) hubPinSalt = ad.salt;
+                    if (typeof ad.pinHash === "string" && /^[a-f0-9]{64}$/i.test(ad.pinHash)) hubPinHash = ad.pinHash.toLowerCase();
                 }
             } catch (e) {}
         }
@@ -405,16 +417,19 @@
             }
         });
 
-        function verifyAccessCodeFallback(pin) {
-            const key = [24, 29, 24, 19, 25, 26];
-            if (!pin || pin.length !== 6) return false;
-            return key.every((v, i) => (pin.charCodeAt(i) ^ 42) === v);
+        async function sha256Hex(str) {
+            const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+            return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
         }
 
-        function verifySpecialPin(pin) {
-            const k = [123, 126, 121, 124];
-            if (!pin || pin.length !== 4) return false;
-            return k.every((v, i) => (pin.charCodeAt(i) ^ 73) === v);
+        async function verifySpecialPin(pin) {
+            if (!pin || pin.length < 4) return false;
+            try {
+                const digest = await sha256Hex(hubPinSalt + pin);
+                return digest === hubPinHash;
+            } catch (e) {
+                return false;
+            }
         }
 
         async function sendNtfyNotification(asciiTitle, bodyText, tags = "sparkling_heart") {
@@ -426,7 +441,7 @@
             const topicUrl = `https://ntfy.sh/${encodeURIComponent(topic)}?${params.toString()}`;
             let delivered = false;
 
-            // Stage 1: Direct simple POST (zero custom headers = zero CORS preflight)
+            // Stage 1: Direct simple POST to ntfy.sh
             try {
                 const opts = { method: "POST", body: cleanMsg };
                 if (ntfyToken) opts.headers = { "Authorization": `Bearer ${ntfyToken}` };
@@ -601,10 +616,11 @@
             setTimeout(() => document.getElementById('sp-pin-input').focus(), 40);
         });
 
-        function submitSpecialPin() {
+        async function submitSpecialPin() {
             const val = document.getElementById('sp-pin-input').value.trim();
-            if (verifySpecialPin(val)) {
+            if (await verifySpecialPin(val)) {
                 sessionStorage.setItem('sp_unlocked', '1');
+                sessionStorage.setItem('sp_archive_key', val);
                 window.closeSpPin();
                 window.openSpHub();
             } else {
@@ -632,6 +648,7 @@
 
         if (!isReturningFromHub) {
             sessionStorage.removeItem('sp_unlocked');
+            sessionStorage.removeItem('sp_archive_key');
             sessionStorage.removeItem('fam_unlocked');
             signOut(auth).catch(() => {});
         } else {
@@ -643,13 +660,16 @@
         async function attemptUnlock() {
             const code = document.getElementById('family-passcode').value.trim();
             if (!code) return showToast("Enter 6-digit access code", "error");
+            const btn = document.getElementById('login-btn');
+            if (btn) { btn.disabled = true; btn.textContent = "Verifying..."; }
             try {
                 await setPersistence(auth, browserSessionPersistence);
                 await signInWithEmailAndPassword(auth, "family-vault@yashjangid.com", code);
                 await unlockSuccess(false);
             } catch (err) {
-                if (verifyAccessCodeFallback(code)) await unlockSuccess(false);
-                else showToast("Invalid Passcode", "error");
+                showToast("Invalid Passcode", "error");
+            } finally {
+                if (btn) { btn.disabled = false; btn.textContent = "Unlock Album"; }
             }
         }
 
@@ -690,7 +710,7 @@
                 
                 const mediaHTML = mediaType === 'video'
                     ? `<div style="position:relative;">
-                           <video src="${escapeHTML(cands[0] || '')}" data-cands="${enc}" data-cidx="0" onerror="window.SiteAssets && window.SiteAssets.stepFallback(this)" muted loop playsinline onmouseover="this.play()" onmouseout="this.pause()"></video>
+                           <video src="${escapeHTML(cands[0] || '')}" data-cands="${enc}" data-cidx="0" onerror="window.SiteAssets && window.SiteAssets.stepFallback(this)" muted loop playsinline onmouseover="this.play().catch(()=>{})" onmouseout="this.pause()"></video>
                            <div class="video-indicator">▶ Video</div>
                        </div>`
                     : `<img loading="lazy" src="${escapeHTML(thumb)}" data-cands="${enc}" data-cidx="${startIdx}" onerror="window.SiteAssets && window.SiteAssets.stepFallback(this)" alt="${sCap || 'Memory'}">`;
@@ -720,6 +740,9 @@
                 snapshot.forEach((d) => { globalMediaData.push({ id: d.id, ...d.data() }); }); 
                 globalMediaData.sort((a, b) => (a.orderIndex || 0) - (b.orderIndex || 0));
                 renderGallery(activeFilter);
+            }, () => {
+                const container = document.getElementById("gallery-container");
+                if (container) container.innerHTML = "<p style='grid-column:1/-1; text-align:center; color: var(--text-muted);'>Session expired. Please lock and sign in again.</p>";
             });
 
             onSnapshot(collection(db, "special_programs"), (snapshot) => {

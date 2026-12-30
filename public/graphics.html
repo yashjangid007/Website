@@ -13,7 +13,10 @@
     <link rel="icon" type="image/jpeg" href="yash.jpg">
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#070b12">
-    <link rel="stylesheet" href="public.css?v=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="public.css?v=1.1">
     <style>
         .folders-grid {
             display: grid;
@@ -103,6 +106,11 @@
             .folder-title { font-size: 0.85rem; white-space: nowrap; }
         }
     </style>
+    <link rel="canonical" href="https://yash-jangid.web.app/graphics.html">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Visual Identity &amp; Graphics — Yash Jangid">
+    <meta name="twitter:description" content="Graphic design, visual identity, event collateral, placards, and brochures created by Yash Jangid.">
+    <meta name="twitter:image" content="https://yash-jangid.web.app/yash.jpg">
 </head>
 <body>
     <canvas id="bg-canvas-particles"></canvas>
@@ -252,7 +260,7 @@
                 const cat = escapeHTML(item.category || 'Placards');
 
                 const mediaTag = isVid
-                    ? `<video src="${escapeHTML(cands[0] || '')}" data-cands="${enc}" data-cidx="0" onerror="window.SiteAssets && window.SiteAssets.stepFallback(this)" muted loop playsinline onmouseover="this.play()" onmouseout="this.pause()"></video>`
+                    ? `<video src="${escapeHTML(cands[0] || '')}" data-cands="${enc}" data-cidx="0" onerror="window.SiteAssets && window.SiteAssets.stepFallback(this)" muted loop playsinline onmouseover="this.play().catch(()=>{})" onmouseout="this.pause()"></video>`
                     : `<img loading="lazy" decoding="async" src="${escapeHTML(thumb)}" data-cands="${enc}" data-cidx="${startIdx}" onerror="window.SiteAssets && window.SiteAssets.stepFallback(this)" alt="${cap}">`;
 
                 return `

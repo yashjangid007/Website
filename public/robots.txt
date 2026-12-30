@@ -1,0 +1,16 @@
+User-agent: *
+Allow: /
+Disallow: /Special/
+Disallow: /special/
+Disallow: /SS/
+Disallow: /family.html
+Disallow: /secret.html
+Disallow: /study.html
+Disallow: /StudyPlanM.html
+Disallow: /study
+Disallow: /study-m
+Disallow: /ranjana.html
+Disallow: /mu.html
+Disallow: /thumbs/
+
+Sitemap: https://yash-jangid.web.app/sitemap.xml

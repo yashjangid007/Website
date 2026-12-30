@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Chapter One — Our First Year</title>
+        <script type="module" src="special-guard.js"></script>
+<title>Chapter One — Our First Year</title>
     <meta name="robots" content="noindex, nofollow">
     <link rel="icon" type="image/jpeg" href="../yash.jpg">
     <meta name="theme-color" content="#0d0a08">
@@ -308,7 +309,7 @@
 
     <header class="top-bar">
         <div class="top-bar-inner">
-            <a href="../family.html" class="back-link">← Private Archive</a>
+            <a href="../family.html?hub=1" class="back-link">← Private Archive</a>
             <div class="top-right-group">
                 <span class="top-meta">Dec 20, 2025 — Dec 20, 2026</span>
                 <button type="button" class="lock-btn" onclick="window.lockPrivateArchive()" title="Lock private archive and return to public site" aria-label="Lock everything">
@@ -498,15 +499,7 @@
         updateCountdown();
         setInterval(updateCountdown, 30000);
 
-        window.lockPrivateArchive = function() {
-            try { sessionStorage.clear(); } catch (e) {}
-            try {
-                Object.keys(localStorage).forEach((k) => {
-                    if (/lock|unlock|vault|archive|secret|family|pass|pin|auth/i.test(k)) localStorage.removeItem(k);
-                });
-            } catch (e) {}
-            window.location.replace('../index.html');
-        };
+        // Lock handled by special-guard.js (Firebase signOut + storage clear)
     </script>
 </body>
 </html>

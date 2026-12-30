@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>LOVE PALACE · Notice · 18 · 12 · 26</title>
+        <script type="module" src="special-guard.js"></script>
+<title>LOVE PALACE · Notice · 18 · 12 · 26</title>
     <meta name="robots" content="noindex, nofollow">
     <link rel="icon" type="image/jpeg" href="../yash.jpg">
     <meta name="theme-color" content="#1a0d12">
@@ -992,6 +993,7 @@
                     },
                     onStateChange(e) {
                         if (e.data === YT.PlayerState.PLAYING) {
+                            window._ytErrCount18 = 0;
                             jbPlaying = true; updateJukeboxUI();
                         } else if (e.data === YT.PlayerState.PAUSED) {
                             jbPlaying = false; updateJukeboxUI();
@@ -1000,6 +1002,8 @@
                         }
                     },
                     onError() {
+                        window._ytErrCount18 = (window._ytErrCount18 || 0) + 1;
+                        if (window._ytErrCount18 > 3) { jbPlaying = false; updateJukeboxUI(); return; }
                         if (palaceEntered && !jbManualPause) {
                             setTimeout(() => window.nextShuffleTrack(true), 600);
                         }
@@ -1149,15 +1153,8 @@
         resize();
         animate();
 
-        window.lockPrivateArchive = function() {
+        window.__beforeLockPrivateArchive = function() {
             try { if (jbPlayer && jbPlayer.stopVideo) jbPlayer.stopVideo(); } catch (e) {}
-            try { sessionStorage.clear(); } catch (e) {}
-            try {
-                Object.keys(localStorage).forEach((k) => {
-                    if (/lock|unlock|vault|archive|secret|family|pass|pin|auth/i.test(k)) localStorage.removeItem(k);
-                });
-            } catch (e) {}
-            window.location.replace('../index.html');
         };
     </script>
 </body>

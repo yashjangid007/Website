@@ -203,7 +203,7 @@
 <body class="antialiased overflow-x-hidden selection:bg-emerald-900 selection:text-white">
 
   <!-- SLIM MOBILE-FIRST STICKY HEADER -->
-  <header class="sticky top-0 z-40 header-bar backdrop-blur-md no-print">
+  <header class="sticky top-0 z-40 header-bar no-print">
     <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2 flex flex-col md:flex-row md:items-center md:justify-between gap-2">
       <!-- Top Row on Mobile: Compact Status + Quick Actions -->
       <div class="flex items-center justify-between gap-2 md:order-2">
@@ -2368,6 +2368,8 @@
     }
 
     function initCharts() {
+      if (typeof Chart === 'undefined') return;
+      try {
       const cfg = getScheduleConfig();
       const ctx2 = document.getElementById('dailySplitChart').getContext('2d');
       dailySplitChartInstance = new Chart(ctx2, {
@@ -2420,6 +2422,7 @@
           }
         }
       });
+          } catch (e) { console.warn('Charts skipped offline:', e); }
     }
 
     // WALL-CLOCK SLEEP-PROOF TIMER
@@ -2849,6 +2852,7 @@
     }
 
     loadState();
+    bindEvents();
     updateCountdownBadges();
     applyDatesheetView();
     renderSubjectPlanTabs();
@@ -2860,7 +2864,6 @@
     renderSubjectTabs();
     renderChapterList();
     updateKPIsAndChart();
-    bindEvents();
   </script>
 </body>
 </html>

@@ -1,9 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-special-self-gate="true">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#070e15">
+            <script type="module" src="special-guard.js"></script>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#070e15">
     <title>Small Gifts | Private Archive</title>
     <link rel="icon" type="image/jpeg" href="../yash.jpg">
     <link rel="stylesheet" href="../style.css?v=6.1">
@@ -55,6 +57,7 @@
         <a href="../family.html?hub=1" style="text-decoration:none;">
             <button class="secondary-btn" style="padding:8px 16px !important;">← Back to Hub</button>
         </a>
+        <button type="button" class="danger" style="padding:8px 16px !important;" onclick="window.lockPrivateArchive && window.lockPrivateArchive()">Lock Archive</button>
     </div>
 
     <section class="content-section" style="margin-top: 15px;">
@@ -309,7 +312,7 @@
                     return `
                         <div class="gift-card openable-card" data-idx="${idx}">
                             <div style="position:relative;">
-                                <video src="${escapeHTML(cands[0] || '')}" data-cands="${enc}" data-cidx="0" onerror="window.stepFallback(this)" muted loop playsinline onmouseover="this.play()" onmouseout="this.pause()"></video>
+                                <video src="${escapeHTML(cands[0] || '')}" data-cands="${enc}" data-cidx="0" onerror="window.stepFallback(this)" muted loop playsinline onmouseover="this.play().catch(()=>{})" onmouseout="this.pause()"></video>
                                 <span class="video-tag">▶ Video</span>
                             </div>
                             ${cap ? `<div class="gift-caption">${cap}</div>` : ''}

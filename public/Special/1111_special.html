@@ -1,9 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-special-self-gate="true">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#050b14">
+            <script type="module" src="special-guard.js"></script>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#050b14">
     <title>11:11:11:11 — Our Midnight Sanctuary</title>
     <link rel="icon" type="image/jpeg" href="../yash.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -595,7 +597,7 @@
 
     <!-- TOP BAR -->
     <div class="top-bar">
-        <a href="../family.html?hub=1" class="pill-btn">← Back to Hub</a>
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;"><a href="../family.html?hub=1" class="pill-btn">← Back to Hub</a><button type="button" class="pill-btn" onclick="window.lockPrivateArchive && window.lockPrivateArchive()" title="Lock private sanctuary">Lock</button></div>
         <div id="ambient-controls" style="display:none; align-items:center; gap:8px; flex-wrap:wrap;">
             <span class="bg-track-chip">
                 <span id="bg-track-name">Orchestra Ready</span>
@@ -1101,12 +1103,20 @@
             bgAudio.play().catch(() => {});
         }
 
+        let bgConsecutiveErrors = 0;
+        bgAudio.addEventListener('playing', () => { bgConsecutiveErrors = 0; });
         bgAudio.addEventListener('error', () => {
             if (bgCandIdx + 1 < bgCands.length) {
                 bgCandIdx++;
                 bgAudio.src = bgCands[bgCandIdx];
                 bgAudio.play().catch(() => {});
             } else {
+                bgConsecutiveErrors++;
+                if (bgConsecutiveErrors >= Math.max(1, bgQueue.length)) {
+                    const trEl = document.getElementById('bg-track-name');
+                    if (trEl) trEl.textContent = 'Audio offline';
+                    return;
+                }
                 window.nextBgTrack();
             }
         });

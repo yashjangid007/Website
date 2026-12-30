@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>19 · 12 · 26 — Abhi Baaki Hai</title>
+        <script type="module" src="special-guard.js"></script>
+<title>19 · 12 · 26 — Abhi Baaki Hai</title>
     <meta name="robots" content="noindex, nofollow">
     <link rel="icon" type="image/jpeg" href="../yash.jpg">
     <meta name="theme-color" content="#0c0907">
@@ -146,15 +147,7 @@
     <footer class="mini-footer">19 · 12 · 26 · Reserved in Chapter One</footer>
 
     <script>
-        window.lockPrivateArchive = function() {
-            try { sessionStorage.clear(); } catch (e) {}
-            try {
-                Object.keys(localStorage).forEach((k) => {
-                    if (/lock|unlock|vault|archive|secret|family|pass|pin|auth/i.test(k)) localStorage.removeItem(k);
-                });
-            } catch (e) {}
-            window.location.replace('../index.html');
-        };
+        // Lock handled by special-guard.js (Firebase signOut + storage clear)
     </script>
 </body>
 </html>

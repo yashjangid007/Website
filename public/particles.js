@@ -2,24 +2,35 @@
     const canvas = document.getElementById('bg-canvas-particles');
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let particles = [];
     const mouse = { x: null, y: null };
 
     function resize() {
         canvas.width = window.innerWidth;
         canvas.height = window.innerHeight;
+        for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            if (p.x > canvas.width) p.x = Math.random() * canvas.width;
+            if (p.y > canvas.height) p.y = Math.random() * canvas.height;
+        }
+        if (reducedMotion) drawFrame(false);
     }
     window.addEventListener('resize', resize);
     resize();
 
-    window.addEventListener('mousemove', (e) => {
-        mouse.x = e.clientX;
-        mouse.y = e.clientY;
-    });
-    window.addEventListener('mouseout', () => {
-        mouse.x = null;
-        mouse.y = null;
-    });
+    if (!reducedMotion) {
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+        });
+        window.addEventListener('mouseout', () => {
+            mouse.x = null;
+            mouse.y = null;
+        });
+    }
 
     const isMobile = window.innerWidth < 768;
     const count = isMobile ? 22 : 58;
@@ -34,20 +45,16 @@
         });
     }
 
-    function animate() {
-        if (document.hidden) {
-            requestAnimationFrame(animate);
-            return;
-        }
+    function drawFrame(step) {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-
         for (let i = 0; i < particles.length; i++) {
             const p = particles[i];
-            p.x += p.vx;
-            p.y += p.vy;
-
-            if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
-            if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+            if (step) {
+                p.x += p.vx;
+                p.y += p.vy;
+                if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+                if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+            }
 
             ctx.beginPath();
             ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
@@ -67,7 +74,7 @@
                 }
             }
 
-            if (mouse.x !== null) {
+            if (step && mouse.x !== null) {
                 const md = Math.hypot(p.x - mouse.x, p.y - mouse.y);
                 if (md < 185) {
                     ctx.beginPath();
@@ -79,6 +86,15 @@
                 }
             }
         }
+    }
+
+    if (reducedMotion) {
+        drawFrame(false);
+        return;
+    }
+
+    function animate() {
+        if (!document.hidden) drawFrame(true);
         requestAnimationFrame(animate);
     }
     animate();

@@ -1,22 +1,24 @@
 {
-  "name": "Yash Jangid | Official Portfolio & MUN Vault",
+  "name": "Yash Jangid | Portfolio & Engineering Lab",
   "short_name": "Yash Jangid",
-  "description": "Head Boy @ MPS Kalwar Road | Class 12 PCM | MUN Secretariat, Python Architecture & Visual Design.",
+  "description": "Class 12 PCM Student \u00b7 Data Science, Python WebAssembly Systems, Visual Design & MUN Executive Board.",
   "start_url": "/index.html",
   "display": "standalone",
-  "background_color": "#091118",
-  "theme_color": "#d4af37",
+  "background_color": "#070b12",
+  "theme_color": "#070b12",
   "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "yash.jpg",
+      "src": "/yash.jpg",
       "sizes": "192x192",
-      "type": "image/jpeg"
+      "type": "image/jpeg",
+      "purpose": "any"
     },
     {
-      "src": "yash.jpg",
+      "src": "/yash.jpg",
       "sizes": "512x512",
-      "type": "image/jpeg"
+      "type": "image/jpeg",
+      "purpose": "any"
     }
   ]
 }

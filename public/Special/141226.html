@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>सात जनम · 14 · 12 · 26 — Tanvi</title>
+        <script type="module" src="special-guard.js"></script>
+<title>सात जनम · 14 · 12 · 26 — Tanvi</title>
     <meta name="robots" content="noindex, nofollow">
     <link rel="icon" type="image/jpeg" href="../yash.jpg">
     <meta name="theme-color" content="#080605">
@@ -1597,16 +1598,8 @@
         /* =====================================================================
            7. LOCK EVERYTHING & EXIT CLEANLY
            ===================================================================== */
-        window.lockPrivateArchive = function() {
-            stopAutoDrift();
+        window.__beforeLockPrivateArchive = function() {
             try { if (ytPlayer && ytPlayer.stopVideo) ytPlayer.stopVideo(); } catch (e) {}
-            try { sessionStorage.clear(); } catch (e) {}
-            try {
-                Object.keys(localStorage).forEach((k) => {
-                    if (/lock|unlock|vault|archive|secret|family|pass|pin|auth/i.test(k)) localStorage.removeItem(k);
-                });
-            } catch (e) {}
-            window.location.replace('../index.html');
         };
     </script>
 </body>

@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>आईने · 13 · 12 · 26 — Tanvi</title>
+        <script type="module" src="special-guard.js"></script>
+<title>आईने · 13 · 12 · 26 — Tanvi</title>
     <meta name="robots" content="noindex, nofollow">
     <link rel="icon" type="image/jpeg" href="../yash.jpg">
     <meta name="theme-color" content="#0c0907">
@@ -491,7 +492,7 @@
     </main>
 
     <footer class="mini-footer">
-        <a href="anniversary_1st.html">Chapter One</a> &nbsp;·&nbsp; <a href="../family.html">Private Archive</a>
+        <a href="anniversary_1st.html">Chapter One</a> &nbsp;·&nbsp; <a href="../family.html?hub=1">Private Archive</a>
     </footer>
 
     <script>
@@ -555,17 +556,7 @@
             }
         });
 
-        window.lockPrivateArchive = function() {
-            try { sessionStorage.clear(); } catch (e) {}
-            try {
-                Object.keys(localStorage).forEach((k) => {
-                    if (/lock|unlock|vault|archive|secret|family|pass|pin|auth/i.test(k)) {
-                        localStorage.removeItem(k);
-                    }
-                });
-            } catch (e) {}
-            window.location.replace('../index.html');
-        };
+        // Lock handled by special-guard.js (Firebase signOut + storage clear)
     </script>
 </body>
 </html>

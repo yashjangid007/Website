@@ -13,7 +13,10 @@
     <link rel="icon" type="image/jpeg" href="yash.jpg">
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#070b12">
-    <link rel="stylesheet" href="public.css?v=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="public.css?v=1.1">
     <style>
         /* Editorial Two-Column Hero */
         .hero-split {
@@ -258,6 +261,11 @@
             .work-card:hover, .hero-photo-card:hover { transform: none; }
         }
     </style>
+    <link rel="canonical" href="https://yash-jangid.web.app/">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Yash Jangid — Data Science, Python &amp; Web Systems">
+    <meta name="twitter:description" content="Portfolio of Yash Jangid — Class 12 student in Jaipur building Python data tools, Arduino telemetry setups, and web software.">
+    <meta name="twitter:image" content="https://yash-jangid.web.app/yash.jpg">
 </head>
 <body>
     <canvas id="bg-canvas-particles"></canvas>
@@ -363,7 +371,7 @@
             <div class="card" style="margin-bottom: 0;">
                 <h2 style="font-size: 1.35rem; margin-bottom: 10px;">Background</h2>
                 <p style="font-size: 0.93rem; color: var(--text-secondary); line-height: 1.65;">
-                    I enjoy working where code, visual design, and on-ground execution overlap—whether that means turning messy spreadsheet workflows into clean Python utilities or organizing 15-committee conferences at MNIT Jaipur.
+                    I enjoy working where code, visual design, and on-ground execution overlap—whether that means turning messy spreadsheet workflows into clean Python utilities or organizing 12-committee conferences at MNIT Jaipur.
                 </p>
 
                 <ul class="bg-list">
@@ -411,7 +419,11 @@
 
         const COOLDOWN_MS = 30000;
 
-        document.getElementById('send-message-btn').addEventListener('click', async () => {
+        const sendMsgBtn = document.getElementById('send-message-btn');
+        const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        sendMsgBtn.addEventListener('click', async () => {
+            if (sendMsgBtn.disabled) return;
             const n = document.getElementById('contact-name').value.trim();
             const e = document.getElementById('contact-email').value.trim();
             const m = document.getElementById('contact-message').value.trim();
@@ -420,6 +432,11 @@
             if (!n || !e || !m) {
                 s.style.color = "#ef4444";
                 s.innerText = "Please fill in all fields.";
+                return;
+            }
+            if (!EMAIL_RE.test(e)) {
+                s.style.color = "#ef4444";
+                s.innerText = "Please enter a valid email address.";
                 return;
             }
 
@@ -432,6 +449,9 @@
                 return;
             }
 
+            sendMsgBtn.disabled = true;
+            const origLabel = sendMsgBtn.textContent;
+            sendMsgBtn.textContent = "Sending...";
             s.style.color = "#94a3b8";
             s.innerText = "Sending...";
             try {
@@ -445,6 +465,9 @@
             } catch (err) {
                 s.style.color = "#ef4444";
                 s.innerText = "Could not send message. Try emailing directly.";
+            } finally {
+                sendMsgBtn.disabled = false;
+                sendMsgBtn.textContent = origLabel;
             }
         });
     </script>

@@ -3,8 +3,6 @@
    (Private pages continue using style.css untouched)
    ========================================= */
 
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap');
-
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 :root {
@@ -528,7 +526,7 @@ input:focus, select:focus, textarea:focus {
 select option { background: #0d1421; color: var(--text-primary); }
 
 /* Clean Engineering Buttons (Zero Emojis, Crisp Contrast) */
-button:not(.idle-btn):not(.nav-drop-btn):not(.mobile-icon-btn):not(.dock-btn):not(.brand-stealth-dot):not(.filter-btn):not(.cert-folder-pill):not(.event-tab-btn):not(.cv-tab-btn):not(.ach-filter-btn) {
+button:not(.idle-btn):not(.nav-drop-btn):not(.mobile-icon-btn):not(.dock-btn):not(.brand-stealth-dot):not(.filter-btn):not(.cert-folder-pill):not(.event-tab-btn):not(.cv-tab-btn):not(.ach-filter-btn):not(.cmd-nav-pill) {
     font-family: 'Inter', sans-serif;
     background: var(--accent);
     color: #050a12;
@@ -545,14 +543,14 @@ button:not(.idle-btn):not(.nav-drop-btn):not(.mobile-icon-btn):not(.dock-btn):no
     gap: 7px;
 }
 
-button:not(.idle-btn):not(.nav-drop-btn):not(.mobile-icon-btn):not(.dock-btn):not(.brand-stealth-dot):not(.filter-btn):not(.cert-folder-pill):not(.event-tab-btn):not(.cv-tab-btn):not(.ach-filter-btn):hover:not(:disabled) {
+button:not(.idle-btn):not(.nav-drop-btn):not(.mobile-icon-btn):not(.dock-btn):not(.brand-stealth-dot):not(.filter-btn):not(.cert-folder-pill):not(.event-tab-btn):not(.cv-tab-btn):not(.ach-filter-btn):not(.cmd-nav-pill):hover:not(:disabled) {
     background: var(--accent-hover);
     border-color: var(--accent-hover);
     transform: translateY(-2px);
     box-shadow: 0 6px 18px rgba(56, 189, 248, 0.22);
 }
 
-button:not(.idle-btn):not(.nav-drop-btn):not(.mobile-icon-btn):not(.dock-btn):not(.brand-stealth-dot):not(.filter-btn):not(.cert-folder-pill):not(.event-tab-btn):not(.cv-tab-btn):not(.ach-filter-btn):active:not(:disabled) {
+button:not(.idle-btn):not(.nav-drop-btn):not(.mobile-icon-btn):not(.dock-btn):not(.brand-stealth-dot):not(.filter-btn):not(.cert-folder-pill):not(.event-tab-btn):not(.cv-tab-btn):not(.ach-filter-btn):not(.cmd-nav-pill):active:not(:disabled) {
     transform: translateY(0);
 }
 
@@ -981,3 +979,6 @@ button.secondary-btn:hover:not(:disabled) {
     .site-footer-inner { flex-direction: column; text-align: center; }
     .footer-links { justify-content: center; }
 }
+
+/* Anchor jump clearance beneath sticky navbar */
+[id] { scroll-margin-top: 84px; }
