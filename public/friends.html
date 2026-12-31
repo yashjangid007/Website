@@ -6,14 +6,14 @@
   <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#FAF3E6" />
   <title>Happy New Year 2027 — A Little Something for My Favourite People 🌷</title>
-  <meta name="description" content="Six sealed New Year 2027 friendship letters wrapped in handcrafted paper from Yash." />
+  <meta name="description" content="Eight sealed New Year 2027 friendship letters wrapped in handcrafted paper from Yash." />
   <meta property="og:title" content="Happy New Year 2027 — A Little Something for My Favourite People 🌷" />
-  <meta property="og:description" content="Six sealed New Year friendship letters tucked inside a little keepsake box — pick your envelope & tap the wax seal." />
+  <meta property="og:description" content="Eight sealed New Year friendship letters tucked inside a little keepsake box — pick your envelope & tap the wax seal." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://yash-jangid.web.app/friends" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Happy New Year 2027 — A Little Something for My Favourite People 🌷" />
-  <meta name="twitter:description" content="Six sealed New Year friendship letters, wrapped in paper." />
+  <meta name="twitter:description" content="Eight sealed New Year friendship letters, wrapped in paper." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FAF3E6'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23C2944B' stroke-width='1.5'/%3E%3Cpath d='M32 46V26M32 26c-7-2-10-9-7-15 5 2 7 7 7 15zm0 0c7-2 10-9 7-15-5 2-7 7-7 15z' fill='%23DF8D88' stroke='%2354433B' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M32 39c-6-1-9-4-11-8 5 0 9 2 11 8zm0 2c6-1 9-4 11-8-5 0-9 2-11 8z' fill='%2388A07E'/%3E%3C/svg%3E" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -38,7 +38,7 @@
       --brown-deep: #3D3029;
       --brown-muted: #826E62;
 
-      --shadow-card: 0 20px 44px rgba(78, 56, 42, 0.14), 0 4px 12px rgba(78, 56, 42, 0.06);
+      --shadow-card: 0 22px 48px rgba(78, 56, 42, 0.14), 0 4px 12px rgba(78, 56, 42, 0.06);
       --shadow-env: 0 8px 18px rgba(78, 56, 42, 0.11), 0 2px 5px rgba(78, 56, 42, 0.06);
 
       --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
@@ -62,17 +62,18 @@
       color: var(--brown);
       background-color: var(--ivory);
       background-image:
-        radial-gradient(ellipse 68% 48% at 12% 8%, rgba(223, 141, 136, 0.26), transparent 64%),
-        radial-gradient(ellipse 66% 50% at 88% 92%, rgba(135, 160, 124, 0.26), transparent 64%),
-        radial-gradient(ellipse 56% 42% at 86% 12%, rgba(228, 189, 116, 0.24), transparent 60%),
-        radial-gradient(ellipse 52% 40% at 18% 88%, rgba(212, 162, 185, 0.18), transparent 62%);
+        linear-gradient(124deg, rgba(255, 248, 232, 0.56) 0%, rgba(255, 248, 232, 0) 44%, rgba(235, 212, 178, 0.18) 100%),
+        radial-gradient(ellipse 68% 48% at 12% 8%, rgba(223, 141, 136, 0.25), transparent 64%),
+        radial-gradient(ellipse 66% 50% at 88% 92%, rgba(135, 160, 124, 0.25), transparent 64%),
+        radial-gradient(ellipse 56% 42% at 86% 12%, rgba(228, 189, 116, 0.26), transparent 60%),
+        radial-gradient(ellipse 52% 40% at 18% 88%, rgba(212, 162, 185, 0.16), transparent 62%);
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
       line-height: 1.65;
       position: relative;
     }
 
-    /* Ultra-fast pure CSS subtle linen texture */
+    /* Ultra-fast pure CSS fine linen desk texture */
     body::before {
       content: "";
       position: fixed;
@@ -104,28 +105,14 @@
       will-change: transform, opacity;
       animation: moteFloat var(--dur, 18s) linear var(--del, 0s) infinite;
     }
-    .mote.is-petal {
-      border-radius: 70% 30% 70% 30% / 60% 40% 60% 40%;
-    }
-    .mote.is-star {
-      border-radius: 2px;
-    }
+    .mote.is-petal { border-radius: 70% 30% 70% 30% / 60% 40% 60% 40%; }
+    .mote.is-star  { border-radius: 2px; }
 
     @keyframes moteFloat {
-      0% {
-        transform: translate3d(0, 0, 0) rotate(0deg);
-        opacity: 0;
-      }
-      12% {
-        opacity: var(--op, 0.52);
-      }
-      85% {
-        opacity: var(--op, 0.52);
-      }
-      100% {
-        transform: translate3d(var(--dx, 32px), -108vh, 0) rotate(var(--rot, 180deg));
-        opacity: 0;
-      }
+      0%   { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0; }
+      12%  { opacity: var(--op, 0.5); }
+      85%  { opacity: var(--op, 0.5); }
+      100% { transform: translate3d(var(--dx, 32px), -108vh, 0) rotate(var(--rot, 180deg)); opacity: 0; }
     }
 
     /* On-demand celebration burst canvas — completely idle & hidden until wax seal breaks */
@@ -169,9 +156,7 @@
       padding: 28px 18px calc(44px + env(safe-area-inset-bottom, 0px));
     }
 
-    .view.is-entering {
-      animation: viewFadeIn 0.45s var(--ease-paper) both;
-    }
+    .view.is-entering { animation: viewFadeIn 0.45s var(--ease-paper) both; }
 
     @keyframes viewFadeIn {
       from { opacity: 0; transform: translate3d(0, 14px, 0); }
@@ -271,7 +256,7 @@
       gap: 8px;
       padding: 6px 16px;
       border-radius: 999px;
-      background: linear-gradient(135deg, rgba(255, 253, 248, 0.94), rgba(246, 233, 206, 0.88));
+      background: linear-gradient(135deg, rgba(255, 253, 248, 0.95), rgba(246, 233, 206, 0.9));
       border: 1px solid rgba(194, 148, 75, 0.48);
       box-shadow: 0 4px 14px rgba(194, 148, 75, 0.14);
       font-size: 0.72rem;
@@ -281,23 +266,20 @@
       color: #9E702B;
       margin-bottom: 12px;
     }
-    .ny-star {
-      color: var(--rose-deep);
-      font-size: 0.82rem;
-    }
+    .ny-star { color: var(--rose-deep); font-size: 0.82rem; }
 
     /* =====================================================================
-       HOME VIEW: DIAGONAL 3D STATIONERY KEEPSAKE BOX (120FPS COMPOSITED)
+       HOME VIEW: HEIRLOOM DIAGONAL 3D KEEPSAKE CHEST (3 + 3 + 2 LAYOUT)
        ===================================================================== */
     .home-view {
       justify-content: flex-start;
-      padding-top: clamp(22px, 4.5vh, 46px);
+      padding-top: clamp(20px, 4vh, 42px);
     }
 
     .home-header {
       text-align: center;
-      max-width: 680px;
-      margin-bottom: clamp(22px, 3.8vh, 38px);
+      max-width: 700px;
+      margin-bottom: clamp(20px, 3.4vh, 34px);
     }
 
     .home-title {
@@ -324,16 +306,16 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(255, 253, 248, 0.78);
-      padding: 5px 14px;
+      background: rgba(255, 253, 248, 0.82);
+      padding: 5px 15px;
       border-radius: 999px;
-      border: 1px solid rgba(194, 148, 75, 0.24);
+      border: 1px solid rgba(194, 148, 75, 0.25);
     }
 
     .box-scene {
       width: 100%;
       max-width: 960px;
-      padding: 14px 14px 44px;
+      padding: 12px 14px 44px;
       position: relative;
       display: flex;
       justify-content: center;
@@ -344,27 +326,27 @@
       position: absolute;
       pointer-events: none;
       z-index: 0;
-      opacity: 0.9;
+      opacity: 0.92;
     }
     .scene-floral-tl {
-      top: -14px;
-      left: 12px;
-      width: 132px;
+      top: -12px;
+      left: 10px;
+      width: 136px;
       transform: rotate(-16deg);
     }
     .scene-floral-br {
-      bottom: 4px;
-      right: 12px;
-      width: 138px;
+      bottom: 8px;
+      right: 10px;
+      width: 142px;
       transform: rotate(15deg) scaleX(-1);
     }
 
-    /* Diagonal 3D Box — fast GPU transform with no heavy blur filters */
+    /* Diagonal 3D Box with GPU interactive micro-tilt */
     .box-3d {
       position: relative;
       width: 100%;
-      max-width: 860px;
-      transform: perspective(1500px) rotateX(17deg) rotateZ(-4.6deg);
+      max-width: 870px;
+      transform: perspective(1500px) rotateX(14deg) rotateZ(-3.8deg);
       z-index: 2;
       will-change: transform;
     }
@@ -373,35 +355,71 @@
     .box-3d::before {
       content: "";
       position: absolute;
-      inset: 22px -18px -36px 22px;
+      inset: 22px -18px -34px 22px;
       border-radius: 36px;
       background: radial-gradient(ellipse at 50% 50%, rgba(74, 52, 38, 0.22) 0%, rgba(74, 52, 38, 0.08) 54%, transparent 74%);
       z-index: -1;
       pointer-events: none;
     }
 
-    /* Outer handmade linen box shell */
+    /* Outer heirloom linen & warm-wood box shell */
     .box-outer {
       position: relative;
-      background: linear-gradient(155deg, #FBF4E7 0%, #EFE2CD 58%, #E4D2B7 100%);
+      background: linear-gradient(152deg, #FCF6EA 0%, #EFE2CC 56%, #E2CFAF 100%);
       border-radius: 22px;
-      padding: 20px 20px 24px;
-      border: 1.5px solid rgba(194, 148, 75, 0.55);
+      padding: 20px 20px 22px;
+      border: 1.5px solid rgba(194, 148, 75, 0.58);
       box-shadow:
-        inset 0 2px 0 rgba(255, 255, 255, 0.85),
-        0 16px 0 -2px #DEC9AA,
-        0 17px 0 -1px rgba(164, 120, 56, 0.42),
-        0 26px 46px rgba(78, 56, 42, 0.18);
+        inset 0 2px 0 rgba(255, 255, 255, 0.88),
+        inset 0 -3px 10px rgba(130, 102, 74, 0.12),
+        0 16px 0 -2px #DBC5A3,
+        0 17px 0 -1px rgba(164, 120, 56, 0.45),
+        0 28px 48px rgba(78, 56, 42, 0.18);
+    }
+
+    /* Subtle Antique Brass Corner Inlays */
+    .brass-corner {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      pointer-events: none;
+      border-color: rgba(176, 126, 54, 0.65);
+      border-style: solid;
+      border-width: 0;
+      z-index: 3;
+    }
+    .bc-tl { top: 8px; left: 8px; border-top-width: 2px; border-left-width: 2px; border-radius: 10px 0 0 0; }
+    .bc-tr { top: 8px; right: 8px; border-top-width: 2px; border-right-width: 2px; border-radius: 0 10px 0 0; }
+    .bc-bl { bottom: 8px; left: 8px; border-bottom-width: 2px; border-left-width: 2px; border-radius: 0 0 0 10px; }
+    .bc-br { bottom: 8px; right: 8px; border-bottom-width: 2px; border-right-width: 2px; border-radius: 0 0 10px 0; }
+
+    /* Tucked Crimson-Rose Silk Bookmark Ribbon along Left Rim */
+    .box-silk-ribbon {
+      position: absolute;
+      top: 44px;
+      left: -8px;
+      width: 14px;
+      height: 62px;
+      background: linear-gradient(180deg, #DC8883, #B95D5B);
+      border-radius: 5px 0 0 5px;
+      box-shadow: -3px 5px 10px rgba(143, 56, 56, 0.22);
+      pointer-events: none;
+    }
+    .box-silk-ribbon::after {
+      content: "";
+      position: absolute;
+      inset: 6px 4px;
+      border-left: 1px solid rgba(255, 240, 224, 0.45);
     }
 
     .box-corner-ribbon {
       position: absolute;
       top: -6px;
       right: 36px;
-      width: 46px;
-      height: 19px;
-      background: linear-gradient(180deg, #E29792, #CE7A75);
-      border-radius: 4px 4px 0 0;
+      width: 48px;
+      height: 20px;
+      background: linear-gradient(180deg, #E29792, #C9726D);
+      border-radius: 5px 5px 0 0;
       box-shadow: 0 3px 8px rgba(185, 93, 91, 0.26);
       pointer-events: none;
     }
@@ -412,7 +430,7 @@
       display: grid;
       place-items: center;
       font-family: var(--font-serif);
-      font-size: 0.68rem;
+      font-size: 0.7rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       color: #FFFDF8;
@@ -420,10 +438,10 @@
 
     .box-tray {
       position: relative;
-      background: linear-gradient(180deg, #E8DBC6 0%, #EFE4D2 24%, #F5ECDD 100%);
+      background: linear-gradient(180deg, #E7D9C3 0%, #EFE4D2 22%, #F5ECDD 100%);
       border-radius: 15px;
-      padding: 22px 20px 26px;
-      border: 1px solid rgba(164, 120, 56, 0.26);
+      padding: 20px 20px 24px;
+      border: 1px solid rgba(164, 120, 56, 0.28);
       box-shadow: inset 0 8px 18px rgba(98, 76, 56, 0.12);
     }
 
@@ -431,21 +449,62 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      gap: 12px;
       margin-bottom: 16px;
+    }
+    .tray-top-label::before,
+    .tray-top-label::after {
+      content: "";
+      width: 44px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(194, 148, 75, 0.55));
+    }
+    .tray-top-label::after {
+      background: linear-gradient(90deg, rgba(194, 148, 75, 0.55), transparent);
     }
     .tray-top-label strong {
       font-family: var(--font-sans);
       font-size: 0.69rem;
       letter-spacing: 0.24em;
       text-transform: uppercase;
-      color: var(--gold);
+      color: #9E702B;
       font-weight: 600;
     }
 
-    /* 6 Envelopes Nestled Inside the 3D Box */
+    /* Upper Compartment: 6 Envelopes (2 rows x 3) */
     .box-envelopes-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    /* Subtle Linen Chest Partition Between Upper 6 & Lower 2 */
+    .tray-partition {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 18px 8px 16px;
+      color: var(--gold);
+      font-size: 0.7rem;
+      opacity: 0.85;
+    }
+    .tray-partition::before,
+    .tray-partition::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(176, 126, 54, 0.38), rgba(176, 126, 54, 0.55));
+    }
+    .tray-partition::after {
+      background: linear-gradient(90deg, rgba(176, 126, 54, 0.55), rgba(176, 126, 54, 0.38), transparent);
+    }
+
+    /* Lower Compartment: 2 Centered Envelopes (Mahima & Veenus) */
+    .box-lower-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 260px));
+      justify-content: center;
       gap: 18px;
     }
 
@@ -457,10 +516,10 @@
       justify-content: space-between;
       text-align: center;
       background: linear-gradient(180deg, var(--env-tint, #FFFDF8) 0%, #FFFDF9 56%, #FBF5EA 100%);
-      border: 1px solid rgba(194, 148, 75, 0.42);
+      border: 1px solid rgba(194, 148, 75, 0.44);
       border-radius: 12px;
-      padding: 50px 14px 18px;
-      min-height: 196px;
+      padding: 46px 12px 16px;
+      min-height: 184px;
       box-shadow: var(--shadow-env);
       overflow: visible;
       transform: translate3d(0, 0, 0);
@@ -468,7 +527,7 @@
       transition: transform 0.3s var(--ease-paper), border-color 0.25s ease;
     }
 
-    /* Pre-baked lifted shadow layer — fades opacity only (zero shadow repaints!) */
+    /* Pre-baked lifted shadow layer — fades opacity only */
     .box-envelope::after {
       content: "";
       position: absolute;
@@ -490,7 +549,6 @@
       pointer-events: none;
     }
 
-    /* Delicate cream letter edge peeking up slightly when hovered */
     .env-paper-peek {
       position: absolute;
       top: 4px;
@@ -513,24 +571,20 @@
       top: 0;
       left: 0;
       right: 0;
-      height: 52px;
+      height: 50px;
       overflow: hidden;
       border-radius: 11px 11px 0 0;
       pointer-events: none;
     }
-    .env-flap-svg svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
+    .env-flap-svg svg { width: 100%; height: 100%; display: block; }
 
     .mini-wax {
       position: absolute;
-      top: 30px;
+      top: 28px;
       left: 50%;
       transform: translate3d(-50%, 0, 0);
-      width: 32px;
-      height: 32px;
+      width: 31px;
+      height: 31px;
       border-radius: 50%;
       background: radial-gradient(circle at 34% 30%, #DF7E7B, #B85250 62%, #8F3838 100%);
       border: 1.5px solid rgba(255, 240, 224, 0.55);
@@ -539,7 +593,7 @@
       align-items: center;
       justify-content: center;
       font-family: var(--font-serif);
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 700;
       color: #FFF7EE;
       letter-spacing: 0.02em;
@@ -548,14 +602,14 @@
     }
 
     .env-sprig-mini {
-      width: 44px;
-      height: 44px;
-      margin: 18px auto 4px;
+      width: 42px;
+      height: 42px;
+      margin: 16px auto 4px;
       transition: transform 0.3s var(--ease-paper);
     }
 
     .env-to-label {
-      font-size: 0.64rem;
+      font-size: 0.63rem;
       letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--gold);
@@ -565,7 +619,7 @@
 
     .env-name {
       font-family: var(--font-serif);
-      font-size: clamp(1.16rem, 1.9vw, 1.46rem);
+      font-size: clamp(1.16rem, 1.9vw, 1.44rem);
       font-weight: 600;
       color: var(--brown-deep);
       line-height: 1.16;
@@ -573,13 +627,16 @@
       position: relative;
       z-index: 2;
     }
+    .env-name.is-long-name {
+      font-size: clamp(1.04rem, 1.75vw, 1.38rem);
+    }
 
     .env-status-pill {
-      margin-top: 8px;
+      margin-top: 7px;
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       color: var(--brown-muted);
       background: rgba(255, 253, 248, 0.88);
       border: 1px solid rgba(194, 148, 75, 0.24);
@@ -603,14 +660,9 @@
       transform: translate3d(0, -10px, 0);
       opacity: 1;
     }
-    .box-envelope:hover .mini-wax {
-      transform: translate3d(-50%, 0, 0) scale(1.12);
-    }
-    .box-envelope:hover .env-sprig-mini {
-      transform: scale(1.08) rotate(-3deg);
-    }
+    .box-envelope:hover .mini-wax { transform: translate3d(-50%, 0, 0) scale(1.12); }
+    .box-envelope:hover .env-sprig-mini { transform: scale(1.08) rotate(-3deg); }
 
-    /* Smooth pull-out animation on click/tap */
     .box-envelope.is-pulling-out {
       transform: translate3d(0, -64px, 0) rotate(3.2deg) scale(1.08) !important;
       opacity: 0;
@@ -618,12 +670,13 @@
       transition: transform 0.36s var(--ease-paper), opacity 0.32s ease !important;
     }
 
+    /* Engraved Brass Box Front Plaque */
     .box-front-plaque {
       margin-top: 16px;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 12px;
       font-family: var(--font-serif);
       font-size: 0.9rem;
       letter-spacing: 0.14em;
@@ -631,18 +684,19 @@
       color: #8F672B;
     }
     .plaque-badge {
-      padding: 4px 16px;
+      padding: 5px 18px;
       border-radius: 6px;
-      background: linear-gradient(135deg, #FBF4E4, #EAD4AA);
-      border: 1px solid rgba(176, 126, 54, 0.55);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 2px 5px rgba(78, 56, 42, 0.08);
+      background: linear-gradient(135deg, #FCF5E4 0%, #ECD7AE 55%, #E3C794 100%);
+      border: 1px solid rgba(176, 126, 54, 0.58);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.78), 0 2px 6px rgba(78, 56, 42, 0.1);
       font-weight: 600;
-      font-size: 0.72rem;
+      font-size: 0.73rem;
+      color: #74501D;
     }
 
     .home-footer {
       text-align: center;
-      margin-top: 12px;
+      margin-top: 14px;
       font-family: var(--font-script);
       font-size: 1.32rem;
       color: var(--brown-muted);
@@ -718,6 +772,18 @@
       pointer-events: none;
     }
 
+    /* Subtle folded stationery paper crease */
+    .sealed-letter::after {
+      content: "";
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      top: 50%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(130, 102, 74, 0.08) 20%, rgba(130, 102, 74, 0.08) 80%, transparent);
+      pointer-events: none;
+    }
+
     .sealed-top-flap {
       position: absolute;
       top: 0;
@@ -726,11 +792,7 @@
       height: 76px;
       pointer-events: none;
     }
-    .sealed-top-flap svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
+    .sealed-top-flap svg { width: 100%; height: 100%; display: block; }
 
     .ny-postmark {
       position: absolute;
@@ -739,14 +801,14 @@
       width: 68px;
       height: 68px;
       border-radius: 50%;
-      border: 1.5px dashed rgba(194, 148, 75, 0.6);
+      border: 1.5px dashed rgba(194, 148, 75, 0.62);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       transform: rotate(12deg);
       color: var(--gold);
-      background: rgba(255, 253, 248, 0.72);
+      background: rgba(255, 253, 248, 0.74);
       pointer-events: none;
     }
     .ny-postmark span {
@@ -851,6 +913,7 @@
       padding: 6px;
       background: transparent;
       border-radius: 20px;
+      z-index: 2;
     }
 
     .wax-seal-disc {
@@ -879,7 +942,7 @@
     }
 
     .wax-seal-btn:hover .wax-seal-disc { transform: scale(1.08) rotate(-3deg); }
-    .wax-seal-btn:active .wax-seal-disc { transform: scale(0.98); }
+    .wax-seal-btn:active .wax-seal-disc { transform: scale(0.95); }
 
     .wax-seal-monogram {
       position: absolute;
@@ -894,7 +957,7 @@
     }
     .wax-seal-monogram strong {
       font-family: var(--font-serif);
-      font-size: 1.32rem;
+      font-size: 1.28rem;
       font-weight: 700;
       letter-spacing: 0.04em;
       line-height: 1;
@@ -951,26 +1014,14 @@
 
     .inside-card.is-journal { max-width: 680px; }
 
-    .inside-card.is-revealing {
-      animation: pageReveal 0.48s var(--ease-paper) both;
-    }
+    .inside-card.is-revealing { animation: pageReveal 0.48s var(--ease-paper) both; }
     @keyframes pageReveal {
       from { opacity: 0; transform: translate3d(0, 16px, 0) scale(0.985); }
       to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
     }
 
-    .inside-header {
-      text-align: center;
-      margin-bottom: 10px;
-    }
-
-    .inside-top-sprig {
-      width: 62px;
-      height: 62px;
-      margin: 0 auto 8px;
-      opacity: 0.95;
-    }
-
+    .inside-header { text-align: center; margin-bottom: 10px; }
+    .inside-top-sprig { width: 62px; height: 62px; margin: 0 auto 8px; opacity: 0.95; }
     .inside-ny-tag {
       display: inline-block;
       font-size: 0.68rem;
@@ -1043,6 +1094,36 @@
       line-height: 1.5;
     }
 
+    /* Calligraphic Hindi Poetic Stanza Card */
+    .poem-card {
+      position: relative;
+      margin: 24px 0 22px;
+      padding: 20px 24px;
+      background: linear-gradient(135deg, rgba(250, 243, 230, 0.92), rgba(255, 253, 248, 0.82));
+      border: 1px solid rgba(194, 148, 75, 0.34);
+      border-left: 3px solid var(--gold);
+      border-radius: 4px 12px 12px 4px;
+      text-align: center;
+    }
+    .poem-ornament {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--gold);
+      letter-spacing: 0.3em;
+      margin-bottom: 8px;
+      opacity: 0.85;
+    }
+    .poem-line {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(1.16rem, 2.4vw, 1.32rem);
+      color: var(--brown-deep);
+      line-height: 1.65;
+      margin-bottom: 4px !important;
+    }
+    .poem-line:last-child { margin-bottom: 0 !important; }
+
     .letter-closing {
       font-family: var(--font-serif);
       font-style: italic;
@@ -1074,21 +1155,9 @@
       color: var(--gold);
       opacity: 0.9;
     }
-    .gurpreet-motifs svg {
-      width: 19px;
-      height: 19px;
-      flex-shrink: 0;
-    }
-    .gurpreet-ps-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .ps-tiny-flower {
-      width: 28px;
-      height: 28px;
-      flex-shrink: 0;
-    }
+    .gurpreet-motifs svg { width: 19px; height: 19px; flex-shrink: 0; }
+    .gurpreet-ps-row { display: flex; align-items: center; gap: 10px; }
+    .ps-tiny-flower { width: 28px; height: 28px; flex-shrink: 0; }
     .gurpreet-ps-text {
       font-family: var(--font-script);
       font-size: 1.42rem;
@@ -1217,11 +1286,7 @@
       margin-bottom: 14px;
     }
 
-    .pin-actions {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-    }
+    .pin-actions { display: flex; gap: 10px; justify-content: center; }
     .pin-actions > button { flex: 1; }
 
     /* Save Studio Sheet */
@@ -1348,15 +1413,8 @@
       display: block;
     }
 
-    .save-sheet-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .save-sheet-actions > button {
-      flex: 1 1 150px;
-      min-height: 44px;
-    }
+    .save-sheet-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .save-sheet-actions > button { flex: 1 1 150px; min-height: 44px; }
 
     .save-hint {
       text-align: center;
@@ -1386,19 +1444,14 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .toast.is-visible {
-      opacity: 1;
-      transform: translate3d(-50%, 0, 0);
-    }
+    .toast.is-visible { opacity: 1; transform: translate3d(-50%, 0, 0); }
 
     /* =====================================================================
        RESPONSIVE BREAKPOINTS
        ===================================================================== */
     @media (max-width: 860px) {
-      .box-3d {
-        transform: perspective(1400px) rotateX(11deg) rotateZ(-2.8deg);
-      }
-      .box-envelopes-grid {
+      .box-3d { transform: perspective(1400px) rotateX(9deg) rotateZ(-2.2deg); }
+      .box-envelopes-grid, .box-lower-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 14px;
       }
@@ -1408,30 +1461,26 @@
     @media (max-width: 580px) {
       .view { padding: 18px 12px calc(32px + env(safe-area-inset-bottom, 0px)); }
       .box-scene { padding: 8px 4px 28px; }
-      .box-3d {
-        transform: perspective(1200px) rotateX(6deg) rotateZ(-1.5deg);
-      }
+      .box-3d { transform: perspective(1200px) rotateX(4deg) rotateZ(-1deg); }
       .box-outer { padding: 14px 12px 18px; border-radius: 18px; }
       .box-tray { padding: 16px 12px 18px; }
-      .box-envelopes-grid {
+      .box-envelopes-grid, .box-lower-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 10px;
       }
-      .box-envelope {
-        min-height: 164px;
-        padding: 44px 8px 14px;
-      }
-      .box-envelope:hover {
-        transform: translate3d(0, -10px, 0) scale(1.02);
-      }
-      .env-name { font-size: 1.04rem; }
-      .env-sprig-mini { width: 34px; height: 34px; margin-top: 14px; }
+      .box-envelope { min-height: 158px; padding: 42px 8px 14px; }
+      .box-envelope:hover { transform: translate3d(0, -10px, 0) scale(1.02); }
+      .env-name { font-size: 1.05rem; }
+      .env-name.is-long-name { font-size: clamp(0.84rem, 3.2vw, 1.02rem); }
+      .env-sprig-mini { width: 34px; height: 34px; margin-top: 12px; }
       .scene-floral { opacity: 0.45; width: 72px; }
+      .box-silk-ribbon { display: none; }
       .sealed-letter { padding: 58px 20px 36px; }
       .ny-postmark { width: 54px; height: 54px; top: 18px; right: 18px; }
       .ny-postmark strong { font-size: 0.88rem; }
       .sealed-to-name { font-size: clamp(1.48rem, 6.2vw, 2.2rem); }
       .inside-card { padding: 28px 18px; }
+      .poem-card { padding: 16px 14px; }
       .corner-botanical { width: 50px; height: 50px; }
       .card-topbar { justify-content: center; }
       .card-topbar-actions { width: 100%; justify-content: center; }
@@ -1442,9 +1491,9 @@
       .preview-frame img { max-height: 290px; }
     }
 
-    @media (max-width: 390px) {
-      .box-envelopes-grid { grid-template-columns: 1fr; }
-      .env-name { font-size: 1.24rem; }
+    @media (max-width: 375px) {
+      .box-envelopes-grid, .box-lower-grid { grid-template-columns: 1fr; }
+      .env-name, .env-name.is-long-name { font-size: 1.24rem; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1473,7 +1522,7 @@
   <!-- On-Demand Celebration Burst Canvas (Runs Only 1.5s When Wax Seal Breaks) -->
   <canvas id="burstCanvas" aria-hidden="true"></canvas>
 
-  <!-- ================= HOME VIEW: DIAGONAL 3D KEEPSAKE BOX ================= -->
+  <!-- ================= HOME VIEW: HEIRLOOM DIAGONAL 3D KEEPSAKE BOX ================= -->
   <main id="homeView" class="view home-view is-entering" aria-label="New Year 2027 friendship keepsake box">
     <header class="home-header">
       <div class="ny-pill">
@@ -1482,7 +1531,7 @@
         <span class="ny-star" aria-hidden="true">✦</span>
       </div>
       <h1 class="home-title">A Little Something for My Favourite People</h1>
-      <p class="home-sub">Six sealed letters, wrapped in paper &amp; warmth for the year ahead.</p>
+      <p class="home-sub">Eight sealed letters, wrapped in paper &amp; warmth for the year ahead.</p>
       <p class="home-hint">Hover an envelope to lift it · Tap yours to pull it out &amp; unseal with your code</p>
     </header>
 
@@ -1507,6 +1556,11 @@
 
       <div id="box3d" class="box-3d">
         <div class="box-outer">
+          <div class="brass-corner bc-tl" aria-hidden="true"></div>
+          <div class="brass-corner bc-tr" aria-hidden="true"></div>
+          <div class="brass-corner bc-bl" aria-hidden="true"></div>
+          <div class="brass-corner bc-br" aria-hidden="true"></div>
+          <div class="box-silk-ribbon" aria-hidden="true"></div>
           <div class="box-corner-ribbon" aria-hidden="true"></div>
 
           <div class="box-tray">
@@ -1514,7 +1568,14 @@
               <strong>Keepsake Stationery Box</strong>
             </div>
 
+            <!-- Upper 6 Envelopes (2 rows x 3) -->
             <div id="envelopeGrid" class="box-envelopes-grid" role="list"></div>
+
+            <!-- Subtle Chest Partition -->
+            <div class="tray-partition" aria-hidden="true"><span>✦</span></div>
+
+            <!-- Lower 2 Centered Envelopes (Mahima & Veenus) -->
+            <div id="lowerEnvelopeGrid" class="box-lower-grid" role="list"></div>
           </div>
 
           <div class="box-front-plaque" aria-hidden="true">
@@ -1751,7 +1812,7 @@
       }
 
       // =========================================================================
-      // 2. ENCRYPTED RECIPIENT DATA (ZERO PLAINTEXT LETTERS OR PINS IN SOURCE)
+      // 2. ENCRYPTED RECIPIENT DATA (8 LETTERS — ZERO PLAINTEXT IN SOURCE)
       // =========================================================================
       const RECIPIENTS = [
       {
@@ -1770,10 +1831,11 @@
             "envTint": "#F7E7E4",
             "accent": "#D4847F",
             "botanical": "twinTulips",
+            "slot": "main",
             "isJournal": false,
             "showGurpreetMotifs": false,
             "pinHash": "a6d04515d79811f7bd2abe95de44bfc12e48682ac8d46ccd33386f0b61c6a5f1",
-            "encryptedLetter": "lKrkQ1APV7zrNX1B9iWpC/OHfQc2JSzxtgdnIlFfltJMrzCCM0JoU6POonbaJYXrUiJl9RXXJIKu4WmP10epRQ0AbkzVu0LsK5tDK7xWF138Wxn5d0ZxumBf5Feea0aDeQXrt/ykubSLD2mvymXjtxMt+5LgrqETjphDxdvXy6wjqTnOD0lnKVEr5nc9CUaKMBe9Qh4YgeqJXBDsjKEZoYjnEMDIiZdExY/+goP8M1Jzghqg7LONCmOIEHVl6A/t2zT/4HLr/sAQlTOCOG3okpIcQOGFuY7zMoEgVIrciSquTX4qbioQI1iX1tdkRe0Sku8SoY1NzDoI1MW4mzKsNg/JVOSQYU2fjc7QvKzhDMRxTYyByB8TI4eO23NA/0VU+YLBY5pdPAy2pcjSvCIkY1BlypoC488+WINojyG4JvIOWXfVCTF/d/iXI4tEjgram6YP1r+fepjkOKrcEdsrNfZUxBCS+s3jUSAmCHrJZnrdLvJfxhZoteV1cMAQ43A8exlALCEN0zIzGcliB9SNCjYBF9/A4hfJT/pJriLJ7YEn+Kg6IHUFtMcCQeZ8Ha099M7LQMHhOZ+NiHvImulAeThkDhzlvf2xbufu9xMBNcqMerUXL9kWFSFgE7wAnO9jOu+vB/XbTqIit0lUfv9WhRSX3arTVQs9/oD2Ms6eWRCu+Cy/Ro4N3QNhMhUVf/Tgz6hg7Wsv+HqPNC5xrsG4sxmeRDEKZymOu05PFBQxLlbZ2sJvO9SBqSfAoJ6uU7mxZgeEjs38rNNuODSorWUxZaGaJQZPj3XC/X5FoTxZ08tCRr3jPDFjwop3YtMp0idfqr+EWt6+4lGZRgL9GvmV400iYPsYUHpD+W4atasCe1f2D0F3ab1psIJ/wG8qmC8deJuRN8j1AiFXyuibDFGeBlRpL3+7cukNez45OCY4y8YScMTOxHFCVw8x2lYwhgTYBXJ0v805q97/i77R7oMUOGOozfWAjIEWCKBhZBmVfhKOnOBE7qgChlHmGGwHslBTq0LuxDZ4VYmGNs6BzYRX35lhZINJX7zVjePigqNgysHSYjK1+qLIT4xC8vpbHP1VV3Nm8CvVcOPpKAPAbbc1dwg+ogy+EPGjw5wU2Q9MlWmTWB5CFV5vlQWD7on5EXfCeBvCXhYrPN1mCGp9sRFuIwTmVpaNNxF7Sno9wI0BT2HpX0y8LFPIIibK1a4CD5GFOkIdZQPaerqwtRuYS5pVqHk3Qrdaap761Je00J3QDGtq2vFSCo0oa2pAAm+tI/hBUosoA7DNu0Dn0qqCb25JhrVJ7DXM7b43PmBSfqFWefFVZmRtC7ElsMwhtu/FJuc7m3APuRVabgpU+b5Ag4CakxQo8sTEOxmgu+UhC1xaykQJc5kG6g3pZz1FAQm5Ziytj0f5GfrddIAKHSz5qTWzeihef73MK7mO3VJUB5a/91t9yx9m6ILKtHQ4yzJ+V5k8P7ZeR9ds5uDhssjBup6HPR6Qf+Dp/uODTU7Dl/kyan5HDJl4MNelDO3RDIVrmGOu2/JlynnaipFHl30kilcv4gOnREZ1h090bh0uGlwjFQx3H64PR65co/ci20WDH/oH3lniUPy9DRYL8KV52Ku65LrXUTKUXP8d+LzrgDYKyeoKZh8F9lSpKoI5J26HSSownPCumbcw+LyVaP30tIdYjb0iZgojvSGVXsIgA3plIilme62FAlXgREHhfx8L7Hurca5lMsQciVlzHRzoWxJeClt8HFFWZMys8HB7bvIJqpX5Jii6NHa0IWEkznF0Jwg4UylKhQTqlP/QwS/QMTNEw9feM22nbHBQYwUWqpNyuD2LoMD0EZ+A5zlgOY70gm+ku5vqd+DxmnQKQHyzAc6KdbOpzkxFNrhx+Lgs8CeP0WkGnplr4eC2JZdAkOu9so3vOzaeDZDTJvyYSZ+IxnsVWGQ9HWBd3V6QGF+x8QTKDORtLynDj9sUb3nP2D5x3QIUk5J1kRUfdCE="
+            "encryptedLetter": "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"
       },
       {
             "id": "anushka",
@@ -1787,10 +1849,11 @@
             "envTint": "#F7F0DE",
             "accent": "#C99A4E",
             "botanical": "chamomile",
+            "slot": "main",
             "isJournal": false,
             "showGurpreetMotifs": false,
             "pinHash": "86dc78530c3c1b74b4fc094405a7fffac53140ee5e924bba4bd8983f88fcf4ff",
-            "encryptedLetter": "BS1jfcWHdt1qh8JtidVkvX3gpiHdj/F76RntrMc8ourCbTyKNX1b7rtIcGjwv2pXCCEusuAmsAHfv/Y7kaLBSitsofuHq7S9ym49khYkWWf2Ytf8y2jQ3ag2Gu5/mp7iJj8jvHICRc4qLgY2SNamDYDVVwNgcKE/KOj6l8Xr8fb8NuBz9bdb0JJVDExuOIripnCEKkl4Fh6HqRXbWbJGU+cqHi63VgR6rWJVgceOR0OspVxgtqilQiHwwtw1quG4ck32wP/pCOObfLMU7/gTLB6QnA4TOFkvFB11qiu55y0qRxIXujc2LKm22KJtyVltcgcKnvDAPPDwJRsP6lMcH+JJUgS8IwY2hPePje7/HnqMiOv1vn2dw0pMQaJ10DwiNT33G/QUbhNywGObvoxzWcuzhuuHnhP0Cw8MXonM+niWT2VKRL+3DG1H/6g/QBx7/U/IDBNfy/NpMf7yP96e8VP3yfZhMFwOFjbOSOQqni14iO21qM1EjaQgUr7i5nWdtIlN+rAGYGCyMJ43uH4wS38weKjIW/uDCSmwUwxOdFQBvwII82veQT/H4NhN8uCMYL+H6RFNi6AINWWarfZPVwh5fYmoUW+2dGZr04Nho1UHxYfVu3/zCxBkFRrZGqRPhDEfotGTDnNpX8dk06YtHKHcaL5L87QSW4P1P3mIxDynM8YdFY8uvlqwOoOwQQHMCP3kfWgrjwTVRq6RCFqkM5pQ3MeM2KdnaJgQ95Ju+UTq1Slfs3w7+wLcKiZ657YGqDbLkrHsllnWPdkMZjv0D2GDlMeex5OoV8YtHJY48VafLK8wWa6NefJOlmFATb5m3DbsCqP910C4QcnAaMkJdSn5gkK5ZwkA1+oEDsttrd05OctmvHUeQDX7JjFmcx8l4lqXTOFd02WjQ0PwRMenWVXf8Cd/E5nCV2iRkXXJCQPkX78U5p8cc/hoFiS7qRdYpUffL7lg5eUAyZjbnMKaOu3duQSzvzvSCgjmE8PC3DitcEQEjOaZ4Nuw3WXNrK0p8gWvAInKLQ4D0NWRJHyefTf1fgr8TW5vP/epSNwg04g2t4NshQ3G0xWS22tHCPoZlmlrbciUPtuhNmA9J1y3ryYjJWlz+d6Pavswqc9AOY+AB0gDfXtkU+SYx00dyk1MrnmYR/sp1ie6cCUsIloKcOxgqMzh+2Slpv+51zwBW1IUcXWzxRBcEGYaHpl3RFg/YeRSs96LlGnTAiakxlLGAYq2uqzqfampiXt3JcPrHgNuc6xypNEMS6NC/EENVy3izo+bX1u9n382acCesYc5uKstAySOKNNk91b7uQqAycrQOTwR0pDB3/pDqKar4XKiChsfXNGoMU1VLOvsSX7f+4AjWyjbCGkKuSDIF3mlcci9RUbKmZXTkFKABqSrLYQ1+ewtq23WgqxN1p7wGKJq46rhfFYAH3EBmPTHAm74k55TQzYckNOcCSzr+K8vne09odfDy0YB31MeTPuGr+uiys4J43/wi9hz+y2bHXvSAWILt0stQO6/SdGMgGB22nURfGXJydzDjuTc4slKHr8QiUjahq+I+UZ2GOg+nF9u7BK9i1M2TDbM1EjsDMl+CC4vzIW86ShTS86JbDu19fTFkzK9vsTLYpHdyyW+pMYpHmeYsBQf+QzH/qbzHBy9da0ahNFbrR5KCSLtTFSJ/B3//8juN56tcpNLuYbkabI9HHfNpvsck2Pr4pwRB6gM7F97eHsbJGQDfsqJkLNWWh5DFQZXpXxCX0wRd1jTCi/K/ODn6jS1Lyer6WeAqhxphvVVTlzk6M78XDKxvXxbYzYBtW4WfAfOMt9iA9slQJYY+QGtAsyP7xLrBrFD1IkpkjSZbg=="
+            "encryptedLetter": "BS1jfcWHdt1qh8JtidVkvX3gpiHdj/F76RntrMc8ourCbTyKNX1b7rtIcGjwv2pXCCEusuAmsAHfv/Y7kaLBSitsofuHq7S9ym49khYkWWf2Ytf8y2jQ3ag2Gu5/mp7iJj8jvHICRc4qLgY2SNamDYDVVwNgcKE/KOj6l8Xr8fb8NuBz9bdb0JJVDExuOIripnCEKkl4Fh6HqRXbWbJGU+cqHi63VgR6rWJVgceOR0OspVxgtqilQiHwwtw1quG4ck32wP/pCOObfLMU7/gTLB6QnA4TOFkvFB11qiu55y0qRxIXujc2LKm22KJtyVltcgcKnvDAPPDwJRsP6lMcH+JJUgS8IwY2hPePje7/HnqMiOv1vn2dw0pMQaJ10DwiNT33G/QUbhNywGObvoxzWcuzhuuHnhP0Cw8MXonM+niWT2VKRL+3DG1H/6g/QBx7/U/IDBNfy/NpMf7yP96e8VP3yfZhMFwOFjbOSOQqni14iO21qM1EjaQgUr7i5nWdtIlN+rAGYGCyMJ43uH4wS38weKjIW/uDCSmwUwxOdFQBvwII82veQT/H4NhN8uCMYL+H6RFNi6AINWWarfZPVwh5fYmoUW+2dGZr04Nho1UHxYfVu3/zCxBkFRrZGqRPhDEfotGTDnNpX8dk06YtHKHcaL5L87QSW4P1P3mIxDynM8YdFY8uvlqwOoOwQQHMCP3kfWgrjwTVRq6RCFqkM5pQ3MeM2KdnaJgQ95Ju+UTq1Slfs3w7+wLcKiZ657YGqDbLkrHsllnWPdkMZjv0D2GDlMeex5OoV8YtHJY48VafLK8wWa6NefJOlmFATb5m3DbsCqP910C4QcnAaMkJdSn5gkK5ZwkA1+oEDsttrd05OctmvHUeQDX7JjFmcx8l4lqXTOFd02WjQ0PwRMenWVXf8Cd/E5nCV2iRkXXJCQPkX78U5p8cc/hoFiS7qRdYpUffL7lg5eUAyZjbnMKaOu3duQSzvzvSCgjmE8PC3DitcEQEjOaZ4Nuw3WXNrK0p8gWvAInKLQ4D0NWRJHyefTf1fgr8TW5vP/epSNwg04g2t4NshQ3G0xWS22tHCPoZlmlrbciUPtuhNmA9J1y3ryYjJWlz+d6Pavswqc9AOY+AB0gDfXtkU+SYx00dyk1MrnmYR/sp1ie6cCUsIloKcOxgqMzh+2Slpv+51zwBW1IUcXWzxRBcEGYaHpl3RFg/YeRSs96LlGnTAiakxlLGAYq2uqzqfampiXt3JcPrHgNuc6xypNEMS6NC/EENVy3izo+bX1u9n382acCesYc5uKstAySOKNNk91b7uQqAycrQOTwR0pDB3/pDqKar4XKiChsfXNGoMU1VLOvsSX7f+4AjWyjbCGkKuSDIF3mlcci9RUbKmZXTkFKABqSrLYQ1+ewtq23WgqxN1p7wGKJq46rhfFYAH3EBmPTHAm74k55TQzYckNOcCSzr+K8vne09odfDy0YB31MeTPuGr+uiys4J43/wi9hz+y2bHXvSAWILt0stQO6/SdGMgGB22nURfGXJydzDjuTc4slKHr8QiUjahq+I+UZ2GOg+nF9u7BK9i1M2TDbM1EjsDMl+CC4vzIW86ShTS86JbDu19fTFkzK9vsTLYpHdyyW+pMYpHmeYsBQf+QzH/qbzHBy9da0ahNFbvh1AF2m5RQPfsnm87NT4ZLmmYpEo/q/3OfB0Dg6IM1vR1mX8rNtIW/pAd/+IKn0KL3cffI+RhrNZSQlSUBlNvHxfXkwUbw7VRSTL7LKipHW0IWax9TvM40w2z/N1UFP4qsLkUkmtoWk3bCoN4SJIcnyNZd4rAuUlS51O9xmjed6V4HyuSqQC1IllvjmGe1KRxPtiWahvu2HBqQ=="
       },
       {
             "id": "manasvi",
@@ -1804,10 +1867,11 @@
             "envTint": "#F8E5E8",
             "accent": "#D17E8B",
             "botanical": "roseBud",
+            "slot": "main",
             "isJournal": false,
             "showGurpreetMotifs": false,
             "pinHash": "3770aaa5a9af21829fe0d6c2035342769a0d0a49835eced4fdebfb135aba7620",
-            "encryptedLetter": "PKhizp8pyPB9tDR9WkjkQVuIfGwaQfDPBqhBFMVwtUjxAmjRYYAtWU8cEwQ4Forld6Taox5SZOyt1Ym8SMz0iXh5OmFtOFjdZKhzVXTKkYd+Y36KPfHgXsQNvYQV5cGoIFqRB7l21PI3trQQkyqQVO5n6a4k00z1S4OPXf5Bri+SBPIlwVMyUOmjfnvAlHP2s8DnMvPTxJxgonI1oTwBAKz5c0Dz6G85WEyVe6gTSMjWshtfBVX2qKdV+J3gMYGeRGXUenMyQMsJDyPQiCv4QswIf7TuWVhNMb3jXwIXGHJb2zSlEiwfFVde/330zaps26sBBGxPAvDv2QX2rVN3mMGEr/T90Hr0n5r+jI4uXVe4cDBAt2bkpTengHRolRkGZCdca7G8Tc3KVO75AB6fiV1z7VS+DTgrXDHujEtJQBxuYDwF4TZ5XCKIF/pAhIiofAoDVFfSlnYk5HRgpT75NWu9oFu98EtW32XSpf52QVbG7fSSpM6+YUr4LBUllbm9P9wWxa7i2s324zRQjFCZQxpVhC3sVb5Mxo23c+65FtnDiImgaEcF2pjjcb3AYgstQ9GyXRaHHS43oO6o2JmDqEPLPOPFiXTs/xC4afOVXJ911B5HlM/5tJG6yqAnEZLGtqP70upQdjqtimcexONNDOZqhnPphuAk3OiuH8z8qKOBNwcijDlyYVC+IbgAvRLrAHsITAwOoCVzmnqPj2hy7Hg970nfbqpstnIkub3jnsdQj9qFqUIe+8dcvHfqMDTi0U4YlxAdBOFeRHqH1Q40HiSopY2+RDb0sU0oDsn+z+Vsc8SMlBofToXMRxEX4E2iN3AM1CJZzc3cfKuU54kJIoZPV09FXEXtk+Yuy+Ydema51/BXJ3EFEOlt3Ivgjs98gzjAcWJFA5p+Q27YvXQ7bO+SYlK+KSUS+aHZuNSyJe/GOhOP4qszosDW7/tl7cE5iLewX900dsF2Tcqxg8Mp1qzA+ZPUxoLQv9qSfF3MQiyH2aHyHPA47hk4WgGbUFghNTMMLQktaNl8prjFIlw+pvq3x6eg8QoRSQRWbSxQZ5FQg1pYhHspOrdq8Dg2FNzr0nfm3+svvWr+xAly9G/6eophyYDfUGOjejVVDIycIUlMD/Ynqlw96a01Usu6twXWS6PN6dz7TlKD9td0ojRSWWuWaOP2UKASJRT9Hr0e2wUm3gFFA2kd9c+yf47Ri4XA+sIg1tr4W5WgVWotYENXrcBOPKRT0olykR3lm8qpCgSC0/gEhsXLmiu8P36WEkGiPOOIlGML5DMFTClrKvNyRLwA4lk4zz5KIrfe55YN5x+KIzUWnK+q2+0ROptWBB4B9xuk2rsseyz+dsvIp/DcyVA53sNGpp1ZBxuj6KMZTymBpEvbkagkZQXuwaN3XwBytLbaEzmtxVVMHL6bk8YddTdP2I6lh3hf/utaNLpn4RQz8zPEJeWpIeFtkuaXI6XphY30GwaR+vfLbUwFuauYaIb8uYc0DMZzm+yVgyRCVCGSuVHaUjwmVAzQ8UB4KI2G1NVjGoDmLwC8WIAkAn8WdeLZxqvH229NNGaecZ3t2uMkZzKAOeAoq3BN1Vp5iPc3IFDdDghS/G3zzB45TGV+vF6+rhQJtOywYNrLybO40s15TufndMp2bzxUWJJolbJJyNoHKEipnCK9zRsbds7DajFBYzJAoXZbsUE1WaUAsp9IpnF0YDB3sRbgEEIIXE4/ooPw"
+            "encryptedLetter": "PKhizp8pyPB9tDR9WkjkQVuIfGwaQfDPBqhBFMVwtUjxAmjRYYAtWU8cEwQ4Forld6Taox5SZOyt1Ym8SMz0iXh5OmFtOFjdZKhzVXTKkYd+Y36KPfHgXsQNvYQV5cGoIFqRB7l21PI3trQQkyqQVO5n6a4k00z1S4OPXf5Bri+SBPIlwVMyUOmjfnvAlHP2s8DnMvPTxJxgonI1oTwBAKz5c0Dz6G85WEyVe6gTSMjWshtfBVX2qKdV+J3gMYGeRGXUenMyQMsJDyPQiCv4QswIf7TuWVhNMb3jXwIXGHJb2zSlEiwfFVde/330zaps26sBBGxPAvDv2QX2rVN3mMGEr/T90Hr0n5r+jI4uXVe4cDBAt2bkpTengHRolRkGZCdca7G8Tc3KVO75AB6fiV1z7VS+DTgrXDHujEtJQBxuYDwF4TZ5XCKIF/pAhIiofAoDVFfSlnYk5HRgpT75NWu9oFu98EtW32XSpf52QVbG7fSSpM6+YUr4LBUllbm9P9wWxa7i2s324zRQjFCZQxpVhC3sVb5Mxo23c+65FtnDiImgaEcF2pjjcb3AYgstQ9GyXRaHHS43oO6o2JmDqEPLPOPFiXTs/xC4afOVXJ911B5HlM/5tJG6yqAnEZLGtqP70upQdjqtimcexONNDOZqhnPphuAk3OiuH8z8qKOBNwcijDlyYVC+IbgAvRLrAHsITAwOoCVzmnqPj2hy7Hg970nfbqpstnIkub3jnsdQj9qFqUIe+8dcvHfqMDTi0U4YlxAdBOFeRHqH1Q40HiSopY2+RDb0sU0oDsn+z+Vsc8SMlBofToXMRxEX4E2iN3AM1CJZzc3cfKuU54kJIoZPV09FXEXtk+Yuy+Ydema51/BXJ3EFEOlt3Ivgjs98gzjAcWJFA5p+Q27YvXQ7bO+SYlK+KSUS+aHZuNSyJe/GOhOP4qszosDW7/tl7cE5iLewX900dsF2Tcqxg8Mp1qzA+ZPUxoLQv9qSfF3MQiyH2aHyHPA47hk4WgGbUFghNTMMLQktaNl8prjFIlw+pvq3x6eg8QoRSQRWbSxQZ5FQg1pYhHspOrdq8Dg2FNzr0nfm3+svvWr+xAly9G/6eophyYDfUGOjejVVDIycIUlMD/Ynqlw96a01Usu6twXWS6PN6dz7TlKD9td0ojRSWWuWaOP2UKASJRT9Hr0e2wUm3gFFA2kd9c+yf47Ri4XA+sIg1tr4W5WgVWotYENXrcBOPKRT0olykR3lm8qpCgSC0/gEhsXLmiu8P36WEkGiPOOIlGML5DMFTClrKvNyRLwA4lk4zz5KIrfe55YN5x+KIzUWnK+q2+0ROptWBB4B9xuk2rsseyz+dsvIp/DcyVA53sNGpp1ZBxuj6KMZTymBpEvbkagkZQXuwaN3XwBytLbaEzmtxVVMHL6bk8YddTdP2I6lh3hf/utaNLpn4RQz8zPEJeWpIeFtkuaXI6XphY30GwaR+vfLbUwFuauYaIb8uYc0DMZzm+yVgyRCVCGSuVHaUjwmVAzQ8UB4KI2G1NVjGoDmLwC8WIAkAn8WdeLZxqvH229NNGaecZ3t2uMkdDGKJ6t8oicbmz46m+shc3fWHgoxu0TgnFxwXhw7Kf5z6wcU+6rpPIrLTVxe0sZ5VL+ue8EhaCpVVskrwu0AzvoZJ1TrkDqztgcHY6LMdj0VL2xO2jUMsAg0Z6ULuclGvn8Pcip431OsBQMIXAITr5zlF+qDqNnbOLAprv2E"
       },
       {
             "id": "gaurang",
@@ -1821,10 +1885,11 @@
             "envTint": "#E9EFE3",
             "accent": "#76946B",
             "botanical": "olive",
+            "slot": "main",
             "isJournal": false,
             "showGurpreetMotifs": false,
             "pinHash": "47b663289b28dcc775c08da26c43cdffb796ca656180a5984385ccd8beaa07bd",
-            "encryptedLetter": "KU7ddyPlTGR6yk7mebAQ3zg3Xkmc9X1ZCRUYGZzuiBKAlI7QUsmOBFX3Nwtg6yi2s/G28cSHZsoiYOMkmp75DS1eVlvNaowUgDvOzeP6lZhq5MgOgIOwm6eYSqaZv5IfxaUq2lYsJwn0zd1IYbHzJg0vXlMhlP154RE/ecxC9IU3UYwLTbrq09ZwvtxGqi9ouIkqyzkZyFFKnrDI0xpWqFDLPrVFiuycUNN40ncsTMYMHqjEwvhICgD6ZwUg1MH5UhjXfSHANH44gfPAbauP+Jegw0PWi6M+A8M+ZE2cuiuDHGIPOm9CrHFOFu8MaDXsSSgYQ5Lioyadh6YYXtIXuyhmitiKJkk3LRycTJ+mJn8UPjYpnKuc/IBpJZurcO+y4LdKYcu7TGiYqI+El2zne9Fnu4Z6u3OFH0PLHfQtD5HcoG+BYKrj/XWg6LlEIiQC9d92jUtCqtYANYmULsSPn8+R+bohPOUaBuYOzpB4GJ0Re6m07NYQyv2MaHm5fTmVv9NwPawGdDhiLNinM1Id/2Kpx87T7AoFd06p/XuYk3GJDx18OkT2QLx2G20MtRBOmxWF2OpOfb2MzOURBHy8Ud82ek41t7PkYmzsCsLNHWqVXTZaCwhrR6J4F3b7Qiek0y2B9ZW2LAern9wOnP9+M0QrSk0ybdz3OO56FtdoSbfzUxzKqaug6+gloS06W0gLd1W2DL5cQ03B0P6m4eB6pPeXAjtYnH1wvkecmi/KSuOCS0sNTowZ7TtWyaUR9epd38Qzwh9AuRt3eyZUiWiRajrfeVQBjqVo0jpfLIeW7b/aX4Uf1KoE9mBOqeCchf2gViRADw/o5CbSJ5VtpUvHpzrDbq5ArIN0O5dLErxsKbFQ2mLvOcrHZlV5ux+P/XvZqlplQg3U0+kufoKMxA1lzd1av6o23elTk71ctPenqHd0yq9a+AFzflL9xLYnzvHLIO+GOaaIC5Fd6V35lDoKKD3w00GuJsjcNQSxXuFFl62lla784CYFk3fqtk4QEqW5LIImYuV23sBYOC7w0wFmsVwhQEdhjbwPpnx/F5BoRHf9S9fPlmZG0/tMx5SxDU/iKhQ4OzK1oXY5Bzrwsytm3m1bA8+51Dgeu5UGvUhS7UmEOPXkWO2Y+k/0bc14E5Nt9/grg/9AiAwFNdDrL/Oe4JX3w02a4sTnko6/SLOCKfyrG9sDndE3eFTHSGSivZHkNKVU1k/yzB64OSz5vmwl9H/VNh1A5WhvaYLaeeZixdSYvx+XC0eg43wx4F5gg3r+jsRbhiKfa7wZopRhuQE2d0l0on29pkEyaBtB1CLMYUvQWK7NUAjCqMsLrEiWErKMcTeL7RRKeNx4jCNZKOudqf4MyfuTb5g6yWv576lW1AadQkq2C+Ma+JCSukNW2CgclN9u/eypyIwRiPovqeDyF4stG5wTwKwxHZkSUnkq5YRWIBqneFHoIRNYPotTfkSRdHVRWL+X8WpZyPBZqcHsfFFB67ZxKVzoUczrTRoIHsxAirXsFbojJQAsemRB8dAKqhheFXP/DM7SIi16LxAKDBkSNRi9LBW6/BheZLXY1eI="
+            "encryptedLetter": "KU7ddyPlTGR6yk7mebAQ3zg3Xkmc9X1ZCRUYGZzuiBKAlI7QUsmOBFX3Nwtg6yi2s/G28cSHZsoiYOMkmp75DS1eVlvNaowUgDvOzeP6lZhq5MgOgIOwm6eYSqaZv5IfxaUq2lYsJwn0zd1IYbHzJg0vXlMhlP154RE/ecxC9IU3UYwLTbrq09ZwvtxGqi9ouIkqyzkZyFFKnrDI0xpWqFDLPrVFiuycUNN40ncsTMYMHqjEwvhICgD6ZwUg1MH5UhjXfSHANH44gfPAbauP+Jegw0PWi6M+A8M+ZE2cuiuDHGIPOm9CrHFOFu8MaDXsSSgYQ5Lioyadh6YYXtIXuyhmitiKJkk3LRycTJ+mJn8UPjYpnKuc/IBpJZurcO+y4LdKYcu7TGiYqI+El2zne9Fnu4Z6u3OFH0PLHfQtD5HcoG+BYKrj/XWg6LlEIiQC9d92jUtCqtYANYmULsSPn8+R+bohPOUaBuYOzpB4GJ0Re6m07NYQyv2MaHm5fTmVv9NwPawGdDhiLNinM1Id/2Kpx87T7AoFd06p/XuYk3GJDx18OkT2QLx2G20MtRBOmxWF2OpOfb2MzOURBHy8Ud82ek41t7PkYmzsCsLNHWqVXTZaCwhrR6J4F3b7Qiek0y2B9ZW2LAern9wOnP9+M0QrSk0ybdz3OO56FtdoSbfzUxzKqaug6+gloS06W0gLd1W2DL5cQ03B0P6m4eB6pPeXAjtYnH1wvkecmi/KSuOCS0sNTowZ7TtWyaUR9epd38Qzwh9AuRt3eyZUiWiRajrfeVQBjqVo0jpfLIeW7b/aX4Uf1KoE9mBOqeCchf2gViRADw/o5CbSJ5VtpUvHpzrDbq5ArIN0O5dLErxsKbFQ2mLvOcrHZlV5ux+P/XvZqlplQg3U0+kufoKMxA1lzd1av6o23elTk71ctPenqHd0yq9a+AFzflL9xLYnzvHLIO+GOaaIC5Fd6V35lDoKKD3w00GuJsjcNQSxXuFFl62lla784CYFk3fqtk4QEqW5LIImYuV23sBYOC7w0wFmsVwhQEdhjbwPpnx/F5BoRHf9S9fPlmZG0/tMx5SxDU/iKhQ4OzK1oXY5Bzrwsytm3m1bA8+51Dgeu5UGvUhS7UmEOPXkWO2Y+k/0bc14E5Nt9/grg/9AiAwFNdDrL/Oe4JX3w02a4sTnko6/SLOCKfyrG9sDndE3eFTHSGSivZHkNKVU1k/yzB64OSz5vmwl9H/VNh1A5WhvaYLaeeZixdSYvx+XC0eg43wx4F5gg3r+jsRbhiKfa7wZopRhuQE2d0l0on29pkEyaBtB1CLMYUvQWK7NUAjCqMsLrEiWErKMcTeL7RRKeNx4jCNZKOudqf4MyfuTb5g6yWv576lW1AadQkq2C+Ma+JCSukNW2CgclN99/ua3g9gY36xh0qviE40wFdINjeMzK9AMT3MsoshGKAfzfAOpdBhRbpdTfF7FcGkZWLWE6H1Y2ecL6J24bgQT47l8PF20U9L5DERPM81LjuDgDbRYORw5Fmtd/YRG9BYlViT+Rc/sIiZxeR4SAmIALxfTaVmvvRheKJnVyveh7MTCwRvZXSHcQ1Y="
       },
       {
             "id": "jayesh",
@@ -1838,10 +1903,11 @@
             "envTint": "#E6EEF0",
             "accent": "#6E9098",
             "botanical": "eucalyptus",
+            "slot": "main",
             "isJournal": false,
             "showGurpreetMotifs": false,
             "pinHash": "e866926de60e47ee73000a5258cc4648019fac146d331b149fb777645755e995",
-            "encryptedLetter": "7QGV3n2iiw+X00lr8OdZ8RpK3d3sXu/hUgNiT49GIGeE8rAJTllldvBObwumNgCsjdTHICdaz51t6K9bwk7Q0vH5IJLSlkHW1uO0Aq8pObmeiHDyg/P4LMi9GlLcfsrZlPv04p5HEVoO7ApIatukqYArifbVA1ojLEYSubr4Kt6HIEbIOxa01X6IjVrlbw5xniHo+olNgr3IDXJnEDIgCerSZGgE23Sg2mvcR8R6wmiqT2STY/ZjHAKUPTfsdMi8lfzxS2F7eufvAujVnBNv2nPfRtukzY4rV5boZnuGnDujOTpea6vzsIG8at15rGmJlR/NqvtVm8GgTHdbIOLvhMNR8SlwB304FYxzXugh+CdIiPIOYpc1XlUfcVJaYEGFBp4pmNX7cFkgl3SKjm54fLJhfDZgRrLYIbwpVgpx/OsXP1SLmSJNIw0Ryo6e9MN3uZ81ZveL7KbYgKzVi7ASSNSiFqSE0UADQWsYZvmXI0kufFNR+pdMsDCoP770pxRZczhXp3Y5R5k70AVoRgzMuCBJ8okmrOCNtul2AuRTT/s6zEQGcCn0oQAOO1+H2sw09sZ/3YeATtrFHBpuc6myI8H9n2iYUJVmf6yZBA7oGPnE9Tj47HB1eYi27YnagavCy7wNTY7w4Yre2n/AmZy0pT2H69ulZXSVqwm899RML/ZbofRnAzieNb0sW7YfLOrEOzh+RWTvSSClBJHVJKsyhRChTFME67Z5ik1kiD265XW6IdLIqvN604fG6JVRnb1yew6CRIT2vglRKCP5vuVp3pvIt9cqDECwP66gRGvmWBErn6ZIvukzP2XsxJnHNTTlTcsYGJVQlgDKR/uJBrXev2rdrwQeuq1fvdjQsdBrztloal8Q8eIM9wvubKemzUCXRpiQ3G7OgCdj/bMPIx27lfAdRURdvC65jV3Q8l+h52H93oCLa7/ZsagG3J1hCJMoR+TVzyMbmFXw1t6u6d/xXyguYfjQUIgPlLisHA3vV/J9qQzdO0eMmJYzAq7MzGevdRYdm//qDRMu+Ch6QwUkMapijZPXMWBf7+r8HIhDBxxaK+5DbcIMYFOx7bqS9ktG5MHgwqgM2E/uQM8228c8QDb59A3J0UGrw5ZnPf/DDfJ5Rx/+WAzJzomu5zmh4rGJnXS+s7kE3E2csrTjkhlgfeZy2yZum+XaK7dnLBJ+NVuiVx5JPGw+62sUy3KKCA8BRC0VMSJPuC+nJ0cBAlpglU5gyD0bsGzOKFVWo1eGC9loCbiQicT6bM+Ne4PL7nD6UtlFn3OHaRBVVED74/2DyGqkcxuOJY9ZsorvAn0rrpbBjJuETmmA0exI8OSF/mQSKg7EIsIG6Ppvktqyq7jgno5cDbMxtg/z3iM5icsCux5ZOfHEeWa4lmh43iTmOnhyzkNTxnPonNBOls8nI97cbLYbKv8WpPVX7VuITQL1sHVMwEouGxjFjq77/PKpY9Iwjew="
+            "encryptedLetter": "7QGV3n2iiw+X00lr8OdZ8RpK3d3sXu/hUgNiT49GIGeE8rAJTllldvBObwumNgCsjdTHICdaz51t6K9bwk7Q0vH5IJLSlkHW1uO0Aq8pObmeiHDyg/P4LMi9GlLcfsrZlPv04p5HEVoO7ApIatukqYArifbVA1ojLEYSubr4Kt6HIEbIOxa01X6IjVrlbw5xniHo+olNgr3IDXJnEDIgCerSZGgE23Sg2mvcR8R6wmiqT2STY/ZjHAKUPTfsdMi8lfzxS2F7eufvAujVnBNv2nPfRtukzY4rV5boZnuGnDujOTpea6vzsIG8at15rGmJlR/NqvtVm8GgTHdbIOLvhMNR8SlwB304FYxzXugh+CdIiPIOYpc1XlUfcVJaYEGFBp4pmNX7cFkgl3SKjm54fLJhfDZgRrLYIbwpVgpx/OsXP1SLmSJNIw0Ryo6e9MN3uZ81ZveL7KbYgKzVi7ASSNSiFqSE0UADQWsYZvmXI0kufFNR+pdMsDCoP770pxRZczhXp3Y5R5k70AVoRgzMuCBJ8okmrOCNtul2AuRTT/s6zEQGcCn0oQAOO1+H2sw09sZ/3YeATtrFHBpuc6myI8H9n2iYUJVmf6yZBA7oGPnE9Tj47HB1eYi27YnagavCy7wNTY7w4Yre2n/AmZy0pT2H69ulZXSVqwm899RML/ZbofRnAzieNb0sW7YfLOrEOzh+RWTvSSClBJHVJKsyhRChTFME67Z5ik1kiD265XW6IdLIqvN604fG6JVRnb1yew6CRIT2vglRKCP5vuVp3pvIt9cqDECwP66gRGvmWBErn6ZIvukzP2XsxJnHNTTlTcsYGJVQlgDKR/uJBrXev2rdrwQeuq1fvdjQsdBrztloal8Q8eIM9wvubKemzUCXRpiQ3G7OgCdj/bMPIx27lfAdRURdvC65jV3Q8l+h52H93oCLa7/ZsagG3J1hCJMoR+TVzyMbmFXw1t6u6d/xXyguYfjQUIgPlLisHA3vV/J9qQzdO0eMmJYzAq7MzGevdRYdm//qDRMu+Ch6QwUkMapijZPXMWBf7+r8HIhDBxxaK+5DbcIMYFOx7bqS9ktG5MHgwqgM2E/uQM8228c8QDb59A3J0UGrw5ZnPf/DDfJ5Rx/+WAzJzomu5zmh4rGJnXS+s7kE3E2csrTjkhlgfeZy2yZum+XaK7dnLBJ+NVuiVx5JPGw+62sUy3KKCA8BRC0VMSJPuC+nJ0cBAlpglU5gyD0bsGzOKFVWo1eGC9loCbiQicT6bM+Ne4PL7nD6UtlFn3OHaRBVVED74/2DyGqkcxuOJY9ZsorvAn0rrpbBjJuETmmT0uZWu7CMqTJcTk3XPtRVz/F/kLn1gquw3MdOdPakFsK20TRv3okQ71ba1wKBOyOsgXV2n2ClJ3Zwrgpf0S3khN41itMyT9HAYOJXdPFt56JWpFq2TQn+5ntUzjE8ARery+LuvfKpL/49kvmZD4EQHcCBal/ZpGw="
       },
       {
             "id": "gurpreet",
@@ -1856,10 +1922,48 @@
             "envTint": "#F1E8F2",
             "accent": "#A67EA8",
             "botanical": "lavenderFern",
+            "slot": "main",
             "isJournal": true,
             "showGurpreetMotifs": true,
             "pinHash": "336a2f42e55487aef30c0796fc5c65236a8864a1304ae3dd65ae1395e4c3c066",
-            "encryptedLetter": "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"
+            "encryptedLetter": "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"
+      },
+      {
+            "id": "mahima",
+            "aliases": [
+                  "mahima"
+            ],
+            "name": "Mahima",
+            "coverTo": "Mahima",
+            "friendRole": "My Friend",
+            "seal": "MH",
+            "envTint": "#FAF1D6",
+            "accent": "#C9963B",
+            "botanical": "marigold",
+            "slot": "lower",
+            "isJournal": false,
+            "showGurpreetMotifs": false,
+            "pinHash": "a2f73555e9757289db5dfe17e1d787d21bf42176bb29a17a74370b6b6d2a943b",
+            "encryptedLetter": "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"
+      },
+      {
+            "id": "veenus",
+            "aliases": [
+                  "veenus",
+                  "venus"
+            ],
+            "name": "Veenus",
+            "coverTo": "Veenus",
+            "friendRole": "My Friend",
+            "seal": "V",
+            "envTint": "#E7EEF7",
+            "accent": "#6E8BB5",
+            "botanical": "bluebell",
+            "slot": "lower",
+            "isJournal": false,
+            "showGurpreetMotifs": false,
+            "pinHash": "7b5795ce108c49e097ab406f8032079c9764a7c9e25f1dc76f24457596398dc8",
+            "encryptedLetter": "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"
       }
 ];
 
@@ -2023,6 +2127,49 @@
             <circle cx="74" cy="46" r="2.4" fill="#E4BD74" />
             <circle cx="42" cy="76" r="2.1" fill="#E4BD74" />
           </svg>
+        `,
+        marigold: `
+          <svg viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M70 126 C68 96 69 76 70 50" stroke="#647C5B" stroke-width="1.55" stroke-linecap="round" />
+            <path d="M68 106 C50 100 41 90 38 78 C52 79 63 89 68 106 Z" fill="#87A07C" opacity="0.66" stroke="#647C5B" stroke-width="0.85" />
+            <path d="M72 98 C90 92 99 82 102 70 C88 71 77 81 72 98 Z" fill="#87A07C" opacity="0.62" stroke="#647C5B" stroke-width="0.85" />
+            <g transform="translate(70 44)">
+              <circle cx="0" cy="-14" r="6" fill="#F0C973" stroke="#B07E36" stroke-width="0.85" />
+              <circle cx="10" cy="-10" r="6" fill="#F0C973" stroke="#B07E36" stroke-width="0.85" />
+              <circle cx="14" cy="0" r="6" fill="#F0C973" stroke="#B07E36" stroke-width="0.85" />
+              <circle cx="10" cy="10" r="6" fill="#F0C973" stroke="#B07E36" stroke-width="0.85" />
+              <circle cx="0" cy="14" r="6" fill="#F0C973" stroke="#B07E36" stroke-width="0.85" />
+              <circle cx="-10" cy="10" r="6" fill="#F0C973" stroke="#B07E36" stroke-width="0.85" />
+              <circle cx="-14" cy="0" r="6" fill="#F0C973" stroke="#B07E36" stroke-width="0.85" />
+              <circle cx="-10" cy="-10" r="6" fill="#F0C973" stroke="#B07E36" stroke-width="0.85" />
+              <circle cx="0" cy="0" r="9.5" fill="#E4AD4C" stroke="#9E6E24" stroke-width="0.9" />
+              <circle cx="0" cy="0" r="4.5" fill="#C97D3B" />
+            </g>
+            <path d="M68 88 C52 78 44 68 38 54" stroke="#C2944B" stroke-width="1.1" stroke-linecap="round" />
+            <circle cx="38" cy="52" r="4.2" fill="#F0C973" stroke="#B07E36" stroke-width="0.8" />
+            <circle cx="102" cy="54" r="3" fill="#E4BD74" />
+          </svg>
+        `,
+        bluebell: `
+          <svg viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M58 126 C56 86 64 50 96 28" stroke="#647C5B" stroke-width="1.5" stroke-linecap="round" />
+            <path d="M58 112 C40 102 32 88 32 74 C46 78 55 92 58 112 Z" fill="#87A07C" opacity="0.64" stroke="#647C5B" stroke-width="0.85" />
+            <path d="M61 102 C78 100 90 92 96 80 C82 79 69 88 61 102 Z" fill="#87A07C" opacity="0.58" stroke="#647C5B" stroke-width="0.85" />
+            <g transform="translate(95 34)">
+              <path d="M0 -6 C7 -2 10 8 12 14 C6 12 3 15 0 12 C-3 15 -6 12 -12 14 C-10 8 -7 -2 0 -6 Z" fill="#8DA8CE" opacity="0.88" stroke="#4D668A" stroke-width="0.9" />
+              <circle cx="0" cy="12" r="2" fill="#E4BD74" />
+            </g>
+            <g transform="translate(78 54) scale(0.88)">
+              <path d="M0 -6 C7 -2 10 8 12 14 C6 12 3 15 0 12 C-3 15 -6 12 -12 14 C-10 8 -7 -2 0 -6 Z" fill="#A5BDDD" stroke="#4D668A" stroke-width="0.9" />
+              <circle cx="0" cy="12" r="2" fill="#E4BD74" />
+            </g>
+            <g transform="translate(66 76) scale(0.76)">
+              <path d="M0 -6 C7 -2 10 8 12 14 C6 12 3 15 0 12 C-3 15 -6 12 -12 14 C-10 8 -7 -2 0 -6 Z" fill="#8DA8CE" opacity="0.85" stroke="#4D668A" stroke-width="0.9" />
+              <circle cx="0" cy="12" r="2" fill="#E4BD74" />
+            </g>
+            <circle cx="46" cy="48" r="2.4" fill="#E4BD74" />
+            <circle cx="106" cy="64" r="2" fill="#DF8D88" opacity="0.8" />
+          </svg>
         `
       };
 
@@ -2054,7 +2201,7 @@
       `;
 
       // =========================================================================
-      // 4. ZERO-LAG GPU AMBIENT MOTES + ON-DEMAND BURST CANVAS
+      // 4. ZERO-LAG GPU AMBIENT MOTES + INTERACTIVE 3D TILT + ON-DEMAND BURST
       // =========================================================================
       const prefersReducedMotion = () =>
         window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -2085,6 +2232,49 @@
         layer.appendChild(frag);
       }
 
+      // On-demand subtle 3D desktop box tilt (stops rAF automatically when settled — 0% idle load!)
+      function initDesktopBoxTilt() {
+        if (prefersReducedMotion()) return;
+        if (!window.matchMedia || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+        const box = document.getElementById("box3d");
+        const scene = document.querySelector(".box-scene");
+        if (!box || !scene) return;
+
+        let curX = 0, curY = 0, targetX = 0, targetY = 0;
+        let rafId = 0;
+
+        const animate = () => {
+          curX += (targetX - curX) * 0.11;
+          curY += (targetY - curY) * 0.11;
+          const baseRx = window.innerWidth <= 860 ? 9 : 14;
+          const baseRz = window.innerWidth <= 860 ? -2.2 : -3.8;
+          box.style.transform = `perspective(1500px) rotateX(${(baseRx + curY).toFixed(2)}deg) rotateY(${curX.toFixed(2)}deg) rotateZ(${baseRz}deg)`;
+
+          if (Math.abs(targetX - curX) > 0.02 || Math.abs(targetY - curY) > 0.02) {
+            rafId = requestAnimationFrame(animate);
+          } else {
+            rafId = 0;
+          }
+        };
+
+        const kick = () => { if (!rafId) rafId = requestAnimationFrame(animate); };
+
+        scene.addEventListener("pointermove", (e) => {
+          const rect = scene.getBoundingClientRect();
+          const nx = (e.clientX - rect.left) / Math.max(1, rect.width) - 0.5;
+          const ny = (e.clientY - rect.top) / Math.max(1, rect.height) - 0.5;
+          targetX = nx * 4.2;
+          targetY = -ny * 3.4;
+          kick();
+        }, { passive: true });
+
+        scene.addEventListener("pointerleave", () => {
+          targetX = 0;
+          targetY = 0;
+          kick();
+        }, { passive: true });
+      }
+
       let burstRaf = 0;
       function spawnCelebration(x, y) {
         if (prefersReducedMotion()) return;
@@ -2098,9 +2288,9 @@
         canvas.style.display = "block";
         const ctx = canvas.getContext("2d");
 
-        const colors = ["#E4BD74", "#DF8D88", "#87A07C", "#C2944B", "#F2C6B8"];
-        const parts = Array.from({ length: 34 }, (_, i) => {
-          const ang = (Math.PI * 2 * i) / 34 + (Math.random() - 0.5) * 0.35;
+        const colors = ["#E4BD74", "#DF8D88", "#87A07C", "#C2944B", "#F2C6B8", "#8DA8CE"];
+        const parts = Array.from({ length: 38 }, (_, i) => {
+          const ang = (Math.PI * 2 * i) / 38 + (Math.random() - 0.5) * 0.35;
           const spd = 2.4 + Math.random() * 5.2;
           return {
             x, y,
@@ -2229,40 +2419,46 @@
       }
 
       // =========================================================================
-      // 6. HOME VIEW: RENDER 6 ENVELOPES INSIDE THE DIAGONAL 3D BOX
+      // 6. HOME VIEW: RENDER 6 UPPER + 2 LOWER ENVELOPES IN THE 3D BOX
       // =========================================================================
-      function renderBoxEnvelopes() {
-        const grid = $("envelopeGrid");
-        grid.innerHTML = RECIPIENTS.map((rec) => {
-          const isUnlocked = Boolean(state.unlockedMap[rec.id]);
-          return `
-            <button
-              type="button"
-              class="box-envelope"
-              style="--env-tint:${escHTML(rec.envTint)}"
-              role="listitem"
-              data-rec-id="${escHTML(rec.id)}"
-              aria-label="Pull out New Year letter for ${escHTML(rec.name)}"
-            >
-              <div class="env-paper-peek" aria-hidden="true"></div>
-              <div class="env-flap-svg" aria-hidden="true">
-                <svg viewBox="0 0 300 56" preserveAspectRatio="none">
-                  <path d="M0 0 L150 48 L300 0 Z" fill="rgba(235, 221, 198, 0.74)" />
-                  <path d="M0 0 L150 48 L300 0" stroke="rgba(194, 148, 75, 0.42)" stroke-width="1.3" fill="none" />
-                </svg>
-              </div>
-              <div class="mini-wax" aria-hidden="true">${escHTML(rec.seal)}</div>
-              <div class="env-sprig-mini" aria-hidden="true">${BOTANICALS[rec.botanical] || BOTANICALS.chamomile}</div>
-              <div class="env-to-label">To</div>
-              <div class="env-name">${escHTML(rec.name)}</div>
-              <div class="env-status-pill ${isUnlocked ? "is-unlocked" : ""}">
-                <span>${isUnlocked ? "✦ Unsealed" : "🔒 Wax Sealed"}</span>
-              </div>
-            </button>
-          `;
-        }).join("");
+      function buildEnvelopeMarkup(rec) {
+        const isUnlocked = Boolean(state.unlockedMap[rec.id]);
+        const longCls = rec.name.length > 14 ? " is-long-name" : "";
+        return `
+          <button
+            type="button"
+            class="box-envelope"
+            style="--env-tint:${escHTML(rec.envTint)}"
+            role="listitem"
+            data-rec-id="${escHTML(rec.id)}"
+            aria-label="Pull out New Year letter for ${escHTML(rec.name)}"
+          >
+            <div class="env-paper-peek" aria-hidden="true"></div>
+            <div class="env-flap-svg" aria-hidden="true">
+              <svg viewBox="0 0 300 56" preserveAspectRatio="none">
+                <path d="M0 0 L150 48 L300 0 Z" fill="rgba(235, 221, 198, 0.74)" />
+                <path d="M0 0 L150 48 L300 0" stroke="rgba(194, 148, 75, 0.42)" stroke-width="1.3" fill="none" />
+              </svg>
+            </div>
+            <div class="mini-wax" aria-hidden="true">${escHTML(rec.seal)}</div>
+            <div class="env-sprig-mini" aria-hidden="true">${BOTANICALS[rec.botanical] || BOTANICALS.chamomile}</div>
+            <div class="env-to-label">To</div>
+            <div class="env-name${longCls}">${escHTML(rec.name)}</div>
+            <div class="env-status-pill ${isUnlocked ? "is-unlocked" : ""}">
+              <span>${isUnlocked ? "✦ Unsealed" : "🔒 Wax Sealed"}</span>
+            </div>
+          </button>
+        `;
+      }
 
-        grid.querySelectorAll(".box-envelope").forEach((tile) => {
+      function renderBoxEnvelopes() {
+        const upper = RECIPIENTS.filter((r) => r.slot !== "lower");
+        const lower = RECIPIENTS.filter((r) => r.slot === "lower");
+
+        $("envelopeGrid").innerHTML = upper.map(buildEnvelopeMarkup).join("");
+        $("lowerEnvelopeGrid").innerHTML = lower.map(buildEnvelopeMarkup).join("");
+
+        document.querySelectorAll(".box-envelope").forEach((tile) => {
           tile.addEventListener("click", () => {
             const rec = RECIPIENTS.find((r) => r.id === tile.dataset.recId);
             if (!rec) return;
@@ -2386,6 +2582,13 @@
             return `<p>${escHTML(p)}</p>`;
           }).join("");
 
+          const poemMarkup = Array.isArray(letter.poem) && letter.poem.length
+            ? `<blockquote class="poem-card">
+                 <span class="poem-ornament" aria-hidden="true">✦ ✦ ✦</span>
+                 ${letter.poem.map((ln) => `<p class="poem-line">${escHTML(ln)}</p>`).join("")}
+               </blockquote>`
+            : "";
+
           stage.innerHTML = `
             <article class="inside-card ${rec.isJournal ? "is-journal" : ""} ${animateInside ? "is-revealing" : ""}">
               ${cornersMarkup}
@@ -2406,6 +2609,7 @@
               <div class="letter-body">
                 <p class="letter-salutation">${escHTML(letter.salutation)}</p>
                 ${bodyParasMarkup}
+                ${poemMarkup}
                 ${letter.closing ? `<p class="letter-closing">${escHTML(letter.closing)}</p>` : ""}
 
                 <div class="letter-signature">
@@ -2579,7 +2783,7 @@
       });
 
       // =========================================================================
-      // 9. HIGH-RES INSTAGRAM / WHATSAPP PNG RENDERER (NEW YEAR 2027 EDITION)
+      // 9. HIGH-RES INSTAGRAM / WHATSAPP PNG RENDERER (WITH EXACT METRICS + POEM)
       // =========================================================================
       function drawPaperGrain(ctx, W, H) {
         ctx.save();
@@ -2833,7 +3037,7 @@
 
         await drawSvgToCanvas(ctx, WAX_SEAL_SVG, cx - 56, padY + 76, 112, 112);
         ctx.fillStyle = "#FFF7EE";
-        ctx.font = '700 30px "Cormorant Garamond", Georgia, serif';
+        ctx.font = '700 28px "Cormorant Garamond", Georgia, serif';
         ctx.fillText(rec.seal, cx, padY + 142);
 
         ctx.fillStyle = "#C2944B";
@@ -2883,12 +3087,14 @@
         const textMaxW = W - innerPadX * 2;
         const cx = W / 2;
 
-        const isLong = letter.paragraphs.length > 8;
-        const bodySize = isStory ? (isLong ? 25 : 27) : (isLong ? 22.5 : 23.5);
-        const lineH = isStory ? (isLong ? 38 : 42) : (isLong ? 34 : 35);
-        const paraGap = isStory ? (isLong ? 19 : 22) : (isLong ? 15 : 17);
+        const isLong = letter.paragraphs.length > 8 || (Array.isArray(letter.poem) && letter.poem.length > 0);
+        const bodySize = isStory ? (isLong ? 24.5 : 27) : (isLong ? 22 : 23.5);
+        const lineH = isStory ? (isLong ? 37 : 42) : (isLong ? 33 : 35);
+        const paraGap = isStory ? (isLong ? 18 : 22) : (isLong ? 14 : 17);
         const calloutSize = isStory ? 33 : 29;
         const calloutLineH = isStory ? 44 : 39;
+        const poemSize = isStory ? 29 : 25;
+        const poemLineH = isStory ? 42 : 36;
 
         const mCanvas = document.createElement("canvas");
         const mCtx = mCanvas.getContext("2d");
@@ -2909,11 +3115,34 @@
           }
         });
 
-        const sigBlockH =
-          (letter.closing ? (isStory ? 56 : 44) : 10) +
-          (isStory ? 112 : 90) +
-          (letter.ps ? (rec.showGurpreetMotifs ? (isStory ? 132 : 114) : (isStory ? 76 : 64)) : 0);
-        blocks.push({ type: "footerSig", height: sigBlockH });
+        // Atomic Hindi Poetry Block (never splits across slides!)
+        if (Array.isArray(letter.poem) && letter.poem.length) {
+          mCtx.font = `italic 500 ${poemSize}px "Cormorant Garamond", Georgia, serif`;
+          const wrappedPoemLines = [];
+          letter.poem.forEach((pl) => {
+            wrappedPoemLines.push(...wrapLines(mCtx, pl, textMaxW - 60));
+          });
+          const poemBoxH = wrappedPoemLines.length * poemLineH + (isStory ? 66 : 54);
+          blocks.push({ type: "poem", lines: wrappedPoemLines, boxH: poemBoxH, height: poemBoxH + paraGap + 8 });
+        }
+
+        // Exact measurement for Closing + Signature + Optional P.S.
+        let closingLines = [];
+        let closingH = 10;
+        if (letter.closing) {
+          mCtx.font = `italic 400 ${isStory ? 30 : 23}px "Cormorant Garamond", Georgia, serif`;
+          closingLines = wrapLines(mCtx, letter.closing, textMaxW);
+          closingH = closingLines.length * (isStory ? 38 : 30) + (isStory ? 18 : 12);
+        }
+        let psLines = [];
+        let psH = 0;
+        if (letter.ps) {
+          mCtx.font = `600 ${isStory ? 35 : 28}px "Caveat", cursive`;
+          psLines = wrapLines(mCtx, letter.ps, textMaxW - 48);
+          psH = (isStory ? 28 : 22) + (rec.showGurpreetMotifs ? (isStory ? 46 : 40) : 0) + psLines.length * (isStory ? 38 : 30);
+        }
+        const sigBlockH = closingH + (isStory ? 116 : 94) + psH;
+        blocks.push({ type: "footerSig", closingLines, psLines, height: sigBlockH });
 
         const sprigSize = isStory ? 96 : 70;
         const titleFontBase = isStory
@@ -2924,7 +3153,7 @@
 
         const firstSlideStartY = padY + (isStory ? 60 : 44) + sprigSize + (isStory ? 48 : 36) + titleBlockH + subH + (isStory ? 56 : 44);
         const nextSlideStartY = padY + (isStory ? 116 : 86);
-        const maxBottomY = padY + cardH - (isStory ? 92 : 70);
+        const maxBottomY = padY + cardH - (isStory ? 90 : 68);
 
         const pages = [];
         let curPage = [];
@@ -2995,7 +3224,7 @@
             const totalContentH = pages[0].reduce((acc, b) => acc + b.height, 0);
             const availH = maxBottomY - y;
             if (availH - totalContentH > 90) {
-              y += Math.min(isStory ? 88 : 42, (availH - totalContentH) * 0.25);
+              y += Math.min(isStory ? 84 : 38, (availH - totalContentH) * 0.24);
             }
           }
 
@@ -3030,12 +3259,36 @@
                 cy += calloutLineH;
               }
               y += blk.height;
+            } else if (blk.type === "poem") {
+              const topY = y - (isStory ? 12 : 8);
+              drawRoundedRect(ctx, innerPadX, topY, textMaxW, blk.boxH, 12);
+              ctx.fillStyle = "rgba(250, 243, 230, 0.92)";
+              ctx.fill();
+              ctx.strokeStyle = "rgba(194, 148, 75, 0.36)";
+              ctx.lineWidth = 1.4;
+              ctx.stroke();
+              ctx.fillStyle = "#C2944B";
+              ctx.fillRect(innerPadX, topY, 4.5, blk.boxH);
+
+              ctx.textAlign = "center";
+              ctx.fillStyle = "#C2944B";
+              ctx.font = `500 ${isStory ? 18 : 15}px "DM Sans", sans-serif`;
+              ctx.fillText("✦  ✦  ✦", cx, topY + (isStory ? 30 : 24));
+
+              ctx.fillStyle = "#3D3029";
+              ctx.font = `italic 500 ${poemSize}px "Cormorant Garamond", Georgia, serif`;
+              let py = topY + (isStory ? 68 : 54);
+              for (const pl of blk.lines) {
+                ctx.fillText(pl, cx, py);
+                py += poemLineH;
+              }
+              ctx.textAlign = "left";
+              y += blk.height;
             } else if (blk.type === "footerSig") {
-              if (letter.closing) {
+              if (blk.closingLines.length) {
                 ctx.fillStyle = "#826E62";
                 ctx.font = `italic 400 ${isStory ? 30 : 23}px "Cormorant Garamond", Georgia, serif`;
-                const cLines = wrapLines(ctx, letter.closing, textMaxW);
-                for (const cl of cLines) {
+                for (const cl of blk.closingLines) {
                   ctx.fillText(cl, innerPadX, y + 6);
                   y += isStory ? 38 : 30;
                 }
@@ -3052,7 +3305,7 @@
               ctx.fillText(letter.sigLine2, innerPadX, y);
               y += isStory ? 30 : 22;
 
-              if (letter.ps) {
+              if (blk.psLines.length) {
                 ctx.strokeStyle = "rgba(194, 148, 75, 0.34)";
                 ctx.lineWidth = 1.2;
                 ctx.setLineDash([6, 5]);
@@ -3071,8 +3324,7 @@
                 await drawSvgToCanvas(ctx, PS_TINY_FLOWER_SVG, innerPadX, y - (isStory ? 28 : 22), isStory ? 34 : 28, isStory ? 34 : 28);
                 ctx.fillStyle = "#3D3029";
                 ctx.font = `600 ${isStory ? 35 : 28}px "Caveat", cursive`;
-                const psLines = wrapLines(ctx, letter.ps, textMaxW - 48);
-                for (const pl of psLines) {
+                for (const pl of blk.psLines) {
                   ctx.fillText(pl, innerPadX + 42, y);
                   y += isStory ? 38 : 30;
                 }
@@ -3278,6 +3530,7 @@
       }
 
       initAmbientMotes();
+      initDesktopBoxTilt();
       hydrateSessionUnlocks();
       renderBoxEnvelopes();
       const directRec = findRecipientFromQuery();
