@@ -624,6 +624,10 @@
         .alert-strip.surplus-strip { background: rgba(34, 197, 94, 0.08); border-color: rgba(34, 197, 94, 0.38); border-left-color: var(--st-break); }
         .alert-strip.backlog-strip { background: rgba(239, 68, 68, 0.08); border-color: rgba(239, 68, 68, 0.42); border-left-color: var(--st-backlog); }
         .alert-strip.freed-strip { background: rgba(20, 184, 166, 0.09); border-color: rgba(20, 184, 166, 0.45); border-left-color: var(--st-freed); }
+        .alert-strip.jee-milestone-strip { background: rgba(245, 158, 11, 0.10); border-color: rgba(245, 158, 11, 0.42); border-left-color: var(--st-exam); color: var(--text-primary); }
+        .jee-check-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; width: 100%; }
+        .jee-check-pill { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 600; background: var(--st-muted-bg); border: 1px solid var(--border-hairline); color: var(--text-secondary); cursor: pointer; transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease; }
+        .jee-check-pill.checked { background: rgba(34, 197, 94, 0.16); border-color: rgba(34, 197, 94, 0.55); color: var(--st-break); text-decoration: line-through; }
 
         /* Linear Day Timeline */
         .linear-rail-wrap { position: relative; padding-left: 18px; margin-top: 8px; }
@@ -1436,6 +1440,7 @@
                         </div>
 
                         <!-- DYNAMIC ALERTS -->
+                        <div id="jee-milestone-alert" class="alert-strip jee-milestone-strip" style="display:none;"></div>
                         <div id="recovery-alert" class="alert-strip surplus-strip" style="display:none;"></div>
                         <div id="morning-checkin-alert" class="alert-strip freed-strip" style="display:none;"></div>
                         <div id="collision-alert" class="alert-strip" style="display:none;"></div>
@@ -1555,7 +1560,8 @@
                         <div class="timer-mode-row">
                             <button type="button" class="preset-pill active" onclick="window.setTimerPreset(50, '50/10 Sprint', this)">50m</button>
                             <button type="button" class="preset-pill" onclick="window.setTimerPreset(25, '25m Drill', this)">25m</button>
-                            <button type="button" class="preset-pill" onclick="window.setTimerPreset(180, '3-Hr CBSE Paper', this)">3-Hr Board</button>
+                            <button type="button" class="preset-pill" onclick="window.setTimerPreset(90, '90m JEE Block', this)">90m</button>
+                            <button type="button" class="preset-pill" onclick="window.setTimerPreset(180, '3-Hr Exam Shift', this)">3-Hr Shift</button>
                             <button type="button" class="preset-pill" onclick="window.setTimerPreset(10, '10m Break', this)">10m</button>
                         </div>
 
@@ -1679,10 +1685,10 @@
                         </div>
                         <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; background:var(--st-muted-bg); border:1px solid var(--border-hairline); border-radius:8px; padding:10px 12px; margin-bottom:12px;">
                             <div>
-                                <div style="font-size:0.83rem; font-weight:600;">JEE Main Session 1 Date</div>
-                                <div class="mono-meta">Updates Countdown &amp; flags Schedule</div>
+                                <div style="font-size:0.83rem; font-weight:600;">JEE Main Session 1 Date (Final)</div>
+                                <div class="mono-meta">Jan 28, 2027 &middot; 9:00 AM&ndash;12:00 PM &middot; Paper 1 Shift</div>
                             </div>
-                            <input type="date" id="setting-jee-s1" class="compact-in" min="2027-01-15" max="2027-02-05">
+                            <input type="date" id="setting-jee-s1" class="compact-in" value="2027-01-28" min="2027-01-15" max="2027-02-05">
                         </div>
                         <div id="forms-list-mount"></div>
                     </div>
@@ -2178,7 +2184,7 @@
             { d:"2027-01-10", p:"P2", k:"sunday", b1:"Physics Ch 1 Electrostatics + Ch 2 Potential & Capacitance full derivations & numericals", b2:"IP Unit 1 (Pandas Series & DataFrame) + finalize IP project file", b3:"Next Week Prep + Practical checklist" },
             { d:"2027-01-11", p:"P2", k:"normal", b1:"Maths Continuity & Diff finish (Parametric, 2nd-order derivatives, Misc)", b2:"Chemistry Haloalkanes conversions & NCERT back Qs", b3:"Finalize Maths Activities + English ALS file" },
             { d:"2027-01-12", p:"P2", k:"normal", b1:"Physics Ch 3 Current Electricity full NCERT numericals", b2:"Chemistry Amines (Gabriel, Hoffmann, gas vs aqueous basicity, Hinsberg/Carbylamine)", b3:"IP Unit 1 (Pandas CSV, loc/iloc, grouping)" },
-            { d:"2027-01-13", p:"P2", k:"normal", b1:"Maths AOD (Rate of change + Increasing/Decreasing)", b2:"AOD NCERT drill", b3:"Chemistry Amines Diazonium conversion map & NCERT back Qs" },
+            { d:"2027-01-13", p:"P2", k:"normal", b1:"Maths AOD (Rate of change + Increasing/Decreasing)", b2:"AOD NCERT drill", b3:"Chemistry Amines Diazonium map + Download JEE S1 Admit Card (jeemain.nta.nic.in)" },
             { d:"2027-01-14", p:"P2", k:"normal", b1:"Physics Ch 4 Moving Charges & Magnetism full derivations", b2:"Maths AOD Maxima & Minima", b3:"IP Unit 1 (Matplotlib plot, bar, hist — 25m complete)" },
             { d:"2027-01-15", p:"P2", k:"normal", b1:"Physics Ch 5 Magnetism & Matter + Ch 6 EMI", b2:"Maths AOD Misc + 3 Case Studies", b3:"English Flamingo Prose Ch 1-4 full read & quotes" },
             { d:"2027-01-16", p:"P2", k:"normal", b1:"Chemistry Aldehydes, Ketones & Carboxylic Acids Pt 1 (preparations + nucleophilic addition)", b2:"Physics Ch 7 Alternating Current (LCR, resonance, transformer, AC generator)", b3:"Maths 30-MCQ drill (R&F, ITF, Matrices, Determinants)" },
@@ -2192,9 +2198,9 @@
             { d:"2027-01-24", p:"P2", k:"sunday", b1:"Maths Linear DE (dy/dx & dx/dy) + Misc (100% Maths syllabus done)", b2:"IP Unit 3 Computer Networks (10m)", b3:"Weekly Review & Backlog Clearance" },
             { d:"2027-01-25", p:"P2", k:"normal", b1:"Physics Part 1 (Ch 1-7) NCERT back exercises", b2:"Chemistry Kinetics + Coordination NCERT back exercises", b3:"IP Unit 4 Societal Impacts (10m — 100% IP syllabus done)" },
             { d:"2027-01-26", p:"P2", k:"normal", b1:"Maths Vectors + 3D Geometry full Misc + 15 PYQs", b2:"Physics Part 2 (Ch 8-14) NCERT back exercises", b3:"English All 5 Flamingo Poems deep devices & themes" },
-            { d:"2027-01-27", p:"P2", k:"normal", b1:"Chemistry Organic Roadmaps (Ch 6-9 conversions & reasoning)", b2:"Organic mechanism check", b3:"English Vistas Ch 1-3" },
-            { d:"2027-01-28", p:"P2", k:"normal", b1:"Maths Probability + Matrices/Determinants A^-1 problems", b2:"Chemistry Biomolecules + Alcohols/Phenols/Ethers back Qs", b3:"English Vistas Ch 4-6 (100% English syllabus done)" },
-            { d:"2027-01-29", p:"P2", k:"normal", b1:"Physics 25 must-know derivations from memory", b2:"Maths R&F + ITF + LPP full check", b3:"English Section B timed drafts (Notice, Card, Reply, Job App + Bio-Data, Article, Report)" },
+            { d:"2027-01-27", p:"P2", k:"normal", b1:"Organic Roadmaps (Ch 6-9) + Biomolecules & Alcohols NCERT quick skim", b2:"[JEE S1 EVE] Light PCM Formula & Mistake Notebook review (no heavy new topics!)", b3:"English Vistas Ch 1-3 + Pack JEE Pouch (Admit Card x2, Photo ID, Pen) & Sleep by 10:30 PM" },
+            { d:"2027-01-28", p:"P2", k:"normal", b1:"JEE Main 2027 Session 1 — Paper 1 (9:00 AM–12:00 PM Morning Shift)", b2:"Post-JEE Recovery & Unwind", b3:"English Vistas Ch 4-6 light read (100% English syllabus done)" },
+            { d:"2027-01-29", p:"P2", k:"normal", b1:"Physics 25 must-know derivations from memory", b2:"Maths R&F + ITF + LPP + Probability & Matrices A^-1 check", b3:"English Section B timed drafts + JEE Main S2 Registration Check (before Feb 3)" },
             { d:"2027-01-30", p:"P2", k:"normal", b1:"Full Timed Paper #1 — Physics (3 hrs)", b2:"Physics Error Audit #1 (Log top 3 mistakes)", b3:"IP 20 Pandas output/error Qs + 15 SQL queries" },
             { d:"2027-01-31", p:"P2", k:"sunday", b1:"Full Timed Paper #1 — Chemistry (3 hrs)", b2:"Chemistry Error Audit #1", b3:"Weekly Review & Backlog Clearance" },
             { d:"2027-02-01", p:"P2", k:"normal", b1:"Full Timed Paper #1 — Maths (3 hrs)", b2:"Maths Error Audit #1", b3:"English 1 full unseen Reading set (22m)" },
@@ -2350,8 +2356,8 @@
         });
 
         const DEFAULT_ENTRANCE_FORMS = [
-            { id:"jee_s1", name:"JEE Main Session 1 (Jan 2027)", target:"IITs / NITs / IIITs", status:"Applied" },
-            { id:"jee_s2", name:"JEE Main Session 2 (Apr 2-7, 2027)", target:"MNIT Jaipur / NITs / IIITs", status:"Not Applied" },
+            { id:"jee_s1", name:"JEE Main Session 1 (Jan 28, 2027 · 9–12 AM)", target:"Paper 1 Morning Shift · Admit Card Jan 13", status:"Applied" },
+            { id:"jee_s2", name:"JEE Main Session 2 (Apr 2-7 · Form Jan 5–Feb 3)", target:"MNIT Jaipur / NITs / IIITs", status:"Not Applied" },
             { id:"bitsat", name:"BITSAT 2027", target:"BITS Pilani / Goa / Hyd", status:"Not Applied" },
             { id:"ugee", name:"IIIT Hyderabad UGEE 2027", target:"IIIT-H Dual Degree", status:"Not Applied" },
             { id:"comedk", name:"COMEDK UGET 2027", target:"RV College of Engineering (RVCE)", status:"Not Applied" },
@@ -2368,12 +2374,13 @@
             return {
                 version: 2,
                 migratedV23: true,
+                migratedJeeJan28: true,
                 updatedAt: 0,
                 lastClientId: CLIENT_ID,
                 settings: {
                     outingDay: 3, // Wednesday
                     coachingEndDate: "2027-02-10",
-                    jeeS1Date: "2027-01-20",
+                    jeeS1Date: "2027-01-28",
                     chemStart: "16:30",
                     chemEnd: "18:00",
                     chemCommute: 10,
@@ -2401,6 +2408,7 @@
             return {
                 version: 2,
                 migratedV23: Boolean(incoming.migratedV23),
+                migratedJeeJan28: Boolean(incoming.migratedJeeJan28),
                 updatedAt: incoming.updatedAt || 0,
                 lastClientId: incoming.lastClientId || "",
                 settings: { ...base.settings, ...(incoming.settings || {}) },
@@ -2436,7 +2444,7 @@
             settings: {
                 outingDay: 3,
                 coachingEndDate: "2027-02-10",
-                jeeS1Date: "2027-01-20",
+                jeeS1Date: "2027-01-28",
                 chemStart: "16:30",
                 chemEnd: "18:00",
                 chemCommute: 10,
@@ -2509,6 +2517,10 @@
                 if (parsed.updatedAt > 0) {
                     state = parsed;
                     bootedFromLocalCache = true;
+                    if (sanitizeLegacyState(state)) {
+                        state.updatedAt = Math.max(Date.now(), (state.updatedAt || 0) + 1);
+                        try { localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(state)); } catch (e) {}
+                    }
                 }
             }
         } catch (e) {}
@@ -2607,6 +2619,28 @@
             // Upgrade old default 19:00 Physics start to 19:15 cleanly
             if (stObj.settings && stObj.settings.phyStart === "19:00" && stObj.settings.phyEnd === "20:30") {
                 stObj.settings.phyStart = "19:15";
+            }
+            // One-time migration: lock confirmed JEE Main S1 date (2027-01-28) over old Jan 20 placeholder
+            if (!stObj.migratedJeeJan28) {
+                if (!stObj.settings) stObj.settings = {};
+                if (!stObj.settings.jeeS1Date || stObj.settings.jeeS1Date === "2027-01-20") {
+                    stObj.settings.jeeS1Date = "2027-01-28";
+                    changed = true;
+                }
+                if (Array.isArray(stObj.forms)) {
+                    const f1 = stObj.forms.find(x => x.id === "jee_s1");
+                    if (f1 && f1.name === "JEE Main Session 1 (Jan 2027)") {
+                        f1.name = "JEE Main Session 1 (Jan 28, 2027 · 9–12 AM)";
+                        f1.target = "Paper 1 Morning Shift · Admit Card Jan 13";
+                        changed = true;
+                    }
+                    const f2 = stObj.forms.find(x => x.id === "jee_s2");
+                    if (f2 && f2.name === "JEE Main Session 2 (Apr 2-7, 2027)") {
+                        f2.name = "JEE Main Session 2 (Apr 2-7 · Form Jan 5–Feb 3)";
+                        changed = true;
+                    }
+                }
+                stObj.migratedJeeJan28 = true;
             }
             stObj.migratedV23 = true;
             return changed;
@@ -2756,9 +2790,17 @@
             if (hasUnsyncedLocal) pushCloudNow();
         });
         window.addEventListener("offline", () => setSyncUI("offline", "NO INTERNET", "Waiting for connection..."));
+        window.addEventListener("pagehide", () => {
+            if (saveTimer || hasUnsyncedLocal) pushCloudNow();
+        });
         document.addEventListener("visibilitychange", () => {
-            if (document.hidden && saveTimer) pushCloudNow();
-            if (!document.hidden && (lastSyncError || hasUnsyncedLocal)) startCloudListener();
+            if (document.hidden) {
+                if (saveTimer) pushCloudNow();
+            } else {
+                if (lastSyncError || hasUnsyncedLocal) startCloudListener();
+                if (typeof tickClockOnly === "function") tickClockOnly();
+                if (timerInterval) tickTimerWallClock();
+            }
         });
 
         startCloudListener();
@@ -2895,7 +2937,8 @@
             const dow = dt.getDay();
             if (dow === 0) return false;
             const day = DAY_MAP[dateStr];
-            if (!day || day.k === "board_exam" || day.k === "pb2_off" || day.k === "recovery") return false;
+            const jeeDt = state.settings.jeeS1Date || "2027-01-28";
+            if (!day || day.k === "board_exam" || day.k === "pb2_off" || day.k === "recovery" || dateStr === jeeDt) return false;
             return dow === Number(state.settings.outingDay || 3);
         }
 
@@ -3034,10 +3077,12 @@
                 }
             };
 
-            // JEE S1
+            // JEE S1 (Final: Jan 28, 2027 · Paper 1 Morning Shift 09:00–12:00 IST)
             if (isJeeS1) {
                 modeLabel = "JEE MAIN S1 EXAM DAY";
-                add("jee_exam", toStudyMins("09:00"), toStudyMins("12:00"), "exam", "JEE Main Session 1 Examination", "Official NTA Shift");
+                add("jee_go", toStudyMins("07:30"), toStudyMins("09:00"), "travel", "Reporting & Transit to JEE Centre", "Reach by 7:45 AM · Admit Card x2, Photo ID, 2 Photos, Transparent Pen & Water");
+                add("jee_exam", toStudyMins("09:00"), toStudyMins("12:00"), "exam", "JEE Main Session 1 — Paper 1 (B.E./B.Tech)", "Official NTA Morning Shift (09:00 AM – 12:00 PM IST)");
+                add("jee_back", toStudyMins("12:00"), toStudyMins("12:30"), "travel", "Return from JEE Exam Centre", "Post-shift commute home");
                 add("jee_rest", toStudyMins("12:30"), toStudyMins("18:30"), "break", "Post-Exam Recovery & Unwind", "Recharge completely after JEE S1");
                 add("b3", toStudyMins("20:30"), toStudyMins("21:30"), "study", "Light Board Reset", b3Txt, "b3");
             }
@@ -3280,12 +3325,13 @@
         }
 
         // High-speed per-generation memoization cache (eliminates ~90% redundant 93-day rebuilds!)
-        const calcCache = { slots: new Map(), stats: new Map(), ledger: null, syllabus: null, lastNowMin: -1, lastCdKey: "" };
+        const calcCache = { slots: new Map(), stats: new Map(), ledger: null, syllabus: null, daysDone: null, lastNowMin: -1, lastCdKey: "" };
         function invalidateCalcCache() {
             calcCache.slots.clear();
             calcCache.stats.clear();
             calcCache.ledger = null;
             calcCache.syllabus = null;
+            calcCache.daysDone = null;
         }
 
         function buildDaySlots(dateStr) {
@@ -3575,13 +3621,13 @@
         // =========================================================================
         function renderCountdownRibbon() {
             const todayYmd = getActiveStudyNow().ymd;
-            const cdKey = `${todayYmd}|${state.settings.jeeS1Date || "2027-01-20"}`;
+            const cdKey = `${todayYmd}|${state.settings.jeeS1Date || "2027-01-28"}`;
             if (calcCache.lastCdKey === cdKey && document.getElementById("countdown-ribbon").children.length > 0) return;
             calcCache.lastCdKey = cdKey;
             const realToday = parseYmd(todayYmd);
             const exams = [
                 { label: "PB-2 Start", date: "2027-01-04" },
-                { label: "JEE Main S1", date: state.settings.jeeS1Date || "2027-01-20" },
+                { label: "JEE Main S1", date: state.settings.jeeS1Date || "2027-01-28" },
                 { label: "Physics Board", date: "2027-02-16" },
                 { label: "Chemistry Board", date: "2027-02-27" },
                 { label: "English Board", date: "2027-03-05" },
@@ -3625,12 +3671,15 @@
 
             document.getElementById("global-outing-select").value = String(state.settings.outingDay || 3);
 
-            let daysDone = 0;
-            SCHEDULE_DATA.forEach(r => {
-                const s = calcDayStats(r.d);
-                if (s.totalStudyBlocks > 0 && s.doneStudyBlocks >= s.totalStudyBlocks) daysDone++;
-            });
-            document.getElementById("tab-days-done").textContent = `${daysDone}/93`;
+            if (calcCache.daysDone === null) {
+                let dCount = 0;
+                for (let i = 0; i < SCHEDULE_DATA.length; i++) {
+                    const s = calcDayStats(SCHEDULE_DATA[i].d);
+                    if (s.totalStudyBlocks > 0 && s.doneStudyBlocks >= s.totalStudyBlocks) dCount++;
+                }
+                calcCache.daysDone = dCount;
+            }
+            document.getElementById("tab-days-done").textContent = `${calcCache.daysDone}/93`;
 
             const { totalSecured } = calcSyllabusTotals();
             document.getElementById("tab-marks-badge").textContent = `${totalSecured}/370m`;
@@ -3645,14 +3694,16 @@
             const isSun = dtObj.getDay() === 0;
             const coachingActive = activeDate <= (state.settings.coachingEndDate || "2027-02-10") && !isSun && day.k !== "pb2_off" && day.k !== "board_exam" && activeDate !== state.settings.jeeS1Date;
 
+            const jeeS1Dt = state.settings.jeeS1Date || "2027-01-28";
+            const isJeeExamDay = activeDate === jeeS1Dt;
             const phaseNames = { P1: "Phase 1: PB-2 Sprint", P2: "Phase 2: 100% Syllabus", P3: "Phase 3: Board Gaps", ENT: "Entrance Sprint" };
             const phaseEl = document.getElementById("day-phase-badge");
-            phaseEl.textContent = phaseNames[day.p] || day.p;
-            phaseEl.className = "phase-badge" + (day.k.includes("exam") ? " exam" : "");
+            phaseEl.textContent = isJeeExamDay ? "JEE Main S1" : (phaseNames[day.p] || day.p);
+            phaseEl.className = "phase-badge" + ((day.k.includes("exam") || isJeeExamDay) ? " exam" : "");
 
             const modeEl = document.getElementById("day-mode-badge");
             modeEl.textContent = built.modeLabel;
-            modeEl.className = "phase-badge" + (isOutingForDate(activeDate) ? " outing" : (day.k.includes("exam") ? " exam" : ""));
+            modeEl.className = "phase-badge" + (isOutingForDate(activeDate) ? " outing" : ((day.k.includes("exam") || isJeeExamDay) ? " exam" : ""));
 
             document.getElementById("day-index-badge").textContent = `Day ${day.dayNum} / 93`;
             document.getElementById("active-date-heading").textContent = dtObj.toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
@@ -3712,6 +3763,58 @@
                 document.getElementById("jan5-return-status").textContent = saved > 0
                     ? `Early dismissal active: +${fmtDur(saved)} Bonus Study Window unlocked!`
                     : "Default return 3:00 PM. Adjust if dismissed early to unlock a Bonus Window.";
+            }
+
+            // Smart JEE Main 2027 Milestone & Exam-Day Pouch Checklist Strip
+            const jeeEl = document.getElementById("jee-milestone-alert");
+            if (jeeEl) {
+                const f1 = (state.forms || []).find(x => x.id === "jee_s1");
+                const f2 = (state.forms || []).find(x => x.id === "jee_s2");
+                const jeeEveObj = parseYmd(jeeS1Dt);
+                jeeEveObj.setDate(jeeEveObj.getDate() - 1);
+                const jeeEveDt = formatYmd(jeeEveObj);
+                if (activeDate === jeeS1Dt || activeDate === jeeEveDt) {
+                    const pouchItems = [
+                        { id: "admit", lbl: "Admit Card (x2)" },
+                        { id: "idcard", lbl: "Original Photo ID" },
+                        { id: "photos", lbl: "2 Passport Photos" },
+                        { id: "pen", lbl: "Transparent Pen" },
+                        { id: "water", lbl: "Clear Water Bottle" }
+                    ];
+                    let checkedMap = {};
+                    try { checkedMap = JSON.parse(localStorage.getItem("yash_jee_pouch_v1") || "{}"); } catch (e) {}
+                    const doneCnt = pouchItems.filter(p => checkedMap[p.id]).length;
+                    jeeEl.style.display = "flex";
+                    jeeEl.style.flexDirection = "column";
+                    jeeEl.style.alignItems = "flex-start";
+                    jeeEl.innerHTML = `
+                        <div style="display:flex; justify-content:space-between; align-items:center; width:100%; gap:8px; flex-wrap:wrap;">
+                            <div><strong>${activeDate === jeeS1Dt ? "JEE MAIN S1 MORNING SHIFT (9:00 AM–12:00 PM)" : "JEE MAIN S1 EVE — PACK EXAM POUCH"}:</strong> ${doneCnt}/${pouchItems.length} packed · Reach centre by 7:45 AM.</div>
+                            <span class="mono-meta" style="color:var(--st-exam); font-weight:700;">Paper 1 · B.E./B.Tech</span>
+                        </div>
+                        <div class="jee-check-grid">
+                            ${pouchItems.map(p => `<button type="button" class="jee-check-pill ${checkedMap[p.id] ? "checked" : ""}" onclick="window.toggleJeePouchItem('${p.id}')">${checkedMap[p.id] ? "&#10003;" : "&#9675;"} ${p.lbl}</button>`).join("")}
+                        </div>`;
+                } else if (activeDate >= "2027-01-13" && activeDate < jeeS1Dt && f1 && f1.status !== "Admit Card" && f1.status !== "Done") {
+                    jeeEl.style.display = "flex";
+                    jeeEl.style.flexDirection = "row";
+                    jeeEl.style.alignItems = "center";
+                    jeeEl.innerHTML = `
+                        <div><strong>JEE Main S1 Admit Card Out (Jan 13):</strong> Download on <a href="https://jeemain.nta.nic.in" target="_blank" rel="noopener" style="color:var(--st-exam); text-decoration:underline;">jeemain.nta.nic.in</a> &amp; verify your Jaipur exam centre for Jan 28 (9–12 AM).</div>
+                        <button type="button" class="icon-btn success-outline" onclick="window.markFormQuickStatus('jee_s1', 'Admit Card')">Admit Card Downloaded &#10003;</button>`;
+                } else if (activeDate >= "2027-01-05" && activeDate <= "2027-02-03" && f2 && f2.status === "Not Applied" && !window._dismissedJeeS2Banner) {
+                    jeeEl.style.display = "flex";
+                    jeeEl.style.flexDirection = "row";
+                    jeeEl.style.alignItems = "center";
+                    jeeEl.innerHTML = `
+                        <div><strong>JEE Main Session 2 Window Open (Jan 5 – Feb 3):</strong> Apply for Apr 2–7 attempt on <a href="https://jeemain.nta.nic.in" target="_blank" rel="noopener" style="color:var(--st-exam); text-decoration:underline;">jeemain.nta.nic.in</a> before the deadline.</div>
+                        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                            <button type="button" class="icon-btn success-outline" onclick="window.markFormQuickStatus('jee_s2', 'Applied')">Mark Applied &#10003;</button>
+                            <button type="button" class="tl-mini-btn" onclick="window._dismissedJeeS2Banner=true; document.getElementById('jee-milestone-alert').style.display='none';">Later</button>
+                        </div>`;
+                } else {
+                    jeeEl.style.display = "none";
+                }
             }
 
             // Dec 29 One-Click Recovery Banner (appears only if Dec 29 has 0 distractions & not dismissed)
@@ -4270,7 +4373,7 @@
                         </div>`;
                 }).join("");
 
-            document.getElementById("setting-jee-s1").value = state.settings.jeeS1Date || "2027-01-20";
+            document.getElementById("setting-jee-s1").value = state.settings.jeeS1Date || "2027-01-28";
             document.getElementById("setting-coach-end").value = state.settings.coachingEndDate || "2027-02-10";
             document.getElementById("setting-chem-commute").value = state.settings.chemCommute ?? 10;
             document.getElementById("setting-phy-start").value = state.settings.phyStart || "19:15";
@@ -5824,9 +5927,28 @@
             appendChangeLog(`JEE Main S1 date -> ${e.target.value}`);
             persistState(); renderAll();
         });
+        window.toggleJeePouchItem = (id) => {
+            let map = {};
+            try { map = JSON.parse(localStorage.getItem("yash_jee_pouch_v1") || "{}"); } catch (e) {}
+            map[id] = !map[id];
+            try { localStorage.setItem("yash_jee_pouch_v1", JSON.stringify(map)); } catch (e) {}
+            renderTodayTab(true);
+        };
+        window.markFormQuickStatus = (id, status) => {
+            const f = (state.forms || []).find(x => x.id === id);
+            if (!f) return;
+            f.status = status;
+            appendChangeLog(`${f.name} -> ${status}`);
+            persistState(true);
+            renderAll(true);
+            showToast(`Updated ${f.id.toUpperCase()} status to "${status}".`, "ok");
+        };
         window.saveGlobalSettings = () => {
+            const jeeVal = document.getElementById("setting-jee-s1").value;
+            if (jeeVal) state.settings.jeeS1Date = jeeVal;
             state.settings.coachingEndDate = document.getElementById("setting-coach-end").value || "2027-02-10";
-            state.settings.chemCommute = Math.max(0, Number(document.getElementById("setting-chem-commute").value || 10));
+            const rawCom = document.getElementById("setting-chem-commute").value;
+            state.settings.chemCommute = rawCom === "" ? 10 : Math.max(0, Number(rawCom));
             state.settings.phyStart = document.getElementById("setting-phy-start").value || "19:15";
             state.settings.phyEnd = document.getElementById("setting-phy-end").value || "20:30";
             persistState(true); renderAll();
@@ -5842,10 +5964,12 @@
         };
         window.exportStudyJson = () => {
             const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
             const a = document.createElement("a");
-            a.href = URL.createObjectURL(blob);
+            a.href = url;
             a.download = `StudyPlan_v2_Backup_${getActiveStudyNow().ymd}.json`;
             a.click();
+            setTimeout(() => URL.revokeObjectURL(url), 2500);
         };
         document.getElementById("import-study-file").addEventListener("change", (e) => {
             const f = e.target.files[0]; if (!f) return;
@@ -5853,6 +5977,7 @@
             r.onload = (ev) => {
                 try { state = mergeState(createDefaultState(), JSON.parse(ev.target.result)); sanitizeLegacyState(state); persistState(true); renderAll(); showToast("Backup restored & verified.", "ok"); }
                 catch (err) { showToast("Invalid JSON.", "err"); }
+                e.target.value = "";
             };
             r.readAsText(f);
         });
@@ -5860,7 +5985,37 @@
         // =========================================================================
         // 9. EPOCH-ANCHORED FOCUS TIMER (ZERO DRIFT ON SLEEP) + WEB AUDIO CHIME
         // =========================================================================
+        const TIMER_PERSIST_KEY = "yash_study_timer_v1";
         let timerTotalSec = 50 * 60, timerRemSec = 50 * 60, timerInterval = null, timerEndEpoch = 0;
+
+        function saveTimerState(running) {
+            try {
+                if (!running) { localStorage.removeItem(TIMER_PERSIST_KEY); return; }
+                const lbl = (document.getElementById("timer-target-label") || {}).textContent || "Focus Sprint";
+                localStorage.setItem(TIMER_PERSIST_KEY, JSON.stringify({ totalSec: timerTotalSec, endEpoch: timerEndEpoch, label: lbl }));
+            } catch (e) {}
+        }
+
+        function hydrateTimerState() {
+            try {
+                const raw = localStorage.getItem(TIMER_PERSIST_KEY);
+                if (!raw) return;
+                const saved = JSON.parse(raw);
+                const rem = Math.ceil((Number(saved.endEpoch || 0) - Date.now()) / 1000);
+                if (rem > 2) {
+                    timerTotalSec = Math.max(60, Number(saved.totalSec || 3000));
+                    timerRemSec = rem;
+                    timerEndEpoch = Number(saved.endEpoch);
+                    const lblEl = document.getElementById("timer-target-label");
+                    if (lblEl && saved.label) lblEl.textContent = saved.label;
+                    const btn = document.getElementById("timer-start-btn");
+                    if (btn) btn.textContent = "Pause";
+                    timerInterval = setInterval(tickTimerWallClock, 500);
+                } else {
+                    localStorage.removeItem(TIMER_PERSIST_KEY);
+                }
+            } catch (e) {}
+        }
 
         function playTimerChime() {
             try {
@@ -5879,6 +6034,7 @@
                     osc.connect(gain); gain.connect(ctx.destination);
                     osc.start(t0); osc.stop(t0 + 0.45);
                 });
+                setTimeout(() => { try { ctx.close(); } catch (e) {} }, 1200);
             } catch (e) {}
         }
 
@@ -5909,6 +6065,7 @@
             updateTimerDisplay();
             if (rem <= 0) {
                 clearInterval(timerInterval); timerInterval = null;
+                saveTimerState(false);
                 document.getElementById("timer-start-btn").textContent = "Start";
                 updateTimerDisplay();
                 playTimerChime();
@@ -5920,6 +6077,7 @@
 
         window.setTimerPreset = (mins, label, btn) => {
             clearInterval(timerInterval); timerInterval = null;
+            saveTimerState(false);
             document.getElementById("timer-start-btn").textContent = "Start";
             timerTotalSec = Math.max(60, mins * 60);
             timerRemSec = timerTotalSec;
@@ -5941,11 +6099,13 @@
             if (timerInterval) {
                 tickTimerWallClock();
                 clearInterval(timerInterval); timerInterval = null;
+                saveTimerState(false);
                 btn.textContent = "Resume";
                 updateTimerDisplay();
             } else {
                 if (timerRemSec <= 0) timerRemSec = timerTotalSec;
                 timerEndEpoch = Date.now() + timerRemSec * 1000;
+                saveTimerState(true);
                 btn.textContent = "Pause";
                 timerInterval = setInterval(tickTimerWallClock, 500);
                 updateTimerDisplay();
@@ -5954,6 +6114,7 @@
 
         window.resetTimer = () => {
             clearInterval(timerInterval); timerInterval = null;
+            saveTimerState(false);
             timerRemSec = timerTotalSec;
             document.getElementById("timer-start-btn").textContent = "Start";
             updateTimerDisplay();
@@ -6053,7 +6214,7 @@
             const realToday = parseYmd(nowInfo.ymd);
             const exams = [
                 { label: "PB-2 Start", date: "2027-01-04" },
-                { label: "JEE Main S1", date: state.settings.jeeS1Date || "2027-01-20" },
+                { label: "JEE Main S1", date: state.settings.jeeS1Date || "2027-01-28" },
                 { label: "Physics Board", date: "2027-02-16" },
                 { label: "Chem Board", date: "2027-02-27" },
                 { label: "English Board", date: "2027-03-05" },
@@ -6606,6 +6767,7 @@
             return info;
         }
         setInterval(() => {
+            if (document.hidden) return;
             const info = tickClockOnly();
             const rolledDay = info.ymd !== lastClockYmd;
             if (info.mins !== lastClockMin || rolledDay) {
@@ -6646,7 +6808,8 @@
             else if (e.key === "?") window.openHelpModal();
         });
 
-        window.addEventListener("resize", updateMiniTimerVisibility);
+        window.addEventListener("resize", updateMiniTimerVisibility, { passive: true });
+        hydrateTimerState();
         tickClockOnly();
         updateTimerDisplay();
         syncMobileDockUI();
